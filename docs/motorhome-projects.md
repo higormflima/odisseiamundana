@@ -30,13 +30,14 @@ as imagens inteiras em quadros uniformes. As fotos não integram a galeria geral
 O conteúdo editorial fica em
 `content/motorhome-projects/iveco-daily-3510/overview.mdx`, com `status: published`.
 As coleções `motorhomeProjectPages` e `motorhomeProjectMetadata` mantêm MDX e
-YAML separados. A rota `src/pages/pt/motorhomes/[projectId].astro` carrega os
+YAML separados. A view `src/views/MotorhomeProjectPage.astro`, usada pela rota
+`src/pages/pt/motorhomes/[projectId].astro`, carrega os
 títulos dos vídeos diretamente dos arquivos originais `.info.json`, na ordem
 de `playlist_order` quando há playlist, ou das referências quando não há. Para
 vídeos sem playlist, a apresentação usa o player do YouTube.
 
 Com `pnpm dev`, acesse `/pt/motorhomes/iveco-daily-3510/`. Rascunhos só são
-gerados em desenvolvimento, com aviso de prévia e `noindex, nofollow`; em
+gerados em desenvolvimento, com aviso de prévia e `noindex`; em
 produção a rota aceita apenas páginas com `status: published`.
 
 O item **Motorhome**, após **Viagens**, contém **Iveco Daily 35.10** e

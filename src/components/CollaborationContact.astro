@@ -1,38 +1,48 @@
+---
+import type { Lang } from '../i18n/config.ts';
+import { langFromUrl } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+
+interface Props { lang?: Lang }
+
+const lang = Astro.props.lang ?? langFromUrl(Astro.url);
+const t = getDictionary(lang).contactForm;
+const types = getDictionary(lang).collaborations.types;
+---
 <section class="collaboration-contact" id="contato-comercial" aria-labelledby="contact-title">
   <div class="collaboration-contact-copy">
-    <p class="eyebrow">Novas parcerias</p>
-    <h2 id="contact-title">Vamos criar algo juntos?</h2>
-    <p>Estamos sempre abertos a novas experiências e parcerias que nos permitam explorar o mundo e compartilhar histórias autênticas.</p>
-    <p>Se você representa uma marca, agência de turismo, hospedagem ou empresa com uma proposta interessante, gostaríamos de conhecer sua ideia.</p>
-    <p>Entre em contato e vamos conversar sobre uma possível colaboração.</p>
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h2 id="contact-title">{t.title}</h2>
+    {t.intro.map((paragraph) => <p>{paragraph}</p>)}
     <a class="collaboration-inline-link" href="mailto:contato@odisseiamundana.com">contato@odisseiamundana.com</a>
   </div>
   <form class="collaboration-form" data-collaboration-form>
-    <p class="collaboration-form-note">Campos obrigatórios indicados com *.</p>
-    <label>Nome * <input name="name" autocomplete="name" maxlength="100" required /></label>
-    <label>Empresa * <input name="company" autocomplete="organization" maxlength="100" required /></label>
-    <label>E-mail * <input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
-    <label>Site ou Instagram da empresa <input name="website" type="text" maxlength="200" /></label>
-    <label>Tipo de colaboração desejada
+    <p class="collaboration-form-note">{t.required}</p>
+    <label>{t.name} * <input name="name" autocomplete="name" maxlength="100" required /></label>
+    <label>{t.company} * <input name="company" autocomplete="organization" maxlength="100" required /></label>
+    <label>{t.email} * <input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+    <label>{t.website} <input name="website" type="text" maxlength="200" /></label>
+    <label>{t.type}
       <select name="type">
-        <option value="">Selecione, se desejar</option>
-        <option value="Permuta">Permuta</option>
-        <option value="Patrocínio">Patrocínio</option>
-        <option value="Colaboração remunerada">Colaboração remunerada</option>
-        <option value="Projeto especial">Projeto especial</option>
+        <option value="">{t.typePlaceholder}</option>
+        {Object.values(types).map((label) => <option value={label}>{label}</option>)}
       </select>
     </label>
-    <label>Destino ou projeto relacionado <input name="destination" maxlength="120" /></label>
-    <label>Descrição da proposta * <textarea name="proposal" rows="5" maxlength="1200" required></textarea></label>
-    <p class="collaboration-form-note">Ao continuar, seu aplicativo de e-mail será aberto com a mensagem preenchida. É necessário ter um aplicativo ou serviço de e-mail configurado; você deverá conferir e enviar a mensagem.</p>
+    <label>{t.destination} <input name="destination" maxlength="120" /></label>
+    <label>{t.proposal} * <textarea name="proposal" rows="5" maxlength="1200" required></textarea></label>
+    <p class="collaboration-form-note">{t.mailNote}</p>
     <p class="collaboration-form-error" data-form-error role="alert" hidden></p>
-    <button class="button" type="submit" disabled>Preparar e-mail</button>
-    <noscript><p>Para usar o formulário, habilite o JavaScript ou escreva diretamente para o endereço acima.</p></noscript>
+    <button class="button" type="submit" disabled>{t.submit}</button>
+    <noscript><p>{t.noscript}</p></noscript>
   </form>
 </section>
-
 <script>
   import { buildCollaborationEmail, MAX_MAILTO_LENGTH } from '../lib/collaborationEmail.mjs';
+  import { pageLang } from '../i18n/config.ts';
+  import { getDictionary } from '../i18n/ui.ts';
+
+  const lang = pageLang();
+  const t = getDictionary(lang).contactForm;
   const form = document.querySelector<HTMLFormElement>('[data-collaboration-form]');
   const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
   const error = form?.querySelector<HTMLElement>('[data-form-error]');
@@ -47,13 +57,13 @@
         website: field('website'), type: field('type'), destination: field('destination'), proposal: field('proposal'),
       };
       if (!fields.name || !fields.company || !fields.proposal) {
-        error.textContent = 'Preencha nome, empresa e proposta com informações válidas.';
+        error.textContent = t.missingFields;
         error.hidden = false;
         return;
       }
-      const url = buildCollaborationEmail(fields);
+      const url = buildCollaborationEmail(fields, lang);
       if (url.length > MAX_MAILTO_LENGTH) {
-        error.textContent = 'A mensagem ficou longa para o aplicativo de e-mail. Reduza o texto ou escreva diretamente para o endereço informado.';
+        error.textContent = t.tooLong;
         error.hidden = false;
         return;
       }

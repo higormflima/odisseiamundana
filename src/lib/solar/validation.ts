@@ -1,3 +1,6 @@
+import { pageLang } from '../../i18n/config.ts';
+import { intlLocale } from '../../i18n/format.ts';
+
 export function localizeValidation(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): void {
   field.setCustomValidity('');
   if (!field.willValidate || field.validity.valid) return;
@@ -5,7 +8,7 @@ export function localizeValidation(field: HTMLInputElement | HTMLSelectElement |
   const validity = field.validity;
   const input = field instanceof HTMLInputElement ? field : undefined;
   const textField = field instanceof HTMLSelectElement ? undefined : field;
-  const formatLimit = (value: string) => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 20 }).format(Number(value));
+  const formatLimit = (value: string) => new Intl.NumberFormat(intlLocale(pageLang()), { maximumFractionDigits: 20 }).format(Number(value));
   let message = 'Verifique o valor informado.';
   if (validity.badInput) message = 'Informe um número válido.';
   else if (validity.valueMissing) {

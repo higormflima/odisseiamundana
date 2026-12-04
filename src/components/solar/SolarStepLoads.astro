@@ -1,9 +1,12 @@
 ---
 import { dcDcConverterReference, equipmentCategories, equipmentCatalog, initialInverterScenario, loadProfiles } from '../../lib/solar/catalogs.ts';
 import type { EquipmentCatalogItem } from '../../lib/solar/catalogs.ts';
+import { intlLocale } from '../../i18n/format.ts';
+import { langFromUrl } from '../../i18n/site.ts';
 
 const defaultSelectedIds = new Set(['dometic-cfx5-45']);
-const formatPt = (value: number, digits = 1) => value.toLocaleString('pt-BR', { maximumFractionDigits: digits });
+const locale = intlLocale(langFromUrl(Astro.url));
+const formatPt = (value: number, digits = 1) => value.toLocaleString(locale, { maximumFractionDigits: digits });
 const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 function dailyEnergyLabel(item: EquipmentCatalogItem): string {

@@ -1,12 +1,19 @@
+import { compareText } from '../i18n/format.ts';
+
 export function normalizeGalleryText(value) {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
 }
 
-export function availableCountries(photos, continent) {
+/**
+ * @param {Array<{ geography: { continents: string[], countries: string[] } }>} photos
+ * @param {string} continent
+ * @param {import('../i18n/config.ts').Lang} [lang]
+ */
+export function availableCountries(photos, continent, lang = 'pt') {
   return [...new Set(photos
     .filter((photo) => !continent || photo.geography.continents.includes(continent))
     .flatMap((photo) => photo.geography.countries))]
-    .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    .sort((a, b) => compareText(lang, a, b));
 }
 
 export function selectGalleryPhotos(photos, { query = '', continent = '', country = '', order = 'recent', randomRanks = [] } = {}) {

@@ -48,7 +48,28 @@
           "additionalProperties": false,
           "properties": {
             "name": { "type": "string", "minLength": 1 },
-            "coordinates": { "$ref": "#/$defs/coordinates" }
+            "coordinates": { "$ref": "#/$defs/coordinates" },
+            "en": {
+              "type": "object",
+              "description": "Tradução para o inglês dos textos deste objeto exibidos no site. Campos ausentes usam o português (ver docs/i18n.md).",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "name": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        },
+        "en": {
+          "type": "object",
+          "description": "Tradução para o inglês dos textos deste objeto exibidos no site. Campos ausentes usam o português (ver docs/i18n.md).",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "continents": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "countries": { "type": "array", "items": { "type": "string" } },
+            "regions": { "type": "array", "items": { "type": "string" } },
+            "destinations": { "type": "array", "items": { "type": "string" } }
           }
         }
       }
@@ -210,8 +231,28 @@
                   "y": { "type": "number", "minimum": 0, "maximum": 100 }
                 }
               },
-              "caption": { "type": "string" }
+              "caption": { "type": "string" },
+              "en": {
+                "type": "object",
+                "description": "Tradução para o inglês dos textos deste objeto exibidos no site. Campos ausentes usam o português (ver docs/i18n.md).",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {
+                  "alt": { "type": "string", "minLength": 1 },
+                  "caption": { "type": "string" }
+                }
+              }
             }
+          }
+        },
+        "en": {
+          "type": "object",
+          "description": "Tradução para o inglês dos textos deste objeto exibidos no site. Campos ausentes usam o português (ver docs/i18n.md).",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "title": { "type": "string", "minLength": 1 },
+            "collection_title": { "type": "string", "minLength": 1 }
           }
         }
       }
@@ -234,6 +275,16 @@
           "source_id": { "type": "string" },
           "fields": { "type": "array", "items": { "type": "string" } }
         }
+      }
+    },
+    "en": {
+      "type": "object",
+      "description": "Tradução para o inglês dos textos deste objeto exibidos no site. Campos ausentes usam o português (ver docs/i18n.md).",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "description": "Título da viagem em português brasileiro." },
+        "summary": { "type": "string", "minLength": 1, "description": "Descrição curta da viagem, aprovada pelo proprietário, usada em cards e listagens." }
       }
     }
   },

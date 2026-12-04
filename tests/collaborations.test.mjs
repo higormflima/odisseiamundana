@@ -35,6 +35,22 @@ test('rejeita referências ausentes, duplicadas e identificadores divergentes', 
   assert.throws(() => buildCollaborations([{ id: 'outro', data: entries[0].data }], [page('projeto')]), /inválido ou duplicado/);
 });
 
+test('usa a página e os textos em inglês somente quando a tradução está publicada', () => {
+  const entries = [{ id: 'projeto', data: { collaboration_id: 'projeto', kind: 'project', status: 'published', title: 'Projeto', en: { title: 'Project' } } }];
+  const english = (status) => ({ id: 'projeto.en', data: { collaboration_id: { id: 'projeto' }, language: 'en', status } });
+  const [published] = buildCollaborations(entries, [page('projeto'), english('published')], { lang: 'en' });
+  assert.equal(published.title, 'Project');
+  assert.equal(published.page.id, 'projeto.en');
+  assert.equal(buildCollaborations(entries, [page('projeto'), english('draft')], { lang: 'en' })[0].page.id, 'projeto');
+  assert.equal(buildCollaborations(entries, [page('projeto'), english('published')])[0].title, 'Projeto');
+});
+
+test('aceita traduções no objeto en e rejeita campos que não existem no original', () => {
+  const translated = source.replace('title: Projeto\n', 'title: Projeto\nen:\n  title: Project\n');
+  assert.equal(validateMetadataText(translated, 'collaboration').valid, true);
+  assert.equal(validateMetadataText(translated.replace('  title: Project\n', '  status: draft\n'), 'collaboration').valid, false);
+});
+
 const source = `collaboration_id: projeto
 status: published
 kind: project

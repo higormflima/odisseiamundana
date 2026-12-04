@@ -19,6 +19,9 @@ jobs:
     steps:
       - name: Baixar o repositório
         uses: actions/checkout@v7.0.1
+        with:
+          # Histórico completo: o sitemap usa a data do último commit de cada conteúdo (lastmod).
+          fetch-depth: 0
       - name: Configurar pnpm
         uses: pnpm/action-setup@v6.1.0
         with:

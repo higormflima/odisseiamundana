@@ -1,9 +1,14 @@
 ---
+import type { Lang } from '../i18n/config.ts';
+import { getDictionary } from '../i18n/ui.ts';
+
 interface Props {
   variant: 'header' | 'footer';
+  lang: Lang;
 }
 
-const { variant } = Astro.props;
+const { variant, lang } = Astro.props;
+const t = getDictionary(lang);
 const links = [
   {
     name: 'Instagram',
@@ -18,7 +23,7 @@ const links = [
     icon: 'youtube',
   },
   {
-    name: 'Email',
+    name: t.social.email,
     href: 'mailto:contato@odisseiamundana.com',
     external: false,
     icon: 'email',
@@ -27,7 +32,7 @@ const links = [
 
 ---
 
-<div class:list={['social-links', `social-links--${variant}`]} aria-label="Redes sociais e contato">
+<div class:list={['social-links', `social-links--${variant}`]} aria-label={t.layout.socialAndContact}>
   {links.map(({ name, href, external, icon }) => (
     <a
       class="social-link"

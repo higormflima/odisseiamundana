@@ -1,13 +1,14 @@
 import { getCollection } from 'astro:content';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import type { Lang } from '../i18n/config.ts';
 import { buildCollaborations } from './collaborations.mjs';
 
-export async function loadCollaborations() {
+export async function loadCollaborations(lang: Lang = 'pt') {
   const projects = buildCollaborations(
     await getCollection('collaborationMetadata'),
     await getCollection('collaborationPages'),
-    { includeDrafts: import.meta.env.DEV },
+    { includeDrafts: import.meta.env.DEV, lang },
   );
   for (const project of projects) {
     const images = [project.cover, ...(project.photos ?? []), ...(project.partner?.logo ? [project.partner.logo] : [])];

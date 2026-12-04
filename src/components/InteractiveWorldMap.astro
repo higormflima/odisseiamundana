@@ -1,4 +1,7 @@
 ---
+import type { Lang } from '../i18n/config.ts';
+import { langFromUrl } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
 import JourneyCard, { type JourneyCardData } from './JourneyCard.astro';
 
 export interface WorldMapEntry extends JourneyCardData {
@@ -12,32 +15,35 @@ interface Props {
   label?: string;
   skipTarget?: string;
   animate?: boolean;
+  lang?: Lang;
 }
 
-const { entries, label = 'Mapa-múndi interativo das viagens', skipTarget, animate = false } = Astro.props;
+const { entries, skipTarget, animate = false, lang = langFromUrl(Astro.url) } = Astro.props;
+const t = getDictionary(lang).map;
+const label = Astro.props.label ?? t.label;
 const markers = entries.map(({ journeyId, title, pointName, lat, lng }) => ({ journeyId, title, pointName, lat, lng }));
 const markersJson = JSON.stringify(markers).replace(/</g, '\\u003c');
 ---
 
 <div class:list={['world-map', { 'has-motion': animate }]} data-world-map>
-  {skipTarget && <a class="world-map-skip" href={skipTarget}>Pular o mapa e ver a lista de viagens</a>}
+  {skipTarget && <a class="world-map-skip" href={skipTarget}>{t.skip}</a>}
   <div class="world-map-frame">
     <div class="world-map-canvas" data-world-map-canvas role="region" aria-label={label} tabindex="0">
-      <noscript><p class="world-map-fallback">O mapa interativo precisa de JavaScript. As viagens estão listadas logo abaixo.</p></noscript>
+      <noscript><p class="world-map-fallback">{t.noscript}</p></noscript>
     </div>
-    <p class="world-map-error">Não foi possível carregar o mapa agora. As viagens estão listadas logo abaixo.</p>
-    <aside class="world-map-panel" data-world-map-panel tabindex="-1" aria-label="Conteúdo selecionado" hidden>
-      <button class="world-map-close" type="button" data-world-map-close aria-label="Fechar card">
+    <p class="world-map-error">{t.error}</p>
+    <aside class="world-map-panel" data-world-map-panel tabindex="-1" aria-label={t.panel} hidden>
+      <button class="world-map-close" type="button" data-world-map-close aria-label={t.close}>
         <span aria-hidden="true">×</span>
       </button>
       {entries.map((entry) => (
         <div data-journey-card={entry.journeyId} hidden>
-          <JourneyCard journey={entry} />
+          <JourneyCard journey={entry} lang={lang} />
         </div>
       ))}
     </aside>
   </div>
-  <p class="world-map-note">Mapa-base © colaboradores do OpenStreetMap, carregado de openstreetmap.org quando o mapa aparece na tela.</p>
+  <p class="world-map-note">{t.note}</p>
   <script type="application/json" data-world-map-data set:html={markersJson} />
 </div>
 

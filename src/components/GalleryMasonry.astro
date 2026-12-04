@@ -1,5 +1,10 @@
 ---
 import PhotoViewerFrame from './PhotoViewerFrame.astro';
+import { compareText } from '../i18n/format.ts';
+import type { Lang } from '../i18n/config.ts';
+import { langFromUrl } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+
 
 interface Photo {
   src: string;
@@ -19,55 +24,58 @@ interface Props {
   title: string;
   photos: Photo[];
   filterCollections?: boolean;
+  lang?: Lang;
 }
 
-const { title, photos, filterCollections = false } = Astro.props;
-const continents = [...new Set(photos.flatMap((photo) => photo.geography.continents))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+const { title, photos, filterCollections = false, lang = langFromUrl(Astro.url) } = Astro.props;
+const t = getDictionary(lang);
+const m = t.masonry;
+const continents = [...new Set(photos.flatMap((photo) => photo.geography.continents))].sort((a, b) => compareText(lang, a, b));
 ---
 
 {photos.length > 0 && (
   <section class="gallery-masonry" aria-label={title} data-gallery-masonry data-filter-collections={String(filterCollections)}>
     <header class="gallery-masonry-heading">
       <h2>{title}</h2>
-      <p class="gallery-masonry-count" aria-live="polite" data-count>{photos.length} {photos.length === 1 ? 'foto' : 'fotos'}</p>
+      <p class="gallery-masonry-count" aria-live="polite" data-count>{t.common.photoCount(photos.length)}</p>
     </header>
     <div class="gallery-controls" data-controls hidden>
-      <label>Buscar na galeria<input type="search" data-search placeholder="Viagem, local ou foto" /></label>
+      <label>{m.search}<input type="search" data-search placeholder={m.searchPlaceholder} /></label>
       <details class="gallery-filter-panel">
-        <summary>Filtrar</summary>
+        <summary>{m.filter}</summary>
         <div class="gallery-filter-fields">
-          <label>Continente da viagem<select data-continent><option value="">Todos</option>{continents.map((continent) => <option value={continent}>{continent}</option>)}</select></label>
-          <label>País da viagem<select data-country><option value="">Todos</option></select></label>
-          <button type="button" data-clear>Limpar filtros e busca</button>
+          <label>{m.continent}<select data-continent><option value="">{m.all}</option>{continents.map((continent) => <option value={continent}>{continent}</option>)}</select></label>
+          <label>{m.country}<select data-country><option value="">{m.all}</option></select></label>
+          <button type="button" data-clear>{m.clear}</button>
         </div>
       </details>
-      <label>Ordenar viagens<select data-sort><option value="recent">Mais recentes</option><option value="oldest">Mais antigas</option><option value="random">Aleatória</option></select></label>
+      <label>{m.sort}<select data-sort><option value="recent">{m.recent}</option><option value="oldest">{m.oldest}</option><option value="random">{m.random}</option></select></label>
     </div>
-    <p class="gallery-empty" data-empty hidden>Nenhuma foto encontrada. Experimente alterar a busca ou os filtros.</p>
+    <p class="gallery-empty" data-empty hidden>{m.empty}</p>
     <div class="gallery-masonry-grid">
       {photos.map((photo, index) => (
-        <button class="gallery-masonry-item" type="button" data-width={photo.width} data-height={photo.height} aria-label={`Abrir foto ${index + 1} de ${photos.length}: ${photo.alt}`}>
+        <button class="gallery-masonry-item" type="button" data-width={photo.width} data-height={photo.height} aria-label={t.photoViewer.open(index + 1, photos.length, photo.alt)}>
           <img src={photo.thumbnail} alt="" width={photo.thumbnailSize?.width} height={photo.thumbnailSize?.height} loading="lazy" decoding="async" />
         </button>
       ))}
     </div>
-    <button class="gallery-load-more" type="button" data-load-more hidden>Carregar mais</button>
+    <button class="gallery-load-more" type="button" data-load-more hidden>{m.loadMore}</button>
     <dialog class="gallery-viewer" aria-label={title} data-viewer>
       <div class="gallery-viewer-toolbar">
         <p data-counter aria-live="polite"></p>
         <div class="gallery-viewer-actions">
-          <button type="button" data-zoom aria-label="Ampliar foto" aria-pressed="false">Ampliar</button>
-          <button type="button" data-close aria-label="Fechar galeria">×</button>
+          <button type="button" data-zoom aria-label={m.zoomInLabel} aria-pressed="false">{m.zoomIn}</button>
+          <button type="button" data-close aria-label={t.photoViewer.close}>×</button>
         </div>
       </div>
       <div class="gallery-viewer-stage">
-        <button type="button" class="gallery-viewer-nav" data-previous aria-label="Foto anterior">‹</button>
+        <button type="button" class="gallery-viewer-nav" data-previous aria-label={t.photoViewer.previous}>‹</button>
         <PhotoViewerFrame>
           <div class="gallery-viewer-image-wrap" data-image-wrap>
             <img class="gallery-viewer-image" alt="" data-image decoding="async" />
           </div>
         </PhotoViewerFrame>
-        <button type="button" class="gallery-viewer-nav" data-next aria-label="Próxima foto">›</button>
+        <button type="button" class="gallery-viewer-nav" data-next aria-label={t.photoViewer.next}>›</button>
       </div>
     </dialog>
     <script type="application/json" data-photos set:html={JSON.stringify(photos.map(({ src, alt, collectionId, collectionTitle, geography, journeyDate, journeyContext }) => ({ src, alt, collectionId, collectionTitle, geography, journeyDate, journeyContext }))).replace(/</g, '\\u003c')} />
@@ -77,6 +85,11 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
 <script>
   import { visiblePhotoCount, wrappedPhotoIndex } from '../lib/galleryPagination.mjs';
   import { availableCountries, selectGalleryPhotos } from '../lib/gallerySearch.mjs';
+  import { pageLang } from '../i18n/config.ts';
+  import { getDictionary } from '../i18n/ui.ts';
+
+  const lang = pageLang();
+  const t = getDictionary(lang);
 
   document.querySelectorAll<HTMLElement>('[data-gallery-masonry]').forEach((gallery) => {
     const items = [...gallery.querySelectorAll<HTMLButtonElement>('.gallery-masonry-item')];
@@ -133,15 +146,15 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
       if (active) {
         imageWrap.tabIndex = 0;
         imageWrap.setAttribute('role', 'region');
-        imageWrap.setAttribute('aria-label', 'Foto ampliada. Use as setas para mover a imagem.');
+        imageWrap.setAttribute('aria-label', t.masonry.zoomedRegion);
       } else {
         imageWrap.removeAttribute('tabindex');
         imageWrap.removeAttribute('role');
         imageWrap.removeAttribute('aria-label');
       }
       zoom.setAttribute('aria-pressed', String(active));
-      zoom.setAttribute('aria-label', active ? 'Reduzir foto' : 'Ampliar foto');
-      zoom.textContent = active ? 'Reduzir' : 'Ampliar';
+      zoom.setAttribute('aria-label', active ? t.masonry.zoomOutLabel : t.masonry.zoomInLabel);
+      zoom.textContent = active ? t.masonry.zoomOut : t.masonry.zoomIn;
       imageWrap.scrollTop = 0;
       imageWrap.scrollLeft = 0;
     };
@@ -161,19 +174,19 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
       items.forEach((item, index) => { item.hidden = !shown.has(index); });
       requestLayout();
       loadMore.hidden = visible >= activeIndexes.length;
-      count.textContent = `${activeIndexes.length} ${activeIndexes.length === 1 ? 'resultado' : 'resultados'} · ${visible} ${visible === 1 ? 'exibida' : 'exibidas'}`;
+      count.textContent = t.masonry.resultCount(activeIndexes.length, visible);
     };
 
     const updateCountries = () => {
       const previous = country.value;
-      country.replaceChildren(new Option('Todos', ''));
-      availableCountries(photos, continent.value).forEach((value) => country.add(new Option(value, value)));
+      country.replaceChildren(new Option(t.masonry.all, ''));
+      availableCountries(photos, continent.value, lang).forEach((value) => country.add(new Option(value, value)));
       if ([...country.options].some((option) => option.value === previous)) country.value = previous;
     };
     const applyFilters = () => {
       activeIndexes = selectGalleryPhotos(photos, { query: search.value, continent: continent.value, country: country.value, order: sort.value, randomRanks });
       activeIndexes.forEach((index, position) => {
-        items[index].setAttribute('aria-label', `Abrir foto ${position + 1} de ${activeIndexes.length}: ${photos[index].alt}`);
+        items[index].setAttribute('aria-label', t.photoViewer.open(position + 1, activeIndexes.length, photos[index].alt));
         grid.append(items[index]);
       });
       items.forEach((item) => { item.hidden = true; });

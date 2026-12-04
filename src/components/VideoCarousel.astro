@@ -1,41 +1,47 @@
 ---
+import type { Lang } from '../i18n/config.ts';
+import { langFromUrl } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+
 interface Props {
   title: string;
   description?: string;
   playlistId?: string;
   videos: { videoId: string; title: string; url: string; position: number }[];
+  lang?: Lang;
 }
 
-const { title, description, playlistId, videos } = Astro.props;
+const { title, description, playlistId, videos, lang = langFromUrl(Astro.url) } = Astro.props;
+const t = getDictionary(lang).video;
 ---
 
 <section class="video-carousel" aria-labelledby="playlist-title">
   <div class="playlist-heading">
     <div>
-      <p class="eyebrow">Nossa série em vídeo</p>
+      <p class="eyebrow">{t.seriesEyebrow}</p>
       <h2 id="playlist-title">{title}</h2>
     </div>
     <div class="playlist-actions">
       {playlistId && (
         <a class="text-link" href={`https://www.youtube.com/playlist?list=${playlistId}`} target="_blank" rel="noopener noreferrer">
-          Playlist completa ↗
+          {t.fullPlaylist} ↗
         </a>
       )}
       <div class="playlist-controls" hidden>
-        <button type="button" aria-label="Vídeos anteriores" aria-controls="project-playlist" data-playlist-previous disabled>
+        <button type="button" aria-label={t.previous} aria-controls="project-playlist" data-playlist-previous disabled>
           <span aria-hidden="true">←</span>
         </button>
-        <button type="button" aria-label="Próximos vídeos" aria-controls="project-playlist" data-playlist-next disabled>
+        <button type="button" aria-label={t.next} aria-controls="project-playlist" data-playlist-next disabled>
           <span aria-hidden="true">→</span>
         </button>
       </div>
     </div>
   </div>
   {description && <p class="section-intro">{description}</p>}
-  <ol id="project-playlist" class="project-playlist" role="list" aria-label="Vídeos da série" tabindex="0">
+  <ol id="project-playlist" class="project-playlist" role="list" aria-label={t.seriesList} tabindex="0">
     {videos.map((video) => (
       <li id={`video-${video.videoId}`}>
-        <a href={video.url} target="_blank" rel="noopener noreferrer" aria-label={`Assistir ao vídeo ${video.position}: ${video.title} (abre em nova aba)`} title={video.title}>
+        <a href={video.url} target="_blank" rel="noopener noreferrer" aria-label={t.watch(video.position, video.title)} title={video.title}>
           <img src={`https://i.ytimg.com/vi/${video.videoId}/mqdefault.jpg`} alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin" />
         </a>
       </li>

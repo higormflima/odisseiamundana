@@ -1,0 +1,42 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import CollaborationCards from '../components/CollaborationCards.astro';
+import CollaborationContact from '../components/CollaborationContact.astro';
+import type { Lang } from '../i18n/config.ts';
+import { alternatesFor, assetPath } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+import { loadCollaborations } from '../lib/collaborationCollection';
+import '../styles/collaborations.css';
+
+interface Props { lang: Lang }
+
+const { lang } = Astro.props;
+const t = getDictionary(lang).collaborations;
+const projects = await loadCollaborations(lang);
+---
+<SiteLayout
+  lang={lang}
+  title={t.title}
+  description={t.description}
+  image={projects[0] ? assetPath(projects[0].cover.src) : undefined}
+  alternates={alternatesFor('collaborations')}
+>
+  <div class="collaborations-page">
+    <header class="collaborations-intro">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h1>{t.title}</h1>
+      <p class="collaborations-lead">{t.lead}</p>
+      <div class="collaborations-intro-text">
+        {t.intro.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </header>
+    <section class="collaboration-projects" aria-labelledby="projects-title">
+      <div class="collaboration-heading">
+        <p class="eyebrow">{t.projectsEyebrow}</p>
+        <h2 id="projects-title">{t.projectsTitle}</h2>
+      </div>
+      {projects.length ? <CollaborationCards projects={projects} lang={lang} /> : <p>{t.empty}</p>}
+    </section>
+    <CollaborationContact lang={lang} />
+  </div>
+</SiteLayout>

@@ -1,0 +1,71 @@
+---
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import YouTubeVideo from '../components/YouTubeVideo.astro';
+import TripScoreCard from '../components/TripScoreCard.astro';
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n/config.ts';
+import { localize } from '../i18n/content.ts';
+import { truncateText } from '../i18n/seo.ts';
+import { alternatesFor, assetPath, pathTo } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+import { lastModified } from '../lib/lastModified.ts';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'journeyPages'>;
+}
+
+const { lang, entry } = Astro.props;
+const t = getDictionary(lang);
+const metadataEntry = await getEntry(entry.data.journey_id);
+if (!metadataEntry) {
+  throw new Error(`A página editorial "${entry.id}" referencia uma viagem inexistente: "${entry.data.journey_id.id}".`);
+}
+const journey = localize(metadataEntry.data, lang);
+const journeyTitle = journey.title ?? entry.data.title;
+const { Content } = await render(entry);
+const videoId = entry.data.youtube_video_id?.id;
+const localThumbnailExtension = videoId && /^[A-Za-z0-9_-]{11}$/.test(videoId)
+  ? ['webp', 'jpg'].find((extension) => existsSync(resolve(
+    process.cwd(),
+    'media',
+    'journeys',
+    entry.data.journey_id.id,
+    'thumbnails',
+    `${videoId}.${extension}`,
+  )))
+  : undefined;
+const localThumbnailUrl = videoId && localThumbnailExtension
+  ? assetPath(`media/journeys/${entry.data.journey_id.id}/thumbnails/${videoId}.${localThumbnailExtension}`)
+  : undefined;
+const versions = await getCollection('journeyPages', ({ data }) =>
+  data.journey_id.id === entry.data.journey_id.id && data.episode_id === entry.data.episode_id && data.status === 'published');
+const alternates = alternatesFor('journeys', [entry.data.journey_id.id, entry.data.episode_id], {
+  en: versions.some((version) => version.data.language === 'en'),
+});
+---
+
+<SiteLayout
+  lang={lang}
+  title={entry.data.title}
+  description={truncateText(journey.summary ?? journeyTitle)}
+  ogType="article"
+  alternates={alternates}
+  modifiedTime={lastModified([entry.filePath, metadataEntry.filePath])}
+>
+  <article class="story-page">
+    {import.meta.env.DEV && entry.data.status !== 'published' && (
+      <p class="eyebrow">{t.common.draftPreview}</p>
+    )}
+    <a class="back-link" href={pathTo(lang, 'journeys')}>← {t.journeys.back}</a>
+    <header class="story-header">
+      <p class="eyebrow">{journeyTitle}</p>
+      <h1>{entry.data.title}</h1>
+    </header>
+    {videoId && <YouTubeVideo videoId={videoId} title={entry.data.title} thumbnailUrl={localThumbnailUrl} lang={lang} />}
+    <TripScoreCard tripCard={metadataEntry.data.trip_card} lang={lang} />
+    <div class="story-body"><Content /></div>
+  </article>
+</SiteLayout>

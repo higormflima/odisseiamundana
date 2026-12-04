@@ -1,21 +1,27 @@
 ---
+import type { Lang } from '../i18n/config.ts';
+import { langFromUrl } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+
 interface Props {
   videoId: string;
   title: string;
   thumbnailUrl?: string;
+  lang?: Lang;
 }
 
-const { videoId, title, thumbnailUrl: posterUrl } = Astro.props;
+const { videoId, title, thumbnailUrl: posterUrl, lang = langFromUrl(Astro.url) } = Astro.props;
+const t = getDictionary(lang).video;
 const safeVideoId = /^[A-Za-z0-9_-]{11}$/.test(videoId) ? videoId : undefined;
 const thumbnailFallbackUrl = safeVideoId ? `https://i.ytimg.com/vi/${safeVideoId}/hqdefault.jpg` : undefined;
 ---
 
 {safeVideoId ? (
   <div class="video-frame" data-youtube-player data-video-id={safeVideoId}>
-    <button class="video-frame-poster" type="button" aria-label={`Reproduzir vídeo: ${title}`}>
+    <button class="video-frame-poster" type="button" aria-label={t.play(title)} data-fallback-title={t.fallbackTitle}>
       <img
         src={posterUrl ?? `https://i.ytimg.com/vi/${safeVideoId}/maxresdefault.jpg`}
-        alt={`Miniatura do vídeo: ${title}`}
+        alt={t.thumbnail(title)}
         loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"
         onerror={`this.onerror=null;this.src='${thumbnailFallbackUrl}'`}
@@ -34,7 +40,7 @@ const thumbnailFallbackUrl = safeVideoId ? `https://i.ytimg.com/vi/${safeVideoId
     </noscript>
   </div>
 ) : (
-  <p class="media-note">Vídeo indisponível: confira o identificador do YouTube.</p>
+  <p class="media-note">{t.unavailable}</p>
 )}
 
 <script>
@@ -46,7 +52,7 @@ const thumbnailFallbackUrl = safeVideoId ? `https://i.ytimg.com/vi/${safeVideoId
     poster.addEventListener('click', () => {
       const iframe = document.createElement('iframe');
       iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1`;
-      iframe.title = poster.getAttribute('aria-label') ?? 'Vídeo do YouTube';
+      iframe.title = poster.getAttribute('aria-label') ?? poster.dataset.fallbackTitle ?? '';
       iframe.loading = 'lazy';
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';

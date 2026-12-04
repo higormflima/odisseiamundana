@@ -1,5 +1,9 @@
 ---
 import PhotoViewerFrame from './PhotoViewerFrame.astro';
+import type { Lang } from '../i18n/config.ts';
+import { langFromUrl } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+
 
 interface Photo {
   src: string;
@@ -25,9 +29,12 @@ interface Props {
   photos?: Photo[];
   images?: VideoImage[];
   variant?: 'editorial' | 'featured' | 'compact';
+  lang?: Lang;
 }
 
-const { title = 'Galeria de fotos', photos = [], images = [], variant = 'editorial' } = Astro.props;
+const { photos = [], images = [], variant = 'editorial', lang = langFromUrl(Astro.url) } = Astro.props;
+const t = getDictionary(lang).photoViewer;
+const title = Astro.props.title ?? t.defaultTitle;
 const lightboxPhotos = [...photos].sort((left, right) => (left.galleryIndex ?? 0) - (right.galleryIndex ?? 0));
 const ratioOf = (photo: Photo) => photo.width && photo.height ? photo.width / photo.height : 1.5;
 const photoCount = lightboxPhotos.length;
@@ -42,7 +49,7 @@ const photoCount = lightboxPhotos.length;
     <header class="photo-gallery-heading">
       <h2>{title}</h2>
       <button class="photo-gallery-all" type="button" data-open-index="0">
-        {photoCount} {photoCount === 1 ? 'foto' : 'fotos'} · Ver todas
+        {t.seeAll(photoCount)}
       </button>
     </header>
 
@@ -58,8 +65,8 @@ const photoCount = lightboxPhotos.length;
             data-h={photo.height}
             data-photo-index={photoIndex}
             data-open-index={photoIndex}
-            data-label={`Abrir foto ${photoIndex + 1} de ${photoCount}: ${photo.alt}`}
-            aria-label={`Abrir foto ${photoIndex + 1} de ${photoCount}: ${photo.alt}`}
+            data-label={t.open(photoIndex + 1, photoCount, photo.alt)}
+            aria-label={t.open(photoIndex + 1, photoCount, photo.alt)}
           >
             <img src={photo.thumbnail} alt="" loading="lazy" decoding="async" />
             <span class="photo-mosaic-more" hidden></span>
@@ -71,18 +78,18 @@ const photoCount = lightboxPhotos.length;
     <dialog class="photo-lightbox" aria-label={title}>
       <div class="photo-lightbox-toolbar">
         <p class="photo-lightbox-counter" aria-live="polite" data-counter></p>
-        <button class="photo-lightbox-close" type="button" aria-label="Fechar galeria" data-close>
+        <button class="photo-lightbox-close" type="button" aria-label={t.close} data-close>
           <span aria-hidden="true">×</span>
         </button>
       </div>
       <div class="photo-lightbox-stage">
-        <button class="photo-lightbox-nav" type="button" aria-label="Foto anterior" data-previous>
+        <button class="photo-lightbox-nav" type="button" aria-label={t.previous} data-previous>
           <span aria-hidden="true">‹</span>
         </button>
         <PhotoViewerFrame>
           <img class="photo-lightbox-image" alt="" decoding="async" data-lightbox-image />
         </PhotoViewerFrame>
-        <button class="photo-lightbox-nav" type="button" aria-label="Próxima foto" data-next>
+        <button class="photo-lightbox-nav" type="button" aria-label={t.next} data-next>
           <span aria-hidden="true">›</span>
         </button>
       </div>
@@ -109,6 +116,10 @@ const photoCount = lightboxPhotos.length;
 )}
 
 <script>
+    import { pageLang } from '../i18n/config.ts';
+    import { getDictionary } from '../i18n/ui.ts';
+
+    const t = getDictionary(pageLang()).photoViewer;
     const layoutMosaic = (mosaic) => {
       const items = [...mosaic.querySelectorAll('.photo-mosaic-item')];
       const containerWidth = Math.round(mosaic.clientWidth);
@@ -152,7 +163,7 @@ const photoCount = lightboxPhotos.length;
         const lastVisibleIndex = visibleRows.at(-1)?.at(-1);
         const lastVisible = items[lastVisibleIndex];
         const more = lastVisible?.querySelector('.photo-mosaic-more');
-        const moreLabel = hiddenItems.length === 1 ? '+1 foto' : `+${hiddenItems.length} fotos`;
+        const moreLabel = t.more(hiddenItems.length);
         if (more) {
           more.hidden = false;
           more.textContent = moreLabel;
@@ -163,9 +174,7 @@ const photoCount = lightboxPhotos.length;
           .sort((left, right) => left - right)[0];
         if (lastVisible && Number.isInteger(firstHidden)) {
           lastVisible.dataset.openIndex = String(firstHidden);
-          lastVisible.setAttribute('aria-label', hiddenItems.length === 1
-            ? 'Ver a outra foto da galeria'
-            : `Ver as outras ${hiddenItems.length} fotos da galeria`);
+          lastVisible.setAttribute('aria-label', t.seeOthers(hiddenItems.length));
         }
       }
 

@@ -1,0 +1,31 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SolarConfigurationWizard from '../components/SolarConfigurationWizard.astro';
+import { localeSettings, type Lang } from '../i18n/config.ts';
+import { siteName } from '../i18n/seo.ts';
+import { alternatesFor } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+
+interface Props { lang: Lang }
+
+const { lang } = Astro.props;
+const t = getDictionary(lang).electricalPlanner;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: t.title,
+  description: t.description,
+  url: new URL(Astro.url.pathname, Astro.site ?? Astro.url).href,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: t.operatingSystem,
+  inLanguage: localeSettings[lang].htmlLang,
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+  publisher: { '@type': 'Organization', name: siteName },
+};
+---
+
+<SiteLayout lang={lang} title={t.title} description={t.description} alternates={alternatesFor('electricalPlanner')}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+  <SolarConfigurationWizard />
+</SiteLayout>

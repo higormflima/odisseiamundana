@@ -12,7 +12,7 @@ As etapas são: **Veículo → Cargas → Bateria → Solar (opcional) → Relat
 
 | Responsabilidade | Arquivo |
 |---|---|
-| Rota Astro em português, metadados e JSON-LD | `src/pages/pt/planejador-eletrico.astro` (redirecionamento em `src/pages/pt/odisseia-solar.astro`) |
+| Página, metadados e JSON-LD | `src/views/ElectricalPlannerPage.astro`, usada pela rota `src/pages/pt/planejador-eletrico.astro` (redirecionamento em `src/pages/pt/odisseia-solar.astro`) |
 | Integração ao layout e à navegação do site | `src/layouts/SiteLayout.astro` |
 | Estrutura da página, progresso e diálogo do PDF | `src/components/SolarConfigurationWizard.astro` |
 | Marcação de cada etapa e do resumo lateral | `src/components/solar/*.astro` |

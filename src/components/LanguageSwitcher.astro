@@ -1,33 +1,57 @@
 ---
+import { languages, localeSettings, type Lang } from '../i18n/config.ts';
+import type { LanguageAlternates } from '../i18n/routes.ts';
+
 interface Props {
   variant: 'desktop' | 'mobile';
+  lang: Lang;
+  alternates?: LanguageAlternates;
 }
 
-const { variant } = Astro.props;
+const { variant, lang, alternates = {} } = Astro.props;
 const panelId = `language-panel-${variant}`;
+const linkTitles: Record<Lang, string> = { pt: 'Ler em português', en: 'Read in English' };
+// Com a versão no outro idioma publicada, o seletor vira link; sem ela, oferece a tradução automática.
+const linkMode = languages.some((option) => option !== lang && alternates[option]);
 ---
 
-<div class={`language-switcher language-switcher--${variant}`} data-language-switcher data-state="pt" translate="no">
-  <div class="language-options" role="group" aria-label="Idioma / Language">
-    <button type="button" class="language-option" data-language-option="pt" aria-pressed="true" lang="pt-BR" title="Português (original)">PT</button>
-    <span class="language-divider" aria-hidden="true">|</span>
-    <button type="button" class="language-option" data-language-option="en" aria-pressed="false" aria-expanded="false" aria-controls={panelId} lang="en" title="Read in English (automatic translation)">EN</button>
-  </div>
-  <div class="language-panel" id={panelId} data-language-panel lang="en" hidden>
-    <p class="language-panel-title">Read in English</p>
-    <p class="language-status" data-language-status role="status" aria-live="polite"></p>
-    <div class="language-help" data-language-help hidden>
-      <p>Use your browser's built-in translation:</p>
-      <ul>
-        <li><strong>Chrome or Edge:</strong> right-click the page and choose “Translate to English”. On a phone, open the ⋮ menu and tap “Translate”.</li>
-        <li><strong>Safari:</strong> tap or click the translate icon in the address bar (on iPhone, the “aA” menu) and choose “Translate to English”.</li>
-        <li><strong>Firefox:</strong> click the translation icon in the address bar.</li>
-      </ul>
+{linkMode ? (
+  <div class={`language-switcher language-switcher--${variant}`} data-language-mode="link" translate="no">
+    <div class="language-options" role="group" aria-label="Idioma / Language">
+      {languages.map((option, index) => (
+        <>
+          {index > 0 && <span class="language-divider" aria-hidden="true">|</span>}
+          {option === lang || !alternates[option] ? (
+            <span class="language-option" aria-current={option === lang ? 'true' : undefined} lang={localeSettings[option].htmlLang}>{localeSettings[option].short}</span>
+          ) : (
+            <a class="language-option" href={alternates[option]} hreflang={localeSettings[option].htmlLang} lang={localeSettings[option].htmlLang} title={linkTitles[option]}>{localeSettings[option].short}</a>
+          )}
+        </>
+      ))}
     </div>
-    <button type="button" class="language-close" data-language-close>Close</button>
   </div>
-</div>
-
+) : (
+  <div class={`language-switcher language-switcher--${variant}`} data-language-switcher data-state="pt" translate="no">
+    <div class="language-options" role="group" aria-label="Idioma / Language">
+      <button type="button" class="language-option" data-language-option="pt" aria-pressed="true" lang="pt-BR" title="Português (original)">PT</button>
+      <span class="language-divider" aria-hidden="true">|</span>
+      <button type="button" class="language-option" data-language-option="en" aria-pressed="false" aria-expanded="false" aria-controls={panelId} lang="en" title="Read in English (automatic translation)">EN</button>
+    </div>
+    <div class="language-panel" id={panelId} data-language-panel lang="en" hidden>
+      <p class="language-panel-title">Read in English</p>
+      <p class="language-status" data-language-status role="status" aria-live="polite"></p>
+      <div class="language-help" data-language-help hidden>
+        <p>Use your browser's built-in translation:</p>
+        <ul>
+          <li><strong>Chrome or Edge:</strong> right-click the page and choose “Translate to English”. On a phone, open the ⋮ menu and tap “Translate”.</li>
+          <li><strong>Safari:</strong> tap or click the translate icon in the address bar (on iPhone, the “aA” menu) and choose “Translate to English”.</li>
+          <li><strong>Firefox:</strong> click the translation icon in the address bar.</li>
+        </ul>
+      </div>
+      <button type="button" class="language-close" data-language-close>Close</button>
+    </div>
+  </div>
+)}
 <script>
   import '../scripts/pageTranslation';
 </script>
@@ -36,8 +60,10 @@ const panelId = `language-panel-${variant}`;
   .language-switcher { position: relative; display: flex; align-items: center; }
   .language-options { display: flex; align-items: center; gap: 4px; }
   .language-option { padding: 4px 2px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--text-xs); font-weight: 800; letter-spacing: .12em; cursor: pointer; transition: color .2s; }
-  .language-option:hover { color: var(--accent-dark); }
-  .language-option[aria-pressed='true'] { color: var(--nautical); }
+  .language-option:not(span):hover { color: var(--accent-dark); }
+  .language-option[aria-pressed='true'], .language-option[aria-current='true'] { color: var(--nautical); }
+  a.language-option { text-decoration: none; }
+  span.language-option { cursor: default; }
   .language-option:focus-visible, .language-close:focus-visible { outline: var(--focus-outline); outline-offset: 3px; }
   .language-divider { color: var(--line); font-size: var(--text-xs); }
   .language-switcher[data-state='translating'] [data-language-option='en'] { animation: language-pulse 1.2s ease-in-out infinite; }

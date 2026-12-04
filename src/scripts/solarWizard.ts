@@ -24,6 +24,8 @@ import { localizeValidation } from '../lib/solar/validation.ts';
 import { createSolarPdfPreview } from '../lib/solar/pdf-preview.ts';
 import { createSolarReportWorkbook } from '../lib/solar/report-xlsx.ts';
 import { applyFields, clearStoredState, collectFields, readStoredState, writeStoredState } from './solarWizardStorage.ts';
+import { pageLang } from '../i18n/config.ts';
+import { intlLocale } from '../i18n/format.ts';
 
 type CustomLoadEntry = { name: string; categoryId: string; load: ElectricalLoad };
 
@@ -58,7 +60,7 @@ export function initSolarWizard(root: HTMLElement): void {
   }
 
   const format = (value: number, maximumFractionDigits = 1) =>
-    new Intl.NumberFormat('pt-BR', { maximumFractionDigits }).format(value);
+    new Intl.NumberFormat(intlLocale(pageLang()), { maximumFractionDigits }).format(value);
   const numeric = (selector: string): number | undefined => {
     const raw = get<HTMLInputElement | HTMLSelectElement>(selector).value.trim();
     if (!raw) return undefined;

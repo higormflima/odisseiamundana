@@ -335,7 +335,8 @@ document.addEventListener('click', (event) => {
 });
 
 // Mantém o inglês ao navegar, quando o modelo já está no aparelho e não exige novo download.
-if (translatorFactory && readPreference() === targetLanguage) {
+// Só vale para páginas sem versão em inglês publicada (seletor em modo de tradução).
+if (switchers.length && translatorFactory && readPreference() === targetLanguage) {
   checkAvailability()
     .then((availability) => (availability === 'available' ? translatePage() : writePreference(null)))
     .catch(() => {

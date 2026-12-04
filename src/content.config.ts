@@ -35,6 +35,8 @@ const collaborationPages = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './content/collaborations' }),
   schema: z.object({
     collaboration_id: reference('collaborationMetadata'),
+    language: z.enum(['pt', 'en']),
+    status: z.enum(['draft', 'reviewed', 'published']),
   }),
 });
 

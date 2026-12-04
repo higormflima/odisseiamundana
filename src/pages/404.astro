@@ -1,0 +1,27 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { pathTo } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+
+// O GitHub Pages usa esta página para qualquer endereço inexistente, em qualquer idioma.
+const pt = getDictionary('pt').notFound;
+const en = getDictionary('en').notFound;
+---
+
+<SiteLayout lang="pt" title={pt.title} description={pt.text} noindex>
+  <section class="redirect-page not-found-page">
+    <p class="eyebrow">404</p>
+    <h1>{pt.heading}</h1>
+    <p>{pt.text}</p>
+    <p>
+      <a class="text-link" href={pathTo('pt', 'home')}>{pt.home} <span aria-hidden="true">→</span></a>
+      {' · '}
+      <a class="text-link" href={pathTo('pt', 'journeys')}>{pt.journeys} <span aria-hidden="true">→</span></a>
+    </p>
+    <div lang="en">
+      <h2>{en.heading}</h2>
+      <p>{en.text}</p>
+      <p><a class="text-link" href={pathTo('en', 'home')}>{en.home} <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+</SiteLayout>

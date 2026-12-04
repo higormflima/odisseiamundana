@@ -1,29 +1,43 @@
+---
+import type { Lang } from '../i18n/config.ts';
+import { getDictionary } from '../i18n/ui.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = getDictionary(Astro.props.lang).cookies;
+---
+
 <div class="cookie-consent" data-cookie-consent>
   <section id="cookie-panel" class="cookie-panel" data-consent-panel hidden aria-labelledby="cookie-title" aria-describedby="cookie-description" role="region">
-    <h2 id="cookie-title" tabindex="-1">Sua privacidade importa</h2>
-    <p id="cookie-description">Usamos armazenamento necessário para guardar esta escolha. Com sua autorização, o Google Analytics nos ajuda a entender como o site é utilizado. Não usamos cookies de publicidade.</p>
+    <h2 id="cookie-title" tabindex="-1">{t.title}</h2>
+    <p id="cookie-description">{t.description}</p>
     <div class="cookie-actions" data-consent-actions>
-      <button class="cookie-button cookie-button--primary" type="button" data-consent="accept">Aceitar todos</button>
-      <button class="cookie-button" type="button" data-consent="reject">Rejeitar opcionais</button>
-      <button class="cookie-manage" type="button" data-consent="customize">Personalizar preferências</button>
+      <button class="cookie-button cookie-button--primary" type="button" data-consent="accept">{t.accept}</button>
+      <button class="cookie-button" type="button" data-consent="reject">{t.reject}</button>
+      <button class="cookie-manage" type="button" data-consent="customize">{t.customize}</button>
     </div>
     <div class="cookie-preferences" data-consent-preferences hidden>
       <fieldset>
-        <legend>Preferências opcionais</legend>
-        <label><input type="checkbox" data-analytics-consent /> Permitir analytics para medir o uso do site</label>
-        <p>Publicidade e personalização de anúncios permanecem desativadas.</p>
+        <legend>{t.optional}</legend>
+        <label><input type="checkbox" data-analytics-consent /> {t.analytics}</label>
+        <p>{t.noAds}</p>
       </fieldset>
       <div class="cookie-actions">
-        <button class="cookie-button cookie-button--primary" type="button" data-consent="save">Salvar preferências</button>
-        <button class="cookie-manage" type="button" data-consent="back">Voltar</button>
+        <button class="cookie-button cookie-button--primary" type="button" data-consent="save">{t.save}</button>
+        <button class="cookie-manage" type="button" data-consent="back">{t.back}</button>
       </div>
     </div>
   </section>
-  <button class="cookie-launcher" type="button" data-consent-launcher hidden aria-expanded="false" aria-controls="cookie-panel">Preferências de cookies</button>
+  <button class="cookie-launcher" type="button" data-consent-launcher hidden aria-expanded="false" aria-controls="cookie-panel">{t.launcher}</button>
   <p class="visually-hidden" data-consent-status role="status" aria-live="polite" tabindex="-1"></p>
 </div>
 
 <script>
+  import { pageLang } from '../i18n/config.ts';
+  import { getDictionary } from '../i18n/ui.ts';
+
   type ConsentWindow = Window & {
     dataLayer: unknown[];
     gtag: (...args: unknown[]) => void;
@@ -114,9 +128,8 @@
       updateConsent(analytics);
       panel.hidden = true;
       render();
-      status.textContent = analytics
-        ? 'Preferência salva. O analytics está autorizado.'
-        : 'Preferência salva. O analytics está desativado.';
+      const t = getDictionary(pageLang()).cookies;
+      status.textContent = analytics ? t.savedOn : t.savedOff;
 
       if (analytics) {
         loadGtm();

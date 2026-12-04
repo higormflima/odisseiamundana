@@ -1,0 +1,92 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import GalleryMasonry from '../components/GalleryMasonry.astro';
+import GalleryCollectionCards from '../components/GalleryCollectionCards.astro';
+import type { Lang } from '../i18n/config.ts';
+import { truncateText } from '../i18n/seo.ts';
+import { alternatesFor, assetPath, pathTo } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+import '../styles/gallery.css';
+
+interface Props {
+  lang: Lang;
+  collections: any[];
+  collection?: any;
+}
+
+const { lang, collections, collection } = Astro.props;
+const t = getDictionary(lang);
+const g = t.gallery;
+const photos = collections.flatMap((item) => item.photos);
+const featured = collections.flatMap((item) => item.photos.filter((photo) => photo.featured));
+const hero = photos.find((photo) => photo.src === assetPath('media/journeys/philippines-palawan/photos/philippines-015.jpg')) ?? featured[0];
+const others = collection ? collections.filter((item) => item.id !== collection.id) : [];
+const heroSources = (photo) => photo.thumbnailSize?.width && photo.width && photo.thumbnailSize.width < photo.width
+  ? `${photo.thumbnail} ${photo.thumbnailSize.width}w, ${photo.src} ${photo.width}w`
+  : undefined;
+const description = collection
+  ? truncateText([g.collectionDescription(collection.title, collection.photos.length), collection.summary].filter(Boolean).join(' '))
+  : g.description;
+---
+
+<SiteLayout
+  lang={lang}
+  title={collection ? g.collectionTitle(collection.title) : g.title}
+  description={description}
+  alternates={alternatesFor('gallery', collection ? [collection.id] : [])}
+>
+  <div class="gallery-page">
+    {collection ? (
+      <>
+        <nav class="gallery-breadcrumb" aria-label={g.breadcrumb}>
+          <a href={pathTo(lang, 'gallery')}>← {g.backToGallery}</a>
+          <span aria-hidden="true"> / </span>
+          <span class="gallery-breadcrumb-current" aria-current="page">{collection.title}</span>
+        </nav>
+        <header class="gallery-hero gallery-hero--collection">
+          <div>
+            <p class="eyebrow">{g.collectionEyebrow}</p>
+            <h1>{collection.title}</h1>
+            <p class="gallery-lead">{collection.period && <>{collection.period} · </>}{t.common.photoCount(collection.photos.length)}</p>
+            {collection.summary && <p class="gallery-intro">{collection.summary}</p>}
+            <a class="gallery-text-link" href={collection.storyHref}>{g.readStory} →</a>
+          </div>
+          <img src={collection.cover.src} srcset={heroSources(collection.cover)} sizes="(max-width: 700px) calc(100vw - 44px), 50vw" alt={collection.cover.alt} width={collection.cover.width} height={collection.cover.height} fetchpriority="high" decoding="async" />
+        </header>
+        <section class="gallery-section">
+          <GalleryMasonry title={g.collectionPhotos} photos={collection.photos} lang={lang} />
+        </section>
+        {others.length > 0 && (
+          <section class="gallery-section">
+            <h2>{g.otherCollections}</h2>
+            <GalleryCollectionCards collections={others} lang={lang} />
+          </section>
+        )}
+        <a class="gallery-text-link" href={pathTo(lang, 'gallery')}>← {g.returnToGallery}</a>
+      </>
+    ) : (
+      <>
+        <header class="gallery-hero">
+          <div>
+            <p class="eyebrow">{g.eyebrow}</p>
+            <h1>{g.heading}</h1>
+            <p class="gallery-intro">{g.intro}</p>
+          </div>
+          {hero && <img src={hero.src} srcset={heroSources(hero)} sizes="(max-width: 700px) calc(100vw - 44px), 50vw" alt={hero.alt} width={hero.width} height={hero.height} fetchpriority="high" decoding="async" />}
+        </header>
+        {featured.length > 0 && (
+          <section class="gallery-section"><PhotoGallery title={g.featured} photos={featured} variant="featured" lang={lang} /></section>
+        )}
+        <section class="gallery-section">
+          <h2>{g.collections}</h2>
+          <p data-collection-empty hidden>{g.noFilteredCollections}</p>
+          {collections.length ? <GalleryCollectionCards collections={collections} lang={lang} /> : <p>{g.noCollections}</p>}
+        </section>
+        <section class="gallery-section">
+          {photos.length ? <GalleryMasonry title={g.allPhotos} photos={photos} filterCollections lang={lang} /> : <h2>{g.allPhotos}</h2>}
+        </section>
+      </>
+    )}
+  </div>
+</SiteLayout>

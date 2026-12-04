@@ -1,4 +1,7 @@
 ---
+import type { Lang } from '../i18n/config.ts';
+import { langFromUrl } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
 import { TRIP_RATING_SCALE_MAX } from '../lib/tripScore.mjs';
 
 export interface JourneyCardData {
@@ -17,9 +20,11 @@ export interface JourneyCardData {
 interface Props {
   journey: JourneyCardData;
   headingLevel?: 2 | 3;
+  lang?: Lang;
 }
 
-const { journey, headingLevel = 3 } = Astro.props;
+const { journey, headingLevel = 3, lang = langFromUrl(Astro.url) } = Astro.props;
+const t = getDictionary(lang).journeyCard;
 const Heading = `h${headingLevel}`;
 const meta = [journey.period, journey.duration].filter(Boolean).join(' · ');
 ---
@@ -34,12 +39,12 @@ const meta = [journey.period, journey.duration].filter(Boolean).join(' · ');
     {journey.overallRating !== undefined && (
       <p class="journey-card-rating">
         <span class="journey-card-rating-value">{journey.overallRating}<span>/{TRIP_RATING_SCALE_MAX}</span></span>
-        <span class="journey-card-rating-label">Nota geral</span>
+        <span class="journey-card-rating-label">{t.overall}</span>
       </p>
     )}
     {meta && <p class="journey-card-meta">{meta}</p>}
     {journey.summary && <p class="journey-card-summary">{journey.summary}</p>}
-    <a class="text-link" href={journey.href}>{journey.linkLabel ?? 'Explorar viagem'} <span aria-hidden="true">→</span></a>
+    <a class="text-link" href={journey.href}>{journey.linkLabel ?? t.explore} <span aria-hidden="true">→</span></a>
   </div>
 </article>
 

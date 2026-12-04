@@ -1,6 +1,15 @@
+---
+import type { Lang } from '../i18n/config.ts';
+import { langFromUrl } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+
+interface Props { lang?: Lang }
+const t = getDictionary(Astro.props.lang ?? langFromUrl(Astro.url)).photoViewer;
+---
+
 <div class="photo-viewer-frame" data-photo-viewer-frame>
   <slot />
-  <p class="photo-viewer-context" data-photo-context title="Local e período da viagem" hidden></p>
+  <p class="photo-viewer-context" data-photo-context title={t.context} hidden></p>
 </div>
 
 <script>

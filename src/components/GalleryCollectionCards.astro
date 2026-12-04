@@ -1,4 +1,8 @@
 ---
+import type { Lang } from '../i18n/config.ts';
+import { langFromUrl } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+
 interface Collection {
   id: string;
   href: string;
@@ -8,8 +12,9 @@ interface Collection {
   photos: unknown[];
   cover: { thumbnail: string; alt: string; thumbnailSize?: { width: number; height: number } | null; focalPoint?: { x: number; y: number } };
 }
-interface Props { collections: Collection[] }
-const { collections } = Astro.props;
+interface Props { collections: Collection[]; lang?: Lang }
+const { collections, lang = langFromUrl(Astro.url) } = Astro.props;
+const t = getDictionary(lang);
 ---
 
 <div class="gallery-collection-grid">
@@ -19,11 +24,11 @@ const { collections } = Astro.props;
       <div>
         <p class="gallery-collection-meta">
           {collection.period && <span>{collection.period} · </span>}
-          {collection.photos.length} {collection.photos.length === 1 ? 'foto' : 'fotos'}
+          {t.common.photoCount(collection.photos.length)}
         </p>
         <h3>{collection.title}</h3>
         {collection.summary && <p class="gallery-collection-summary">{collection.summary}</p>}
-        <span class="gallery-collection-link">Explorar coleção <span aria-hidden="true">→</span></span>
+        <span class="gallery-collection-link">{t.gallery.exploreCollection} <span aria-hidden="true">→</span></span>
       </div>
     </a>
   ))}

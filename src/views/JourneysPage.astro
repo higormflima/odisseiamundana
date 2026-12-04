@@ -1,0 +1,44 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getCollection } from 'astro:content';
+import type { Lang } from '../i18n/config.ts';
+import { pickVersionsByLanguage } from '../i18n/content.ts';
+import { alternatesFor, pathTo } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+import { compareJourneysByRecency, formatJourneyListDate, JOURNEY_SUMMARY_EPISODE_ID } from '../lib/journeyMapData.mjs';
+
+interface Props { lang: Lang }
+
+const { lang } = Astro.props;
+const t = getDictionary(lang).journeys;
+const pages = pickVersionsByLanguage(
+  await getCollection('journeyPages', ({ data }) => data.status === 'published' && data.episode_id === JOURNEY_SUMMARY_EPISODE_ID),
+  (page) => page.data.journey_id.id,
+  lang,
+);
+const journeys = await getCollection('journeyMetadata');
+const datesByJourney = new Map(journeys.map((journey) => [journey.id, journey.data.dates]));
+const journeyDate = (page: (typeof pages)[number]) => datesByJourney.get(page.data.journey_id.id);
+const orderedPages = [...pages].sort((left, right) => compareJourneysByRecency(journeyDate(left), journeyDate(right)));
+---
+
+<SiteLayout lang={lang} title={t.title} description={t.description} alternates={alternatesFor('journeys')}>
+  <section class="archive-page">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h1>{t.title}</h1>
+    <p class="archive-intro">{t.intro}</p>
+    {pages.length ? (
+      <div class="journey-list">
+        {orderedPages.map((page) => (
+          <a class="journey-row" href={pathTo(page.data.language, 'journeys', page.data.journey_id.id, page.data.episode_id)}>
+            <span class="journey-date">{formatJourneyListDate(journeyDate(page), lang)}</span>
+            <span class="journey-title">{page.data.title}</span>
+            <span class="journey-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state"><p>{t.empty}</p></div>
+    )}
+  </section>
+</SiteLayout>

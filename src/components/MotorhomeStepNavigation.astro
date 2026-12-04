@@ -1,26 +1,37 @@
 ---
 import { getCollection } from 'astro:content';
+import type { Lang } from '../i18n/config.ts';
+import { pickVersionsByLanguage } from '../i18n/content.ts';
+import { isVisible, langFromUrl, pathTo } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
 
 interface Props {
   projectId: string;
   pageId?: string;
+  lang?: Lang;
 }
 
-const { projectId, pageId } = Astro.props;
-const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-const projectHref = `${base}pt/motorhomes/${projectId}/`;
-const [overview] = await getCollection('motorhomeProjectPages', (page) =>
-  page.data.project_id.id === projectId && (page.data.status === 'published' || import.meta.env.DEV));
-const systemPages = await getCollection('motorhomeSystemPages', (page) =>
-  page.data.project_id.id === projectId && (page.data.status === 'published' || import.meta.env.DEV));
+const { projectId, pageId, lang = langFromUrl(Astro.url) } = Astro.props;
+const t = getDictionary(lang).motorhome;
+const projectHref = pathTo(lang, 'motorhomes', projectId);
+const [overview] = pickVersionsByLanguage(
+  await getCollection('motorhomeProjectPages', (page) => page.data.project_id.id === projectId && isVisible(page.data.status)),
+  () => projectId,
+  lang,
+);
+const systemPages = pickVersionsByLanguage(
+  await getCollection('motorhomeSystemPages', (page) => page.data.project_id.id === projectId && isVisible(page.data.status)),
+  (page) => page.data.page_id,
+  lang,
+);
 const steps = [
   ...(overview ? [{ href: projectHref, title: overview.data.title }] : []),
   ...systemPages.sort((left, right) => left.data.sort_order - right.data.sort_order).map((page) => ({
-    href: `${projectHref}${page.data.page_id}/`,
+    href: pathTo(lang, 'motorhomes', projectId, page.data.page_id),
     title: page.data.title,
   })),
 ];
-const currentHref = pageId ? `${projectHref}${pageId}/` : projectHref;
+const currentHref = pageId ? pathTo(lang, 'motorhomes', projectId, pageId) : projectHref;
 const index = steps.findIndex((step) => step.href === currentHref);
 if (index < 0) throw new Error(`Página ausente da navegação da construção: ${currentHref}`);
 const previousStep = steps[index - 1];
@@ -28,15 +39,15 @@ const nextStep = steps[index + 1];
 ---
 
 {(previousStep || nextStep) && (
-  <nav class="step-navigation" aria-label="Navegação entre etapas da construção">
+  <nav class="step-navigation" aria-label={t.stepNavigation}>
     {previousStep && (
-      <a class="step-link" href={previousStep.href} rel="prev" aria-label={`Etapa anterior: ${previousStep.title}`}>
-        <span aria-hidden="true">←</span> Etapa anterior
+      <a class="step-link" href={previousStep.href} rel="prev" aria-label={t.previousStepLabel(previousStep.title)}>
+        <span aria-hidden="true">←</span> {t.previousStep}
       </a>
     )}
     {nextStep && (
-      <a class="step-link step-link-next" href={nextStep.href} rel="next" aria-label={`Próxima etapa: ${nextStep.title}`}>
-        Próxima etapa <span aria-hidden="true">→</span>
+      <a class="step-link step-link-next" href={nextStep.href} rel="next" aria-label={t.nextStepLabel(nextStep.title)}>
+        {t.nextStep} <span aria-hidden="true">→</span>
       </a>
     )}
   </nav>

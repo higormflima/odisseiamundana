@@ -121,6 +121,6 @@ O site é gerado com Astro e publicado via GitHub Actions no GitHub Pages, usand
 
 ## Idioma e contribuição
 
-O idioma editorial atual do site e da documentação é português brasileiro. Identificadores técnicos, nomes de arquivos e propriedades seguem convenções em inglês. Visitantes podem ler o site em inglês por tradução automática do navegador; veja [Tradução automática para inglês](docs/browser-translation.md).
+O idioma editorial atual do site e da documentação é português brasileiro. Identificadores técnicos, nomes de arquivos e propriedades seguem convenções em inglês. A estrutura para a versão em inglês (`/en/`) está descrita em [Site em português e inglês](docs/i18n.md); enquanto uma página não tiver tradução publicada, visitantes podem usar a [tradução automática do navegador](docs/browser-translation.md).
 
 Este é um projeto pessoal em desenvolvimento. Alterações na arquitetura, nos contratos de metadados ou na identidade visual devem respeitar as orientações documentadas no repositório, especialmente `AGENTS.md`, `PROJECT_BRIEF.md` e `media/branding/BRAND_GUIDELINES.md`.

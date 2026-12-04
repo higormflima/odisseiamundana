@@ -6,33 +6,33 @@ import { orderPhotosByVariety } from '../lib/photoVariety.mjs';
 import { selectJourneyPhotos } from '../lib/journeyPhotoSelection.mjs';
 import { formatGalleryJourneyContext } from '../lib/galleryCollections.mjs';
 import PhotoGallery from './PhotoGallery.astro';
+import type { Lang } from '../i18n/config.ts';
+import { localize } from '../i18n/content.ts';
+import { assetPath, langFromUrl } from '../i18n/site.ts';
 
 interface Props {
   journeyId: string;
   photoNames?: string[];
   title?: string;
+  lang?: Lang;
 }
 
-const { journeyId, photoNames, title } = Astro.props;
+const { journeyId, photoNames, title, lang = langFromUrl(Astro.url) } = Astro.props;
 const journey = await getEntry('journeyMetadata', journeyId);
-const gallery = journey?.data.gallery;
-const basePath = import.meta.env.BASE_URL.endsWith('/')
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-const publicPath = (path: string) => `${basePath}${path.replace(/^\/+/, '')}`;
+const gallery = localize(journey?.data.gallery, lang);
 const sourcePhotos = selectJourneyPhotos(gallery?.photos ?? [], photoNames);
 const annotatedPhotos = await Promise.all(sourcePhotos.map(async (photo, galleryIndex) => ({
-  ...photo,
+  ...localize(photo, lang),
   ...readImageSizeFromSrc(photo.src),
   signature: await readColorSignatureFromSrc(photo.thumbnail || photo.src),
   galleryIndex,
 })));
 const photos = orderPhotosByVariety(annotatedPhotos).map(({ signature, ...photo }) => ({
   ...photo,
-  journeyContext: journey ? formatGalleryJourneyContext(journey.data) : '',
-  src: publicPath(photo.src),
-  thumbnail: publicPath(photo.thumbnail),
+  journeyContext: journey ? formatGalleryJourneyContext(journey.data, lang) : '',
+  src: assetPath(photo.src),
+  thumbnail: assetPath(photo.thumbnail),
 }));
 ---
 
-{photos.length > 0 && <PhotoGallery title={title ?? gallery.title} photos={photos} />}
+{photos.length > 0 && <PhotoGallery title={title ?? gallery.title} photos={photos} lang={lang} />}

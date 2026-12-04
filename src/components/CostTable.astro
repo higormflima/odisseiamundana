@@ -1,4 +1,8 @@
 ---
+import type { Lang } from '../i18n/config.ts';
+import { langFromUrl } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+
 interface CostRow {
   item: string;
   detail?: string;
@@ -10,16 +14,18 @@ interface Props {
   amountLabel: string;
   rows: CostRow[];
   total?: { label: string; amount: string };
+  lang?: Lang;
 }
 
-const { caption, amountLabel, rows, total } = Astro.props;
+const { caption, amountLabel, rows, total, lang = langFromUrl(Astro.url) } = Astro.props;
+const t = getDictionary(lang).costTable;
 ---
 
 <table class="cost-table">
   <caption>{caption}</caption>
   <thead>
     <tr>
-      <th scope="col">Item</th>
+      <th scope="col">{t.item}</th>
       <th scope="col">{amountLabel}</th>
     </tr>
   </thead>

@@ -1,4 +1,7 @@
 ---
+import type { Lang } from '../i18n/config.ts';
+import { langFromUrl } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
 import { buildTripScore, formatTripRating, TRIP_RATING_SCALE_MAX } from '../lib/tripScore.mjs';
 
 interface Props {
@@ -6,19 +9,22 @@ interface Props {
     overall_rating?: number;
     ratings?: Record<string, number>;
   };
+  lang?: Lang;
 }
 
-const score = buildTripScore(Astro.props.tripCard);
+const lang = Astro.props.lang ?? langFromUrl(Astro.url);
+const t = getDictionary(lang).tripScore;
+const score = buildTripScore(Astro.props.tripCard, lang);
 ---
 
 {score && (
   <section class:list={['trip-score', { 'has-ratings': score.ratings.length > 0 }]} aria-labelledby="trip-score-title">
     <header class="trip-score-header">
-      <h2 class="trip-score-title" id="trip-score-title">Avaliação da viagem</h2>
-      <p class="trip-score-intro">Nossa impressão pessoal desta viagem, em notas de 1 a {TRIP_RATING_SCALE_MAX}.</p>
+      <h2 class="trip-score-title" id="trip-score-title">{t.title}</h2>
+      <p class="trip-score-intro">{t.intro(TRIP_RATING_SCALE_MAX)}</p>
       {score.overall !== undefined && (
         <p class="trip-score-overall">
-          <span class="trip-score-overall-label">Nota geral</span>
+          <span class="trip-score-overall-label">{t.overall}</span>
           <span class="trip-score-overall-value">{score.overall}<span class="trip-score-scale">/{TRIP_RATING_SCALE_MAX}</span></span>
         </p>
       )}

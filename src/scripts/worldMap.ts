@@ -1,5 +1,7 @@
 import type { Map as LeafletMap, Marker } from 'leaflet';
 import { observeMotionVisibility } from './motionVisibility';
+import { pageLang } from '../i18n/config.ts';
+import { getDictionary } from '../i18n/ui.ts';
 
 export interface WorldMapMarker {
   journeyId: string;
@@ -53,7 +55,8 @@ async function mountWorldMap(root: HTMLElement, canvas: HTMLElement) {
     dragging: !isTouch,
     worldCopyJump: true,
   });
-  L.control.zoom({ zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar', position: 'topleft' }).addTo(map);
+  const t = getDictionary(pageLang()).map;
+  L.control.zoom({ zoomInTitle: t.zoomIn, zoomOutTitle: t.zoomOut, position: 'topleft' }).addTo(map);
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   L.tileLayer(TILE_LAYER.url, { attribution: TILE_LAYER.attribution, maxZoom: TILE_LAYER.maxZoom }).addTo(map);
 

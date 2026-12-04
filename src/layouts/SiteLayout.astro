@@ -5,18 +5,33 @@ import CookieConsent from '../components/CookieConsent.astro';
 import SearchModal from '../components/SearchModal.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import { getCollection } from 'astro:content';
+import { localeSettings, type Lang } from '../i18n/config.ts';
+import { pickVersionsByLanguage } from '../i18n/content.ts';
+import type { LanguageAlternates } from '../i18n/routes.ts';
+import { buildPageTitle, siteName } from '../i18n/seo.ts';
+import { assetPath, base, isVisible, pathTo } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
 
 interface Props {
+  lang: Lang;
   title: string;
+  /** Título completo da aba, sem acrescentar o nome do site. */
   fullTitle?: string;
   description?: string;
-  lang?: string;
-  /** Imagem de compartilhamento (caminho relativo à raiz do site); usa o logotipo quando ausente. */
+  /** Imagem de compartilhamento (caminho a partir da raiz do site, com a base); usa o logotipo quando ausente. */
   image?: string;
+  imageAlt?: string;
+  ogType?: 'website' | 'article';
   /** Caminho canônico quando a página só redireciona para outra (ex.: endereço antigo). */
   canonicalPath?: string;
   /** Impede a indexação, por exemplo em páginas de redirecionamento. */
   noindex?: boolean;
+  /** Inclui a página na busca interna; por padrão, segue `noindex`. */
+  searchable?: boolean;
+  /** Endereços da mesma página em cada idioma; gera hreflang e o seletor de idioma. */
+  alternates?: LanguageAlternates;
+  /** Data ISO da última alteração do conteúdo, usada no sitemap. */
+  modifiedTime?: string;
 }
 
 interface NavigationLink {
@@ -25,70 +40,94 @@ interface NavigationLink {
   children?: NavigationLink[];
 }
 
-const { title, fullTitle, description = 'Histórias, roteiros e experiências de viagem.', lang = 'pt-BR', image, canonicalPath, noindex = false } = Astro.props;
-const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-const pageTitle = fullTitle ?? `${title} | Odisseia Mundana`;
+const {
+  lang,
+  title,
+  fullTitle,
+  description,
+  image,
+  imageAlt,
+  ogType = 'website',
+  canonicalPath,
+  noindex = false,
+  searchable = !noindex,
+  alternates = {},
+  modifiedTime,
+} = Astro.props;
+const t = getDictionary(lang);
+const locale = localeSettings[lang];
+const pageTitle = fullTitle ?? buildPageTitle(title);
+const pageDescription = description ?? t.layout.defaultDescription;
 const siteUrl = Astro.site ?? Astro.url;
 const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, siteUrl).href;
-const shareImageUrl = new URL(image ?? `${base}media/branding/optimized/logo-primary.png`, siteUrl).href;
-const systemPages = await getCollection('motorhomeSystemPages', (page) =>
-  page.data.project_id.id === 'iveco-daily-3510' && (page.data.status === 'published' || import.meta.env.DEV));
+const shareImageUrl = new URL(image ?? assetPath('media/branding/optimized/logo-primary.png'), siteUrl).href;
+const alternateLinks = Object.entries(alternates) as Array<[Lang, string]>;
+const hasAlternates = !noindex && alternateLinks.length > 1;
+
+const visibleSystemPages = await getCollection('motorhomeSystemPages', (page) => isVisible(page.data.status));
+const systemPagesFor = (projectId: string) => pickVersionsByLanguage(
+  visibleSystemPages.filter((page) => page.data.project_id.id === projectId),
+  (page) => page.data.page_id,
+  lang,
+).sort((left, right) => left.data.sort_order - right.data.sort_order);
+const motorhomePath = (projectId: string, pageId?: string) => pathTo(lang, 'motorhomes', projectId, ...(pageId ? [pageId] : []));
 const ivecoChildren = [
-  { label: 'Construção Iveco Daily', href: `${base}pt/motorhomes/iveco-daily-3510/` },
-  ...systemPages.sort((left, right) => left.data.sort_order - right.data.sort_order).map((page) => ({
-    label: page.data.title,
-    href: `${base}pt/motorhomes/${page.data.project_id.id}/${page.data.page_id}/`,
-  })),
-  { label: 'Custos do Projeto', href: `${base}pt/motorhomes/iveco-daily-3510/#construction-costs` },
+  { label: t.layout.nav.ivecoBuild, href: motorhomePath('iveco-daily-3510') },
+  ...systemPagesFor('iveco-daily-3510').map((page) => ({ label: page.data.title, href: motorhomePath(page.data.project_id.id, page.data.page_id) })),
+  { label: t.layout.nav.projectCosts, href: `${motorhomePath('iveco-daily-3510')}#construction-costs` },
 ];
 const [fiatOverview] = await getCollection('motorhomeProjectPages', (page) =>
-  page.data.project_id.id === 'fiat-ducato-1997' && (page.data.status === 'published' || import.meta.env.DEV));
-const fiatSystemPages = await getCollection('motorhomeSystemPages', (page) =>
-  page.data.project_id.id === 'fiat-ducato-1997' && (page.data.status === 'published' || import.meta.env.DEV));
+  page.data.project_id.id === 'fiat-ducato-1997' && isVisible(page.data.status));
 const motorhomeChildren: NavigationLink[] = [
-  { label: 'Iveco Daily 35.10', href: `${base}pt/motorhomes/iveco-daily-3510/`, children: ivecoChildren },
+  { label: t.layout.nav.ivecoProject, href: motorhomePath('iveco-daily-3510'), children: ivecoChildren },
   ...(fiatOverview ? [{
-    label: 'Camper FIAT Ducato',
-    href: `${base}pt/motorhomes/fiat-ducato-1997/`,
+    label: t.layout.nav.fiatProject,
+    href: motorhomePath('fiat-ducato-1997'),
     children: [
-      { label: 'Apresentação', href: `${base}pt/motorhomes/fiat-ducato-1997/` },
-      ...fiatSystemPages.sort((left, right) => left.data.sort_order - right.data.sort_order).map((page) => ({
-        label: page.data.title,
-        href: `${base}pt/motorhomes/${page.data.project_id.id}/${page.data.page_id}/`,
-      })),
+      { label: t.layout.nav.fiatOverview, href: motorhomePath('fiat-ducato-1997') },
+      ...systemPagesFor('fiat-ducato-1997').map((page) => ({ label: page.data.title, href: motorhomePath(page.data.project_id.id, page.data.page_id) })),
     ],
   }] : []),
-  { label: 'Planejador Elétrico', href: `${base}pt/planejador-eletrico/` },
+  { label: t.layout.nav.electricalPlanner, href: pathTo(lang, 'electricalPlanner') },
 ];
 const navigationLinks: NavigationLink[] = [
-  { label: 'Início', href: `${base}pt/` },
-  { label: 'Viagens', href: `${base}pt/viagens/` },
-  { label: 'Motorhome', href: `${base}pt/motorhomes/iveco-daily-3510/`, children: motorhomeChildren },
-  { label: 'Galeria', href: `${base}pt/galeria/` },
-  { label: 'Colaborações', href: `${base}pt/colaboracoes/` },
-  { label: 'Sobre Nós', href: `${base}pt/sobre-nos/` },
-  { label: 'Contato', href: 'mailto:contato@odisseiamundana.com' },
+  { label: t.layout.nav.home, href: pathTo(lang, 'home') },
+  { label: t.layout.nav.journeys, href: pathTo(lang, 'journeys') },
+  { label: t.layout.nav.motorhome, href: motorhomePath('iveco-daily-3510'), children: motorhomeChildren },
+  { label: t.layout.nav.gallery, href: pathTo(lang, 'gallery') },
+  { label: t.layout.nav.collaborations, href: pathTo(lang, 'collaborations') },
+  { label: t.layout.nav.about, href: pathTo(lang, 'about') },
+  { label: t.layout.nav.contact, href: 'mailto:contato@odisseiamundana.com' },
 ];
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={locale.htmlLang} data-lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Odisseia Mundana" />
-    <meta property="og:locale" content="pt_BR" />
+    {hasAlternates && alternateLinks.map(([alternateLang, path]) => (
+      <link rel="alternate" hreflang={localeSettings[alternateLang].htmlLang} href={new URL(path, siteUrl).href} />
+    ))}
+    {hasAlternates && alternates.pt && <link rel="alternate" hreflang="x-default" href={new URL(alternates.pt, siteUrl).href} />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content={locale.ogLocale} />
+    {hasAlternates && alternateLinks.filter(([alternateLang]) => alternateLang !== lang).map(([alternateLang]) => (
+      <meta property="og:locale:alternate" content={localeSettings[alternateLang].ogLocale} />
+    ))}
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={shareImageUrl} />
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     <meta name="theme-color" content="#fefefe" />
-    <link rel="icon" type="image/png" sizes="48x48" href={`${base}media/branding/optimized/favicon.png`} />
+    <link rel="icon" type="image/png" sizes="48x48" href={assetPath('media/branding/optimized/favicon.png')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -108,14 +147,14 @@ const navigationLinks: NavigationLink[] = [
   <body>
     <header class="site-header">
       <div class="header-brand">
-        <a class="wordmark" href={`${base}pt/`} aria-label="Odisseia Mundana — início">
-          <img src={`${base}media/branding/optimized/logo-primary.png`} alt="" width="54" height="54" />
+        <a class="wordmark" href={pathTo(lang, 'home')} aria-label={t.layout.homeLink}>
+          <img src={assetPath('media/branding/optimized/logo-primary.png')} alt="" width="54" height="54" />
           <span translate="no">ODISSEIA<br />MUNDANA</span>
         </a>
-        <SocialLinks variant="header" />
+        <SocialLinks variant="header" lang={lang} />
       </div>
       <div class="header-actions">
-        <nav class="desktop-navigation" aria-label="Navegação principal">
+        <nav class="desktop-navigation" aria-label={t.layout.mainNavigation}>
           {navigationLinks.map(({ label, href, children }) => children?.length ? (
             <details class="motorhome-navigation">
               <summary>{label} <span aria-hidden="true">▾</span></summary>
@@ -131,16 +170,16 @@ const navigationLinks: NavigationLink[] = [
               </div>
             </details>
           ) : <a href={href}>{label}</a>)}
-          <LanguageSwitcher variant="desktop" />
+          <LanguageSwitcher variant="desktop" lang={lang} alternates={alternates} />
         </nav>
-        <SearchModal base={base} />
+        <SearchModal base={base} lang={lang} />
         <details class="mobile-navigation" data-mobile-navigation>
-          <summary aria-label="Menu de navegação">
+          <summary aria-label={t.layout.menu}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
               <path d="M4 6h16M4 12h16M4 18h16"></path>
             </svg>
           </summary>
-          <nav aria-label="Navegação principal">
+          <nav aria-label={t.layout.mainNavigation}>
             {navigationLinks.map(({ label, href, children }) => children?.length ? (
               <details class="motorhome-navigation">
                 <summary>{label} <span aria-hidden="true">▾</span></summary>
@@ -156,23 +195,23 @@ const navigationLinks: NavigationLink[] = [
                 </div>
               </details>
             ) : <a href={href}>{label}</a>)}
-            <LanguageSwitcher variant="mobile" />
+            <LanguageSwitcher variant="mobile" lang={lang} alternates={alternates} />
           </nav>
         </details>
       </div>
     </header>
-    <main data-pagefind-body={noindex ? undefined : ''}>
+    <main data-pagefind-body={searchable ? '' : undefined}>
       <slot />
     </main>
     <footer class="site-footer">
       <div class="footer-signature">
         <span>© 2026 <span translate="no">Odisseia Mundana</span></span>
-        <CookieConsent />
+        <CookieConsent lang={lang} />
       </div>
-      <section class="footer-contact" id="contato" aria-label="Redes sociais e contato">
-        <a class="footer-about-link" href={`${base}pt/sobre-nos/`}>Sobre Nós</a>
-        <a class="footer-about-link" href={`${base}pt/colaboracoes/`}>Colaborações</a>
-        <SocialLinks variant="footer" />
+      <section class="footer-contact" id="contato" aria-label={t.layout.socialAndContact}>
+        <a class="footer-about-link" href={pathTo(lang, 'about')}>{t.layout.nav.about}</a>
+        <a class="footer-about-link" href={pathTo(lang, 'collaborations')}>{t.layout.nav.collaborations}</a>
+        <SocialLinks variant="footer" lang={lang} />
       </section>
     </footer>
   </body>
