@@ -1,0 +1,58 @@
+---
+interface Props {
+  variant: 'desktop' | 'mobile';
+}
+
+const { variant } = Astro.props;
+const panelId = `language-panel-${variant}`;
+---
+
+<div class={`language-switcher language-switcher--${variant}`} data-language-switcher data-state="pt" translate="no">
+  <div class="language-options" role="group" aria-label="Idioma / Language">
+    <button type="button" class="language-option" data-language-option="pt" aria-pressed="true" lang="pt-BR" title="Português (original)">PT</button>
+    <span class="language-divider" aria-hidden="true">|</span>
+    <button type="button" class="language-option" data-language-option="en" aria-pressed="false" aria-expanded="false" aria-controls={panelId} lang="en" title="Read in English (automatic translation)">EN</button>
+  </div>
+  <div class="language-panel" id={panelId} data-language-panel lang="en" hidden>
+    <p class="language-panel-title">Read in English</p>
+    <p class="language-status" data-language-status role="status" aria-live="polite"></p>
+    <div class="language-help" data-language-help hidden>
+      <p>Use your browser's built-in translation:</p>
+      <ul>
+        <li><strong>Chrome or Edge:</strong> right-click the page and choose “Translate to English”. On a phone, open the ⋮ menu and tap “Translate”.</li>
+        <li><strong>Safari:</strong> tap or click the translate icon in the address bar (on iPhone, the “aA” menu) and choose “Translate to English”.</li>
+        <li><strong>Firefox:</strong> click the translation icon in the address bar.</li>
+      </ul>
+    </div>
+    <button type="button" class="language-close" data-language-close>Close</button>
+  </div>
+</div>
+
+<script>
+  import '../scripts/pageTranslation';
+</script>
+
+<style>
+  .language-switcher { position: relative; display: flex; align-items: center; }
+  .language-options { display: flex; align-items: center; gap: 4px; }
+  .language-option { padding: 4px 2px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--text-xs); font-weight: 800; letter-spacing: .12em; cursor: pointer; transition: color .2s; }
+  .language-option:hover { color: var(--accent-dark); }
+  .language-option[aria-pressed='true'] { color: var(--nautical); }
+  .language-option:focus-visible, .language-close:focus-visible { outline: var(--focus-outline); outline-offset: 3px; }
+  .language-divider { color: var(--line); font-size: var(--text-xs); }
+  .language-switcher[data-state='translating'] [data-language-option='en'] { animation: language-pulse 1.2s ease-in-out infinite; }
+  .language-panel { position: absolute; top: calc(100% + 12px); right: 0; z-index: 30; width: min(320px, calc(100vw - 48px)); padding: var(--space-3); border: 1px solid var(--line); background: var(--paper); box-shadow: var(--shadow-soft); color: var(--ink); font-size: var(--text-sm); line-height: 1.6; text-align: left; }
+  .language-panel[hidden], .language-help[hidden] { display: none; }
+  .language-panel p { margin: 0 0 var(--space-1); }
+  .language-panel-title { color: var(--nautical); font-size: var(--text-xs); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .language-status:empty { display: none; }
+  .language-help ul { margin: 0 0 var(--space-2); padding-left: 18px; }
+  .language-help li + li { margin-top: 6px; }
+  .language-close { padding: 0 0 4px; border: 0; border-bottom: 1px solid var(--copper); background: transparent; color: var(--ink); font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer; }
+  .language-switcher--mobile { flex-direction: column; align-items: flex-start; padding: 12px; }
+  .language-switcher--mobile .language-panel { position: static; width: auto; max-width: 260px; margin-top: var(--space-1); box-shadow: none; }
+  @keyframes language-pulse { 50% { opacity: .4; } }
+  @media (prefers-reduced-motion: reduce) {
+    .language-switcher[data-state='translating'] [data-language-option='en'] { animation: none; }
+  }
+</style>

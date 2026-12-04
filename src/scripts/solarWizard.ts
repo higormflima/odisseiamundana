@@ -249,12 +249,19 @@ export function initSolarWizard(root: HTMLElement): void {
     const voltageNote = get<HTMLElement>('[data-catalog-voltage-note]');
     if (unchecked.length) {
       voltageNote.textContent = `Desmarcamos ${unchecked.join('; ')}: ${unchecked.length === 1 ? 'esse modelo não é compatível' : 'esses modelos não são compatíveis'} com o banco de ${voltage} V.${voltage === 24 ? ' Para usar aparelhos de 12 V, ative o conversor 24→12 V.' : ''}`;
-    } else if (!voltageNote.textContent?.startsWith('Desmarcamos')) {
+      voltageNote.dataset.uncheckedNotice = 'true';
+    } else if (voltageNote.dataset.uncheckedNotice !== 'true') {
       voltageNote.textContent = unavailable
         ? `${unavailable} ${unavailable === 1 ? 'modelo de fabricante aparece desabilitado' : 'modelos de fabricante aparecem desabilitados'} porque ${unavailable === 1 ? 'só existe' : 'só existem'} em outra tensão.`
         : '';
     }
     renderSelectedLoads();
+  }
+
+  function clearCatalogVoltageNote() {
+    const voltageNote = get<HTMLElement>('[data-catalog-voltage-note]');
+    voltageNote.textContent = '';
+    delete voltageNote.dataset.uncheckedNotice;
   }
 
   function applyLoadProfile(profileId: string) {
@@ -848,7 +855,7 @@ export function initSolarWizard(root: HTMLElement): void {
 
     try {
       const vehicle = get<HTMLSelectElement>('[data-vehicle-type]');
-      const vehicleLabelPt = vehicle.selectedOptions[0]?.textContent?.trim() || 'Não informado';
+      const vehicleLabelPt = vehicle.selectedOptions[0]?.dataset.labelPt || 'Não informado';
       const categoryLabel = (categoryId: string) =>
         equipmentCategories.find((category) => category.id === categoryId)?.labelPt ?? 'Outros';
       const reportLoads = loads.map((load) => {
@@ -974,7 +981,7 @@ export function initSolarWizard(root: HTMLElement): void {
 
   function updateSummaryCore() {
     const vehicle = get<HTMLSelectElement>('[data-vehicle-type]');
-    get<HTMLElement>('[data-summary-vehicle]').textContent = vehicle.selectedOptions[0]?.textContent?.trim() || 'Aguardando seleção';
+    get<HTMLElement>('[data-summary-vehicle]').textContent = vehicle.selectedOptions[0]?.dataset.labelPt || 'Aguardando seleção';
     get<HTMLElement>('[data-summary-voltage]').textContent = `${systemVoltage()} V`;
 
     const loads = getCompatibleLoads();
@@ -1108,7 +1115,7 @@ export function initSolarWizard(root: HTMLElement): void {
     radio.addEventListener('change', updateBatteryChoice));
   root.querySelectorAll<HTMLInputElement>('input[name="systemVoltageV"]').forEach((radio) => {
     radio.addEventListener('change', () => {
-      get<HTMLElement>('[data-catalog-voltage-note]').textContent = '';
+      clearCatalogVoltageNote();
       updateCatalogChoices();
       if (selectedChemistry() === 'lifepo4') applyLifepo4Profile(profileForCurrentVoltage().id);
       updateBatteryChoice();
@@ -1119,14 +1126,14 @@ export function initSolarWizard(root: HTMLElement): void {
   });
   root.querySelectorAll<HTMLInputElement>('[data-catalog-choice]').forEach((choice) => {
     choice.addEventListener('change', () => {
-      get<HTMLElement>('[data-catalog-voltage-note]').textContent = '';
+      clearCatalogVoltageNote();
       updateCatalogChoices();
       updateInverterFields();
       updateSummary();
     });
   });
   get<HTMLInputElement>('[data-dc-converter]').addEventListener('change', () => {
-    get<HTMLElement>('[data-catalog-voltage-note]').textContent = '';
+    clearCatalogVoltageNote();
     updateCatalogChoices();
     updateSummary();
   });

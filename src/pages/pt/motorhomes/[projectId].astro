@@ -172,7 +172,7 @@ const systemGroups = [
                   <span class="cost-swatch" style={{ background: row.color }} aria-hidden="true"></span>
                   <div>
                     <strong>{row.item}</strong>
-                    <p class="cost-value">{row.amount}{row.percentage && <span> · {row.percentage}</span>}</p>
+                    <p class="cost-value"><span translate="no">{row.amount}</span>{row.percentage && <span> · {row.percentage}</span>}</p>
                     <p class="cost-detail">{row.detail}</p>
                   </div>
                 </li>
@@ -247,6 +247,7 @@ const systemGroups = [
             item.append(detail);
           }
           const amount = document.createElement('td');
+          amount.translate = false;
           amount.textContent = row.amount;
           tr.append(item, amount);
           fragment.append(tr);

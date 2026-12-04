@@ -30,7 +30,7 @@ const { caption, amountLabel, rows, total } = Astro.props;
           {row.item}
           {row.detail && <span class="cost-table-detail">{row.detail}</span>}
         </th>
-        <td>{row.amount}</td>
+        <td translate="no">{row.amount}</td>
       </tr>
     ))}
   </tbody>
@@ -38,7 +38,7 @@ const { caption, amountLabel, rows, total } = Astro.props;
     <tfoot>
       <tr>
         <th scope="row">{total.label}</th>
-        <td>{total.amount}</td>
+        <td translate="no">{total.amount}</td>
       </tr>
     </tfoot>
   )}

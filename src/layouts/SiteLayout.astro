@@ -3,6 +3,7 @@ import '../styles/global.css';
 import SocialLinks from '../components/SocialLinks.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import SearchModal from '../components/SearchModal.astro';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import { getCollection } from 'astro:content';
 
 interface Props {
@@ -109,7 +110,7 @@ const navigationLinks: NavigationLink[] = [
       <div class="header-brand">
         <a class="wordmark" href={`${base}pt/`} aria-label="Odisseia Mundana — início">
           <img src={`${base}media/branding/optimized/logo-primary.png`} alt="" width="54" height="54" />
-          <span>ODISSEIA<br />MUNDANA</span>
+          <span translate="no">ODISSEIA<br />MUNDANA</span>
         </a>
         <SocialLinks variant="header" />
       </div>
@@ -130,7 +131,7 @@ const navigationLinks: NavigationLink[] = [
               </div>
             </details>
           ) : <a href={href}>{label}</a>)}
-          <span class="language-note">PT</span>
+          <LanguageSwitcher variant="desktop" />
         </nav>
         <SearchModal base={base} />
         <details class="mobile-navigation" data-mobile-navigation>
@@ -155,7 +156,7 @@ const navigationLinks: NavigationLink[] = [
                 </div>
               </details>
             ) : <a href={href}>{label}</a>)}
-            <span class="language-note">PT</span>
+            <LanguageSwitcher variant="mobile" />
           </nav>
         </details>
       </div>
@@ -165,7 +166,7 @@ const navigationLinks: NavigationLink[] = [
     </main>
     <footer class="site-footer">
       <div class="footer-signature">
-        <span>© 2026 Odisseia Mundana</span>
+        <span>© 2026 <span translate="no">Odisseia Mundana</span></span>
         <CookieConsent />
       </div>
       <section class="footer-contact" id="contato" aria-label="Redes sociais e contato">
