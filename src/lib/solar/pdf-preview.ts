@@ -1,7 +1,12 @@
 import type { PDFDocumentLoadingTask, PDFDocumentProxy, PDFWorker, RenderTask } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import { pageLang } from '../../i18n/config.ts';
+import { getSolarText, solarTerm } from '../../i18n/solar.ts';
 
 export function createSolarPdfPreview(dialog: HTMLDialogElement) {
+  const lang = pageLang();
+  const text = getSolarText(lang);
+  const tr = (pt: string, en: string) => solarTerm(lang, pt, en);
   const get = <T extends HTMLElement>(selector: string): T => {
     const element = dialog.querySelector<T>(selector);
     if (!element) throw new Error(`Elemento obrigatório não encontrado: ${selector}`);
@@ -63,7 +68,7 @@ export function createSolarPdfPreview(dialog: HTMLDialogElement) {
     previous.disabled = true;
     next.disabled = true;
     zoom.disabled = true;
-    status.textContent = `Preparando página ${pageNumber} de ${pdfDocument.numPages}…`;
+    status.textContent = tr(`Preparando página ${pageNumber} de ${pdfDocument.numPages}…`, `Preparing page ${pageNumber} of ${pdfDocument.numPages}…`);
     let canvas: HTMLCanvasElement | undefined;
     try {
       const page = await Promise.race([pdfDocument.getPage(pageNumber), failedWorker]);
@@ -78,7 +83,7 @@ export function createSolarPdfPreview(dialog: HTMLDialogElement) {
       canvas.style.width = `${viewport.width}px`;
       canvas.style.height = `${viewport.height}px`;
       canvas.setAttribute('role', 'img');
-      canvas.setAttribute('aria-label', `Página ${pageNumber} de ${pdfDocument.numPages} do PDF`);
+      canvas.setAttribute('aria-label', tr(`Página ${pageNumber} de ${pdfDocument.numPages} do PDF`, `Page ${pageNumber} of ${pdfDocument.numPages} of the PDF`));
       clearCanvas();
       renderTask = page.render({
         canvas,
@@ -89,11 +94,11 @@ export function createSolarPdfPreview(dialog: HTMLDialogElement) {
       if (currentRevision !== revision) return;
       stage.replaceChildren(canvas);
       stage.scrollTo(0, 0);
-      status.textContent = `Página ${pageNumber} de ${pdfDocument.numPages}`;
+      status.textContent = tr(`Página ${pageNumber} de ${pdfDocument.numPages}`, `Page ${pageNumber} of ${pdfDocument.numPages}`);
     } catch (error) {
       if (currentRevision !== revision) return;
-      console.error('Falha ao exibir a página do PDF.', error);
-      status.textContent = 'Não foi possível exibir esta página. Tente outra página ou feche e abra a visualização novamente. O PDF continua disponível para salvar.';
+      console.error(tr('Falha ao exibir a página do PDF.', 'Failed to display the PDF page.'), error);
+      status.textContent = tr('Não foi possível exibir esta página. Tente outra página ou feche e abra a visualização novamente. O PDF continua disponível para salvar.', 'This page could not be displayed. Try another page or close and reopen the preview. The PDF is still available to save.');
     } finally {
       if (canvas && !canvas.isConnected) {
         canvas.width = 0;
@@ -113,12 +118,12 @@ export function createSolarPdfPreview(dialog: HTMLDialogElement) {
     const currentRevision = revision;
     pageNumber = 1;
     enlarged = false;
-    zoom.textContent = 'Ampliar';
+    zoom.textContent = text.zoom;
     zoom.setAttribute('aria-pressed', 'false');
     previous.disabled = true;
     next.disabled = true;
     zoom.disabled = true;
-    status.textContent = 'Preparando a visualização do PDF neste dispositivo…';
+    status.textContent = tr('Preparando a visualização do PDF neste dispositivo…', 'Preparing the PDF preview on this device…');
     previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     dialog.showModal();
@@ -130,7 +135,7 @@ export function createSolarPdfPreview(dialog: HTMLDialogElement) {
       workerFailure = new Promise<never>((_resolve, reject) => {
         worker.addEventListener('error', (event) => {
           event.preventDefault();
-          reject(new Error('Não foi possível carregar ou executar o worker do PDF.'));
+          reject(new Error(tr('Não foi possível carregar ou executar o worker do PDF.', 'The PDF worker could not be loaded or run.')));
         }, { once: true });
       });
       pdfWorker = pdfjs.PDFWorker.create({ port: nativeWorker });
@@ -141,8 +146,8 @@ export function createSolarPdfPreview(dialog: HTMLDialogElement) {
       await renderPage();
     } catch (error) {
       if (currentRevision !== revision) return;
-      console.error('Falha ao abrir a visualização do PDF.', error);
-      status.textContent = 'Não foi possível carregar a visualização. Confira sua conexão e tente novamente. O PDF continua disponível para salvar.';
+      console.error(tr('Falha ao abrir a visualização do PDF.', 'Failed to open the PDF preview.'), error);
+      status.textContent = tr('Não foi possível carregar a visualização. Confira sua conexão e tente novamente. O PDF continua disponível para salvar.', 'The preview could not be loaded. Check your connection and try again. The PDF is still available to save.');
     }
   }
 
@@ -160,7 +165,7 @@ export function createSolarPdfPreview(dialog: HTMLDialogElement) {
   });
   zoom.addEventListener('click', () => {
     enlarged = !enlarged;
-    zoom.textContent = enlarged ? 'Ajustar à tela' : 'Ampliar';
+    zoom.textContent = enlarged ? text.fit : text.zoom;
     zoom.setAttribute('aria-pressed', String(enlarged));
     void renderPage();
   });

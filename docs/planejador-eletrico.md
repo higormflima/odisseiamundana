@@ -1,54 +1,57 @@
-# Planejador Elétrico — arquitetura e manutenção
+[English](./planejador-eletrico.md) | [Português (Brasil)](./planejador-eletrico.pt-BR.md)
 
-## Finalidade
+# Electrical Planner — architecture and maintenance
 
-O Planejador Elétrico é uma ferramenta local de pré-dimensionamento de sistemas off-grid, com o título de página **Planejador Elétrico para Motorhome e Van**, disponível em `/pt/planejador-eletrico/`. O endereço antigo `/pt/odisseia-solar/` redireciona para o novo, preservando parâmetros como `utm_source`, e não é indexado. Ele soma o consumo dos equipamentos e estima banco de baterias, inversor e, opcionalmente, painéis solares e corrente mínima do controlador de carga. Não substitui um projeto executivo nem a validação de um profissional qualificado.
+## Purpose
 
-O nome anterior era Odisseia Solar. Os identificadores internos de código (pastas `solar/`, classes `.solar-*` e o formato legado `odisseia-solar-project`) permanecem; só o endereço público mudou. A interface pública oferece o relatório PDF e a planilha Excel (.xlsx), sem importação ou exportação JSON.
+The Electrical Planner is a local pre-sizing tool for off-grid systems, with the page title **Electrical Planner for Motorhome and Van**, available at `/pt/planejador-eletrico/` (`/en/electrical-planner/` in English). The old `/pt/odisseia-solar/` address redirects to the new one, preserving parameters such as `utm_source`, and is not indexed. It totals equipment consumption and estimates the battery bank, inverter, and, optionally, solar panels and the minimum charge-controller current. It does not replace an executive design or validation by a qualified professional.
 
-As etapas são: **Veículo → Cargas → Bateria → Solar (opcional) → Relatório**. Nas cargas, o usuário pode começar por um perfil pronto, buscar no catálogo, ajustar potência, horas e ciclo de funcionamento, ou adicionar equipamentos próprios. Uma ajuda explica como descobrir o consumo pela etiqueta, pela ENCE do Inmetro, por medidor de tomada ou por monitor de bateria.
+The previous name was Odisseia Solar. Internal code identifiers (the `solar/` folders, `.solar-*` classes, and the legacy `odisseia-solar-project` format) remain; only the public address changed. The public interface provides a PDF report and an Excel spreadsheet (`.xlsx`), without JSON import or export.
 
-## Arquitetura
+The steps are: **Vehicle → Loads → Battery → Solar (optional) → Report**. For loads, users can start with a ready-made profile, search the catalog, adjust power, hours and duty cycle, or add their own equipment. Help explains how to determine consumption from the label, Inmetro's ENCE label, a plug-in meter, or a battery monitor.
 
-| Responsabilidade | Arquivo |
+## Architecture
+
+| Responsibility | File |
 |---|---|
-| Página, metadados e JSON-LD | `src/views/ElectricalPlannerPage.astro`, usada pela rota `src/pages/pt/planejador-eletrico.astro` (redirecionamento em `src/pages/pt/odisseia-solar.astro`) |
-| Integração ao layout e à navegação do site | `src/layouts/SiteLayout.astro` |
-| Estrutura da página, progresso e diálogo do PDF | `src/components/SolarConfigurationWizard.astro` |
-| Marcação de cada etapa e do resumo lateral | `src/components/solar/*.astro` |
-| Estado do formulário, eventos, relatório e ações do PDF/Excel | `src/scripts/solarWizard.ts` |
-| Progresso salvo no navegador | `src/scripts/solarWizardStorage.ts` |
-| Estilos do planejador (seletores prefixados por `.solar-`) | `src/styles/solar-wizard.css` |
-| Catálogos locais de insolação, cargas, perfis, fatores solares e componentes | `src/lib/solar/catalogs.ts` |
-| Tipos de domínio e funções puras de cálculo | `src/lib/solar/calculations.ts` |
-| Composição do relatório a partir das funções de cálculo | `src/lib/solar/report.ts` |
-| Texto e valores compartilhados entre tela e PDF | `src/lib/solar/report-presentation.ts` |
-| Geração local do PDF A4 com fontes incorporadas | `src/lib/solar/report-pdf.ts` |
-| Planilha Excel (.xlsx) sem dependências | `src/lib/solar/report-xlsx.ts` |
-| Visualização local do PDF, sem abas externas | `src/lib/solar/pdf-preview.ts` |
-| Mensagens de validação do formulário em português | `src/lib/solar/validation.ts` |
-| Contrato JSON legado e validação, sem integração à interface pública | `src/lib/solar/project-file.ts` |
-| Testes do motor, catálogos, relatório e JSON | `tests/solar-*.test.mjs` |
+| Page, metadata, and JSON-LD | `src/views/ElectricalPlannerPage.astro`, used by the `src/pages/pt/planejador-eletrico.astro` route (redirect in `src/pages/pt/odisseia-solar.astro`) |
+| Site layout and navigation integration | `src/layouts/SiteLayout.astro` |
+| Page structure, progress, and PDF dialog | `src/components/SolarConfigurationWizard.astro` |
+| Markup for each step and the side summary | `src/components/solar/*.astro` |
+| Form state, events, report, and PDF/Excel actions | `src/scripts/solarWizard.ts` |
+| Progress saved in the browser | `src/scripts/solarWizardStorage.ts` |
+| Planner styles (`.solar-`-prefixed selectors) | `src/styles/solar-wizard.css` |
+| Local insolation, load, profile, solar-factor, and component catalogs | `src/lib/solar/catalogs.ts` |
+| Domain types and pure calculation functions | `src/lib/solar/calculations.ts` |
+| Report composition from calculation functions | `src/lib/solar/report.ts` |
+| Text and values shared between the screen and PDF | `src/lib/solar/report-presentation.ts` |
+| Local A4 PDF generation with embedded fonts | `src/lib/solar/report-pdf.ts` |
+| Dependency-free Excel spreadsheet (`.xlsx`) | `src/lib/solar/report-xlsx.ts` |
+| Local PDF preview without external tabs | `src/lib/solar/pdf-preview.ts` |
+| Portuguese form-validation messages | `src/lib/solar/validation.ts` |
+| Legacy JSON contract and validation, with no public-interface integration | `src/lib/solar/project-file.ts` |
+| Engine, catalog, report, and JSON tests | `tests/solar-*.test.mjs` |
 
-O fluxo é: formulário no navegador → dados locais do catálogo e valores editáveis → funções de cálculo → apresentação compartilhada → relatório na tela, PDF e planilha Excel. O PDF é gerado localmente com jsPDF e salvo por compartilhamento nativo ou download, sem impressão. Não há backend, banco de dados nem API de cálculo. O progresso fica salvo apenas no `localStorage` do navegador e pode ser apagado com **Recomeçar**.
+The flow is: browser form → local catalog data and editable values → calculation functions → shared presentation → on-screen report, PDF, and Excel spreadsheet. The PDF is generated locally with jsPDF and saved through native sharing or download, without printing. There is no backend, database, or calculation API. Progress is stored only in the browser's `localStorage` and can be deleted with **Restart**.
 
-## Fórmulas e interpretação
+## Formulas and interpretation
 
-Nas fórmulas, `η` representa eficiência em fração decimal (por exemplo, 95% = 0,95), e `DoD` representa profundidade de descarga também em fração.
+In the formulas, `η` is efficiency expressed as a decimal fraction (for example, 95% = 0.95), and `DoD` is depth of discharge, also as a fraction.
 
-### Energia das cargas
+### Load energy
 
-| Base informada | Energia diária por unidade |
+| Supplied basis | Daily energy per unit |
 |---|---|
-| Potência e tempo | `P × horas por dia` |
-| Potência média contínua | `P_média × 24` |
-| Ciclo de compressor | `P_funcionamento × janela diária × ciclo de trabalho` |
-| Carga DC por conversor 24→12 V | energia do aparelho ÷ η_conversor; a diferença aparece como perda do conversor |`n| Energia diária publicada ou informada | `Wh/dia informado` — não se multiplica novamente por 24 |
-| Corrente e tempo | `I × V × horas por dia`; somente para carga DC na tensão do banco |
-| Consumo mensal de etiqueta (kWh/mês) | `kWh/mês × 1.000 ÷ 30`; convenção de mês de 30 dias, sem correção para as condições do veículo |
-| Consumo diário em Ah | `Ah/dia × V`; somente para carga DC na tensão do banco |
+| Power and time | `P × horas por dia` |
+| Average continuous power | `P_média × 24` |
+| Compressor cycle | `P_funcionamento × janela diária × ciclo de trabalho` |
+| DC load through a 24→12 V converter | appliance energy ÷ η_conversor; the difference appears as converter loss |
+| Published or supplied daily energy | `Wh/dia informado` — it is not multiplied by 24 again |
+| Current and time | `I × V × horas por dia`; only for a DC load at battery-bank voltage |
+| Monthly label consumption (kWh/month) | `kWh/month × 1,000 ÷ 30`; 30-day month convention, with no correction for vehicle conditions |
+| Daily consumption in Ah | `Ah/day × V`; only for a DC load at battery-bank voltage |
 
-O resultado de cada base é multiplicado pela quantidade. Cargas AC são convertidas para a energia exigida no barramento da bateria dividindo sua energia diária pela eficiência do inversor. O consumo em espera é `P_espera × horas sem carga`.
+The result for each basis is multiplied by quantity. AC loads are converted to energy required at the battery bus by dividing their daily energy by inverter efficiency. Standby consumption is `P_standby × no-load hours`.
 
 ```text
 E_barramento/dia =
@@ -57,9 +60,9 @@ E_barramento/dia =
   + P_espera × horas_sem_carga
 ```
 
-O cálculo de energia diária não depende da simultaneidade. A simultaneidade é usada no dimensionamento de potência do inversor.
+Daily energy calculation does not depend on simultaneity. Simultaneity is used when sizing inverter power.
 
-### Banco de baterias
+### Battery bank
 
 ```text
 E_utilizável = E_barramento/dia × dias_de_autonomia
@@ -68,15 +71,15 @@ E_nominal_capacidade_publicada = E_utilizável ÷ DoD
 Capacidade_Ah = E_nominal ÷ tensão_nominal_real_da_bateria
 ```
 
-A base `published-discharge`, usada para Freedom e Rolls AGM, representa capacidade de descarga publicada: não supõe eficiência de descarga de 100% nem calcula perdas/tempo de recarga. Energia utilizável aproximada por unidade é tensão × Ah publicados × DoD. A base anterior `stored-energy`, com eficiência de descarga, é preservada para LiFePO₄ e cálculos existentes.
+The `published-discharge` basis, used for Freedom and Rolls AGM, represents published discharge capacity: it assumes neither 100% discharge efficiency nor losses/recharge time. Approximate usable energy per unit is voltage × published Ah × DoD. The previous `stored-energy` basis, with discharge efficiency, is retained for LiFePO₄ and existing calculations.
 
-A tensão nominal real (por exemplo, 12,8 V ou 25,6 V) é usada na conversão para Ah e na corrente do inversor. A eficiência de carga não entra nessa fórmula de capacidade; as funções técnicas de recarga e geração do motor continuam exigindo-a, mas não são chamadas pelo guia.
+The actual nominal voltage (for example, 12.8 V or 25.6 V) is used to convert to Ah and calculate inverter current. Charging efficiency is not part of this capacity formula; the technical recharge and engine-generation functions still require it, but are not called by the guide.
 
-Para a configuração reportada, a quantidade em paralelo é arredondada para cima a partir da capacidade nominal em Ah dividida pela capacidade de cada unidade. O perfil LiFePO₄ correspondente é tratado como uma unidade do banco nominal de 12 V ou 24 V; para chumbo-ácido/AGM, a quantidade em série deriva da tensão do banco dividida pela tensão de cada bateria. Limites conhecidos de unidades em paralelo geram aviso quando excedidos.
+For the reported configuration, the parallel quantity is rounded up from nominal capacity in Ah divided by the capacity of each unit. The corresponding LiFePO₄ profile is treated as one unit of a nominal 12 V or 24 V bank; for lead-acid/AGM, the series quantity derives from bank voltage divided by each battery's voltage. Known parallel-unit limits generate a warning when exceeded.
 
-### Arranjo fotovoltaico e MPPT
+### PV array and MPPT
 
-O motor possui `calculatePvSizing`, mas a interface usa a estimativa mais simples de cobertura descrita abaixo. A função detalhada, disponível para uso técnico futuro, usa:
+The engine contains `calculatePvSizing`, but the interface uses the simpler coverage estimate described below. The detailed function, available for future technical use, uses:
 
 ```text
 P_requerida =
@@ -84,13 +87,13 @@ P_requerida =
   ÷ (HSP × fator_de_desempenho × η_MPPT × η_carga_bateria)
 ```
 
-O fator de desempenho do arranjo exclui as eficiências do MPPT e da bateria, que são aplicadas separadamente. A quantidade de módulos é arredondada para cima e ajustada à configuração em série informada. As correções térmicas usam os coeficientes do modelo exato do módulo em relação a 25 °C, como fração por °C (`fator = 1 + coeficiente × (temperatura − 25 °C)`): Voc é verificada na temperatura mínima; Vmp e correntes, na máxima. Coeficientes ausentes deixam a verificação pendente, em vez de receberem valores presumidos.
+Array performance factor excludes MPPT and battery efficiencies, which are applied separately. Module quantity is rounded up and adjusted to the supplied series configuration. Thermal corrections use the exact module model's coefficients relative to 25 °C, as a fraction per °C (`fator = 1 + coeficiente × (temperatura − 25 °C)`): Voc is checked at minimum temperature; Vmp and currents at maximum temperature. Missing coefficients leave the check pending instead of receiving assumed values.
 
-A corrente de saída estimada do MPPT é `potência instalada × η_MPPT ÷ tensão de carga da bateria`. O motor também verifica limites de tensão PV, corrente de curto-circuito, corrente operacional quando publicada e corrente máxima de carga. Falhas conhecidas são marcadas como incompatíveis; dados ausentes e possível limitação de potência exigem confirmação.
+Estimated MPPT output current is `potência instalada × η_MPPT ÷ tensão de carga da bateria`. The engine also checks PV-voltage limits, short-circuit current, operating current when published, and maximum charging current. Known failures are marked incompatible; missing data and possible power limiting require confirmation.
 
-### Cobertura solar e controlador (etapa opcional)
+### Solar coverage and controller (optional step)
 
-A etapa solar segue o método do mês crítico do *Manual de Engenharia para Sistemas Fotovoltaicos* (CRESESB/CEPEL, 2014, seção 6.2, Eq. 6.2 e 6.3, p. 309), implementado em `calculateSolarCoverage`:
+The solar step follows the critical-month method from the *Manual de Engenharia para Sistemas Fotovoltaicos* (CRESESB/CEPEL, 2014, section 6.2, Eq. 6.2 and 6.3, p. 309), implemented in `calculateSolarCoverage`:
 
 ```text
 E_gerar = E_barramento/dia ÷ η_bat
@@ -102,19 +105,19 @@ I_controlador_mínima = P_instalar ÷ tensão nominal do banco
 P_instalar = min(P_ideal, P_disponível), ou P_ideal sem limite informado
 ```
 
-- `Red1 = 0,75` (default do manual): sujeira, degradação, tolerância de fabricação e temperatura de módulos de silício cristalino.
-- `Red2 = 0,9` (default do manual): fiação, controlador, diodos e demais perdas.
-- `η_bat` é a eficiência global da bateria: 86% para chumbo-ácido e AGM (valor sugerido pelo manual para chumbo-ácido); para LiFePO₄, o produto das eficiências de carga e descarga do perfil escolhido. Todos os valores são editáveis.
-- O limite do teto é informado como potência máxima em Wp. Sem esse limite, a ferramenta mostra só a potência ideal.
-- A corrente do controlador é conservadora: potência a instalar ÷ tensão nominal do banco, sem perdas. Ela usa a menor potência entre a ideal e a que cabe no veículo, porque um teto maior que o necessário não obriga a instalar mais painéis; nesse caso, o relatório mostra a "potência recomendada para instalar". Tensão máxima de entrada e correção por temperatura não são verificadas sem um painel e um controlador específicos.
-- A sugestão de controlador (`suggestChargeControllers`) escolhe o menor tamanho comum entre 10, 20, 30 e 40 A — correntes nominais mais comuns no varejo, definidas pelo proprietário como referência de planejamento. Acima de 40 A, divide o arranjo em controladores iguais, cada um ligado a uma parte dos painéis, e informa que também existem modelos de corrente maior.
-- A HSP nacional é média anual; o manual dimensiona pelo mês de pior irradiação. O texto da interface e do relatório orienta o usuário a informar um valor menor para inverno ou regiões de pouco sol.
+- `Red1 = 0.75` (manual default): dirt, degradation, manufacturing tolerance, and temperature of crystalline-silicon modules.
+- `Red2 = 0.9` (manual default): wiring, controller, diodes, and other losses.
+- `η_bat` is overall battery efficiency: 86% for lead-acid and AGM (the manual's suggested value for lead-acid); for LiFePO₄, the product of charge and discharge efficiencies in the selected profile. All values are editable.
+- Roof limit is supplied as maximum power in Wp. Without this limit, the tool shows only ideal power.
+- Controller current is conservative: potência a instalar ÷ tensão nominal do banco, without losses. It uses the lower of ideal power and the power that fits the vehicle, because a roof larger than required does not force additional panels; in that case, the report shows the "recommended installation power". Maximum input voltage and thermal correction are not checked without a specific panel and controller.
+- The controller suggestion (`suggestChargeControllers`) chooses the smallest common size among 10, 20, 30, and 40 A — the most common retail current ratings, defined by the owner as a planning reference. Above 40 A, it divides the array among equal controllers, each connected to a share of the panels, and notes that higher-current models also exist.
+- National HSP is an annual average; the manual sizes for the month with the worst irradiation. Interface and report text instruct the user to supply a lower value for winter or low-sun regions.
 
-A função `calculatePvSizing`, mais detalhada e dependente de módulo e MPPT específicos, continua disponível no motor, mas não é usada pela interface.
+The more detailed `calculatePvSizing` function, which depends on a specific module and MPPT, remains available in the engine but is not used by the interface.
 
-### Inversor e carregadores
+### Inverter and chargers
 
-Para as cargas AC marcadas como simultâneas:
+For AC loads marked simultaneous:
 
 ```text
 P_contínua mínima = soma(P_nominal × quantidade)
@@ -122,9 +125,9 @@ P_pico mínimo = soma(max(P_nominal, P_partida) × quantidade)
 I_bateria = P ÷ (tensão_nominal_real_da_bateria × η_inversor)
 ```
 
-O motor verifica as correntes contínua e de pico contra os limites informados para a bateria/BMS. O guia compara a potência contínua mínima à potência escolhida no formulário; o pico e sua duração exigem conferência na ficha. O cenário inicial editável é 220 V e 2.000 W, com hipóteses de eficiência e uso descritas em [solar-catalogs.md](./solar-catalogs.md).
+The engine checks continuous and peak currents against the supplied battery/BMS limits. The guide compares minimum continuous power with the power selected in the form; peak power and its duration require checking the datasheet. The editable initial scenario is 220 V and 2,000 W, with efficiency and usage assumptions described in [solar-catalogs.md](./solar-catalogs.md).
 
-As funções de dimensionamento DC-DC e AC-DC do motor, quando recebem um plano de recarga completo, calculam:
+The engine's DC-DC and AC-DC sizing functions, when given a complete recharge plan, calculate:
 
 ```text
 I_saida = energia_a_armazenar ÷ (tempo × tensão_de_carga × η_carga_bateria)
@@ -134,29 +137,29 @@ I_entrada_DC = P_entrada ÷ tensão_do_veículo
 I_entrada_AC = P_entrada ÷ (tensão_AC × fator_de_potência)
 ```
 
-Os limites da bateria, alternador ou circuito só podem ser verificados quando seus dados forem conhecidos. Cabos e proteções permanecem adiados; a implementação não escolhe seções ou correntes nominais sem dados de instalação e validação normativa específica.
+Battery, alternator, or circuit limits can only be checked when their data are known. Cables and protection remain deferred; the implementation does not choose cross-sections or rated currents without installation data and specific regulatory validation.
 
-## Atualização de dados
+## Data updates
 
-Os catálogos são cópias locais e não são consultados em tempo de execução. Seus valores, tipos e referências estão em `src/lib/solar/catalogs.ts`; a descrição das fontes, condições e limitações fica em [solar-catalogs.md](./solar-catalogs.md).
+Catalogs are local copies and are not queried at runtime. Their values, types, and references are in `src/lib/solar/catalogs.ts`; source descriptions, conditions, and limitations are in [solar-catalogs.md](./solar-catalogs.md).
 
-Ao atualizar um registro:
+When updating a record:
 
-1. Use uma fonte adequada ao dado — preferencialmente ficha oficial do modelo exato ou fonte metodológica identificável. Não transfira parâmetros entre revisões ou produtos parecidos.
-2. Registre nome e URL da fonte, data de consulta, unidade, condições de ensaio e derivação quando o valor for calculado.
-3. Mantenha campos desconhecidos ausentes; não preencha lacunas com estimativas, valores genéricos ou conversões não justificadas.
-4. Para países, mantenha o código de três letras, o período, a unidade, a metodologia de agregação e a atribuição da fonte junto ao conjunto de dados.
-5. Atualize `docs/solar-catalogs.md` e os testes de catálogo ou cálculo afetados. Valide com `pnpm.cmd test` e `pnpm.cmd exec astro build`.
-6. O contrato JSON legado em `project-file.ts` não faz parte da interface pública. Preserve a compatibilidade e a validação estrita ao alterá-lo.
+1. Use a source appropriate to the data — preferably the official datasheet for the exact model or an identifiable methodological source. Do not transfer parameters between revisions or similar products.
+2. Record the source name and URL, access date, unit, test conditions, and derivation when the value is calculated.
+3. Keep unknown fields absent; do not fill gaps with estimates, generic values, or unjustified conversions.
+4. For countries, keep the three-letter code, period, unit, aggregation methodology, and source attribution with the dataset.
+5. Update `docs/solar-catalogs.md` and the affected catalog or calculation tests. Validate with `pnpm.cmd test` and `pnpm.cmd exec astro build`.
+6. The legacy JSON contract in `project-file.ts` is not part of the public interface. Preserve compatibility and strict validation when changing it.
 
-## Limitações conhecidas
+## Known limitations
 
-- As HSP cadastradas são médias nacionais anuais modeladas, não medições locais nem o mês crítico usado no método do CRESESB.
-- As três opções são LiFePO₄ (perfis NPP), chumbo-ácido (Freedom DF4100, 220 Ah C20) e AGM (Rolls S12-230AGM-RE, 210 Ah C20). DoD inicial de Freedom/AGM é 20%/50%, editável e com bases distintas documentadas; não há eficiências genéricas nem ajuste automático por regime de descarga.
-- O guia não dimensiona recarga por alternador ou tomada, carregadores, cabos, fusíveis ou disjuntores. Painéis e controlador recebem apenas a estimativa de cobertura e a corrente mínima; tensão máxima de entrada, arranjo série/paralelo e correção térmica exigem as fichas do painel e do controlador escolhidos.
-- Há exemplos genéricos de potência e uso diário em todas as categorias, além das referências de fabricante (Dometic, Resfri Ar); não representam especificações universais. Os exemplos DC genéricos valem em 12 e 24 V; referências de fabricante de outra tensão ficam visíveis porém desabilitadas, e em banco de 24 V podem ser incluídas pelo conversor 24→12 V, com a perda do conversor no consumo.
-- Os perfis prontos (fim de semana, tempo integral, trabalho remoto) apenas marcam itens do catálogo; não representam consumo médio de viajantes.
-- A referência Victron SUN é para saída nominal de 230 V; o cenário inicial de 220 V é uma hipótese de planejamento editável, não a indicação de um produto. A comparação de potência contínua não confirma picos de partida.
-- Não há importação/exportação JSON nem sincronização entre dispositivos; o progresso salvo vale só para o navegador em uso. O PDF e a planilha são gerados localmente, mas o navegador e o sistema operacional controlam permissões e destino do salvamento.
+- The registered HSP values are modeled national annual averages, not local measurements or the critical month used in the CRESESB method.
+- The three options are LiFePO₄ (NPP profiles), lead-acid (Freedom DF4100, 220 Ah C20), and AGM (Rolls S12-230AGM-RE, 210 Ah C20). Initial Freedom/AGM DoD is 20%/50%, editable and with separately documented bases; there are no generic efficiencies or automatic adjustment by discharge rate.
+- The guide does not size alternator or mains recharging, chargers, cables, fuses, or circuit breakers. Panels and controller receive only the coverage estimate and minimum current; maximum input voltage, series/parallel arrangement, and thermal correction require datasheets for the selected panel and controller.
+- There are generic power and daily-use examples in every category, alongside manufacturer references (Dometic, Resfri Ar); they do not represent universal specifications. Generic DC examples apply at 12 and 24 V; manufacturer references at another voltage remain visible but disabled and, on a 24 V bank, can be included through the 24→12 V converter, with converter loss included in consumption.
+- Ready-made profiles (weekend, full-time travel, remote work) only select catalog items; they do not represent travelers' average consumption.
+- The Victron SUN reference is for 230 V nominal output; the initial 220 V scenario is an editable planning assumption, not a product specification. Continuous-power comparison does not confirm starting peaks.
+- There is no JSON import/export or synchronization between devices; saved progress applies only to the current browser. The PDF and spreadsheet are generated locally, but the browser and operating system control permissions and save destination.
 
-Consulte [solar-report.md](./solar-report.md) para os detalhes do PDF e do contrato legado e [solar-catalogs.md](./solar-catalogs.md) para as fontes e condições dos dados atuais.
+See [solar-report.md](./solar-report.md) for PDF details and the legacy contract, and [solar-catalogs.md](./solar-catalogs.md) for the sources and conditions of current data.

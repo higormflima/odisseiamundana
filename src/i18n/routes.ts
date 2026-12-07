@@ -17,7 +17,15 @@ export type Section = keyof typeof sectionSlugs;
  * Seções com versão em inglês publicada. Ao traduzir uma seção, crie as rotas em `src/pages/en/`
  * e inclua a seção aqui: os links, o seletor de idioma, o hreflang e o sitemap passam a usá-la.
  */
-export const englishSections: ReadonlySet<Section> = new Set<Section>([]);
+export const englishSections: ReadonlySet<Section> = new Set<Section>([
+  'home',
+  'journeys',
+  'gallery',
+  'motorhomes',
+  'collaborations',
+  'about',
+  'electricalPlanner',
+]);
 
 export function hasSection(lang: Lang, section: Section, published: ReadonlySet<Section> = englishSections): boolean {
   return lang === defaultLang || published.has(section);

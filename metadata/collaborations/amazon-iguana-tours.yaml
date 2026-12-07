@@ -7,6 +7,20 @@ description: >
   Presidente Figueiredo por meio de vídeos e fotografias.
 destination: Amazonas
 country: Brasil
+en:
+  title: The Amazon with Iguana Tours
+  description: >
+    A partnership to share our experience in the Amazon rainforest and
+    Presidente Figueiredo through videos and photographs.
+  destination: Amazonas
+  country: Brazil
+  received:
+    - All-inclusive three-day, two-night experience at a jungle lodge.
+    - All-inclusive one-day tour in Presidente Figueiredo.
+  delivered:
+    - YouTube videos.
+    - Instagram posts.
+    - Photographic material.
 date:
   year: 2025
   month: 3
@@ -14,19 +28,29 @@ cover:
   src: media/journeys/amazonia-brasil/optimized/photos/amazonia-003.jpg
   thumbnail: media/journeys/amazonia-brasil/optimized/thumbnails/amazonia-003.jpg
   alt: Lancha com passageiros navega por um rio amazônico sob céu azul.
+  en:
+    alt: A motorboat with passengers sails along an Amazon river under a blue sky.
 photos:
   - src: media/journeys/amazonia-brasil/optimized/photos/amazonia-005.jpg
     thumbnail: media/journeys/amazonia-brasil/optimized/thumbnails/amazonia-005.jpg
     alt: Casal sobre uma rocha diante de uma queda-d'água.
+    en:
+      alt: Couple on a rock in front of a waterfall.
   - src: media/journeys/amazonia-brasil/optimized/photos/amazonia-007.jpg
     thumbnail: media/journeys/amazonia-brasil/optimized/thumbnails/amazonia-007.jpg
     alt: Casal em selfie diante do encontro de águas de cores diferentes.
+    en:
+      alt: Couple taking a selfie in front of waters of different colors meeting.
   - src: media/journeys/amazonia-brasil/optimized/photos/amazonia-012.jpg
     thumbnail: media/journeys/amazonia-brasil/optimized/thumbnails/amazonia-012.jpg
     alt: Mulher diante do tronco de uma árvore alta na floresta.
+    en:
+      alt: Woman in front of the trunk of a tall tree in the forest.
   - src: media/journeys/amazonia-brasil/optimized/photos/amazonia-013.jpg
     thumbnail: media/journeys/amazonia-brasil/optimized/thumbnails/amazonia-013.jpg
     alt: Casal diante de abrigos de palha e uma fogueira na floresta.
+    en:
+      alt: Couple in front of thatched shelters and a campfire in the forest.
 partner:
   name: Iguana Tours
   logo:
@@ -34,11 +58,15 @@ partner:
     alt: Logotipo da Iguana Tours, com uma iguana verde dentro de um círculo marrom.
     width: 447
     height: 447
+    en:
+      alt: Iguana Tours logo, with a green iguana inside a brown circle.
   address: "Rua 10 de Julho, 685 — Centro, Manaus — AM, 69010-060."
   website: https://www.amazonbrasil.com.br/
   instagram: https://www.instagram.com/iguanatour/
   email: iguanatour@hotmail.com
   whatsapp: "+55 92 99351-3630"
+  en:
+    address: "Rua 10 de Julho, 685 — Centro, Manaus — AM, 69010-060, Brazil."
 type: exchange
 received:
   - Experiência all-inclusive de três dias e duas noites na pousada de selva.
@@ -51,6 +79,10 @@ videos:
   - id: rVeHDYmA3dg
     title: Três dias dentro da floresta amazônica
     thumbnail: media/journeys/amazonia-brasil/thumbnails/rVeHDYmA3dg.webp
+    en:
+      title: Three days deep in the Amazon rainforest
   - id: 190q92fZS7k
     title: Grutas e cachoeiras em Presidente Figueiredo
     thumbnail: media/journeys/amazonia-brasil/thumbnails/190q92fZS7k.webp
+    en:
+      title: Caves and waterfalls in Presidente Figueiredo

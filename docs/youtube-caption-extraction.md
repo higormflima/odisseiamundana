@@ -1,22 +1,24 @@
-# Protótipo de metadados e legendas do YouTube
+[English](youtube-caption-extraction.md) | [Português (Brasil)](youtube-caption-extraction.pt-BR.md)
 
-Este comando consulta a YouTube Data API v3 para obter metadados públicos e listar/baixar faixas de legenda. Ele usa apenas chamadas `GET`; não cria, edita nem exclui vídeos, legendas ou metadados no YouTube.
+# YouTube metadata and caption prototype
 
-## O que o protótipo faz
+This command queries the YouTube Data API v3 to obtain public metadata and list or download caption tracks. It uses only `GET` requests; it does not create, edit, or delete videos, captions, or metadata on YouTube.
 
-- Recebe uma playlist de viagem ou uma lista de IDs de vídeo.
-- Pode preencher registros YAML com título, descrição, miniatura, duração, data de publicação, posição na playlist e URL do vídeo.
-- Exclui vídeos sem narração informados com `--exclude-video-id`.
-- Solicita OAuth Desktop com PKCE e escopo `youtube.force-ssl`.
-- Lista as faixas existentes de cada vídeo.
-- Baixa uma faixa em português somente quando há exatamente uma candidata não rascunho e sem falha.
-- Salva o arquivo VTT bruto sem transformá-lo e cria um JSON separado com origem, idioma, ID da faixa, data de coleta e hash SHA-256.
-- Não substitui nenhuma fonte bruta já existente para o mesmo vídeo.
-- Informa vídeos sem faixa em português, faixas ambíguas e erros de cota.
+## What the prototype does
 
-O script não gera transcrições por reconhecimento de fala, não traduz faixas e não transforma a transcrição em conteúdo editorial. Faixas ausentes ou ambíguas exigem revisão ou obtenção manual pelo YouTube Studio. A revisão humana permanece necessária antes de usar fatos ou datas em metadados e conteúdo.
+- Accepts a journey playlist or a list of video IDs.
+- Can populate YAML records with title, description, thumbnail, duration, publication date, playlist position, and video URL.
+- Excludes videos without narration supplied through `--exclude-video-id`.
+- Requests Desktop OAuth with PKCE and the `youtube.force-ssl` scope.
+- Lists each video's existing tracks.
+- Downloads a Portuguese track only when there is exactly one non-draft, failure-free candidate.
+- Saves the raw VTT file unchanged and creates a separate JSON file with source, language, track ID, collection date, and SHA-256 hash.
+- Does not replace any existing raw source for the same video.
+- Reports videos without a Portuguese track, ambiguous tracks, and quota errors.
 
-Para obter somente os metadados dos vídeos de uma playlist:
+The script does not generate transcripts through speech recognition, translate tracks, or turn a transcript into editorial content. Missing or ambiguous tracks require review or manual retrieval through YouTube Studio. Human review remains necessary before using facts or dates in metadata and content.
+
+To retrieve only the metadata for a playlist's videos:
 
 ```powershell
 pnpm youtube:metadata -- `
@@ -27,24 +29,24 @@ pnpm youtube:metadata -- `
   --metadata-only
 ```
 
-Os arquivos são gravados em `metadata/videos/<journey-id>/`. O script preenche campos ausentes e preserva os valores que já existirem.
+Files are written to `metadata/videos/<journey-id>/`. The script fills missing fields and preserves existing values.
 
-## Configuração única do Google Cloud
+## One-time Google Cloud setup
 
-1. Crie ou selecione um projeto no Google Cloud e habilite **YouTube Data API v3**.
-2. Configure a tela de consentimento OAuth. Para uso pessoal em teste, adicione a conta que administra o canal como usuário de teste.
-3. Crie uma credencial OAuth do tipo **Desktop app** e baixe o JSON.
-4. Guarde esse JSON fora do repositório. Ele identifica o cliente OAuth e não deve ser commitado. O programa não mostra seu conteúdo.
+1. Create or select a project in Google Cloud and enable the **YouTube Data API v3**.
+2. Configure the OAuth consent screen. For personal use in testing, add the account that manages the channel as a test user.
+3. Create an OAuth credential of type **Desktop app** and download the JSON.
+4. Store that JSON outside the repository. It identifies the OAuth client and must not be committed. The program does not display its contents.
 
-O consentimento solicitado é amplo: `youtube.force-ssl` pode permitir ver, editar e excluir vídeos, avaliações, comentários e legendas. O protótipo só chama os métodos de listagem e download. O arquivo de credenciais e os tokens OAuth não devem ser enviados ao chat nem colocados no Git.
+The requested consent is broad: `youtube.force-ssl` may allow viewing, editing, and deleting videos, ratings, comments, and captions. The prototype calls only listing and download methods. The credentials file and OAuth tokens must not be sent to chat or placed in Git.
 
-O acesso OAuth é interativo a cada execução. O token de acesso permanece apenas na memória do processo; não solicitamos acesso offline e não gravamos refresh token. Assim, cada lote exige uma nova autorização no Google.
+OAuth access is interactive on every run. The access token remains only in process memory; offline access is not requested and no refresh token is stored. Each batch therefore requires a new authorization with Google.
 
-## Finlândia: primeiro lote
+## Finland: first batch
 
-Os vídeos 2 e 4 foram confirmados pelo proprietário como cenas com música e sem narração, então são excluídos. Vídeos 1, 3, 5 e 6 têm narração esperada; a fonte bruta existente do vídeo 1 é preservada automaticamente.
+Videos 2 and 4 were confirmed by the owner to be music-only scenes without narration, so they are excluded. Videos 1, 3, 5, and 6 are expected to have narration; the existing raw source for video 1 is automatically preserved.
 
-Para consultar a playlist da Finlândia como primeiro teste, exclua os vídeos 2 e 4, que não têm narração. O vídeo 1 já possui fonte bruta local e será preservado sem nova consulta:
+To query the Finland playlist as the first test, exclude videos 2 and 4, which have no narration. Video 1 already has a local raw source and will be preserved without a new query:
 
 ```powershell
 pnpm youtube:captions -- `
@@ -55,19 +57,19 @@ pnpm youtube:captions -- `
   --exclude-video-id Gw8IEGoNyLI
 ```
 
-Se uma faixa única em português estiver disponível, o programa criará `transcripts/journeys/finland-2026/<video-id>.<idioma>.raw.vtt` e o respectivo arquivo `.source.json`. Se não existir uma faixa, o programa informa o caso sem tentar inventar ou gerar transcrição.
+If a single Portuguese track is available, the program creates `transcripts/journeys/finland-2026/<video-id>.<idioma>.raw.vtt` and its corresponding `.source.json` file. If no track exists, the program reports the case without attempting to invent or generate a transcript.
 
-Também é possível informar IDs diretamente com `--video-id`. Para qualquer playlist com vídeos sem narração, use `--exclude-video-id <id>`. Playlists maiores que 30 vídeos são processadas em execuções com `--offset 0`, `--offset 30`, `--offset 60` e assim por diante. O offset conta os itens depois das exclusões.
+IDs can also be provided directly with `--video-id`. For any playlist containing videos without narration, use `--exclude-video-id <id>`. Playlists larger than 30 videos are processed in runs with `--offset 0`, `--offset 30`, `--offset 60`, and so on. The offset counts items after exclusions.
 
-## Limite de execução e cota
+## Run limit and quota
 
-O programa limita cada execução a 30 vídeos para reservar margem da cota padrão. Uma chamada `captions.list` custa 50 unidades e cada `captions.download` custa 200; consultar e baixar uma faixa por vídeo usa até 250 unidades. Uma playlist maior pode ser dividida em lotes usando `--offset`. Se o YouTube retornar erro de cota, os arquivos já baixados ficam preservados; repita o mesmo offset para que esses IDs sejam ignorados ou exporte os casos restantes pelo Studio.
+The program limits each run to 30 videos to reserve room under the standard quota. A `captions.list` call costs 50 units and each `captions.download` costs 200; listing and downloading one track per video uses up to 250 units. A larger playlist can be split into batches using `--offset`. If YouTube returns a quota error, already downloaded files are preserved; repeat the same offset so that those IDs are skipped, or export the remaining cases through Studio.
 
-## Interpretação dos resultados
+## Interpreting results
 
-- `BAIXADO`: arquivo VTT bruto e sidecar de proveniência foram gravados.
-- `SEM FAIXA PT`: a API não retornou uma faixa utilizável em português. Para vídeo narrado, avaliar exportação pelo Studio ou transcrição separada do áudio original.
-- `REVISÃO NECESSÁRIA`: há mais de uma faixa em português; nenhuma foi escolhida automaticamente.
-- `PRESERVADO`: já existe arquivo bruto para aquele ID; nada foi sobrescrito.
+- `BAIXADO`: the raw VTT file and provenance sidecar were written.
+- `SEM FAIXA PT`: the API returned no usable Portuguese track. For a narrated video, consider exporting through Studio or transcribing the original audio separately.
+- `REVISÃO NECESSÁRIA`: there is more than one Portuguese track; none was selected automatically.
+- `PRESERVADO`: a raw file already exists for that ID; nothing was overwritten.
 
-Não faça commit de credenciais OAuth, tokens, arquivos de cliente ou conteúdo ainda não revisado.
+Do not commit OAuth credentials, tokens, client files, or unreviewed content.

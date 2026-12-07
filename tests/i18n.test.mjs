@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { chooseLanguage, langFromPath } from '../src/i18n/config.ts';
 import { localize, pickByLanguage, pickVersionsByLanguage } from '../src/i18n/content.ts';
-import { languageAlternates, localizedPath, sectionPath } from '../src/i18n/routes.ts';
+import { englishSections, languageAlternates, localizedPath, sectionPath } from '../src/i18n/routes.ts';
 import { buildPageTitle, mdxExcerpt, truncateText } from '../src/i18n/seo.ts';
 import { getDictionary } from '../src/i18n/ui.ts';
 
@@ -13,6 +13,19 @@ test('monta endereços traduzidos por idioma, com a base do site', () => {
   assert.equal(localizedPath('en', 'about', [], '/site/'), '/site/en/about-us/');
   assert.equal(localizedPath('pt', 'journeys', ['oman', 'journey-summary']), '/pt/viagens/oman/journey-summary/');
   assert.equal(localizedPath('en', 'journeys', ['oman', 'journey-summary']), '/en/travel/oman/journey-summary/');
+  assert.equal(localizedPath('en', 'electricalPlanner'), '/en/electrical-planner/');
+});
+
+test('publica todas as seções do site em inglês', () => {
+  assert.deepEqual([...englishSections], [
+    'home',
+    'journeys',
+    'gallery',
+    'motorhomes',
+    'collaborations',
+    'about',
+    'electricalPlanner',
+  ]);
 });
 
 test('usa o português enquanto a seção não tiver versão em inglês publicada', () => {
@@ -48,10 +61,11 @@ test('escolhe a versão da página no idioma pedido, ou a portuguesa', () => {
   assert.deepEqual(pickVersionsByLanguage(pages, (entry) => entry.data.key, 'en').map((entry) => entry.id), ['oman.en', 'kenya.pt']);
 });
 
-test('dicionário em inglês usa o português para textos ainda não traduzidos', () => {
+test('dicionário em inglês contém os textos de navegação traduzidos', () => {
   assert.equal(getDictionary('en').notFound.title, 'Page not found');
-  assert.equal(getDictionary('en').layout.nav.home, getDictionary('pt').layout.nav.home);
+  assert.equal(getDictionary('en').layout.nav.home, 'Home');
   assert.equal(getDictionary('pt').common.photoCount(1), '1 foto');
+  assert.equal(getDictionary('en').common.photoCount(2), '2 photos');
 });
 
 test('títulos longos ficam sem o nome do site e descrições são resumidas sem cortar palavras', () => {

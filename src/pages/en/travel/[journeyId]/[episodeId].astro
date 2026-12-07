@@ -1,0 +1,8 @@
+---
+import JourneyPage from '../../../../views/JourneyPage.astro';
+import { journeyPaths } from '../../../../views/paths.ts';
+
+export const getStaticPaths = () => journeyPaths('en');
+---
+
+<JourneyPage lang="en" entry={Astro.props.entry} />

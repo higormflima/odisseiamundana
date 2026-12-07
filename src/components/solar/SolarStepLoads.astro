@@ -3,46 +3,50 @@ import { dcDcConverterReference, equipmentCategories, equipmentCatalog, initialI
 import type { EquipmentCatalogItem } from '../../lib/solar/catalogs.ts';
 import { intlLocale } from '../../i18n/format.ts';
 import { langFromUrl } from '../../i18n/site.ts';
+import { categoryLabel, equipmentConditions, equipmentDerivation, equipmentKeywords, equipmentName, equipmentUsageNote, profileDescriptions, profileNames, solarTerm, sourceLabel } from '../../i18n/solar.ts';
 
 const defaultSelectedIds = new Set(['dometic-cfx5-45']);
-const locale = intlLocale(langFromUrl(Astro.url));
+const lang = Astro.props.lang ?? langFromUrl(Astro.url);
+const locale = intlLocale(lang);
+const tr = (pt: string, en: string) => solarTerm(lang, pt, en);
 const formatPt = (value: number, digits = 1) => value.toLocaleString(locale, { maximumFractionDigits: digits });
 const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 function dailyEnergyLabel(item: EquipmentCatalogItem): string {
   const basis = item.defaultLoad.basis;
   switch (basis.kind) {
-    case 'daily-energy': return `${formatPt(basis.energyWhPerDay)} Wh/dia`;
-    case 'power-time': return `${formatPt(basis.powerW * basis.hoursPerDay)} Wh/dia no exemplo`;
-    case 'compressor-cycle': return `${formatPt(basis.runningPowerW * basis.operatingWindowHoursPerDay * basis.dutyCycle)} Wh/dia no exemplo`;
-    default: return 'Consumo calculado conforme o perfil';
+    case 'daily-energy': return tr(`${formatPt(basis.energyWhPerDay)} Wh/dia`, `${formatPt(basis.energyWhPerDay)} Wh/day`);
+    case 'power-time': return tr(`${formatPt(basis.powerW * basis.hoursPerDay)} Wh/dia no exemplo`, `${formatPt(basis.powerW * basis.hoursPerDay)} Wh/day in this example`);
+    case 'compressor-cycle': return tr(`${formatPt(basis.runningPowerW * basis.operatingWindowHoursPerDay * basis.dutyCycle)} Wh/dia no exemplo`, `${formatPt(basis.runningPowerW * basis.operatingWindowHoursPerDay * basis.dutyCycle)} Wh/day in this example`);
+    default: return tr('Consumo calculado conforme o perfil', 'Consumption calculated from the profile');
   }
 }
 
 function itemNote(item: EquipmentCatalogItem): string {
-  if (item.usageNotePt) return item.usageNotePt;
-  if (item.referenceKind === 'manufacturer') return 'Consumo diário derivado do fabricante; sem horas de uso adicionais.';
-  return 'Potência e uso diário são exemplos pré-preenchidos, não especificações do seu aparelho; ajuste se necessário.';
+  const localized = equipmentUsageNote(lang, item);
+  if (localized) return localized;
+  if (item.referenceKind === 'manufacturer') return tr('Consumo diário derivado do fabricante; sem horas de uso adicionais.', 'Daily consumption derived from manufacturer data; no additional usage hours.');
+  return tr('Potência e uso diário são exemplos pré-preenchidos, não especificações do seu aparelho; ajuste se necessário.', 'Power and daily use are prefilled examples, not your appliance specifications; adjust them if needed.');
 }
 
 function tags(item: EquipmentCatalogItem): string[] {
-  const voltageTag = item.defaultLoad.supply === 'ac' ? 'AC · inversor' : `${item.applicableSystemVoltagesV.join('/')} V DC`;
-  return [item.referenceKind === 'manufacturer' ? 'Fabricante' : 'Exemplo', voltageTag];
+  const voltageTag = item.defaultLoad.supply === 'ac' ? tr('AC · inversor', 'AC · inverter') : `${item.applicableSystemVoltagesV.join('/')} V DC`;
+  return [item.referenceKind === 'manufacturer' ? tr('Fabricante', 'Manufacturer') : tr('Exemplo', 'Example'), voltageTag];
 }
 ---
 
 <fieldset class="solar-step" data-step-panel="loads" data-loads-step hidden>
-  <legend tabindex="-1">Equipamentos e consumo</legend>
-  <p class="solar-step-intro">Marque os equipamentos que você vai usar. Potência e horas já vêm preenchidas e podem ser ajustadas ao seu dia a dia.</p>
+  <legend tabindex="-1">{tr('Equipamentos e consumo', 'Equipment and consumption')}</legend>
+  <p class="solar-step-intro">{tr('Marque os equipamentos que você vai usar. Potência e horas já vêm preenchidas e podem ser ajustadas ao seu dia a dia.', 'Select the equipment you will use. Power and hours are prefilled and can be adjusted for your routine.')}</p>
 
   <section class="solar-profiles" aria-labelledby="solar-profiles-title">
-    <h3 id="solar-profiles-title">Comece por um perfil</h3>
-    <p>Um perfil marca uma lista típica de equipamentos do catálogo. Depois, ajuste quantidades, potências e horas ou acrescente o que faltar.</p>
+    <h3 id="solar-profiles-title">{tr('Comece por um perfil', 'Start with a profile')}</h3>
+    <p>{tr('Um perfil marca uma lista típica de equipamentos do catálogo. Depois, ajuste quantidades, potências e horas ou acrescente o que faltar.', 'A profile selects a typical equipment list from the catalog. Then adjust quantities, power and hours, or add anything missing.')}</p>
     <div class="solar-profile-buttons">
       {loadProfiles.map((profile) => (
         <button class="solar-profile-button" type="button" data-load-profile={profile.id}>
-          <strong>{profile.namePt}</strong>
-          <small>{profile.descriptionPt}</small>
+          <strong>{lang === 'en' ? profileNames[profile.id] : profile.namePt}</strong>
+          <small>{lang === 'en' ? profileDescriptions[profile.id] : profile.descriptionPt}</small>
         </button>
       ))}
     </div>
@@ -50,18 +54,18 @@ function tags(item: EquipmentCatalogItem): string[] {
   </section>
 
   <details class="solar-info solar-measure-help">
-    <summary>Como descobrir o consumo do seu aparelho?</summary>
-    <p><strong>Etiqueta ou placa do aparelho.</strong> Procure a potência em watts (W). Se houver só corrente e tensão, multiplique: amperes × volts = watts. A potência da etiqueta costuma ser a máxima; o uso real pode ser menor.</p>
-    <p><strong>Etiqueta do Inmetro (ENCE).</strong> Geladeiras, frigobares e outros eletrodomésticos informam o consumo em kWh/mês. Em “Adicionar outro equipamento”, escolha “Consumo mensal da etiqueta (kWh/mês)” e copie o valor.</p>
-    <p><strong>Medidor de tomada.</strong> Para aparelhos AC, um medidor de energia ligado entre a tomada e o aparelho mostra o consumo real em Wh ou kWh. Para geladeiras, meça pelo menos 24 horas, porque o compressor liga e desliga.</p>
-    <p><strong>Monitor de bateria com shunt.</strong> Em sistemas DC, o monitor registra os ampere-horas (Ah) consumidos. Use a base “Consumo diário em Ah (DC)” com o valor de um dia típico.</p>
-    <p><strong>Carregadores USB e fontes.</strong> A potência impressa no carregador é o máximo que ele fornece, não o consumo médio do aparelho carregado.</p>
+    <summary>{tr('Como descobrir o consumo do seu aparelho?', 'How can you find an appliance’s consumption?')}</summary>
+    <p><strong>{tr('Etiqueta ou placa do aparelho.', 'Appliance label or nameplate.')}</strong> {tr('Procure a potência em watts (W). Se houver só corrente e tensão, multiplique: amperes × volts = watts. A potência da etiqueta costuma ser a máxima; o uso real pode ser menor.', 'Look for the power in watts (W). If only current and voltage are given, multiply amps × volts = watts. The label power is usually the maximum; actual use may be lower.')}</p>
+    <p><strong>{tr('Etiqueta do Inmetro (ENCE).', 'Inmetro energy label (ENCE).')}</strong> {tr('Geladeiras, frigobares e outros eletrodomésticos informam o consumo em kWh/mês. Em “Adicionar outro equipamento”, escolha “Consumo mensal da etiqueta (kWh/mês)” e copie o valor.', 'Refrigerators and other appliances report consumption in kWh/month. Under “Add another appliance,” choose “Monthly label consumption (kWh/month)” and copy the value.')}</p>
+    <p><strong>{tr('Medidor de tomada.', 'Plug-in energy meter.')}</strong> {tr('Para aparelhos AC, um medidor de energia ligado entre a tomada e o aparelho mostra o consumo real em Wh ou kWh. Para geladeiras, meça pelo menos 24 horas, porque o compressor liga e desliga.', 'For AC appliances, an energy meter connected between the outlet and appliance shows actual consumption in Wh or kWh. For refrigerators, measure for at least 24 hours because the compressor cycles on and off.')}</p>
+    <p><strong>{tr('Monitor de bateria com shunt.', 'Battery monitor with a shunt.')}</strong> {tr('Em sistemas DC, o monitor registra os ampere-horas (Ah) consumidos. Use a base “Consumo diário em Ah (DC)” com o valor de um dia típico.', 'On DC systems, the monitor records the ampere-hours (Ah) consumed. Use “Daily consumption in Ah (DC)” with the value for a typical day.')}</p>
+    <p><strong>{tr('Carregadores USB e fontes.', 'USB chargers and power supplies.')}</strong> {tr('A potência impressa no carregador é o máximo que ele fornece, não o consumo médio do aparelho carregado.', 'The power printed on a charger is its maximum output, not the average consumption of the connected device.')}</p>
   </details>
 
   <div class="solar-catalog-tools">
     <label class="solar-field" for="solar-catalog-search" data-storage-ignore>
-      Buscar equipamento
-      <input id="solar-catalog-search" type="search" autocomplete="off" placeholder="Ex.: geladeira, Starlink, cafeteira" data-catalog-search />
+      {tr('Buscar equipamento', 'Search equipment')}
+      <input id="solar-catalog-search" type="search" autocomplete="off" placeholder={tr('Ex.: geladeira, Starlink, cafeteira', 'E.g. refrigerator, Starlink, coffee maker')} data-catalog-search />
     </label>
     <p class="solar-load-total" data-load-total role="status" aria-live="polite"></p>
   </div>
@@ -69,14 +73,14 @@ function tags(item: EquipmentCatalogItem): string[] {
   <div class="solar-converter" data-dc-converter-panel hidden>
     <label class="solar-checkbox">
       <input type="checkbox" data-dc-converter />
-      Usar conversor 24→12 V para aparelhos que só existem em 12 V
+      {tr('Usar conversor 24→12 V para aparelhos que só existem em 12 V', 'Use a 24→12 V converter for appliances available only in 12 V')}
     </label>
     <div data-dc-converter-fields hidden>
       <label class="solar-field" for="solar-dc-converter-efficiency">
-        Eficiência do conversor (%)
+        {tr('Eficiência do conversor (%)', 'Converter efficiency (%)')}
         <input id="solar-dc-converter-efficiency" type="number" min="1" max="100" step="any" value={dcDcConverterReference.efficiency * 100} data-dc-converter-efficiency required />
       </label>
-      <p class="solar-field-note">Referência: {dcDcConverterReference.namePt}. {dcDcConverterReference.notePt} <a class="solar-source-link" href={dcDcConverterReference.source.url} target="_blank" rel="noopener noreferrer">Ver ficha</a></p>
+      <p class="solar-field-note">{tr('Referência', 'Reference')}: {lang === 'en' ? 'Victron Orion-Tr Smart 24/12-30 (360 W), isolated' : dcDcConverterReference.namePt}. {tr(dcDcConverterReference.notePt, 'Efficiency published in the specifications table (88%), without stating whether it is typical or maximum; no-load consumption (< 100 mA) is not included. Adjust it for the selected converter.')} <a class="solar-source-link" href={dcDcConverterReference.source.url} target="_blank" rel="noopener noreferrer">{tr('Ver ficha', 'View datasheet')}</a></p>
     </div>
   </div>
 
@@ -86,7 +90,7 @@ function tags(item: EquipmentCatalogItem): string[] {
       return (
         <details class="solar-category" data-catalog-category={category.id} open={items.some((item) => defaultSelectedIds.has(item.id))}>
           <summary>
-            <span class="solar-category-title">{category.labelPt}</span>
+            <span class="solar-category-title">{categoryLabel(lang, category.id, category.labelPt)}</span>
             <small data-category-count></small>
           </summary>
           <div class="solar-category-items">
@@ -99,138 +103,138 @@ function tags(item: EquipmentCatalogItem): string[] {
                   data-catalog-equipment
                   data-equipment-id={item.id}
                   data-supported-voltages={item.applicableSystemVoltagesV.join(',')}
-                  data-search-text={normalize(`${item.namePt} ${item.keywordsPt ?? ''} ${category.labelPt}`)}
+                  data-search-text={normalize(`${equipmentName(lang, item)} ${equipmentKeywords(lang, item)} ${categoryLabel(lang, category.id, category.labelPt)}`)}
                 >
                   <label class="solar-equipment-select">
                     <input type="checkbox" data-catalog-choice value={item.id} checked={checked} />
                     <span>
-                      <strong>{item.namePt}</strong>
+                      <strong>{equipmentName(lang, item)}</strong>
                       <small>{dailyEnergyLabel(item)}</small>
                       <span class="solar-equipment-tags">{tags(item).map((tag) => <em>{tag}</em>)}</span>
                     </span>
                   </label>
                   <label class="solar-quantity">
-                    Quantidade
+                    {tr('Quantidade', 'Quantity')}
                     <input type="number" min="1" step="1" value="1" data-catalog-quantity disabled={!checked} />
                   </label>
                   <p class="solar-equipment-voltage" data-card-voltage-note hidden></p>
                   {basis.kind === 'power-time' && (
                     <div class="solar-custom-grid" data-catalog-fields hidden={!checked}>
-                      <label class="solar-field">Potência durante o uso (W)<input type="number" min="0.1" step="any" value={basis.powerW} data-catalog-power disabled required /></label>
-                      <label class="solar-field">Horas por dia<input type="number" min="0" max="24" step="any" value={basis.hoursPerDay} data-catalog-hours disabled required /></label>
+                      <label class="solar-field">{tr('Potência durante o uso (W)', 'Power while operating (W)')}<input type="number" min="0.1" step="any" value={basis.powerW} data-catalog-power disabled required /></label>
+                      <label class="solar-field">{tr('Horas por dia', 'Hours per day')}<input type="number" min="0" max="24" step="any" value={basis.hoursPerDay} data-catalog-hours disabled required /></label>
                     </div>
                   )}
                   {basis.kind === 'compressor-cycle' && (
                     <div class="solar-custom-grid solar-custom-grid-3" data-catalog-fields hidden={!checked}>
-                      <label class="solar-field">Potência ligado (W)<input type="number" min="0.1" step="any" value={basis.runningPowerW} data-catalog-power disabled required /></label>
-                      <label class="solar-field">Horas por dia<input type="number" min="0" max="24" step="any" value={basis.operatingWindowHoursPerDay} data-catalog-hours disabled required /></label>
-                      <label class="solar-field">Tempo funcionando (%)<input type="number" min="0" max="100" step="any" value={basis.dutyCycle * 100} data-catalog-duty disabled required /></label>
+                      <label class="solar-field">{tr('Potência ligado (W)', 'Power while on (W)')}<input type="number" min="0.1" step="any" value={basis.runningPowerW} data-catalog-power disabled required /></label>
+                      <label class="solar-field">{tr('Horas por dia', 'Hours per day')}<input type="number" min="0" max="24" step="any" value={basis.operatingWindowHoursPerDay} data-catalog-hours disabled required /></label>
+                      <label class="solar-field">{tr('Tempo funcionando (%)', 'Running time (%)')}<input type="number" min="0" max="100" step="any" value={basis.dutyCycle * 100} data-catalog-duty disabled required /></label>
                     </div>
                   )}
                   <details class="solar-equipment-details">
-                    <summary>Fonte e premissas</summary>
-                    <p>{item.sourceMeasurement.conditions}. {itemNote(item)}</p>
-                    <p>{item.derivationPt}</p>
-                    <a class="solar-source-link" href={item.source.url} target="_blank" rel="noopener noreferrer">{item.source.name}</a>
+                    <summary>{tr('Fonte e premissas', 'Source and assumptions')}</summary>
+                    <p>{equipmentConditions(lang, item)}. {itemNote(item)}</p>
+                    <p>{equipmentDerivation(lang, item)}</p>
+                    <a class="solar-source-link" href={item.source.url} target="_blank" rel="noopener noreferrer">{sourceLabel(lang, item.source.name)}</a>
                   </details>
                 </article>
               );
             })}
           </div>
-          <p class="solar-empty-category" data-category-empty hidden>Nenhum equipamento desta categoria é compatível com a busca ou a tensão escolhida.</p>
+          <p class="solar-empty-category" data-category-empty hidden>{tr('Nenhum equipamento desta categoria é compatível com a busca ou a tensão escolhida.', 'No equipment in this category matches the search or selected voltage.')}</p>
         </details>
       );
     })}
   </div>
-  <p class="solar-empty-category" data-catalog-no-results hidden>Nenhum equipamento encontrado. Você pode adicioná-lo manualmente logo abaixo.</p>
+  <p class="solar-empty-category" data-catalog-no-results hidden>{tr('Nenhum equipamento encontrado. Você pode adicioná-lo manualmente logo abaixo.', 'No equipment found. You can add it manually below.')}</p>
 
   <section class="solar-custom-load" aria-labelledby="solar-custom-title">
-    <h3 id="solar-custom-title">Adicionar outro equipamento</h3>
-    <p>Informe os dados da ficha do equipamento ou o consumo que você já conhece. Não há horas recomendadas para itens sem uma fonte validada.</p>
+    <h3 id="solar-custom-title">{tr('Adicionar outro equipamento', 'Add another appliance')}</h3>
+    <p>{tr('Informe os dados da ficha do equipamento ou o consumo que você já conhece. Não há horas recomendadas para itens sem uma fonte validada.', 'Enter the equipment specifications or a consumption value you already know. No recommended hours are assumed for items without a validated source.')}</p>
     <div class="solar-custom-grid">
       <label class="solar-field" for="solar-custom-name">
-        Nome do equipamento
+        {tr('Nome do equipamento', 'Appliance name')}
         <input id="solar-custom-name" type="text" maxlength="80" data-custom-name />
       </label>
       <label class="solar-field" for="solar-custom-category">
-        Categoria
+        {tr('Categoria', 'Category')}
         <select id="solar-custom-category" data-custom-category>
-          {equipmentCategories.map((category) => <option value={category.id}>{category.labelPt}</option>)}
+          {equipmentCategories.map((category) => <option value={category.id}>{categoryLabel(lang, category.id, category.labelPt)}</option>)}
         </select>
       </label>
       <label class="solar-field" for="solar-custom-supply">
-        Alimentação
+        {tr('Alimentação', 'Supply')}
         <select id="solar-custom-supply" data-custom-supply>
-          <option value="dc">Corrente contínua (DC)</option>
-          <option value="ac">Corrente alternada (AC)</option>
+          <option value="dc">{tr('Corrente contínua (DC)', 'Direct current (DC)')}</option>
+          <option value="ac">{tr('Corrente alternada (AC)', 'Alternating current (AC)')}</option>
         </select>
       </label>
       <label class="solar-field" for="solar-custom-basis">
-        Como informar o consumo
+        {tr('Como informar o consumo', 'How to enter consumption')}
         <select id="solar-custom-basis" data-custom-basis>
-          <option value="power-time">Potência durante o uso × horas</option>
-          <option value="monthly-energy">Consumo mensal da etiqueta (kWh/mês)</option>
-          <option value="daily-energy">Consumo diário em Wh</option>
-          <option value="amp-hours-per-day">Consumo diário em Ah (DC)</option>
-          <option value="average-power-24h">Potência média ao longo de 24 h</option>
-          <option value="compressor-cycle">Potência e ciclo de funcionamento</option>
-          <option value="current-time">Corrente DC × horas</option>
+          <option value="power-time">{tr('Potência durante o uso × horas', 'Operating power × hours')}</option>
+          <option value="monthly-energy">{tr('Consumo mensal da etiqueta (kWh/mês)', 'Monthly label consumption (kWh/month)')}</option>
+          <option value="daily-energy">{tr('Consumo diário em Wh', 'Daily consumption in Wh')}</option>
+          <option value="amp-hours-per-day">{tr('Consumo diário em Ah (DC)', 'Daily consumption in Ah (DC)')}</option>
+          <option value="average-power-24h">{tr('Potência média ao longo de 24 h', 'Average power over 24 h')}</option>
+          <option value="compressor-cycle">{tr('Potência e ciclo de funcionamento', 'Power and operating cycle')}</option>
+          <option value="current-time">{tr('Corrente DC × horas', 'DC current × hours')}</option>
         </select>
       </label>
     </div>
 
     <div class="solar-custom-grid" data-basis-fields="power-time">
-      <label class="solar-field">Potência durante o uso (W)<input type="number" min="0.1" step="any" data-custom-power /></label>
-      <label class="solar-field">Horas de uso por dia<input type="number" min="0" max="24" step="0.1" data-custom-hours /></label>
+      <label class="solar-field">{tr('Potência durante o uso (W)', 'Power while operating (W)')}<input type="number" min="0.1" step="any" data-custom-power /></label>
+      <label class="solar-field">{tr('Horas de uso por dia', 'Hours of use per day')}<input type="number" min="0" max="24" step="0.1" data-custom-hours /></label>
     </div>
     <div class="solar-custom-grid" data-basis-fields="daily-energy" hidden>
-      <label class="solar-field">Consumo diário (Wh/dia)<input type="number" min="0.1" step="any" data-custom-daily-energy /></label>
+      <label class="solar-field">{tr('Consumo diário (Wh/dia)', 'Daily consumption (Wh/day)')}<input type="number" min="0.1" step="any" data-custom-daily-energy /></label>
     </div>
     <div class="solar-custom-grid" data-basis-fields="monthly-energy" hidden>
-      <label class="solar-field">Consumo mensal (kWh/mês)<input type="number" min="0.001" step="any" data-custom-monthly-energy /></label>
-      <p class="solar-field-note">Valor da etiqueta Inmetro (ENCE) ou da ficha. Convertemos para Wh/dia considerando um mês de 30 dias. A etiqueta é medida em ensaio padronizado; no veículo, calor e uso podem alterar o consumo.</p>
+      <label class="solar-field">{tr('Consumo mensal (kWh/mês)', 'Monthly consumption (kWh/month)')}<input type="number" min="0.001" step="any" data-custom-monthly-energy /></label>
+      <p class="solar-field-note">{tr('Valor da etiqueta Inmetro (ENCE) ou da ficha. Convertemos para Wh/dia considerando um mês de 30 dias. A etiqueta é medida em ensaio padronizado; no veículo, calor e uso podem alterar o consumo.', 'Value from the Inmetro energy label (ENCE) or datasheet. We convert it to Wh/day using a 30-day month. The label is measured under a standardized test; heat and use in the vehicle may change consumption.')}</p>
     </div>
     <div class="solar-custom-grid" data-basis-fields="amp-hours-per-day" hidden>
-      <label class="solar-field">Consumo diário (Ah/dia)<input type="number" min="0.001" step="any" data-custom-amp-hours /></label>
-      <label class="solar-field">Tensão do equipamento
+      <label class="solar-field">{tr('Consumo diário (Ah/dia)', 'Daily consumption (Ah/day)')}<input type="number" min="0.001" step="any" data-custom-amp-hours /></label>
+      <label class="solar-field">{tr('Tensão do equipamento', 'Appliance voltage')}
         <select data-custom-amp-hours-voltage><option value="12">12 V</option><option value="24">24 V</option></select>
       </label>
     </div>
     <div class="solar-custom-grid" data-basis-fields="average-power-24h" hidden>
-      <label class="solar-field">Potência média contínua (W)<input type="number" min="0.1" step="any" data-custom-average-power /></label>
+      <label class="solar-field">{tr('Potência média contínua (W)', 'Continuous average power (W)')}<input type="number" min="0.1" step="any" data-custom-average-power /></label>
     </div>
     <div class="solar-custom-grid" data-basis-fields="compressor-cycle" hidden>
-      <label class="solar-field">Potência enquanto funciona (W)<input type="number" min="0.1" step="any" data-custom-running-power /></label>
-      <label class="solar-field">Janela de funcionamento por dia (h)<input type="number" min="0" max="24" step="0.1" data-custom-operating-hours /></label>
-      <label class="solar-field">Ciclo de trabalho (%)<input type="number" min="0" max="100" step="1" data-custom-duty-cycle /></label>
+      <label class="solar-field">{tr('Potência enquanto funciona (W)', 'Power while running (W)')}<input type="number" min="0.1" step="any" data-custom-running-power /></label>
+      <label class="solar-field">{tr('Janela de funcionamento por dia (h)', 'Operating window per day (h)')}<input type="number" min="0" max="24" step="0.1" data-custom-operating-hours /></label>
+      <label class="solar-field">{tr('Ciclo de trabalho (%)', 'Duty cycle (%)')}<input type="number" min="0" max="100" step="1" data-custom-duty-cycle /></label>
     </div>
     <div class="solar-custom-grid" data-basis-fields="current-time" hidden>
-      <label class="solar-field">Corrente do equipamento (A)<input type="number" min="0.1" step="any" data-custom-current /></label>
-      <label class="solar-field">Tensão do equipamento
+      <label class="solar-field">{tr('Corrente do equipamento (A)', 'Appliance current (A)')}<input type="number" min="0.1" step="any" data-custom-current /></label>
+      <label class="solar-field">{tr('Tensão do equipamento', 'Appliance voltage')}
         <select data-custom-voltage><option value="12">12 V</option><option value="24">24 V</option></select>
       </label>
-      <label class="solar-field">Horas de uso por dia<input type="number" min="0" max="24" step="0.1" data-custom-current-hours /></label>
+      <label class="solar-field">{tr('Horas de uso por dia', 'Hours of use per day')}<input type="number" min="0" max="24" step="0.1" data-custom-current-hours /></label>
     </div>
     <div class="solar-custom-grid" data-custom-ac-fields hidden>
-      <label class="solar-field">Potência nominal AC (W)<input type="number" min="0.1" step="any" data-custom-rated-power /></label>
-      <label class="solar-field">Potência de partida (W), se conhecida<input type="number" min="0.1" step="any" data-custom-startup-power /></label>
+      <label class="solar-field">{tr('Potência nominal AC (W)', 'Rated AC power (W)')}<input type="number" min="0.1" step="any" data-custom-rated-power /></label>
+      <label class="solar-field">{tr('Potência de partida (W), se conhecida', 'Startup power (W), if known')}<input type="number" min="0.1" step="any" data-custom-startup-power /></label>
     </div>
     <div class="solar-custom-actions">
-      <label class="solar-field solar-inline-field">Quantidade<input type="number" min="1" step="1" value="1" data-custom-quantity /></label>
-      <label class="solar-checkbox"><input type="checkbox" checked data-custom-simultaneous /> Pode funcionar ao mesmo tempo que outras cargas AC</label>
-      <button class="button" type="button" data-add-custom-load>Adicionar equipamento</button>
+      <label class="solar-field solar-inline-field">{tr('Quantidade', 'Quantity')}<input type="number" min="1" step="1" value="1" data-custom-quantity /></label>
+      <label class="solar-checkbox"><input type="checkbox" checked data-custom-simultaneous /> {tr('Pode funcionar ao mesmo tempo que outras cargas AC', 'May operate at the same time as other AC loads')}</label>
+      <button class="button" type="button" data-add-custom-load>{tr('Adicionar equipamento', 'Add appliance')}</button>
     </div>
     <p class="solar-error" data-custom-error role="alert" hidden></p>
-    <ul class="solar-load-list" data-selected-loads aria-label="Equipamentos adicionados manualmente"></ul>
+    <ul class="solar-load-list" data-selected-loads aria-label={tr('Equipamentos adicionados manualmente', 'Manually added appliances')}></ul>
   </section>
 
   <section class="solar-inverter-settings" data-inverter-settings hidden aria-labelledby="solar-inverter-title">
-    <h3 id="solar-inverter-title">Dados do inversor para cargas AC</h3>
-    <p>Comece pelo cenário de 220 V e 2.000 W, pensado como ponto de partida para cargas usuais. Os valores já estão preenchidos e podem ser ajustados para o seu equipamento.</p>
+    <h3 id="solar-inverter-title">{tr('Dados do inversor para cargas AC', 'Inverter data for AC loads')}</h3>
+    <p>{tr('Comece pelo cenário de 220 V e 2.000 W, pensado como ponto de partida para cargas usuais. Os valores já estão preenchidos e podem ser ajustados para o seu equipamento.', 'Start with the 220 V and 2,000 W scenario, intended as a starting point for common loads. The values are prefilled and can be adjusted for your equipment.')}</p>
     <label class="solar-field" for="solar-ac-output">
-      Tensão de saída AC
+      {tr('Tensão de saída AC', 'AC output voltage')}
       <select id="solar-ac-output" data-ac-output>
-        <option value="">Selecione a tensão do seu sistema</option>
+        <option value="">{tr('Selecione a tensão do seu sistema', 'Select your system voltage')}</option>
         <option value="127">127 V</option>
         <option value="220" selected>220 V</option>
         <option value="230">230 V</option>
@@ -239,15 +243,15 @@ function tags(item: EquipmentCatalogItem): string[] {
     </label>
     <label class="solar-checkbox solar-reference-toggle" data-inverter-reference-wrap hidden>
       <input type="checkbox" data-use-victron-reference />
-      Usar perfil Victron SUN de 230 V como referência editável
+      {tr('Usar perfil Victron SUN de 230 V como referência editável', 'Use the 230 V Victron SUN profile as an editable reference')}
     </label>
-    <p class="solar-reference-note" data-inverter-reference-note hidden>A eficiência informada pelo fabricante é máxima, não garantida em toda carga. O consumo em espera depende das horas de permanência ligado sem carga.</p>
+    <p class="solar-reference-note" data-inverter-reference-note hidden>{tr('A eficiência informada pelo fabricante é máxima, não garantida em toda carga. O consumo em espera depende das horas de permanência ligado sem carga.', 'The manufacturer-reported efficiency is maximum, not guaranteed at every load. Standby consumption depends on the hours kept on without a load.')}</p>
     <div class="solar-custom-grid">
-      <label class="solar-field">Potência contínua do inversor (W)<input type="number" min="1" step="any" value={initialInverterScenario.ratedPowerW} data-inverter-rated-power /></label>
-      <label class="solar-field">Eficiência do inversor (%)<input type="number" min="1" max="100" step="0.1" value={initialInverterScenario.efficiencyPercent} data-inverter-efficiency /></label>
-      <label class="solar-field">Consumo sem carga (W)<input type="number" min="0" step="0.1" value={initialInverterScenario.standbyPowerW} data-inverter-standby /></label>
-      <label class="solar-field">Horas por dia ligado sem carga<input type="number" min="0" max="24" step="0.1" value={initialInverterScenario.standbyHoursPerDay} data-inverter-standby-hours /></label>
+      <label class="solar-field">{tr('Potência contínua do inversor (W)', 'Continuous inverter power (W)')}<input type="number" min="1" step="any" value={initialInverterScenario.ratedPowerW} data-inverter-rated-power /></label>
+      <label class="solar-field">{tr('Eficiência do inversor (%)', 'Inverter efficiency (%)')}<input type="number" min="1" max="100" step="0.1" value={initialInverterScenario.efficiencyPercent} data-inverter-efficiency /></label>
+      <label class="solar-field">{tr('Consumo sem carga (W)', 'No-load consumption (W)')}<input type="number" min="0" step="0.1" value={initialInverterScenario.standbyPowerW} data-inverter-standby /></label>
+      <label class="solar-field">{tr('Horas por dia ligado sem carga', 'Hours per day on with no load')}<input type="number" min="0" max="24" step="0.1" value={initialInverterScenario.standbyHoursPerDay} data-inverter-standby-hours /></label>
     </div>
-    <p class="solar-field-note" data-inverter-status>{initialInverterScenario.notePt}</p>
+    <p class="solar-field-note" data-inverter-status>{tr(initialInverterScenario.notePt, 'Editable starting scenario: 2,000 W for planning common loads, 90% efficiency, 20 W at no load and 8 h/day without powering appliances. These are planning assumptions, not statistical averages or a model guarantee. Check your inverter values and actual use time.')}</p>
   </section>
 </fieldset>

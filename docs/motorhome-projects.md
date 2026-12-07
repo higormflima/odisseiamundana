@@ -1,295 +1,297 @@
-# Projetos de motorhome
+# Motorhome projects
 
-O contrato independente [motorhome-project.schema.json](../schemas/motorhome-project.schema.json)
-documenta construções, conversões e melhorias, sem tratar o projeto como viagem.
-É um rascunho 0.6. Os arquivos ficam em
-`metadata/motorhome-projects/<project_id>.yaml`, com identificadores em inglês e
-valores em português brasileiro. Apenas `project_id` é obrigatório.
+**English** · [Português](motorhome-projects.pt-BR.md)
 
-O [registro inicial da Iveco Daily](../metadata/motorhome-projects/iveco-daily-3510.yaml)
-consolida títulos e descrições dos 45 vídeos, 35 transcrições únicas para as seis
-páginas temáticas e as
-confirmações iniciais do proprietário. A sequência foi conferida na playlist
-pública em 15/11/2026. A [revisão e as lacunas](../transcripts/motorhome-projects/iveco-daily-3510/editorial-review.md)
-ficam separadas do conteúdo editorial. Após validar o rascunho, o proprietário
-aprovou a página principal para publicação em 15/11/2026.
+The independent [motorhome-project.schema.json](../schemas/motorhome-project.schema.json)
+contract documents builds, conversions and improvements without treating the project as a journey.
+It is a 0.6 draft. Files are stored in
+`metadata/motorhome-projects/<project_id>.yaml`, with English identifiers and
+Brazilian Portuguese values. Only `project_id` is required.
 
-O [Camper FIAT Ducato](../metadata/motorhome-projects/fiat-ducato-1997.yaml)
-é um projeto separado, com página de apresentação autorizada para publicação e
-[revisão da legenda](../transcripts/motorhome-projects/fiat-ducato-1997/editorial-review.md)
-registrada separadamente. O submenu **Camper FIAT Ducato** aparece após
-**Iveco Daily 35.10**. O vídeo individual usa os metadados originais, sem inventar playlist.
-As seções de sistemas e custos só são exibidas quando houver dados respectivos.
-Os três valores divergentes foram confirmados pelo proprietário; os demais
-detalhes não confirmados da ficha não são exibidos na página.
-As quatro vistas selecionadas usam derivados WebP e uma grade compacta mantém
-as imagens inteiras em quadros uniformes. As fotos não integram a galeria geral.
+The [initial Iveco Daily record](../metadata/motorhome-projects/iveco-daily-3510.yaml)
+consolidates the titles and descriptions of all 45 videos, 35 unique transcripts for the six
+thematic pages, and the
+owner's initial confirmations. The sequence was checked against the public playlist
+on 15/11/2026. The [review and gaps](../transcripts/motorhome-projects/iveco-daily-3510/editorial-review.md)
+are kept separate from the editorial content. After validating the draft, the owner
+approved the main page for publication on 15/11/2026.
 
-## Página, navegação e mapa
+The [FIAT Ducato Camper](../metadata/motorhome-projects/fiat-ducato-1997.yaml)
+is a separate project with a presentation page authorized for publication and
+a separately recorded [caption review](../transcripts/motorhome-projects/fiat-ducato-1997/editorial-review.md).
+The **Camper FIAT Ducato** submenu appears after
+**Iveco Daily 35.10**. The individual video uses the original metadata without inventing a playlist.
+The systems and cost sections are displayed only when the corresponding data exists.
+The three differing values were confirmed by the owner; the other
+unconfirmed specification details are not displayed on the page.
+The four selected views use WebP derivatives, and a compact grid keeps
+the images fully visible in uniform frames. The photos are not included in the general gallery.
 
-O conteúdo editorial fica em
-`content/motorhome-projects/iveco-daily-3510/overview.mdx`, com `status: published`.
-As coleções `motorhomeProjectPages` e `motorhomeProjectMetadata` mantêm MDX e
-YAML separados. A view `src/views/MotorhomeProjectPage.astro`, usada pela rota
-`src/pages/pt/motorhomes/[projectId].astro`, carrega os
-títulos dos vídeos diretamente dos arquivos originais `.info.json`, na ordem
-de `playlist_order` quando há playlist, ou das referências quando não há. Para
-vídeos sem playlist, a apresentação usa o player do YouTube.
+## Page, navigation and map
 
-Com `pnpm dev`, acesse `/pt/motorhomes/iveco-daily-3510/`. Rascunhos só são
-gerados em desenvolvimento, com aviso de prévia e `noindex`; em
-produção a rota aceita apenas páginas com `status: published`.
+The editorial content is stored in
+`content/motorhome-projects/iveco-daily-3510/overview.mdx`, with `status: published`.
+The `motorhomeProjectPages` and `motorhomeProjectMetadata` collections keep MDX and
+YAML separate. The `src/views/MotorhomeProjectPage.astro` view, used by the
+`src/pages/pt/motorhomes/[projectId].astro` route, loads video
+titles directly from the original `.info.json` files, in `playlist_order` order
+when there is a playlist, or from the references when there is none. For
+videos without a playlist, the presentation uses the YouTube player.
 
-O item **Motorhome**, após **Viagens**, contém **Iveco Daily 35.10** e
-**Planejador Elétrico**. O primeiro abre um submenu com **Construção Iveco Daily**,
-as etapas disponíveis e **Custos do Projeto** sempre na última posição;
-o segundo leva diretamente à ferramenta solar. Essa hierarquia é a mesma
-no desktop e no mobile, sem alterar os endereços das páginas.
-O último link abre a visão geral na âncora `#construction-costs`, incluindo
-“Nossas contas” e “Planilha de custos completa”, mesmo quando usado de outra página.
-Desktop e mobile usam o mesmo filtro de publicação das etapas. O mapa também inclui o projeto,
-em São José dos Campos, São Paulo. O campo opcional `representative_point`
-armazena nome e coordenadas no YAML, sem acoplar o dado ao Astro.
-O ponto representa a cidade, não o endereço da garagem. A fonte das coordenadas
-fica na proveniência e no registro de revisão.
+With `pnpm dev`, visit `/pt/motorhomes/iveco-daily-3510/`. Drafts are
+generated only in development, with a preview notice and `noindex`; in
+production, the route accepts only pages with `status: published`.
 
-`buildMotorhomeMapEntries` inclui somente projetos com ponto e página publicada,
-sem criar viagens ou alterar seus contratos. O identificador interno do mapa
-recebe o prefixo `motorhome-` para evitar colisões com IDs de viagens. O card
-reutiliza a apresentação existente, com o link **Conhecer o motorhome**; os cards
-de viagem mantêm **Explorar viagem**.
+The **Motorhome** item, after **Travel**, contains **Iveco Daily 35.10** and
+**Electrical Planner**. The first opens a submenu with **Iveco Daily Build**,
+the available stages, and **Project Costs** always in the final position;
+the second goes directly to the solar tool. This hierarchy is the same
+on desktop and mobile without changing page addresses.
+The final link opens the overview at the `#construction-costs` anchor, including
+“Our accounts” and “Complete cost spreadsheet”, even when used from another page.
+Desktop and mobile use the same publication filter for stages. The map also includes the project,
+in São José dos Campos, São Paulo. The optional `representative_point` field
+stores a name and coordinates in the YAML without coupling the data to Astro.
+The point represents the city, not the garage address. The coordinate source
+is kept in the provenance and review record.
 
-A página inclui contexto editorial, carrossel dos 45 vídeos, sistemas expansíveis,
-tabela dos 380 lançamentos, gráfico de pizza dos custos e download da planilha.
-A tabela usa `CostTable` dentro de `CostTableFrame`, também reutilizado nas etapas.
-O HTML inicial contém dez itens. O botão **Ver mais** busca `costs.json` apenas
-no primeiro clique, mantém os dados em memória e acrescenta dez linhas por clique,
-sem aumentar a altura do quadro. Falhas deixam os itens já carregados disponíveis,
-mostram mensagem e permitem tentar novamente. Sem JavaScript, o download integral
-continua disponível. O JSON é gerado estaticamente a partir do mesmo YAML e segue
-o filtro de publicação da página principal e `BASE_URL`.
-O gráfico usa CSS, sem
-dependências ou JavaScript, com os três subtotais de `main_costs`, proporções
-calculadas em centavos, legenda textual com valores/percentuais e total histórico.
-Preserva o contexto de 2018/2019 e não apresenta o total como custo apenas da conversão.
-As tabelas das etapas continuam usando `CostTable`. O carrossel mantém uma única linha
-de miniaturas 16:9 na ordem original, com rolagem horizontal nativa, setas no
-desktop e navegação por teclado. As imagens de 320 × 180 pixels são carregadas
-sob demanda do YouTube, sem players nem reprodução automática. Os títulos ficam
-nos nomes acessíveis e nas dicas ao passar o mouse, sem legendas visíveis.
-O componente compartilhado `VideoCarousel.astro` atende a visão geral e as etapas.
-As setas respeitam a preferência por movimento reduzido e ficam desativadas
-nos limites; sem JavaScript, a rolagem nativa continua disponível. Os links dos
-sistemas continuam apontando para a miniatura correspondente.
-Notas e proveniência permanecem fora da apresentação. A aprovação libera a
-página no build; o site remoto só muda após commit, push e deploy.
+`buildMotorhomeMapEntries` includes only projects with a point and a published page,
+without creating journeys or changing their contracts. The map's internal identifier
+is prefixed with `motorhome-` to avoid collisions with journey IDs. The card
+reuses the existing presentation, with the **Explore the motorhome** link; journey
+cards keep **Explore journey**.
 
-### Páginas temáticas e agrupamento de sistemas
+The page includes editorial context, a carousel of all 45 videos, expandable systems,
+a table of 380 entries, a cost pie chart and a spreadsheet download.
+The table uses `CostTable` inside `CostTableFrame`, also reused by the stages.
+The initial HTML contains ten items. The **Show more** button fetches `costs.json` only
+on the first click, keeps the data in memory and adds ten rows per click,
+without increasing the frame's height. Failures leave the already loaded items available,
+display a message and allow another attempt. Without JavaScript, the complete download
+remains available. The JSON is generated statically from the same YAML and follows
+the main page's publication filter and `BASE_URL`.
+The chart uses CSS without
+dependencies or JavaScript, with the three subtotals from `main_costs`, proportions
+calculated in cents, a text legend with values/percentages and the historical total.
+It preserves the 2018/2019 context and does not present the total as the conversion cost alone.
+The stage tables continue to use `CostTable`. The carousel keeps a single row
+of 16:9 thumbnails in their original order, with native horizontal scrolling, arrows on
+desktop and keyboard navigation. The 320 × 180 pixel images are loaded
+on demand from YouTube, without players or autoplay. The titles remain
+in the accessible names and hover tooltips, without visible captions.
+The shared `VideoCarousel.astro` component serves the overview and the stages.
+The arrows respect the reduced-motion preference and are disabled
+at the limits; without JavaScript, native scrolling remains available. The system links
+continue to point to the corresponding thumbnail.
+Notes and provenance remain outside the presentation. Approval enables the
+page in the build; the remote site changes only after a commit, push and deployment.
 
-A coleção separada `motorhomeSystemPages` carrega
-`content/motorhome-systems/<project_id>/<page_id>.mdx`. Não colocar esses arquivos
-na coleção da visão geral: ela gera uma rota por projeto e alimenta o mapa.
-O frontmatter contém `project_id` como referência, `page_id` para a URL estável,
-`system_ids` com uma ou mais etapas distintas, `title`, `language`, `status`
-e `sort_order` para a ordem do submenu. Os sistemas continuam no YAML, separados
-do texto editorial; o frontmatter apenas seleciona quais entram em cada página.
+### Thematic pages and system grouping
 
-Ao final da visão geral e das páginas temáticas, `MotorhomeStepNavigation` exibe
-**Etapa anterior** e **Próxima etapa**. A sequência começa na visão geral e segue
-`sort_order`, como o submenu, limitada ao mesmo projeto e às páginas disponíveis
-no ambiente atual. A visão geral leva à primeira etapa; esta permite voltar à
-visão geral. O primeiro e o último item omitem o destino inexistente.
-Os links funcionam sem JavaScript e não incluem a âncora de custos.
+The separate `motorhomeSystemPages` collection loads
+`content/motorhome-systems/<project_id>/<page_id>.mdx`. Do not place these files
+in the overview collection: it generates one route per project and feeds the map.
+The frontmatter contains `project_id` as a reference, `page_id` for the stable URL,
+`system_ids` with one or more distinct stages, `title`, `language`, `status`
+and `sort_order` for submenu ordering. Systems remain in YAML, separate
+from the editorial text; the frontmatter only selects which ones enter each page.
 
-A rota `/pt/motorhomes/<project_id>/<page_id>/` verifica a existência das etapas
-e de todos os seus vídeos na playlist. Exibe primeiro o resumo editorial, depois
-atributos do YAML, custos e miniaturas na ordem original da playlist.
-O frontmatter opcional `featured_video_id` destaca um vídeo das etapas da página
-na primeira posição, sem repeti-lo nem alterar a ordem relativa dos demais ou a
-playlist original. Em Água e Banheiro, `BC2eZ3QBvTU` é o vídeo principal.
-Ele e `-_VZvjJXmwc` usam a mesma miniatura, mas são vídeos diferentes:
-montagem completa e tour posterior da instalação, respectivamente.
-`buildMotorhomeSystemPage` une atributos textuais idênticos e referências de vídeo,
-sem repetir itens. `buildSystemCostRows` seleciona cada compra uma vez se qualquer
-etapa da página constar em `system_ids`; compras distintas com descrições iguais
-continuam separadas. Não somar subtotais por etapa nem inferir associações ausentes.
-As tabelas das etapas são ordenadas por `amount` decrescente. Compras com
-`allocation_uncertain: true` ficam no final, também por valor, com o detalhe
-“Uso não individualizado na planilha”. Isso não altera a ordem original dos
-380 lançamentos na planilha completa nem seus valores.
-Os links dos sistemas na visão geral apontam à página que os reúne.
-Nas etapas, a tabela fica em um quadro com altura calculada para dez itens,
-ajustada às quebras de linha de cada tela. A rolagem vertical permite acessar
-as demais compras, também pelo teclado; o download permanece fora do quadro.
-Descrições longas podem quebrar palavras dentro do quadro para não criar
-rolagem horizontal nem reduzir a área das dez linhas em telas estreitas.
-O piloto `/pt/motorhomes/iveco-daily-3510/solar-power/` foi aprovado para publicação
-em 15/11/2026 e está em `published`, incluindo submenus e link na visão geral.
-A aprovação da página principal não publica automaticamente outras etapas.
-A URL e o conteúdo do piloto elétrico foram preservados.
+At the end of the overview and thematic pages, `MotorhomeStepNavigation` displays
+**Previous stage** and **Next stage**. The sequence starts with the overview and follows
+`sort_order`, like the submenu, limited to the same project and pages available
+in the current environment. The overview leads to the first stage; that page allows returning to the
+overview. The first and final items omit the nonexistent destination.
+The links work without JavaScript and do not include the costs anchor.
 
-Em 17/11/2026, foi aprovado reunir as 13 etapas originais em seis páginas:
+The `/pt/motorhomes/<project_id>/<page_id>/` route checks the existence of the stages
+and all of their videos in the playlist. It displays the editorial summary first, followed by
+YAML attributes, costs and thumbnails in the original playlist order.
+The optional `featured_video_id` frontmatter highlights one video from the page's stages
+in the first position, without repeating it or changing the relative order of the others or the
+original playlist. In Water and Bathroom, `BC2eZ3QBvTU` is the main video.
+It and `-_VZvjJXmwc` use the same thumbnail but are different videos:
+the complete build and a later tour of the installation, respectively.
+`buildMotorhomeSystemPage` combines identical text attributes and video references,
+without repeating items. `buildSystemCostRows` selects each purchase once if any
+stage on the page appears in `system_ids`; distinct purchases with identical descriptions
+remain separate. Do not add stage subtotals or infer missing associations.
+Stage tables are sorted by `amount` in descending order. Purchases with
+`allocation_uncertain: true` appear at the end, also by value, with the detail
+“Use not itemized in the spreadsheet”. This does not change the original order of the
+380 entries in the complete spreadsheet or their values.
+The system links in the overview point to the page that groups them.
+Within the stages, the table is in a frame whose height is calculated for ten items,
+adjusted to line wrapping on each screen. Vertical scrolling provides access
+to the other purchases, including by keyboard; the download remains outside the frame.
+Long descriptions may break words inside the frame to avoid
+horizontal scrolling or reducing the ten-row area on narrow screens.
+The `/pt/motorhomes/iveco-daily-3510/solar-power/` pilot was approved for publication
+on 15/11/2026 and is `published`, including submenus and a link in the overview.
+Approval of the main page does not automatically publish other stages.
+The URL and content of the electrical pilot were preserved.
 
-| Página | `page_id` | Etapas em `system_ids` |
+On 17/11/2026, grouping the original 13 stages into six pages was approved:
+
+| Page | `page_id` | Stages in `system_ids` |
 | --- | --- | --- |
-| Planejamento e Projeto | `planning` | `planning` |
-| Estrutura e Conforto Térmico | `structure-thermal-comfort` | `thermal-insulation`, `flooring`, `windows`, `climate-control` |
-| Sistema Elétrico Fotovoltaico | `solar-power` | `solar-power` |
-| Água e Banheiro | `water-bathroom` | `plumbing`, `bathroom` |
-| Móveis e Conforto Interno | `furniture-interior-comfort` | `furniture-interiors`, `bed`, `cabin` |
-| Cozinha e Gás | `kitchen-gas` | `kitchen`, `gas` |
+| Planning and Design | `planning` | `planning` |
+| Structure and Thermal Comfort | `structure-thermal-comfort` | `thermal-insulation`, `flooring`, `windows`, `climate-control` |
+| Photovoltaic Electrical System | `solar-power` | `solar-power` |
+| Water and Bathroom | `water-bathroom` | `plumbing`, `bathroom` |
+| Furniture and Interior Comfort | `furniture-interior-comfort` | `furniture-interiors`, `bed`, `cabin` |
+| Kitchen and Gas | `kitchen-gas` | `kitchen`, `gas` |
 
-Os rótulos dos menus usam maiúscula inicial nas palavras principais, mantendo
-artigos, preposições e conjunções em minúsculas.
+Menu labels use initial capitals for the principal words, keeping
+articles, prepositions and conjunctions lowercase.
 
-Em 17/11/2026, o proprietário revisou e aprovou as cinco páginas restantes,
-autorizando a mudança para `published`, o commit e o push. Os seis temas agora
-entram no build de produção, nos submenus e nos links da visão geral.
+On 17/11/2026, the owner reviewed and approved the five remaining pages,
+authorizing the change to `published`, the commit and the push. All six topics now
+enter the production build, submenus and overview links.
 
-`planning` tem seis vídeos. Por decisão do
-proprietário, não tem tabela própria: inclui um link à seção de custos completos,
-sem apresentar aquisição/documentação do veículo como despesas de planejamento.
-As outras quatro páginas publicadas reúnem:
+`planning` has six videos. By the owner's
+decision, it has no table of its own: it includes a link to the complete costs section,
+without presenting vehicle acquisition/documentation as planning expenses.
+The other four published pages group:
 
-| Página | Vídeos únicos | Compras | Compras com uso não individualizado |
+| Page | Unique videos | Purchases | Purchases with unitemized use |
 | --- | ---: | ---: | ---: |
-| Estrutura e Conforto Térmico | 8 | 36 | 15 |
-| Água e Banheiro | 10 | 74 | 9 |
-| Móveis e Conforto Interno | 7 | 43 | 10 |
-| Cozinha e Gás | 5 | 38 | 6 |
+| Structure and Thermal Comfort | 8 | 36 | 15 |
+| Water and Bathroom | 10 | 74 | 9 |
+| Furniture and Interior Comfort | 7 | 43 | 10 |
+| Kitchen and Gas | 5 | 38 | 6 |
 
-As contagens não devem ser somadas como totais do projeto: vídeos e compras
-podem aparecer em mais de uma página. As páginas compartilham a rota, o carrossel
-e a tabela do piloto; os 13 sistemas originais permanecem no YAML. As correções,
-os limites das transcrições e os critérios de associação dos custos ficam no
-registro editorial, não no corpo MDX. Novos rascunhos continuam exigindo aprovação
-antes da publicação.
+These counts must not be added as project totals: videos and purchases
+may appear on more than one page. The pages share the route, carousel
+and table from the pilot; the original 13 systems remain in YAML. Corrections,
+transcript boundaries and cost-association criteria remain in the
+editorial record, not in the MDX body. New drafts still require approval
+before publication.
 
-## Campos e tipos
+## Fields and types
 
-| Campo | Tipo e estrutura |
+| Field | Type and structure |
 | --- | --- |
-| `project_id` | Identificador estável em kebab-case; coincide com o nome do arquivo. |
-| `title` | Texto com o nome do projeto. |
-| `summary` | Resumo introdutório curto, separado do futuro corpo MDX. |
-| `vehicle_model` | Texto com fabricante/modelo do veículo-base. |
-| `chassis` | Texto com configuração, versão ou características relevantes. |
-| `build_location` | Texto com o local comprovado da construção ou intervenção. |
-| `map_image` | Imagem aprovada para o card do mapa, com `src` em `media/` e `alt`. Sua publicação é independente de `photo_gallery.status`. |
-| `representative_point` | Objeto opcional com `name` e `coordinates`, contendo `lat` entre -90 e 90 e `lng` entre -180 e 180. Ponto público representativo, não endereço particular. |
-| `build_period` | Objeto com `start` e/ou `end`: strings `AAAA`, `AAAA-MM` ou `AAAA-MM-DD`. |
-| `main_costs` | Lista de objetos com `description`, `amount` numérico não negativo, `currency` ISO de três letras e `unit` descrevendo a base do valor; opcionais `approximate`, `system_id` e `video_ids`. |
-| `cost_items` | Lançamentos por linha da planilha: `source_row` único, `description`, `quantity` positiva, `amount` e `currency`; opcionais `category`, `detail`, `unit`, `unit_price`, `shipping`, `system_ids` e `allocation_uncertain`. Preserva valores negativos do original; quando há unitário, o total confere com quantidade × unitário + frete discriminado. |
-| `photos` | Lista com `photo_id`, `src`, `alt`; opcionais `thumbnail`, `caption`, `stage`, `detail`, `system_id`. Caminhos relativos ao repositório, para imagens otimizadas em `media/`. |
-| `photo_gallery` | Objeto opcional com `status` (`draft` ou `published`) e `pages`: seleções ordenadas de `photo_id` por `page_id`; `overview` identifica a página principal. Uma foto pode aparecer em várias seleções sem duplicar o arquivo. Referências ausentes ou repetidas na mesma seleção são rejeitadas. |
-| `videos` | Lista de referências com `video_id` original e `youtube_url` canônica, nos formatos já usados pelo contrato de vídeos. |
-| `playlist_id` | Identificador original da playlist do YouTube. |
-| `playlist_order` | Lista de IDs presentes em `videos`, sem repetição, na ordem da playlist; o primeiro ID ocupa a posição 1. |
-| `systems` | Lista com `system_id`, `title`; opcionais `summary`, `video_ids` e listas textuais `materials`, `equipment`, `tools`, `technologies`, `processes`, `precautions`. |
-| `decisions` | Lista com `solution`; opcionais `reason`, `system_id`, `video_ids`. Omitir a justificativa quando não informada. |
-| `tips` | Lista com `description`; opcionais `system_id`, `video_ids`. Somente recomendações efetivamente compartilhadas. |
-| `duration` | Lista com `description` contextual, `value` numérico positivo, `unit` (`minutes`, `hours`, `days`, `weeks`, `months`, `years`); opcionais `approximate`, `system_id`, `video_ids`. Não confundir duração da instalação com duração do vídeo. |
-| `before_after` | Lista com `title`, `before`, `after`; cada estado contém `description` e/ou `photo_ids`. Opcionais `system_id`, `video_ids`. As fotos são referenciadas, não duplicadas. |
-| `notes` | Texto usado com moderação para observações que não cabem nos demais campos. |
-| `downloads` | Lista opcional com `title` e `path` de planilhas `.xlsx` autorizadas; caminho relativo a `public/`, em `downloads/motorhome-projects/<project_id>/`. Não cria link público em página automaticamente. |
-| `provenance` | Lista com `source_type`, `verification_status`, `source_id`, `fields`, seguindo o vocabulário de proveniência existente. |
+| `project_id` | Stable kebab-case identifier; matches the filename. |
+| `title` | Text containing the project name. |
+| `summary` | Short introductory summary, separate from the future MDX body. |
+| `vehicle_model` | Text containing the base vehicle's manufacturer/model. |
+| `chassis` | Text containing the relevant configuration, version or characteristics. |
+| `build_location` | Text containing the verified location of the build or intervention. |
+| `map_image` | Image approved for the map card, with `src` in `media/` and `alt`. Its publication is independent of `photo_gallery.status`. |
+| `representative_point` | Optional object with `name` and `coordinates`, containing `lat` from -90 to 90 and `lng` from -180 to 180. A public representative point, not a private address. |
+| `build_period` | Object with `start` and/or `end`: `AAAA`, `AAAA-MM` or `AAAA-MM-DD` strings. |
+| `main_costs` | List of objects with `description`, non-negative numeric `amount`, three-letter ISO `currency` and `unit` describing the value basis; optional `approximate`, `system_id` and `video_ids`. |
+| `cost_items` | Line entries from the spreadsheet: unique `source_row`, `description`, positive `quantity`, `amount` and `currency`; optional `category`, `detail`, `unit`, `unit_price`, `shipping`, `system_ids` and `allocation_uncertain`. Preserves negative values from the original; when there is a unit price, the total matches quantity × unit price + itemized shipping. |
+| `photos` | List with `photo_id`, `src`, `alt`; optional `thumbnail`, `caption`, `stage`, `detail`, `system_id`. Repository-relative paths for optimized images in `media/`. |
+| `photo_gallery` | Optional object with `status` (`draft` or `published`) and `pages`: ordered selections of `photo_id` by `page_id`; `overview` identifies the main page. A photo may appear in multiple selections without duplicating the file. Missing or repeated references in the same selection are rejected. |
+| `videos` | List of references with the original `video_id` and canonical `youtube_url`, in the formats already used by the video contract. |
+| `playlist_id` | Original YouTube playlist identifier. |
+| `playlist_order` | List of IDs present in `videos`, without repetition, in playlist order; the first ID occupies position 1. |
+| `systems` | List with `system_id`, `title`; optional `summary`, `video_ids` and text lists `materials`, `equipment`, `tools`, `technologies`, `processes`, `precautions`. |
+| `decisions` | List with `solution`; optional `reason`, `system_id`, `video_ids`. Omit the justification when it was not provided. |
+| `tips` | List with `description`; optional `system_id`, `video_ids`. Only recommendations actually shared. |
+| `duration` | List with contextual `description`, positive numeric `value`, `unit` (`minutes`, `hours`, `days`, `weeks`, `months`, `years`); optional `approximate`, `system_id`, `video_ids`. Do not confuse installation duration with video duration. |
+| `before_after` | List with `title`, `before`, `after`; each state contains `description` and/or `photo_ids`. Optional `system_id`, `video_ids`. Photos are referenced, not duplicated. |
+| `notes` | Text used sparingly for observations that do not fit the other fields. |
+| `downloads` | Optional list with `title` and `path` for authorized `.xlsx` spreadsheets; a path relative to `public/`, in `downloads/motorhome-projects/<project_id>/`. It does not automatically create a public link on a page. |
+| `provenance` | List with `source_type`, `verification_status`, `source_id`, `fields`, following the existing provenance vocabulary. |
 
-`system_id` liga custos, fotografias, decisões, dicas, durações e comparações a um
-item de `systems`. `video_ids` liga cada assunto às referências únicas em `videos`.
-Um vídeo pode participar de vários sistemas sem duplicar seu registro. Os
-processos de um sistema seguem a lógica do tema; não alteram a playlist.
+`system_id` links costs, photographs, decisions, tips, durations and comparisons to an
+item in `systems`. `video_ids` links each subject to the unique references in `videos`.
+One video may participate in several systems without duplicating its record. A system's
+processes follow the logic of the topic; they do not alter the playlist.
 
-### Fotografias da construção
+### Build photographs
 
-O lote recebido em `imports/photos/construction-motorhome-iveco/batch-20261117/`
-foi analisado e teve sua distribuição e padrão de qualidade aprovados pelo
-proprietário antes do processamento integral. Dos 66 arquivos, 47 fotos foram
-selecionadas; cinco versões visualmente repetidas, dois gráficos e 12 fotos de
-reserva ficaram fora da integração. Nenhum original foi renomeado ou excluído.
-O inventário, as folhas de contato e a correspondência entre arquivos recebidos
-e IDs foram mantidos no material de revisão da sessão. Cada foto também registra
-em `detail` o caminho recebido e o SHA-256 original; esse registro técnico não
-é exibido na galeria.
+The batch received in `imports/photos/construction-motorhome-iveco/batch-20261117/`
+was analyzed, and its distribution and quality standard were approved by the
+owner before full processing. Of the 66 files, 47 photos were
+selected; five visually repeated versions, two graphics and 12 reserve photos
+were left out of the integration. No original was renamed or deleted.
+The inventory, contact sheets and correspondence between received files
+and IDs were retained in the session's review materials. Each photo also records
+the received path and original SHA-256 in `detail`; this technical record is not
+displayed in the gallery.
 
-Os derivados ficam em `media/journeys/2018-construction-motorhome-iveco/`,
-com `optimized/` (até 2400 px no lado maior) e `thumbnails/` (até 480 px).
-São WebP com qualidade 85, orientação corrigida, proporções preservadas e sem
-ampliação. Os derivados não contêm EXIF, XMP ou IPTC; o perfil de cor é preservado
-quando disponível. Os nomes `construction-NNN.webp` correspondem à numeração
-do inventário, não a uma data ou sequência cronológica comprovada.
+The derivatives are stored in `media/journeys/2018-construction-motorhome-iveco/`,
+with `optimized/` (up to 2400 px on the longest side) and `thumbnails/` (up to 480 px).
+They are WebP at quality 85, with corrected orientation, preserved proportions and no
+upscaling. The derivatives do not contain EXIF, XMP or IPTC; the color profile is preserved
+when available. The `construction-NNN.webp` names correspond to the inventory numbering,
+not to a verified date or chronological sequence.
 
-`MotorhomePhotoGallery` reutiliza `PhotoGallery` e respeita a ordem das seleções.
-As fotos não recebem local/mês inferidos da construção e ficam restritas às
-páginas da construção e ao card do mapa. Por decisão do proprietário, não devem
-integrar a galeria geral de viagens nem ganhar uma coleção fotográfica própria.
-Os textos alternativos descrevem apenas o que é
-visível; não identificam especificações ocultas dos equipamentos.
+`MotorhomePhotoGallery` reuses `PhotoGallery` and respects the selection order.
+Photos receive no inferred build location/month and are restricted to the
+build pages and the map card. By the owner's decision, they must not
+be added to the general journey gallery or receive a separate photo collection.
+Alternative text describes only what is
+visible; it does not identify hidden equipment specifications.
 
-As seleções foram aprovadas para publicação nas sete páginas da construção,
-com `photo_gallery.status: published`. O build inclui os 94 derivados das 47 fotos
-selecionadas. A foto 055 também ilustra o card do mapa por meio de `map_image`.
-Isso não cria coleção nem acrescenta fotos à galeria geral.
+The selections were approved for publication on the build's seven pages,
+with `photo_gallery.status: published`. The build includes the 94 derivatives of the 47
+selected photos. Photo 055 also illustrates the map card through `map_image`.
+This does not create a collection or add photos to the general gallery.
 
-Para futuras revisões, `photo_gallery.status: draft` limita as seleções à prévia
-de desenvolvimento. `pnpm dev` sincroniza esses derivados para revisão local;
-`pnpm build` remove as cópias públicas de rascunho, exceto a imagem aprovada em
-`map_image`. A publicação das páginas existentes permanece independente.
+For future reviews, `photo_gallery.status: draft` limits selections to the
+development preview. `pnpm dev` synchronizes these derivatives for local review;
+`pnpm build` removes public draft copies, except for the image approved in
+`map_image`. Publication of the existing pages remains independent.
 
-Cada `cost_items` representa uma compra, não um subtotal adicional de `main_costs`.
-`system_ids` permite reutilizar a compra em várias etapas sem duplicar o registro.
-Omitir `system_ids` quando não houver evidência de aplicação. Na entrevista de
-17/11/2026, o proprietário autorizou uma exceção para compras classificáveis
-pelo contexto da categoria, mas sem aplicação individualizada: registrar
-`allocation_uncertain: true`, sempre junto de `system_ids`, e colocá-las no
-final da tabela com indicação explícita. A autorização é editorial, não
-confirmação de instalação. O detalhe de uso prevalece sobre a categoria.
-Ferramentas e conjuntos de uso geral sem aplicação documentada permanecem
-somente na planilha completa.
-`source_row` aponta para a linha da aba/planilha indicada na proveniência.
-Nas tabelas das etapas, quantidade, unitário e frete vão em `detail`, mantendo as
-duas colunas de `CostTable`. Frete ausente não significa frete gratuito.
-Unidade e preço unitário ausentes também não são preenchidos automaticamente.
-Valores negativos da coluna Frete são preservados sob o rótulo original, sem
-interpretá-los como descontos ou estornos não confirmados.
-Lotes lançados como uma unidade preservam essa quantidade, mesmo quando o
-detalhe informa vários metros ou peças. Por decisão do proprietário, não há
-total nessas tabelas, e há link para a planilha integral.
+Each `cost_items` entry represents a purchase, not an additional `main_costs` subtotal.
+`system_ids` allows a purchase to be reused across several stages without duplicating the record.
+Omit `system_ids` when there is no evidence of application. In the
+17/11/2026 interview, the owner authorized an exception for purchases classifiable
+from category context but without an itemized application: record
+`allocation_uncertain: true`, always together with `system_ids`, and place them at the
+end of the table with an explicit indication. The authorization is editorial and does not
+confirm installation. Usage detail takes precedence over category.
+General-purpose tools and sets without documented application remain
+only in the complete spreadsheet.
+`source_row` points to the line in the tab/spreadsheet identified in the provenance.
+In stage tables, quantity, unit price and shipping go in `detail`, preserving the
+two `CostTable` columns. Missing shipping does not mean free shipping.
+Missing unit and unit price are also not filled in automatically.
+Negative values in the Shipping column are preserved under the original label, without
+interpreting them as unconfirmed discounts or reversals.
+Batches entered as one unit preserve that quantity, even when the
+detail reports several meters or pieces. By the owner's decision, these tables have no
+total, and they include a link to the complete spreadsheet.
 
-Projetos futuros podem registrar apenas melhorias: não é obrigatório ter período
-completo, custos, comparação ou todos os sistemas. Uma intervenção pode ser
-contextualizada em `systems[].processes`, `photos[].stage` e nas descrições dos
-custos e durações, sem criar agora outra hierarquia de entidades.
+Future projects may record improvements only: a complete period,
+costs, comparison or every system are not required. An intervention may be
+contextualized in `systems[].processes`, `photos[].stage` and the
+cost and duration descriptions, without creating another entity hierarchy now.
 
-### Exemplo de estrutura preenchida — dados inteiramente fictícios
+### Filled structure example — entirely fictitious data
 
-Este bloco serve apenas para demonstrar tipos e relações. **Não descreve a Iveco
-nem recomenda materiais, procedimentos ou custos.** IDs, caminhos e valores são
-demonstrativos; não devem ser copiados como fatos.
+This block only demonstrates types and relationships. **It does not describe the Iveco
+or recommend materials, procedures or costs.** IDs, paths and values are
+demonstrative; they must not be copied as facts.
 
 ```yaml
 project_id: demonstration-project
-title: Projeto demonstrativo
-summary: Exemplo estrutural sem correspondência com uma construção real.
-vehicle_model: Veículo demonstrativo
-chassis: Configuração demonstrativa
-build_location: Local demonstrativo
+title: Demonstration project
+summary: Structural example with no correspondence to a real build.
+vehicle_model: Demonstration vehicle
+chassis: Demonstration configuration
+build_location: Demonstration location
 build_period:
   start: "2000"
   end: "2001-02"
 main_costs:
-  - description: Item fictício
+  - description: Fictitious item
     amount: 100
     currency: BRL
-    unit: total de uma unidade, sem frete
+    unit: total for one unit, excluding shipping
     approximate: true
     system_id: example-system
     video_ids: [AAAAAAAAAAA]
 photos:
   - photo_id: example-before
     src: media/motorhome-projects/demonstration-project/before.webp
-    alt: Imagem demonstrativa anterior
-    stage: Antes da intervenção fictícia
-    detail: Detalhe demonstrativo
+    alt: Demonstration image before the intervention
+    stage: Before the fictitious intervention
+    detail: Demonstration detail
     system_id: example-system
 videos:
   - video_id: AAAAAAAAAAA
@@ -298,40 +300,40 @@ playlist_id: PL_DEMONSTRATION
 playlist_order: [AAAAAAAAAAA]
 systems:
   - system_id: example-system
-    title: Sistema demonstrativo
-    summary: Descrição fictícia do sistema.
+    title: Demonstration system
+    summary: Fictitious system description.
     video_ids: [AAAAAAAAAAA]
-    materials: [Material demonstrativo]
-    equipment: [Equipamento demonstrativo]
-    tools: [Ferramenta demonstrativa]
-    technologies: [Tecnologia demonstrativa]
-    processes: [Etapa demonstrativa]
-    precautions: [Limitação demonstrativa]
+    materials: [Demonstration material]
+    equipment: [Demonstration equipment]
+    tools: [Demonstration tool]
+    technologies: [Demonstration technology]
+    processes: [Demonstration stage]
+    precautions: [Demonstration limitation]
 decisions:
-  - solution: Solução fictícia
-    reason: Justificativa fictícia
+  - solution: Fictitious solution
+    reason: Fictitious justification
     system_id: example-system
     video_ids: [AAAAAAAAAAA]
 tips:
-  - description: Recomendação fictícia, não aplicável a uma instalação real.
+  - description: Fictitious recommendation, not applicable to a real installation.
     system_id: example-system
     video_ids: [AAAAAAAAAAA]
 duration:
-  - description: Duração fictícia da intervenção
+  - description: Fictitious intervention duration
     value: 2
     unit: hours
     approximate: true
     system_id: example-system
     video_ids: [AAAAAAAAAAA]
 before_after:
-  - title: Comparação fictícia
+  - title: Fictitious comparison
     before:
       photo_ids: [example-before]
     after:
-      description: Estado posterior demonstrativo, sem imagem.
+      description: Demonstration later state, without an image.
     system_id: example-system
     video_ids: [AAAAAAAAAAA]
-notes: Dados demonstrativos; não utilizar como informações da construção.
+notes: Demonstration data; do not use it as build information.
 provenance:
   - source_type: manual
     verification_status: unverified
@@ -339,50 +341,50 @@ provenance:
     fields: [main_costs, systems, decisions, tips, duration, before_after]
 ```
 
-## Planilha para download
+## Downloadable spreadsheet
 
-O proprietário autorizou uma cópia integral de sua planilha original em
+The owner authorized a complete copy of the original spreadsheet at
 `public/downloads/motorhome-projects/iveco-daily-3510/custos-motorhome-odisseia-mundana.xlsx`.
-O nome técnico foi simplificado, mas os bytes do arquivo foram preservados.
-O arquivo recebido fora do repositório não foi alterado.
+The technical name was simplified, but the file bytes were preserved.
+The file received outside the repository was not altered.
 
-O campo `downloads` registra o rótulo e o caminho do arquivo sem acoplar os
-metadados ao Astro. A prévia usa um link HTML com
-o atributo `download` e prefixa `path` com `import.meta.env.BASE_URL`, seguindo o
-padrão de URLs do site. Texto aprovado: **Baixar planilha original de custos (.xlsx)**.
+The `downloads` field records the label and file path without coupling the
+metadata to Astro. The preview uses an HTML link with the
+`download` attribute and prefixes `path` with `import.meta.env.BASE_URL`, following the
+site's URL standard. Approved text: **Download the original cost spreadsheet (.xlsx)**.
 
-A planilha contém preços históricos e inclui compra/despesas do veículo,
-manutenção e outras categorias. Não apresentar seu total como custo isolado da
-conversão, nem como orçamento atual. Há datas inconsistentes e despesas posteriores
-ao período da construção, documentadas na revisão. O download preserva esses
-registros originais, sem correções silenciosas.
+The spreadsheet contains historical prices and includes the vehicle purchase/expenses,
+maintenance and other categories. Do not present its total as the isolated cost of the
+conversion or as a current budget. There are inconsistent dates and expenses after
+the build period, documented in the review. The download preserves these
+original records without silent corrections.
 
-## Fontes, ausências e ordem
+## Sources, omissions and order
 
-- Omitir informações desconhecidas, sem `null`, strings vazias ou datas fabricadas.
-  Uma lista vazia não comprova que não houve itens; preferir omitir o campo.
-- Não usar datas de publicação dos vídeos como período da obra.
-- Registrar custos somente com moeda, contexto, unidade e fonte. Não converter
-  moedas, calcular totais ou extrapolar valores sem informação suficiente.
-- `source_type`: `manual`, `transcript`, `youtube_metadata`, `external_source` ou
-  `ai_inference`. `verification_status`: `unverified`, `reviewed` ou `confirmed`.
-  Uma inferência não é fato confirmado por ter passado na validação técnica.
-- `source_id` identifica a confirmação do proprietário ou o arquivo/vídeo de
-  origem; para transcrições, incluir o intervalo de tempo. `fields` identifica os
-  campos abrangidos, por exemplo `systems[0].equipment`.
-- Uma informação não encontrada permanece ausente; registrar a lacuna no registro
-  de revisão. Preservar transcrições e metadados importados exatamente como recebidos.
-  As legendas brutas do piloto têm normalização de linhas desativada em
-  `.gitattributes`, preservando seus hashes também em outros sistemas operacionais.
-- `videos` não armazena cópias de títulos ou descrições. O contrato atual de vídeos,
-  que exige `journey_id`, permanece intacto. A integração compartilhada será decidida
-  depois, sem inventar uma viagem ou duplicar o registro original.
-- `playlist_order` deve reproduzir a playlist completa na data da conferência.
-  Enquanto a sequência não for verificada, omitir o campo. Vídeos complementares
-  podem existir em `videos` fora dessa sequência. Não ordenar por título, data de
-  publicação ou sistema; registrar a fonte e a data da conferência em `provenance`.
+- Omit unknown information, without `null`, empty strings or fabricated dates.
+  An empty list does not prove that no items existed; prefer omitting the field.
+- Do not use video publication dates as the build period.
+- Record costs only with currency, context, unit and source. Do not convert
+  currencies, calculate totals or extrapolate values without sufficient information.
+- `source_type`: `manual`, `transcript`, `youtube_metadata`, `external_source` or
+  `ai_inference`. `verification_status`: `unverified`, `reviewed` or `confirmed`.
+  An inference is not a confirmed fact merely because it passed technical validation.
+- `source_id` identifies the owner's confirmation or the source file/video;
+  for transcripts, include the time range. `fields` identifies the
+  covered fields, for example `systems[0].equipment`.
+- Information that was not found remains absent; record the gap in the
+  review record. Preserve transcripts and imported metadata exactly as received.
+  Raw captions for the pilot have line normalization disabled in
+  `.gitattributes`, preserving their hashes on other operating systems as well.
+- `videos` does not store copies of titles or descriptions. The current video contract,
+  which requires `journey_id`, remains intact. Shared integration will be decided
+  later, without inventing a journey or duplicating the original record.
+- `playlist_order` must reproduce the complete playlist on the date checked.
+  While the sequence is unverified, omit the field. Supplemental videos
+  may exist in `videos` outside that sequence. Do not sort by title, publication
+  date or system; record the source and checking date in `provenance`.
 
-## Validação
+## Validation
 
 ```powershell
 pnpm validate:metadata
@@ -391,26 +393,26 @@ node --test tests\motorhome-playlist.test.mjs tests\motorhome-costs.test.mjs tes
 node --test tests\motorhome-map-data.test.mjs tests\journey-map-data.test.mjs
 ```
 
-O mecanismo existente interpreta YAML com `yaml` e usa Ajv / JSON Schema Draft
-2020-12, sem dependências novas nem regras de viagens aplicadas aos projetos.
-Também verifica IDs duplicados, referências internas de sistemas, vídeos e fotos,
-correspondência entre ID e URL do vídeo e datas completas existentes no calendário.
-Uma ordem não vazia exige `playlist_id`. A validação não consulta o YouTube, não
-atesta fatos, não verifica arquivos de mídia e não confirma a ordem atual remota.
+The existing mechanism parses YAML with `yaml` and uses Ajv / JSON Schema Draft
+2020-12, with no new dependencies and no journey rules applied to projects.
+It also checks duplicate IDs, internal references among systems, videos and photos,
+matching between video IDs and URLs, and complete dates existing in the calendar.
+A nonempty order requires `playlist_id`. Validation does not query YouTube, does not
+attest facts, does not verify media files and does not confirm the current remote order.
 
-O build já executa `validate:metadata`; cadastrar somente um YAML não cria uma
-página. O marcador exige também MDX publicado e ponto representativo. A validação das referências de vídeos é interna
-ao projeto nesta etapa, não uma exigência de registro em `metadata/videos/`.
+The build already runs `validate:metadata`; registering only a YAML file does not create a
+page. The marker also requires a published MDX file and representative point. Video reference validation is internal
+to the project at this stage, not a requirement to register in `metadata/videos/`.
 
-## Etapas posteriores — dependem de confirmação
+## Next steps — dependent on confirmation
 
-1. Revalidar a ordem da playlist quando a série for atualizada; a sequência de 45
-   vídeos foi conferida em 15/11/2026, mas pode mudar.
-2. Completar a entrevista sobre equipamentos e interpretação das fontes.
-   O período, local e configuração foram confirmados; a planilha original
-   foi fornecida e seus totais foram conferidos. Consultar o registro de revisão.
-3. Definir eventual integração compartilhada dos registros de vídeos; a prévia
-   já carrega os títulos originais no Astro, sem modificar o contrato de viagens.
+1. Recheck the playlist order when the series is updated; the sequence of 45
+   videos was checked on 15/11/2026 but may change.
+2. Complete the interview about equipment and source interpretation.
+   The period, location and configuration were confirmed; the original
+   spreadsheet was supplied and its totals checked. Consult the review record.
+3. Define any shared integration of video records; the preview
+   already loads the original titles in Astro without modifying the journey contract.
 
-Análise audiovisual completa da série e sincronização de mídias permanecem fora
-do escopo. A aprovação da página não autoriza commit ou push.
+Complete audiovisual analysis of the series and media synchronization remain outside
+scope. Page approval does not authorize a commit or push.

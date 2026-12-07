@@ -1,10 +1,13 @@
 # ODISSEIA MUNDANA
+
+**English** · [Português](PROJECT_BRIEF.pt-BR.md)
+
 ## Project Initialization & Development Instructions
 
 **Repository:** `odissiamundana`  
 **Project:** Odisseia Mundana — Digital Knowledge Hub  
 **Document version:** 1.1  
-**Language:** Portuguese (Brazilian)
+**Language:** English (primary)
 
 ---
 

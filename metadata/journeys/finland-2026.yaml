@@ -1,8 +1,7 @@
 journey_id: finland-2026
 title: Finlândia — 2026
-summary: >
-  Uma cabana na floresta como base para explorar a Lapônia no inverno — de trenó
-  de huskies e renas até a Santa Claus Village, no Círculo Polar Ártico.
+summary: |
+  Uma cabana na floresta como base para explorar a Lapônia no inverno — de trenó de huskies e renas até a Santa Claus Village, no Círculo Polar Ártico.
 dates:
   year: 2026
   month: 2
@@ -22,6 +21,19 @@ geography:
     coordinates:
       lat: 66.2273506
       lng: 26.4807929
+    en:
+      name: Lystikämän Tupa
+  en:
+    continents:
+      - Europe
+    countries:
+      - Finland
+    regions:
+      - Lapland
+    destinations:
+      - Rovaniemi
+      - Ranua
+      - Santa Claus Village
 duration_days: 5
 duration_nights: 4
 participants:
@@ -78,10 +90,8 @@ activities:
     coordinates:
       lat: 66.5435112
       lng: 25.8476064
-    notes: >
-      Visita, estacionamento e encontro com o Papai Noel gratuitos.
-      Foto oficial cerca de 45–50€ (não comprada).
-      Cartões postais 10€.
+    notes: |
+      Visita, estacionamento e encontro com o Papai Noel gratuitos. Foto oficial cerca de 45–50€ (não comprada). Cartões postais 10€.
   - activity_id: reindeer-farm
     name: Fazenda de renas
     provider: Raitola Reindeer & Husky Farm
@@ -96,9 +106,8 @@ budget:
   grocery_eur: 95
   total_eur_approx: 2537
   party_size: 2
-  notes: >
-    Supermercado em duas idas a Rovaniemi; refeições preparadas na cabana.
-    Total aproximado para o casal no estilo de viagem descrito no guia.
+  notes: |
+    Supermercado em duas idas a Rovaniemi; refeições preparadas na cabana. Total aproximado para o casal no estilo de viagem descrito no guia.
 trip_card:
   overall_rating: 8
   ratings:
@@ -119,47 +128,81 @@ gallery:
       alt: Casal em uma trilha cercada por árvores cobertas de neve, iluminada pelo sol baixo da Lapônia.
       caption: Um dia de inverno na floresta da Lapônia.
       cover: true
+      en:
+        alt: Couple on a trail surrounded by snow-covered trees, lit by the low Lapland sun.
+        caption: A winter day in the Lapland forest.
     - src: media/journeys/finland-2026/photos/finland-002.jpg
       thumbnail: media/journeys/finland-2026/thumbnails/finland-002.jpg
       alt: Casal diante de um grande boneco de neve na Santa Claus Village, sob céu azul.
+      en:
+        alt: Couple in front of a large snowman at Santa Claus Village under a blue sky.
     - src: media/journeys/finland-2026/photos/finland-003.jpg
       thumbnail: media/journeys/finland-2026/thumbnails/finland-003.jpg
       alt: Cabana do Papai Noel coberta de neve, com visitantes em primeiro plano.
       caption: A casa oficial do Papai Noel no Círculo Polar Ártico.
+      en:
+        alt: Santa’s snow-covered cabin, with visitors in the foreground.
+        caption: Santa Claus’s official home at the Arctic Circle.
     - src: media/journeys/finland-2026/photos/finland-004.jpg
       thumbnail: media/journeys/finland-2026/thumbnails/finland-004.jpg
       alt: Aurora boreal verde ondula sobre uma floresta escura e um campo nevado.
       caption: A aurora boreal apareceu durante a noite.
       featured: true
+      en:
+        alt: Green northern lights ripple above a dark forest and a snowy field.
+        caption: The northern lights appeared during the night.
     - src: media/journeys/finland-2026/photos/finland-005.jpg
       thumbnail: media/journeys/finland-2026/thumbnails/finland-005.jpg
       alt: Faixa verde de aurora boreal cruza o céu estrelado sobre a Lapônia.
+      en:
+        alt: Green band of northern lights crosses the starry sky above Lapland.
     - src: media/journeys/finland-2026/photos/finland-006.jpg
       thumbnail: media/journeys/finland-2026/thumbnails/finland-006.jpg
       alt: Aurora boreal brilhante forma um arco verde no céu escuro de inverno.
+      en:
+        alt: Bright northern lights form a green arc in the dark winter sky.
     - src: media/journeys/finland-2026/photos/finland-007.jpg
       thumbnail: media/journeys/finland-2026/thumbnails/finland-007.jpg
       alt: Aurora boreal vertical ilumina o céu sobre as árvores cobertas de neve.
+      en:
+        alt: Vertical northern lights illuminate the sky above snow-covered trees.
     - src: media/journeys/finland-2026/photos/finland-008.jpg
       thumbnail: media/journeys/finland-2026/thumbnails/finland-008.jpg
       alt: Cabana de madeira na neve durante a queda de neve, com a família em frente.
+      en:
+        alt: Wooden cabin in the snow during snowfall, with the family in front.
     - src: media/journeys/finland-2026/photos/finland-009.jpg
       thumbnail: media/journeys/finland-2026/thumbnails/finland-009.jpg
       alt: Criança em um trenó puxado na neve, acompanhada por um adulto, em uma trilha entre árvores.
       caption: Passeio de trenó pela floresta nevada.
+      en:
+        alt: Child on a sled pulled through the snow, accompanied by an adult, on a trail between trees.
+        caption: A sled ride through the snowy forest.
     - src: media/journeys/finland-2026/photos/finland-010.jpg
       thumbnail: media/journeys/finland-2026/thumbnails/finland-010.jpg
       alt: Trenó puxado por cães percorre uma trilha na floresta, com a família a bordo.
       caption: O passeio de trenó com huskies.
+      en:
+        alt: Dog-drawn sled travels along a forest trail with the family aboard.
+        caption: The husky sled ride.
     - src: media/journeys/finland-2026/photos/finland-011.jpg
       thumbnail: media/journeys/finland-2026/thumbnails/finland-011.jpg
       alt: Casal diante de uma cabana de madeira e de uma fogueira na neve.
+      en:
+        alt: Couple in front of a wooden cabin and a fire in the snow.
     - src: media/journeys/finland-2026/photos/finland-012.jpg
       thumbnail: media/journeys/finland-2026/thumbnails/finland-012.jpg
       alt: Casal caminha em meio à neve em uma floresta de pinheiros cobertos de branco.
+      en:
+        alt: Couple walk through snow in a forest of white-covered pines.
     - src: media/journeys/finland-2026/photos/finland-013.jpg
       thumbnail: media/journeys/finland-2026/thumbnails/finland-013.jpg
       alt: Vista panorâmica circular de duas pessoas em uma clareira cercada por uma floresta nevada.
+      en:
+        alt: Circular panoramic view of two people in a clearing surrounded by a snowy forest.
+  en:
+    title: Winter in Lapland
+    collection_title: Lapland, Finland
 provenance:
   - source_type: transcript
     verification_status: confirmed
@@ -186,3 +229,6 @@ provenance:
     source_id: owner-trip-card-2026-11-09
     fields:
       - trip_card
+en:
+  title: Finland — 2026
+  summary: A forest cabin as our base to explore Lapland in winter — from husky and reindeer sledding to Santa Claus Village at the Arctic Circle.

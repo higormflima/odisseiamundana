@@ -1,15 +1,22 @@
+---
+import { langFromUrl } from '../../i18n/site.ts';
+import { solarTerm } from '../../i18n/solar.ts';
+const lang = Astro.props.lang ?? langFromUrl(Astro.url);
+const tr = (pt: string, en: string) => solarTerm(lang, pt, en);
+---
+
 <aside class="solar-summary" aria-labelledby="solar-summary-title">
-  <p class="eyebrow">Resumo atualizado</p>
-  <h2 id="solar-summary-title">Seu sistema</h2>
+  <p class="eyebrow">{tr('Resumo atualizado', 'Live summary')}</p>
+  <h2 id="solar-summary-title">{tr('Seu sistema', 'Your system')}</h2>
   <dl>
-    <div><dt>Veículo</dt><dd data-summary-vehicle>Aguardando seleção</dd></div>
-    <div><dt>Banco</dt><dd data-summary-voltage>12 V</dd></div>
-    <div><dt>Energia solar</dt><dd data-summary-sun>Opcional · etapa 4</dd></div>
-    <div><dt>Consumo diário estimado</dt><dd data-summary-energy>Selecione as cargas</dd></div>
-    <div><dt>Capacidade nominal necessária</dt><dd data-summary-capacity>Defina consumo, autonomia e bateria</dd></div>
-    <div><dt>Quantidade por capacidade</dt><dd data-summary-battery-count>—</dd></div>
+    <div><dt>{tr('Veículo', 'Vehicle')}</dt><dd data-summary-vehicle>{tr('Aguardando seleção', 'Awaiting selection')}</dd></div>
+    <div><dt>{tr('Banco', 'Bank')}</dt><dd data-summary-voltage>12 V</dd></div>
+    <div><dt>{tr('Energia solar', 'Solar energy')}</dt><dd data-summary-sun>{tr('Opcional · etapa 4', 'Optional · step 4')}</dd></div>
+    <div><dt>{tr('Consumo diário estimado', 'Estimated daily consumption')}</dt><dd data-summary-energy>{tr('Selecione as cargas', 'Select loads')}</dd></div>
+    <div><dt>{tr('Capacidade nominal necessária', 'Required nominal capacity')}</dt><dd data-summary-capacity>{tr('Defina consumo, autonomia e bateria', 'Set consumption, autonomy and battery')}</dd></div>
+    <div><dt>{tr('Quantidade por capacidade', 'Quantity by capacity')}</dt><dd data-summary-battery-count>—</dd></div>
   </dl>
-  <p class="solar-summary-status" data-summary-status role="status" aria-live="polite">As estimativas aparecem conforme você preenche os dados.</p>
+  <p class="solar-summary-status" data-summary-status role="status" aria-live="polite">{tr('As estimativas aparecem conforme você preenche os dados.', 'Estimates update as you enter the information.')}</p>
   <p class="solar-summary-note" data-summary-note></p>
-  <p class="solar-next-stage">O guia reúne consumo, banco de baterias, potência mínima do inversor e, se você quiser, a estimativa solar.</p>
+  <p class="solar-next-stage">{tr('O guia reúne consumo, banco de baterias, potência mínima do inversor e, se você quiser, a estimativa solar.', 'The guide brings together consumption, battery bank, minimum inverter power and, if requested, the solar estimate.')}</p>
 </aside>

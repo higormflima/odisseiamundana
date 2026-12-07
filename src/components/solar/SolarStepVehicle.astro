@@ -1,43 +1,48 @@
 ---
+import { langFromUrl } from '../../i18n/site.ts';
+import { solarTerm } from '../../i18n/solar.ts';
+
+const lang = Astro.props.lang ?? langFromUrl(Astro.url);
+const tr = (pt: string, en: string) => solarTerm(lang, pt, en);
 ---
 
 <fieldset class="solar-step" data-step-panel="vehicle">
-  <legend tabindex="-1">Veículo e sistema</legend>
-  <p class="solar-step-intro">Comece com uma configuração básica. Você poderá voltar e alterar as escolhas.</p>
+  <legend tabindex="-1">{tr('Veículo e sistema', 'Vehicle and system')}</legend>
+  <p class="solar-step-intro">{tr('Comece com uma configuração básica. Você poderá voltar e alterar as escolhas.', 'Start with a basic configuration. You can go back and change your choices.')}</p>
 
   <label class="solar-field" for="solar-project-name">
-    Nome do projeto (opcional)
+    {tr('Nome do projeto (opcional)', 'Project name (optional)')}
     <input id="solar-project-name" type="text" maxlength="100" data-project-name />
   </label>
 
   <label class="solar-field" for="solar-vehicle-type">
-    Tipo de veículo
+    {tr('Tipo de veículo', 'Vehicle type')}
     <select id="solar-vehicle-type" data-vehicle-type required>
-      <option value="" selected disabled>Selecione uma opção</option>
-      <option value="van-compact" data-label-pt="Van compacta">Van compacta</option>
-      <option value="van-large" data-label-pt="Van grande">Van grande</option>
-      <option value="motorhome-medium" data-label-pt="Motorhome médio">Motorhome médio</option>
-      <option value="motorhome-large" data-label-pt="Motorhome grande">Motorhome grande</option>
-      <option value="truck-bus" data-label-pt="Caminhão ou ônibus convertido">Caminhão ou ônibus convertido</option>
-      <option value="other" data-label-pt="Outro">Outro</option>
+      <option value="" selected disabled>{tr('Selecione uma opção', 'Select an option')}</option>
+      <option value="van-compact" data-label-pt="Van compacta" data-label-en="Compact van">{tr('Van compacta', 'Compact van')}</option>
+      <option value="van-large" data-label-pt="Van grande" data-label-en="Large van">{tr('Van grande', 'Large van')}</option>
+      <option value="motorhome-medium" data-label-pt="Motorhome médio" data-label-en="Medium motorhome">{tr('Motorhome médio', 'Medium motorhome')}</option>
+      <option value="motorhome-large" data-label-pt="Motorhome grande" data-label-en="Large motorhome">{tr('Motorhome grande', 'Large motorhome')}</option>
+      <option value="truck-bus" data-label-pt="Caminhão ou ônibus convertido" data-label-en="Converted truck or bus">{tr('Caminhão ou ônibus convertido', 'Converted truck or bus')}</option>
+      <option value="other" data-label-pt="Outro" data-label-en="Other">{tr('Outro', 'Other')}</option>
     </select>
   </label>
 
   <fieldset class="solar-choice-group">
-    <legend>Tensão nominal do banco</legend>
+    <legend>{tr('Tensão nominal do banco', 'Nominal bank voltage')}</legend>
     <div class="solar-choice-cards">
       <label class="solar-choice-card">
         <input type="radio" name="systemVoltageV" value="12" checked />
-        <span><strong>12 V</strong><small>Opção inicial</small></span>
+        <span><strong>12 V</strong><small>{tr('Opção inicial', 'Starting option')}</small></span>
       </label>
       <label class="solar-choice-card">
         <input type="radio" name="systemVoltageV" value="24" />
-        <span><strong>24 V</strong><small>Compatibilidade depende dos equipamentos</small></span>
+        <span><strong>24 V</strong><small>{tr('Compatibilidade depende dos equipamentos', 'Compatibility depends on the equipment')}</small></span>
       </label>
     </div>
     <details class="solar-info">
-      <summary>Como escolher entre 12 V e 24 V?</summary>
-      <p>Sistemas maiores, como motorhomes de grande porte e caminhões, ou instalações com equipamentos de alto consumo, podem se beneficiar de 24 V. Para a mesma potência, uma tensão maior reduz a corrente elétrica, podendo permitir cabos de menor seção e reduzir perdas. A escolha também depende dos equipamentos e componentes disponíveis.</p>
+      <summary>{tr('Como escolher entre 12 V e 24 V?', 'How to choose between 12 V and 24 V?')}</summary>
+      <p>{tr('Sistemas maiores, como motorhomes de grande porte e caminhões, ou instalações com equipamentos de alto consumo, podem se beneficiar de 24 V. Para a mesma potência, uma tensão maior reduz a corrente elétrica, podendo permitir cabos de menor seção e reduzir perdas. A escolha também depende dos equipamentos e componentes disponíveis.', 'Larger systems, such as large motorhomes and trucks, or installations with high-consumption equipment, may benefit from 24 V. At the same power, higher voltage reduces current and may allow smaller cables and lower losses. The choice also depends on the equipment and components available.')}</p>
     </details>
   </fieldset>
 </fieldset>

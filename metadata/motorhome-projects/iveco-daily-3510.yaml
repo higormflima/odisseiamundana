@@ -2,24 +2,23 @@
 project_id: iveco-daily-3510
 title: Construção do Motorhome Artesanal Iveco Daily 35.10
 summary: >
-  Construímos nosso motorhome artesanal em uma van Iveco Daily 35.10,
-  na garagem de casa. Reunimos o planejamento, os sistemas e as decisões
-  da montagem, com os vídeos da construção e conteúdos complementares.
+  Construímos nosso motorhome artesanal em uma van Iveco Daily 35.10, na garagem de casa. Reunimos o planejamento, os sistemas e as decisões da montagem, com os vídeos da construção e conteúdos complementares.
 vehicle_model: Iveco Daily 35.10
 chassis: >
-  Ano 1998. Motor 2.8 turbodiesel, potência de 103 cv e tração traseira.
-  Entre-eixos de 3,30 m. Dimensões totais da van original, antes da conversão,
-  informadas pelo proprietário: comprimento de 6,00 m, largura de 2,00 m e
-  altura de 2,675 m. Não representam a altura do motorhome com equipamentos no teto.
+  Ano 1998. Motor 2.8 turbodiesel, potência de 103 cv e tração traseira. Entre-eixos de 3,30 m. Dimensões totais da van original, antes da conversão, informadas pelo proprietário: comprimento de 6,00 m, largura de 2,00 m e altura de 2,675 m. Não representam a altura do motorhome com equipamentos no teto.
 build_location: São José dos Campos, São Paulo
 map_image:
   src: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-055.webp
   alt: Posamos ao lado da van branca antes da caracterização externa do motorhome.
+  en:
+    alt: We pose beside the white van before the external branding of the motorhome.
 representative_point:
   name: São José dos Campos, São Paulo
   coordinates:
     lat: -23.17889
     lng: -45.88694
+  en:
+    name: São José dos Campos, São Paulo
 build_period:
   start: "2018-12"
   end: "2019-07"
@@ -28,17 +27,28 @@ main_costs:
     amount: 16132.52
     currency: BRL
     unit: Subtotal dos 7 itens da categoria Veículo; não corresponde somente ao preço de compra da van.
+    en:
+      description: Vehicle and related expenses
+      unit: Subtotal for the 7 items in the Vehicle category; it does not represent only the van purchase price.
   - description: Manutenção
     amount: 29161.23
     currency: BRL
     unit: Subtotal dos 151 itens da categoria Manutenção, incluindo lançamentos após o término da construção.
+    en:
+      description: Maintenance
+      unit: Subtotal for the 151 items in the Maintenance category, including entries made after construction was completed.
   - description: Demais categorias da planilha
     amount: 19270.87
     currency: BRL
     unit: Subtotal dos outros 222 itens; inclui sistemas, materiais, ferramentas e acessórios, não apenas uma categoria de conversão.
+    en:
+      description: Other spreadsheet categories
+      unit: Subtotal for the other 222 items; includes systems, materials, tools, and accessories, not only a conversion category.
 downloads:
   - title: Baixar planilha original de custos (.xlsx)
     path: downloads/motorhome-projects/iveco-daily-3510/custos-motorhome-odisseia-mundana.xlsx
+    en:
+      title: Download the original cost spreadsheet (.xlsx)
 cost_items:
   - source_row: 4
     description: Iveco Turbo Daily 35.10 1998 2.8L
@@ -50,6 +60,11 @@ cost_items:
     currency: BRL
     detail: Furgão ? Iveco
     category: Veículo
+    en:
+      description: 1998 2.8L Iveco Turbo Daily 35.10
+      category: Vehicle
+      detail: Iveco van
+      unit: unit
   - source_row: 5
     description: Escova de Aço com cabo
     quantity: 1
@@ -59,6 +74,10 @@ cost_items:
     amount: 4.6
     currency: BRL
     category: Manutenção
+    en:
+      description: Steel brush with handle
+      category: Maintenance
+      unit: unit
   - source_row: 6
     description: Pia de cozinha em aço inox com válvula
     quantity: 1
@@ -69,7 +88,12 @@ cost_items:
     currency: BRL
     detail: Modelo Filo 40 FX - EX ? Tramontina
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: Stainless-steel kitchen sink with drain valve
+      category: Kitchen
+      detail: Filo 40 FX - EX model ? Tramontina
+      unit: unit
   - source_row: 7
     description: IPVA 2018
     quantity: 1
@@ -80,6 +104,11 @@ cost_items:
     currency: BRL
     detail: Taxa
     category: Veículo
+    en:
+      description: 2018 IPVA vehicle tax
+      category: Vehicle
+      detail: Fee
+      unit: unit
   - source_row: 8
     description: DPVAT 2018
     quantity: 1
@@ -90,6 +119,11 @@ cost_items:
     currency: BRL
     detail: Taxa
     category: Veículo
+    en:
+      description: 2018 DPVAT mandatory insurance
+      category: Vehicle
+      detail: Fee
+      unit: unit
   - source_row: 9
     description: Tanque A (Potável) - 70 L
     quantity: 1
@@ -99,7 +133,12 @@ cost_items:
     currency: BRL
     detail: Com parafusos para medição de nível
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Tank A (fresh water), 70 L
+      category: Plumbing
+      detail: With level-measurement screws
+      unit: unit
   - source_row: 10
     description: Tanque B (Potável) - 150 L
     quantity: 1
@@ -108,7 +147,11 @@ cost_items:
     amount: 430
     currency: BRL
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Tank B (fresh water), 150 L
+      category: Plumbing
+      unit: unit
   - source_row: 11
     description: Tanque C (Servida) - 70 L
     quantity: 1
@@ -119,7 +162,12 @@ cost_items:
     currency: BRL
     detail: Com parafusos para medição de nível
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Tank C (gray water), 70 L
+      category: Plumbing
+      detail: With level-measurement screws
+      unit: unit
   - source_row: 12
     description: Janela corredica 400x1000mm
     quantity: 1
@@ -129,7 +177,12 @@ cost_items:
     currency: BRL
     detail: Mesa ? Finestracar
     category: Estrutura
-    system_ids: [windows]
+    system_ids: [ windows ]
+    en:
+      description: 400 × 1000 mm sliding window
+      category: Structure
+      detail: Table ? Finestracar
+      unit: unit
   - source_row: 13
     description: Janela corredica 300x900mm
     quantity: 1
@@ -139,7 +192,12 @@ cost_items:
     currency: BRL
     detail: Porta corrediça ? Finestracar
     category: Estrutura
-    system_ids: [windows]
+    system_ids: [ windows ]
+    en:
+      description: 300 × 900 mm sliding window
+      category: Structure
+      detail: Sliding door ? Finestracar
+      unit: unit
   - source_row: 14
     description: Janela maxiar 300x400
     quantity: 1
@@ -149,7 +207,12 @@ cost_items:
     currency: BRL
     detail: Banheiro ? Finestracar
     category: Estrutura
-    system_ids: [windows, bathroom]
+    system_ids: [ windows, bathroom ]
+    en:
+      description: 300 × 400 mm awning window
+      category: Structure
+      detail: Bathroom ? Finestracar
+      unit: unit
   - source_row: 15
     description: Clarabóia 350x350mm
     quantity: 1
@@ -159,7 +222,12 @@ cost_items:
     currency: BRL
     detail: Teto ? Finestracar
     category: Estrutura
-    system_ids: [windows]
+    system_ids: [ windows ]
+    en:
+      description: 350 × 350 mm roof vent
+      category: Structure
+      detail: Roof ? Finestracar
+      unit: unit
   - source_row: 16
     description: Gatilho Porta Interno
     quantity: 1
@@ -169,6 +237,11 @@ cost_items:
     currency: BRL
     detail: Iveparts
     category: Manutenção
+    en:
+      description: Inside door latch
+      category: Maintenance
+      detail: Iveparts
+      unit: unit
   - source_row: 17
     description: Tampa reservatório de água motor c/ respiro
     quantity: 1
@@ -178,6 +251,11 @@ cost_items:
     currency: BRL
     detail: Iveparts
     category: Manutenção
+    en:
+      description: Engine coolant reservoir cap with vent
+      category: Maintenance
+      detail: Iveparts
+      unit: unit
   - source_row: 18
     description: Manivela janela
     quantity: 1
@@ -187,6 +265,11 @@ cost_items:
     currency: BRL
     detail: Iveparts
     category: Manutenção
+    en:
+      description: Window crank
+      category: Maintenance
+      detail: Iveparts
+      unit: unit
   - source_row: 19
     description: Porca da roda
     quantity: 6
@@ -196,6 +279,11 @@ cost_items:
     currency: BRL
     detail: Iveparts
     category: Manutenção
+    en:
+      description: Wheel nut
+      category: Maintenance
+      detail: Iveparts
+      unit: unit
   - source_row: 20
     description: Jogo reparo pinça aneis
     quantity: 2
@@ -205,6 +293,11 @@ cost_items:
     currency: BRL
     detail: Iveparts
     category: Manutenção
+    en:
+      description: Brake-caliper seal repair kit
+      category: Maintenance
+      detail: Iveparts
+      unit: unit
   - source_row: 21
     description: Lanterna dianteira direita
     quantity: 1
@@ -214,6 +307,11 @@ cost_items:
     currency: BRL
     detail: Iveparts
     category: Manutenção
+    en:
+      description: Right front lamp
+      category: Maintenance
+      detail: Iveparts
+      unit: unit
   - source_row: 22
     description: Lanterna dianteira esquerda
     quantity: 1
@@ -223,6 +321,11 @@ cost_items:
     currency: BRL
     detail: Iveparts
     category: Manutenção
+    en:
+      description: Left front lamp
+      category: Maintenance
+      detail: Iveparts
+      unit: unit
   - source_row: 23
     description: Auto Elétrico
     quantity: 1
@@ -232,6 +335,11 @@ cost_items:
     currency: BRL
     detail: Revisão completa das luzes, paínes e recondicionamento do arranque e alterador
     category: Manutenção
+    en:
+      description: Auto electrical service
+      category: Maintenance
+      detail: Complete overhaul of the lights and panels, plus starter and alternator reconditioning
+      unit: unit
   - source_row: 24
     description: Vistoria
     quantity: 1
@@ -241,6 +349,11 @@ cost_items:
     currency: BRL
     detail: Para transferencia
     category: Veículo
+    en:
+      description: Vehicle inspection
+      category: Vehicle
+      detail: For ownership transfer
+      unit: unit
   - source_row: 25
     description: Licenciamento 2018
     quantity: 1
@@ -250,6 +363,11 @@ cost_items:
     currency: BRL
     detail: Taxa
     category: Veículo
+    en:
+      description: 2018 vehicle registration renewal
+      category: Vehicle
+      detail: Fee
+      unit: unit
   - source_row: 26
     description: Transferência de propriedade
     quantity: 1
@@ -259,6 +377,11 @@ cost_items:
     currency: BRL
     detail: Taxa
     category: Veículo
+    en:
+      description: Ownership transfer
+      category: Vehicle
+      detail: Fee
+      unit: unit
   - source_row: 27
     description: Emplacamento
     quantity: 1
@@ -268,6 +391,11 @@ cost_items:
     currency: BRL
     detail: Taxa
     category: Veículo
+    en:
+      description: License-plate registration
+      category: Vehicle
+      detail: Fee
+      unit: unit
   - source_row: 28
     description: Convertedor de ferrugem para base de pintura
     quantity: 1
@@ -277,6 +405,11 @@ cost_items:
     currency: BRL
     detail: Confer
     category: Manutenção
+    en:
+      description: Rust converter for paint base
+      category: Maintenance
+      detail: Check required
+      unit: unit
   - source_row: 29
     description: Spray preto fosco alta temperatura
     quantity: 1
@@ -286,6 +419,11 @@ cost_items:
     currency: BRL
     detail: Até 600º C ? Suvinil
     category: Manutenção
+    en:
+      description: High-temperature matte black spray paint
+      category: Maintenance
+      detail: Up to 600°C ? Suvinil
+      unit: unit
   - source_row: 30
     description: Tinta Batida de Pedra
     quantity: 1
@@ -295,6 +433,11 @@ cost_items:
     currency: BRL
     detail: Maxi Rubber
     category: Manutenção
+    en:
+      description: Stone-chip paint
+      category: Maintenance
+      detail: Maxi Rubber
+      unit: unit
   - source_row: 31
     description: Tinta Batida de Pedra
     quantity: 1
@@ -304,6 +447,11 @@ cost_items:
     currency: BRL
     detail: Maxi Rubber
     category: Manutenção
+    en:
+      description: Stone-chip paint
+      category: Maintenance
+      detail: Maxi Rubber
+      unit: unit
   - source_row: 32
     description: Vaso Assento Sanitário Portátil 20l Banheiro
     quantity: 1
@@ -314,7 +462,12 @@ cost_items:
     currency: BRL
     detail: 2 Vintens
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: 20 L portable toilet, bathroom
+      category: Bathroom
+      detail: 2 Vintens
+      unit: unit
   - source_row: 33
     description: FOGAO COOKTOP ASKOI 2 BOCAS PRETO
     quantity: 1
@@ -325,7 +478,12 @@ cost_items:
     currency: BRL
     detail: Askoi
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: ASKOI two-burner black cooktop
+      category: Kitchen
+      detail: Askoi
+      unit: unit
   - source_row: 34
     description: Turbina Iveco
     quantity: 1
@@ -336,6 +494,11 @@ cost_items:
     currency: BRL
     detail: Recondicionamento ? Biagio
     category: Manutenção
+    en:
+      description: Iveco turbocharger
+      category: Maintenance
+      detail: Reconditioning ? Biagio
+      unit: unit
   - source_row: 35
     description: Tinta Batida de Pedra
     quantity: 1
@@ -345,6 +508,11 @@ cost_items:
     currency: BRL
     detail: Maxi Rubber
     category: Manutenção
+    en:
+      description: Stone-chip paint
+      category: Maintenance
+      detail: Maxi Rubber
+      unit: unit
   - source_row: 36
     description: Silicone
     quantity: 1
@@ -354,6 +522,11 @@ cost_items:
     currency: BRL
     detail: Bisnaga pequena
     category: Manutenção
+    en:
+      description: Silicone
+      category: Maintenance
+      detail: Small tube
+      unit: unit
   - source_row: 37
     description: PINCA FREIO TRASEIRA ESQUERDA COMPLETA COM PASTILHAS
     quantity: 1
@@ -362,6 +535,10 @@ cost_items:
     amount: 590
     currency: BRL
     category: Manutenção
+    en:
+      description: Complete left rear brake caliper with pads
+      category: Maintenance
+      unit: unit
   - source_row: 38
     description: PINCA FREIO TRASEIRA DIREITA COMPLETA COM PASTILHAS
     quantity: 1
@@ -370,6 +547,10 @@ cost_items:
     amount: 590
     currency: BRL
     category: Manutenção
+    en:
+      description: Complete right rear brake caliper with pads
+      category: Maintenance
+      unit: unit
   - source_row: 39
     description: CRUZETA CARDAN
     quantity: 4
@@ -378,6 +559,10 @@ cost_items:
     amount: 120
     currency: BRL
     category: Manutenção
+    en:
+      description: Driveshaft U-joint
+      category: Maintenance
+      unit: unit
   - source_row: 40
     description: BORRACHA PORTA DIANTEIRA (CONTORNO PORTA)
     quantity: 2
@@ -386,6 +571,10 @@ cost_items:
     amount: 130
     currency: BRL
     category: Manutenção
+    en:
+      description: Front-door rubber seal (door surround)
+      category: Maintenance
+      unit: unit
   - source_row: 41
     description: MACANETA EXTERNA PORTA DIANTEIRA/CORRER/TRASEIRA DIREITA
     quantity: 1
@@ -394,6 +583,10 @@ cost_items:
     amount: 48
     currency: BRL
     category: Manutenção
+    en:
+      description: Exterior handle for front, sliding, or right rear door
+      category: Maintenance
+      unit: unit
   - source_row: 42
     description: CALHA CHUVA (kit 2 portas)
     quantity: 1
@@ -402,6 +595,10 @@ cost_items:
     amount: 75
     currency: BRL
     category: Manutenção
+    en:
+      description: Rain deflector (two-door kit)
+      category: Maintenance
+      unit: unit
   - source_row: 43
     description: ROLAMENTO RODA DIANTEIRA
     quantity: 1
@@ -410,6 +607,10 @@ cost_items:
     amount: 145
     currency: BRL
     category: Manutenção
+    en:
+      description: Front wheel bearing
+      category: Maintenance
+      unit: unit
   - source_row: 44
     description: PESTANA INTERNA VIDRO PORTA DIANTEIRA DIREITA
     quantity: 1
@@ -418,6 +619,10 @@ cost_items:
     amount: 28
     currency: BRL
     category: Manutenção
+    en:
+      description: Right front-door inside window weatherstrip
+      category: Maintenance
+      unit: unit
   - source_row: 45
     description: PESTANA EXTERNA VIDRO PORTA DIANTEIRA DIREITA
     quantity: 1
@@ -426,6 +631,10 @@ cost_items:
     amount: 28
     currency: BRL
     category: Manutenção
+    en:
+      description: Right front-door outside window weatherstrip
+      category: Maintenance
+      unit: unit
   - source_row: 46
     description: PESTANA INTERNA VIDRO PORTA DIANTEIRA ESQUERDA
     quantity: 1
@@ -434,6 +643,10 @@ cost_items:
     amount: 28
     currency: BRL
     category: Manutenção
+    en:
+      description: Left front-door inside window weatherstrip
+      category: Maintenance
+      unit: unit
   - source_row: 47
     description: PESTANA EXTERNA VIDRO PORTA DIANTEIRA ESQUERDA
     quantity: 1
@@ -442,6 +655,10 @@ cost_items:
     amount: 28
     currency: BRL
     category: Manutenção
+    en:
+      description: Left front-door outside window weatherstrip
+      category: Maintenance
+      unit: unit
   - source_row: 48
     description: DISCO FREIO DIANTEIRO
     quantity: 2
@@ -450,6 +667,10 @@ cost_items:
     amount: 500
     currency: BRL
     category: Manutenção
+    en:
+      description: Front brake disc
+      category: Maintenance
+      unit: unit
   - source_row: 49
     description: JOGO SAPATA FREIO MAO
     quantity: 2
@@ -458,6 +679,10 @@ cost_items:
     amount: 160
     currency: BRL
     category: Manutenção
+    en:
+      description: Parking-brake shoe set
+      category: Maintenance
+      unit: unit
   - source_row: 50
     description: JOGO MOLA SAPATA PATIM FREIO MÃO
     quantity: 2
@@ -466,6 +691,10 @@ cost_items:
     amount: 46
     currency: BRL
     category: Manutenção
+    en:
+      description: Parking-brake shoe and lever spring set
+      category: Maintenance
+      unit: unit
   - source_row: 51
     description: ALAVANCA SAPATA FREIO MÃO
     quantity: 2
@@ -474,6 +703,10 @@ cost_items:
     amount: 104
     currency: BRL
     category: Manutenção
+    en:
+      description: Parking-brake shoe lever
+      category: Maintenance
+      unit: unit
   - source_row: 52
     description: REGULADOR SAPATA PATIM FREIO MÃO
     quantity: 2
@@ -482,6 +715,10 @@ cost_items:
     amount: 50
     currency: BRL
     category: Manutenção
+    en:
+      description: Parking-brake shoe adjuster
+      category: Maintenance
+      unit: unit
   - source_row: 53
     description: CABO FREIO MÃO (ALAVANCA)
     quantity: 1
@@ -490,6 +727,10 @@ cost_items:
     amount: 75
     currency: BRL
     category: Manutenção
+    en:
+      description: Parking-brake cable (lever)
+      category: Maintenance
+      unit: unit
   - source_row: 54
     description: "PASTILHA FREIO DIANTEIRO OU TRASEIRO (JOGO PARA AS DUAS RODAS) "
     quantity: 1
@@ -498,6 +739,10 @@ cost_items:
     amount: 40
     currency: BRL
     category: Manutenção
+    en:
+      description: Front or rear brake pads (set for both wheels)
+      category: Maintenance
+      unit: unit
   - source_row: 55
     description: DISCO FREIO TRASEIRO
     quantity: 2
@@ -506,6 +751,10 @@ cost_items:
     amount: 260
     currency: BRL
     category: Manutenção
+    en:
+      description: Rear brake disc
+      category: Maintenance
+      unit: unit
   - source_row: 56
     description: FILTRO RACOR ELEMENTO
     quantity: 1
@@ -514,6 +763,10 @@ cost_items:
     amount: 25
     currency: BRL
     category: Manutenção
+    en:
+      description: Racor filter element
+      category: Maintenance
+      unit: unit
   - source_row: 57
     description: FILTRO AR GRANDE (43CM)
     quantity: 1
@@ -522,6 +775,10 @@ cost_items:
     amount: 60
     currency: BRL
     category: Manutenção
+    en:
+      description: Large air filter (43 cm)
+      category: Maintenance
+      unit: unit
   - source_row: 58
     description: CABO CAPO IVECO
     quantity: 1
@@ -530,6 +787,10 @@ cost_items:
     amount: 40
     currency: BRL
     category: Manutenção
+    en:
+      description: Iveco hood cable
+      category: Maintenance
+      unit: unit
   - source_row: 59
     description: FILTRO COMBUSTIVEL DIESEL
     quantity: 1
@@ -538,6 +799,10 @@ cost_items:
     amount: 20
     currency: BRL
     category: Manutenção
+    en:
+      description: Diesel fuel filter
+      category: Maintenance
+      unit: unit
   - source_row: 60
     description: FILTRO OLEO LUBRIFICANTE MOTOR
     quantity: 2
@@ -546,6 +811,10 @@ cost_items:
     amount: 70
     currency: BRL
     category: Manutenção
+    en:
+      description: Engine lubricating-oil filter
+      category: Maintenance
+      unit: unit
   - source_row: 61
     description: CORREIA DENTADA (154 DENTES)
     quantity: 1
@@ -554,6 +823,10 @@ cost_items:
     amount: 145
     currency: BRL
     category: Manutenção
+    en:
+      description: Timing belt (154 teeth)
+      category: Maintenance
+      unit: unit
   - source_row: 62
     description: CORREIA ALTERNADOR (FINA EM V 10X940)
     quantity: 1
@@ -562,6 +835,10 @@ cost_items:
     amount: 15
     currency: BRL
     category: Manutenção
+    en:
+      description: Narrow alternator V-belt, 10 × 940
+      category: Maintenance
+      unit: unit
   - source_row: 63
     description: ROLAMENTO ESTICADOR CORREIA DENTADA GRANDE
     quantity: 2
@@ -570,6 +847,10 @@ cost_items:
     amount: 170
     currency: BRL
     category: Manutenção
+    en:
+      description: Large timing-belt tensioner bearing
+      category: Maintenance
+      unit: unit
   - source_row: 64
     description: RETENTOR DIANTEIRO VIRABREQUIM POLIA
     quantity: 1
@@ -578,6 +859,10 @@ cost_items:
     amount: 69
     currency: BRL
     category: Manutenção
+    en:
+      description: Front crankshaft/pulley oil seal
+      category: Maintenance
+      unit: unit
   - source_row: 65
     description: PIVO MANGA EIXO BANDEJA DIANT
     quantity: 4
@@ -586,6 +871,10 @@ cost_items:
     amount: 232
     currency: BRL
     category: Manutenção
+    en:
+      description: Front control-arm kingpin
+      category: Maintenance
+      unit: unit
   - source_row: 66
     description: BUCHA BARRA ESTABILIZADORA DIANTEIRA
     quantity: 4
@@ -594,6 +883,10 @@ cost_items:
     amount: 20
     currency: BRL
     category: Manutenção
+    en:
+      description: Front stabilizer-bar bushing
+      category: Maintenance
+      unit: unit
   - source_row: 67
     description: AMORTECEDOR DIANTEIRO
     quantity: 2
@@ -602,6 +895,10 @@ cost_items:
     amount: 280
     currency: BRL
     category: Manutenção
+    en:
+      description: Front shock absorber
+      category: Maintenance
+      unit: unit
   - source_row: 68
     description: COXIM MOTOR DIREITO (CALÇO DIANTEIRO MOTOR)
     quantity: 1
@@ -610,6 +907,10 @@ cost_items:
     amount: 50
     currency: BRL
     category: Manutenção
+    en:
+      description: Right engine mount (front engine support)
+      category: Maintenance
+      unit: unit
   - source_row: 69
     description: COXIM MOTOR ESQUERDO (CALÇO DIANTEIRO MOTOR)
     quantity: 1
@@ -618,6 +919,10 @@ cost_items:
     amount: 50
     currency: BRL
     category: Manutenção
+    en:
+      description: Left engine mount (front engine support)
+      category: Maintenance
+      unit: unit
   - source_row: 70
     description: ROLAMENTO RODA TRASEIRA
     quantity: 2
@@ -626,6 +931,10 @@ cost_items:
     amount: 380
     currency: BRL
     category: Manutenção
+    en:
+      description: Rear wheel bearing
+      category: Maintenance
+      unit: unit
   - source_row: 71
     description: AMORTECEDOR TRASEIRO
     quantity: 2
@@ -634,6 +943,10 @@ cost_items:
     amount: 290
     currency: BRL
     category: Manutenção
+    en:
+      description: Rear shock absorber
+      category: Maintenance
+      unit: unit
   - source_row: 72
     description: BUCHA FEIXE MOLAS TRASEIRO
     quantity: 12
@@ -642,6 +955,10 @@ cost_items:
     amount: 180
     currency: BRL
     category: Manutenção
+    en:
+      description: Rear leaf-spring bushing
+      category: Maintenance
+      unit: unit
   - source_row: 73
     description: BARRA AXIAL
     quantity: 2
@@ -652,6 +969,11 @@ cost_items:
     currency: BRL
     detail: Caixa de direção hidraulica
     category: Manutenção
+    en:
+      description: Axial rod
+      category: Maintenance
+      detail: Hydraulic steering box
+      unit: unit
   - source_row: 74
     description: TERMINAL DIRECAO FINO
     quantity: 2
@@ -662,6 +984,11 @@ cost_items:
     currency: BRL
     detail: Caixa de direção hidraulica
     category: Manutenção
+    en:
+      description: Slim steering tie-rod end
+      category: Maintenance
+      detail: Hydraulic steering box
+      unit: unit
   - source_row: 75
     description: Caixa de Direção hidráulica
     quantity: 1
@@ -671,6 +998,11 @@ cost_items:
     currency: BRL
     detail: troca dos reparos
     category: Manutenção
+    en:
+      description: Hydraulic steering box
+      category: Maintenance
+      detail: Repair-kit replacement
+      unit: unit
   - source_row: 76
     description: Gasolina para Ranger do Ricardo
     quantity: 1
@@ -680,6 +1012,11 @@ cost_items:
     currency: BRL
     detail: Logística de peças
     category: Manutenção
+    en:
+      description: Gasoline for Ricardo’s Ranger
+      category: Maintenance
+      detail: Parts logistics
+      unit: unit
   - source_row: 77
     description: Lavagem caixa de câmbio
     quantity: 1
@@ -688,6 +1025,10 @@ cost_items:
     amount: 5
     currency: BRL
     category: Manutenção
+    en:
+      description: Transmission cleaning
+      category: Maintenance
+      unit: unit
   - source_row: 78
     description: RETENTOR VIRABREQUIM TRASEIRO
     quantity: 1
@@ -696,6 +1037,10 @@ cost_items:
     amount: 95
     currency: BRL
     category: Manutenção
+    en:
+      description: Rear crankshaft seal
+      category: Maintenance
+      unit: unit
   - source_row: 79
     description: TRAVA PASTILHA (INOX)
     quantity: 2
@@ -704,6 +1049,10 @@ cost_items:
     amount: 16
     currency: BRL
     category: Manutenção
+    en:
+      description: Brake-pad retaining clip (stainless steel)
+      category: Maintenance
+      unit: unit
   - source_row: 80
     description: JUNTA TAMPA VALVULAS
     quantity: 1
@@ -712,6 +1061,10 @@ cost_items:
     amount: 65
     currency: BRL
     category: Manutenção
+    en:
+      description: Valve-cover gasket
+      category: Maintenance
+      unit: unit
   - source_row: 81
     description: FILTRO DIESEL
     quantity: 1
@@ -720,6 +1073,10 @@ cost_items:
     amount: 20
     currency: BRL
     category: Manutenção
+    en:
+      description: Diesel filter
+      category: Maintenance
+      unit: unit
   - source_row: 82
     description: CABO FREIO MAO DAILY (ALAV-1510MM0
     quantity: 1
@@ -729,6 +1086,10 @@ cost_items:
     amount: 70
     currency: BRL
     category: Manutenção
+    en:
+      description: Iveco Daily parking-brake cable (lever, 1510 mm)
+      category: Maintenance
+      unit: unit
   - source_row: 83
     description: Frigobar Philco 120 L
     quantity: 1
@@ -737,7 +1098,11 @@ cost_items:
     amount: 380
     currency: BRL
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: Philco 120 L mini-fridge
+      category: Kitchen
+      unit: unit
   - source_row: 84
     description: Aquecedor de Água à Gás - Lorenzetti LZ750 BP GLP Vazão 7,0 l/min
     quantity: 1
@@ -747,7 +1112,11 @@ cost_items:
     amount: 287.91
     currency: BRL
     category: Banheiro
-    system_ids: [bathroom, gas]
+    system_ids: [ bathroom, gas ]
+    en:
+      description: Gas water heater — Lorenzetti LZ750 BP LPG, 7.0 L/min flow rate
+      category: Bathroom
+      unit: unit
   - source_row: 85
     description: Disco de corte
     quantity: 3
@@ -756,6 +1125,10 @@ cost_items:
     amount: 14.25
     currency: BRL
     category: Manutenção
+    en:
+      description: Cutting disc
+      category: Maintenance
+      unit: unit
   - source_row: 86
     description: Flexível freio dianteiro
     quantity: 2
@@ -764,6 +1137,10 @@ cost_items:
     amount: 70
     currency: BRL
     category: Manutenção
+    en:
+      description: Front brake hose
+      category: Maintenance
+      unit: unit
   - source_row: 87
     description: Flexível freio traseiro
     quantity: 1
@@ -772,6 +1149,10 @@ cost_items:
     amount: 15
     currency: BRL
     category: Manutenção
+    en:
+      description: Rear brake hose
+      category: Maintenance
+      unit: unit
   - source_row: 88
     description: Parafuso roda traseira
     quantity: 2
@@ -780,6 +1161,10 @@ cost_items:
     amount: 40
     currency: BRL
     category: Manutenção
+    en:
+      description: Rear wheel bolt
+      category: Maintenance
+      unit: unit
   - source_row: 89
     description: Rolamento volante do motor
     quantity: 1
@@ -788,6 +1173,10 @@ cost_items:
     amount: 9
     currency: BRL
     category: Manutenção
+    en:
+      description: Flywheel bearing
+      category: Maintenance
+      unit: unit
   - source_row: 90
     description: Desengripante
     quantity: 1
@@ -797,6 +1186,11 @@ cost_items:
     currency: BRL
     detail: White Lub
     category: Manutenção
+    en:
+      description: Penetrating oil
+      category: Maintenance
+      detail: White Lub
+      unit: unit
   - source_row: 91
     description: Mangueira freio
     quantity: 1
@@ -805,6 +1199,10 @@ cost_items:
     amount: 62
     currency: BRL
     category: Manutenção
+    en:
+      description: Brake hose
+      category: Maintenance
+      unit: unit
   - source_row: 92
     description: Oléo do motor
     quantity: 2
@@ -813,6 +1211,10 @@ cost_items:
     amount: 100
     currency: BRL
     category: Manutenção
+    en:
+      description: Engine oil
+      category: Maintenance
+      unit: 5 liters
   - source_row: 93
     description: Fluido hidráulico
     quantity: 3
@@ -821,6 +1223,10 @@ cost_items:
     amount: 42
     currency: BRL
     category: Manutenção
+    en:
+      description: Hydraulic fluid
+      category: Maintenance
+      unit: 500 ml
   - source_row: 94
     description: Mão de obra
     quantity: 1
@@ -830,6 +1236,11 @@ cost_items:
     currency: BRL
     detail: Todos os serviços feitos na oficina
     category: Manutenção
+    en:
+      description: Labor
+      category: Maintenance
+      detail: All services performed at the workshop
+      unit: unit
   - source_row: 95
     description: Compensado virola naval 10 mm
     quantity: 1
@@ -838,7 +1249,11 @@ cost_items:
     amount: 90.03
     currency: BRL
     category: Piso
-    system_ids: [flooring]
+    system_ids: [ flooring ]
+    en:
+      description: Marine plywood 10 mm
+      category: Flooring
+      unit: sheet
   - source_row: 96
     description: Compensado virola naval 18 mm
     quantity: 2
@@ -847,7 +1262,11 @@ cost_items:
     amount: 301.14
     currency: BRL
     category: Piso
-    system_ids: [flooring]
+    system_ids: [ flooring ]
+    en:
+      description: Marine plywood 18 mm
+      category: Flooring
+      unit: sheet
   - source_row: 97
     description: Manta aluminizada 3TC
     quantity: 4
@@ -857,7 +1276,12 @@ cost_items:
     currency: BRL
     detail: Produto usado vendido mais barato por um amigo
     category: Isolamento
-    system_ids: [thermal-insulation]
+    system_ids: [ thermal-insulation ]
+    en:
+      description: 3TC-style aluminized blanket
+      category: Insulation
+      detail: Used product sold at a lower price by a friend
+      unit: 10 m²
   - source_row: 98
     description: Selador Poliuretano
     quantity: 2
@@ -866,6 +1290,10 @@ cost_items:
     amount: 57.8
     currency: BRL
     category: Manutenção
+    en:
+      description: Polyurethane sealant
+      category: Maintenance
+      unit: unit
   - source_row: 99
     description: Lã de rocha
     quantity: 1
@@ -874,7 +1302,11 @@ cost_items:
     amount: 93.9
     currency: BRL
     category: Isolamento
-    system_ids: [thermal-insulation]
+    system_ids: [ thermal-insulation ]
+    en:
+      description: Rock wool
+      category: Insulation
+      unit: unit
   - source_row: 100
     description: Verniz marítmo
     quantity: 1
@@ -884,7 +1316,12 @@ cost_items:
     currency: BRL
     detail: Sparlack
     category: Piso
-    system_ids: [flooring]
+    system_ids: [ flooring ]
+    en:
+      description: Marine varnish
+      category: Flooring
+      detail: Sparlack
+      unit: unit
   - source_row: 101
     description: Espuma expansiva
     quantity: 1
@@ -894,6 +1331,11 @@ cost_items:
     currency: BRL
     detail: Tytan
     category: Manutenção
+    en:
+      description: Expanding foam
+      category: Maintenance
+      detail: Tytan
+      unit: unit
   - source_row: 102
     description: Pincel
     quantity: 2
@@ -902,6 +1344,10 @@ cost_items:
     amount: 5.98
     currency: BRL
     category: Manutenção
+    en:
+      description: Paintbrush
+      category: Maintenance
+      unit: unit
   - source_row: 103
     description: Rolo de espuma
     quantity: 1
@@ -910,6 +1356,10 @@ cost_items:
     amount: 6.39
     currency: BRL
     category: Manutenção
+    en:
+      description: Foam roller
+      category: Maintenance
+      unit: unit
   - source_row: 104
     description: Fita metalizada
     quantity: 1
@@ -918,6 +1368,10 @@ cost_items:
     amount: 18.99
     currency: BRL
     category: Manutenção
+    en:
+      description: Metalized tape
+      category: Maintenance
+      unit: unit
   - source_row: 105
     description: Placa de EVA
     quantity: 1
@@ -927,6 +1381,11 @@ cost_items:
     currency: BRL
     detail: Vedação da porta
     category: Manutenção
+    en:
+      description: EVA sheet
+      category: Maintenance
+      detail: Door seal
+      unit: m²
   - source_row: 106
     description: Parafuso auto brocante
     quantity: 30
@@ -935,8 +1394,12 @@ cost_items:
     amount: 9
     currency: BRL
     category: Piso
-    system_ids: [flooring]
+    system_ids: [ flooring ]
     allocation_uncertain: true
+    en:
+      description: Self-tapping screw
+      category: Flooring
+      unit: unit
   - source_row: 107
     description: Solda em tubo
     quantity: 1
@@ -945,6 +1408,10 @@ cost_items:
     amount: 5.4
     currency: BRL
     category: Manutenção
+    en:
+      description: Tube solder
+      category: Maintenance
+      unit: unit
   - source_row: 108
     description: Braçadeira de nylon
     quantity: 32
@@ -954,6 +1421,11 @@ cost_items:
     currency: BRL
     detail: Tie rap
     category: Manutenção
+    en:
+      description: Nylon clamp
+      category: Maintenance
+      detail: Tie rap
+      unit: unit
   - source_row: 109
     description: Selador Poliuretano
     quantity: 1
@@ -962,6 +1434,10 @@ cost_items:
     amount: 27
     currency: BRL
     category: Manutenção
+    en:
+      description: Polyurethane sealant
+      category: Maintenance
+      unit: unit
   - source_row: 110
     description: Porca rebite
     quantity: 1
@@ -970,8 +1446,12 @@ cost_items:
     amount: 1.1
     currency: BRL
     category: Piso
-    system_ids: [flooring]
+    system_ids: [ flooring ]
     allocation_uncertain: true
+    en:
+      description: Rivet nut
+      category: Flooring
+      unit: unit
   - source_row: 111
     description: Porca sextavada
     quantity: 1
@@ -980,8 +1460,12 @@ cost_items:
     amount: 0.12
     currency: BRL
     category: Piso
-    system_ids: [flooring]
+    system_ids: [ flooring ]
     allocation_uncertain: true
+    en:
+      description: Hex nut
+      category: Flooring
+      unit: unit
   - source_row: 112
     description: "Parafuso sextavado "
     quantity: 1
@@ -990,8 +1474,12 @@ cost_items:
     amount: 0.73
     currency: BRL
     category: Piso
-    system_ids: [flooring]
+    system_ids: [ flooring ]
     allocation_uncertain: true
+    en:
+      description: Hex-head bolt
+      category: Flooring
+      unit: unit
   - source_row: 113
     description: Parafuso auto brocante
     quantity: 50
@@ -1000,8 +1488,12 @@ cost_items:
     amount: 13.5
     currency: BRL
     category: Piso
-    system_ids: [flooring]
+    system_ids: [ flooring ]
     allocation_uncertain: true
+    en:
+      description: Self-tapping screw
+      category: Flooring
+      unit: unit
   - source_row: 114
     description: Parafuso auto brocante
     quantity: 50
@@ -1010,8 +1502,12 @@ cost_items:
     amount: 5
     currency: BRL
     category: Piso
-    system_ids: [flooring]
+    system_ids: [ flooring ]
     allocation_uncertain: true
+    en:
+      description: Self-tapping screw
+      category: Flooring
+      unit: unit
   - source_row: 115
     description: Cantoneira de aço
     quantity: 1
@@ -1020,7 +1516,11 @@ cost_items:
     amount: 33.9
     currency: BRL
     category: Móveis
-    system_ids: [furniture-interiors]
+    system_ids: [ furniture-interiors ]
+    en:
+      description: Steel angle
+      category: Furniture
+      unit: unit
   - source_row: 116
     description: Tirante de arame pequeno
     quantity: 1
@@ -1030,6 +1530,11 @@ cost_items:
     currency: BRL
     detail: Para trava da porta corrediça
     category: Manutenção
+    en:
+      description: Small wire tie
+      category: Maintenance
+      detail: For sliding-door latch
+      unit: unit
   - source_row: 117
     description: Tirante de arame médio
     quantity: 1
@@ -1039,6 +1544,11 @@ cost_items:
     currency: BRL
     detail: Para trava da porta corrediça
     category: Manutenção
+    en:
+      description: Medium wire tie
+      category: Maintenance
+      detail: For sliding-door latch
+      unit: unit
   - source_row: 118
     description: Espelho retrovisor
     quantity: 1
@@ -1048,6 +1558,11 @@ cost_items:
     currency: BRL
     detail: Lente plana
     category: Manutenção
+    en:
+      description: Rear-view mirror
+      category: Maintenance
+      detail: Flat lens
+      unit: unit
   - source_row: 119
     description: Aplicador de silicone
     quantity: 1
@@ -1057,6 +1572,11 @@ cost_items:
     currency: BRL
     detail: Para aplicar PU
     category: Manutenção
+    en:
+      description: Silicone applicator
+      category: Maintenance
+      detail: For applying PU sealant
+      unit: unit
   - source_row: 120
     description: PU veda calha
     quantity: 1
@@ -1066,6 +1586,11 @@ cost_items:
     currency: BRL
     detail: Cor cinza ? Brascola
     category: Manutenção
+    en:
+      description: PU gutter sealant
+      category: Maintenance
+      detail: Gray color ? Brascola
+      unit: unit
   - source_row: 121
     description: Cantoneira de alumínio
     quantity: 1
@@ -1075,7 +1600,12 @@ cost_items:
     currency: BRL
     detail: Acabamento do piso
     category: Piso
-    system_ids: [flooring]
+    system_ids: [ flooring ]
+    en:
+      description: Aluminum angle
+      category: Flooring
+      detail: Floor finish
+      unit: unit
   - source_row: 122
     description: Thinner
     quantity: 1
@@ -1085,6 +1615,11 @@ cost_items:
     currency: BRL
     detail: Limpeza ? Matrielli
     category: Manutenção
+    en:
+      description: Thinner
+      category: Maintenance
+      detail: Cleaning ? Matrielli
+      unit: unit
   - source_row: 123
     description: Parafuso 3x16
     quantity: 20
@@ -1094,7 +1629,12 @@ cost_items:
     currency: BRL
     detail: Fixação cantoneira
     category: Piso
-    system_ids: [flooring]
+    system_ids: [ flooring ]
+    en:
+      description: 3 × 16 screw
+      category: Flooring
+      detail: Angle-bracket fastening
+      unit: unit
   - source_row: 124
     description: Remendo pneu traseiro
     quantity: 1
@@ -1103,6 +1643,10 @@ cost_items:
     amount: 30
     currency: BRL
     category: Manutenção
+    en:
+      description: Rear-tire patch
+      category: Maintenance
+      unit: unit
   - source_row: 125
     description: Tanques 50 % final
     quantity: 1
@@ -1113,7 +1657,12 @@ cost_items:
     currency: BRL
     detail: 3 tanques
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Tank payment, final 50%
+      category: Plumbing
+      detail: 3 tanks
+      unit: unit
   - source_row: 126
     description: Bomba Automática Pressurizada Água 3.0 Gpm 12V
     quantity: 1
@@ -1123,7 +1672,12 @@ cost_items:
     currency: BRL
     detail: Aprox 11,6 L/min ? Padrão Seaflo
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: 12 V 3.0 GPM automatic pressurized water pump
+      category: Plumbing
+      detail: Approx. 11.6 L/min ? Seaflo standard
+      unit: unit
   - source_row: 127
     description: Compressor hermético 12V modelo Ve31fri
     quantity: 1
@@ -1134,7 +1688,12 @@ cost_items:
     currency: BRL
     detail: Montagem do frigobar 12V ? Velca
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: Ve31fri-model 12 V hermetic compressor
+      category: Kitchen
+      detail: 12 V mini-fridge assembly ? Velca
+      unit: unit
   - source_row: 128
     description: Cooler para compressor 12V
     quantity: 1
@@ -1144,7 +1703,12 @@ cost_items:
     currency: BRL
     detail: Montagem do frigobar 12V
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: 12 V compressor cooling fan
+      category: Kitchen
+      detail: 12 V mini-fridge assembly
+      unit: unit
   - source_row: 129
     description: Oléo do motor
     quantity: 1
@@ -1153,6 +1717,10 @@ cost_items:
     amount: 50
     currency: BRL
     category: Manutenção
+    en:
+      description: Engine oil
+      category: Maintenance
+      unit: 5 liters
   - source_row: 130
     description: Palhetas limpador de parabrisa
     quantity: 1
@@ -1161,6 +1729,10 @@ cost_items:
     amount: 30
     currency: BRL
     category: Manutenção
+    en:
+      description: Windshield-wiper blades
+      category: Maintenance
+      unit: pair
   - source_row: 131
     description: Piso vinílico Decorflex Hazelnut Natural
     quantity: 8
@@ -1170,7 +1742,12 @@ cost_items:
     currency: BRL
     detail: Tipo manta ? Tarkett
     category: Piso
-    system_ids: [flooring]
+    system_ids: [ flooring ]
+    en:
+      description: Decorflex Hazelnut Natural vinyl flooring
+      category: Flooring
+      detail: Blanket type ? Tarkett
+      unit: m³
   - source_row: 132
     description: "Fita dupla face "
     quantity: 1
@@ -1180,7 +1757,12 @@ cost_items:
     currency: BRL
     detail: Para fixação do piso vinílico ? Rapifix
     category: Piso
-    system_ids: [flooring]
+    system_ids: [ flooring ]
+    en:
+      description: Double-sided tape
+      category: Flooring
+      detail: For fastening the vinyl floor ? Rapifix
+      unit: unit
   - source_row: 133
     description: Caixa de fusíveis
     quantity: 1
@@ -1189,6 +1771,10 @@ cost_items:
     amount: 450
     currency: BRL
     category: Manutenção
+    en:
+      description: Fuse box
+      category: Maintenance
+      unit: unit
   - source_row: 134
     description: Maçaneta porta esquerda
     quantity: 1
@@ -1197,6 +1783,10 @@ cost_items:
     amount: 48
     currency: BRL
     category: Manutenção
+    en:
+      description: Left-door handle
+      category: Maintenance
+      unit: unit
   - source_row: 135
     description: Fechadura externa direita
     quantity: 1
@@ -1205,6 +1795,10 @@ cost_items:
     amount: 30
     currency: BRL
     category: Manutenção
+    en:
+      description: Right exterior lock
+      category: Maintenance
+      unit: unit
   - source_row: 136
     description: Parafuso roda traseira
     quantity: 1
@@ -1213,6 +1807,10 @@ cost_items:
     amount: 6
     currency: BRL
     category: Manutenção
+    en:
+      description: Rear wheel bolt
+      category: Maintenance
+      unit: unit
   - source_row: 137
     description: Parafuso semi eixo
     quantity: 5
@@ -1221,6 +1819,10 @@ cost_items:
     amount: 125
     currency: BRL
     category: Manutenção
+    en:
+      description: Axle bolt
+      category: Maintenance
+      unit: unit
   - source_row: 138
     description: Filtro de ar pequeno
     quantity: 1
@@ -1229,6 +1831,10 @@ cost_items:
     amount: 45
     currency: BRL
     category: Manutenção
+    en:
+      description: Small air filter
+      category: Maintenance
+      unit: unit
   - source_row: 139
     description: Fechadura interna esquerda
     quantity: 1
@@ -1237,6 +1843,10 @@ cost_items:
     amount: 60
     currency: BRL
     category: Manutenção
+    en:
+      description: Left interior lock
+      category: Maintenance
+      unit: unit
   - source_row: 140
     description: Flexível roda
     quantity: 2
@@ -1245,6 +1855,10 @@ cost_items:
     amount: 80
     currency: BRL
     category: Manutenção
+    en:
+      description: Wheel brake hose
+      category: Maintenance
+      unit: unit
   - source_row: 141
     description: Ponteira plástico fechadura
     quantity: 1
@@ -1254,6 +1868,10 @@ cost_items:
     amount: -328
     currency: BRL
     category: Manutenção
+    en:
+      description: Plastic lock end cap
+      category: Maintenance
+      unit: unit
   - source_row: 142
     description: Selador Poliuretano
     quantity: 2
@@ -1262,8 +1880,12 @@ cost_items:
     amount: 44
     currency: BRL
     category: Estrutura
-    system_ids: [windows]
+    system_ids: [ windows ]
     allocation_uncertain: true
+    en:
+      description: Polyurethane sealant
+      category: Structure
+      unit: unit
   - source_row: 143
     description: Tubo galvanizado retangular 40x20x1,11mm
     quantity: 2
@@ -1273,7 +1895,12 @@ cost_items:
     currency: BRL
     detail: Estrutura da cama
     category: Cama
-    system_ids: [bed]
+    system_ids: [ bed ]
+    en:
+      description: 40 × 20 × 1.11 mm galvanized rectangular tube
+      category: Bed
+      detail: Bed structure
+      unit: unit
   - source_row: 144
     description: Tubo galvanizado retangular 20x20x1,11mm
     quantity: 1
@@ -1283,8 +1910,13 @@ cost_items:
     currency: BRL
     detail: Acabei usando no teto e não na cama
     category: Cama
-    system_ids: [thermal-insulation]
+    system_ids: [ thermal-insulation ]
     allocation_uncertain: true
+    en:
+      description: 20 × 20 × 1.11 mm galvanized rectangular tube
+      category: Bed
+      detail: We ended up using it on the ceiling, not the bed
+      unit: unit
   - source_row: 145
     description: Arame de solda MIG sem gás
     quantity: 1
@@ -1294,8 +1926,13 @@ cost_items:
     currency: BRL
     detail: Usei na cama e vários outros lugares ? Noll
     category: Cama
-    system_ids: [bed]
+    system_ids: [ bed ]
     allocation_uncertain: true
+    en:
+      description: Gasless MIG welding wire
+      category: Bed
+      detail: We used it on the bed and in several other places ? Noll
+      unit: unit
   - source_row: 146
     description: Rebite pop nut M6
     quantity: 8
@@ -1305,7 +1942,12 @@ cost_items:
     currency: BRL
     detail: Porca rebite pra cama
     category: Cama
-    system_ids: [bed]
+    system_ids: [ bed ]
+    en:
+      description: M6 rivnut
+      category: Bed
+      detail: Rivet nut for the bed
+      unit: unit
   - source_row: 147
     description: Parafuso sextavado 8.8 6x65mm
     quantity: 8
@@ -1315,7 +1957,12 @@ cost_items:
     currency: BRL
     detail: Parafuso pra porca rebite da cama
     category: Cama
-    system_ids: [bed]
+    system_ids: [ bed ]
+    en:
+      description: Hex-head bolt 8.8 6x65mm
+      category: Bed
+      detail: Screw for the bed rivet nut
+      unit: unit
   - source_row: 148
     description: Convertedor de ferrugem para base de pintura
     quantity: 1
@@ -1325,8 +1972,13 @@ cost_items:
     currency: BRL
     detail: Para cama e outros
     category: Cama
-    system_ids: [bed]
+    system_ids: [ bed ]
     allocation_uncertain: true
+    en:
+      description: Rust converter for paint base
+      category: Bed
+      detail: For the bed and other uses
+      unit: unit
   - source_row: 149
     description: Bateria estacionária
     detail: Heliar Freedom DF4001 240 Ah
@@ -1339,6 +1991,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Stationary house battery
+      category: Electrical
+      detail: Heliar Freedom DF4001 240 Ah
+      unit: unit
   - source_row: 150
     description: Mangueira freio traseiro
     quantity: 1
@@ -1348,6 +2005,11 @@ cost_items:
     currency: BRL
     detail: Para substituir válvula corretora de frenagem
     category: Manutenção
+    en:
+      description: Rear brake hose
+      category: Maintenance
+      detail: To replace the brake proportioning valve
+      unit: unit
   - source_row: 151
     description: Defletor de óleo
     quantity: 1
@@ -1357,6 +2019,11 @@ cost_items:
     currency: BRL
     detail: Caixa preta de respiro que estava vazando óleo
     category: Manutenção
+    en:
+      description: Oil deflector
+      category: Maintenance
+      detail: Black breather box that was leaking oil
+      unit: unit
   - source_row: 152
     description: Adaptador interno 1" polietileno
     quantity: 2
@@ -1366,7 +2033,12 @@ cost_items:
     currency: BRL
     detail: Para tanques de água
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: 1-inch internal polyethylene adapter
+      category: Plumbing
+      detail: For water tanks
+      unit: unit
   - source_row: 153
     description: Adaptador interno 1.1/2" polietileno
     quantity: 3
@@ -1376,7 +2048,12 @@ cost_items:
     currency: BRL
     detail: Para tanques de água
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: 1 1/2-inch internal polyethylene adapter
+      category: Plumbing
+      detail: For water tanks
+      unit: unit
   - source_row: 154
     description: Adaptador interno 1/2" polietileno
     quantity: 1
@@ -1386,7 +2063,12 @@ cost_items:
     currency: BRL
     detail: Para tanques de água
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: 1/2-inch internal polyethylene adapter
+      category: Plumbing
+      detail: For water tanks
+      unit: unit
   - source_row: 155
     description: Adaptador interno 3/4" polietileno
     quantity: 3
@@ -1396,7 +2078,12 @@ cost_items:
     currency: BRL
     detail: Para tanques de água
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: 3/4-inch internal polyethylene adapter
+      category: Plumbing
+      detail: For water tanks
+      unit: unit
   - source_row: 156
     description: Plug Tigre 1/2"
     quantity: 2
@@ -1406,7 +2093,12 @@ cost_items:
     currency: BRL
     detail: Para tanques de água
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Tigre plug 1/2"
+      category: Plumbing
+      detail: For water tanks
+      unit: unit
   - source_row: 157
     description: Limpeza do reservatório de água do radiador
     quantity: 1
@@ -1415,6 +2107,10 @@ cost_items:
     amount: 15
     currency: BRL
     category: Manutenção
+    en:
+      description: Radiator reservoir cleaning
+      category: Maintenance
+      unit: unit
   - source_row: 158
     description: Parafusos, arruelas, abraçadeiras e chaves
     quantity: 1
@@ -1424,6 +2120,11 @@ cost_items:
     currency: BRL
     detail: Ferramentas recebidas de presente da minha irmã
     category: Hidráulica
+    en:
+      description: Screws, washers, clamps, and wrenches
+      category: Plumbing
+      detail: Tools received as a gift from our sister
+      unit: pack
   - source_row: 159
     description: Barras roscadas, brocas discos de corte, trena
     quantity: 1
@@ -1433,6 +2134,11 @@ cost_items:
     currency: BRL
     detail: Ferramentas recebidas de presente da minha irmã
     category: Hidráulica
+    en:
+      description: Threaded rods, drill bits, cutting discs, and tape measure
+      category: Plumbing
+      detail: Tools received as a gift from our sister
+      unit: pack
   - source_row: 160
     description: Chapa de aço
     detail: Chapa de 2 mm cortada para o defletor do suporte dos painéis
@@ -1444,6 +2150,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Steel sheet
+      category: Electrical
+      detail: 2 mm sheet cut for the solar-panel support deflector
+      unit: unit
   - source_row: 161
     description: Cantoneira metálica
     detail: 1.1/2" × 1/8" para o suporte dos painéis
@@ -1455,6 +2166,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Metal angle
+      category: Electrical
+      detail: 1 1/2 × 1/8 in for the panel support
+      unit: unit
   - source_row: 162
     description: Cotovelo interno 1.1/2" polietileno
     quantity: 2
@@ -1464,7 +2180,12 @@ cost_items:
     currency: BRL
     detail: Para tanques de água
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: 1 1/2-inch internal polyethylene elbow
+      category: Plumbing
+      detail: For water tanks
+      unit: unit
   - source_row: 163
     description: Niple Tigre 1.1/2" (conexão macho - macho )
     quantity: 2
@@ -1474,7 +2195,12 @@ cost_items:
     currency: BRL
     detail: Para tanques de água
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Tigre 1 1/2-inch nipple (male-to-male connection)
+      category: Plumbing
+      detail: For water tanks
+      unit: unit
   - source_row: 164
     description: Cotovelo interno 1/2" polietileno
     quantity: 1
@@ -1484,7 +2210,12 @@ cost_items:
     currency: BRL
     detail: Para tanques de água
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: 1/2-inch internal polyethylene elbow
+      category: Plumbing
+      detail: For water tanks
+      unit: unit
   - source_row: 165
     description: Niple Tigre 1/2" (conexão macho - macho )
     quantity: 1
@@ -1494,7 +2225,12 @@ cost_items:
     currency: BRL
     detail: Para tanques de água
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Tigre 1/2-inch nipple (male-to-male connection)
+      category: Plumbing
+      detail: For water tanks
+      unit: unit
   - source_row: 166
     description: Engate rápido Viqua sem válvula
     quantity: 1
@@ -1504,7 +2240,12 @@ cost_items:
     currency: BRL
     detail: Para entrada do tanque de água limpa
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Viqua quick coupling without valve
+      category: Plumbing
+      detail: For the fresh-water-tank inlet
+      unit: unit
   - source_row: 167
     description: Bico Viqua engate rápido 3/4"
     quantity: 1
@@ -1514,7 +2255,12 @@ cost_items:
     currency: BRL
     detail: Para entrada do tanque de água limpa
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Viqua quick-coupling nozzle 3/4"
+      category: Plumbing
+      detail: For the fresh-water-tank inlet
+      unit: unit
   - source_row: 168
     description: Niple Tigre 3/4" (conexão macho - macho)
     quantity: 1
@@ -1524,7 +2270,12 @@ cost_items:
     currency: BRL
     detail: Para tanques de água
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Tigre 3/4-inch nipple (male-to-male connection)
+      category: Plumbing
+      detail: For water tanks
+      unit: unit
   - source_row: 169
     description: Mangueira cristal 5/8x2 plastica
     quantity: 12
@@ -1534,7 +2285,12 @@ cost_items:
     currency: BRL
     detail: Para tubulação de gás
     category: GLP
-    system_ids: [gas]
+    system_ids: [ gas ]
+    en:
+      description: 5/8 × 2 mm clear plastic hose
+      category: LPG
+      detail: For the gas line
+      unit: m
   - source_row: 170
     description: Mangueira uso geral plástica
     quantity: 9
@@ -1544,7 +2300,12 @@ cost_items:
     currency: BRL
     detail: Para tubulação de água
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Plastic general-purpose hose
+      category: Plumbing
+      detail: For the water line
+      unit: m
   - source_row: 171
     description: Cabo PP
     detail: 2 × 2,5 mm² preto para cablagens
@@ -1556,6 +2317,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: PP cable
+      category: Electrical
+      detail: 2 × 2.5 mm² black cable for wiring
+      unit: m
   - source_row: 172
     description: Pneu Aro 16” Bridgestone 205/75RR16
     quantity: 4
@@ -1566,6 +2332,11 @@ cost_items:
     currency: BRL
     detail: Bridgestone
     category: Manutenção
+    en:
+      description: 16-inch Bridgestone 205/75R16 tire
+      category: Maintenance
+      detail: Bridgestone
+      unit: unit
   - source_row: 173
     description: Barras de aço para suporte dos tanques de água
     quantity: 6
@@ -1575,7 +2346,12 @@ cost_items:
     currency: BRL
     detail: Barras inferiores do suporte
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Steel bars for the water-tank support
+      category: Plumbing
+      detail: Lower support bars
+      unit: unit
   - source_row: 174
     description: Troca do compressor 110V do frigobar para o 12V
     quantity: 1
@@ -1585,7 +2361,12 @@ cost_items:
     currency: BRL
     detail: Mão de obra (garantia 3 meses)
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: Mini-fridge compressor change from 110 V to 12 V
+      category: Kitchen
+      detail: Labor (3-month warranty)
+      unit: unit
   - source_row: 175
     description: Oléo do motor
     quantity: 5
@@ -1594,6 +2375,10 @@ cost_items:
     amount: 50
     currency: BRL
     category: Manutenção
+    en:
+      description: Engine oil
+      category: Maintenance
+      unit: liters
   - source_row: 176
     description: "Parafuso auto brocante 4,2x25 "
     quantity: 60
@@ -1603,7 +2388,12 @@ cost_items:
     currency: BRL
     detail: Revestimento das portas dianteiras
     category: Revestimento
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Self-tapping screw 4,2x25
+      category: Interior finishes
+      detail: Front-door covering
+      unit: unit
   - source_row: 177
     description: Tecido Napa
     quantity: 4
@@ -1613,7 +2403,12 @@ cost_items:
     currency: BRL
     detail: Revestimento das portas dianteiras
     category: Revestimento
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Napa synthetic upholstery
+      category: Interior finishes
+      detail: Front-door covering
+      unit: m²
   - source_row: 178
     description: Placa Duratex lisa
     quantity: 1
@@ -1623,7 +2418,12 @@ cost_items:
     currency: BRL
     detail: Revestimento das portas dianteiras
     category: Revestimento
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Smooth Duratex board
+      category: Interior finishes
+      detail: Front-door covering
+      unit: unit
   - source_row: 179
     description: "Cola de contato "
     quantity: 1
@@ -1632,7 +2432,11 @@ cost_items:
     currency: BRL
     detail: Revestimento das portas dianteiras ? Amazonas
     category: Revestimento
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Contact adhesive
+      category: Interior finishes
+      detail: Front-door covering ? Amazonas
   - source_row: 180
     description: Dobradiça 1.1/2"
     quantity: 2
@@ -1642,7 +2446,12 @@ cost_items:
     currency: BRL
     detail: Revestimento das portas dianteiras
     category: Revestimento
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: 1 1/2-inch hinge
+      category: Interior finishes
+      detail: Front-door covering
+      unit: unit
   - source_row: 181
     description: Graxa Branca
     quantity: 1
@@ -1652,6 +2461,11 @@ cost_items:
     currency: BRL
     detail: Para portas e roletes
     category: Manutenção
+    en:
+      description: White grease
+      category: Maintenance
+      detail: For doors and rollers
+      unit: unit
   - source_row: 182
     description: Porca 3/8"
     quantity: 50
@@ -1661,7 +2475,12 @@ cost_items:
     currency: BRL
     detail: Para tanques de água
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: 3/8-inch nut
+      category: Plumbing
+      detail: For water tanks
+      unit: unit
   - source_row: 183
     description: Selante PU branco
     quantity: 1
@@ -1671,6 +2490,11 @@ cost_items:
     currency: BRL
     detail: Para infiltrações
     category: Manutenção
+    en:
+      description: White PU sealant
+      category: Maintenance
+      detail: For leaks
+      unit: unit
   - source_row: 184
     description: Cabo da extensão
     detail: PP 2 × 2,5 mm² preto
@@ -1682,6 +2506,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Extension-cord cable
+      category: Electrical
+      detail: Black 2 × 2.5 mm² PP cable
+      unit: m
   - source_row: 185
     description: Plugue macho
     detail: Fame 10 A para a extensão
@@ -1693,6 +2522,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Male plug
+      category: Electrical
+      detail: Fame 10 A for the extension cord
+      unit: unit
   - source_row: 186
     description: Envio turbina para análise na DNT Turbos
     quantity: 1
@@ -1703,6 +2537,11 @@ cost_items:
     currency: BRL
     detail: Turbina entrou em pane
     category: Manutenção
+    en:
+      description: Turbocharger shipment for inspection at DNT Turbos
+      category: Maintenance
+      detail: Turbocharger failed
+      unit: unit
   - source_row: 187
     description: Climatizador Fusion Master Maxiclima
     quantity: 1
@@ -1713,7 +2552,12 @@ cost_items:
     currency: BRL
     detail: Modelo para Volkswagen ? Maxiclima
     category: Eletrodomésticos
-    system_ids: [climate-control]
+    system_ids: [ climate-control ]
+    en:
+      description: Maxiclima Fusion Master evaporative cooler
+      category: Appliances
+      detail: Model for Volkswagen ? Maxiclima
+      unit: unit
   - source_row: 188
     description: Inversor Hayonik
     detail: 500 W; entrada 12 V e saída 127 V; pico de 1.000 W
@@ -1726,6 +2570,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Hayonik inverter
+      category: Electrical
+      detail: 500 W; 12 V input and 127 V output; 1,000 W peak
+      unit: unit
   - source_row: 189
     description: Radiador de água
     quantity: 1
@@ -1735,6 +2584,11 @@ cost_items:
     currency: BRL
     detail: garantia 12 meses ? Notus
     category: Manutenção
+    en:
+      description: Water radiator
+      category: Maintenance
+      detail: 12-month warranty ? Notus
+      unit: unit
   - source_row: 190
     description: Sensor de pressão do óleo
     quantity: 1
@@ -1744,6 +2598,11 @@ cost_items:
     currency: BRL
     detail: '"Cebolinha"'
     category: Manutenção
+    en:
+      description: Oil-pressure sensor
+      category: Maintenance
+      detail: '"Cebolinha"'
+      unit: unit
   - source_row: 191
     description: Manivela janela
     quantity: 1
@@ -1754,6 +2613,11 @@ cost_items:
     currency: BRL
     detail: Motorista
     category: Manutenção
+    en:
+      description: Window crank
+      category: Maintenance
+      detail: Driver
+      unit: unit
   - source_row: 192
     description: Painéis solares
     detail: Canadian Solar policristalinos de 275 Wp cada
@@ -1766,6 +2630,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Solar panels
+      category: Electrical
+      detail: 275 Wp polycrystalline Canadian Solar panels, each
+      unit: unit
   - source_row: 193
     description: Controlador MPPT
     detail: Epever TRIRON 3210N 30 A 12/24 V
@@ -1778,6 +2647,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: MPPT charge controller
+      category: Electrical
+      detail: Epever TRIRON 3210N 30 A 12/24 V
+      unit: unit
   - source_row: 194
     description: Montagem dos pneus
     quantity: 1
@@ -1787,6 +2661,11 @@ cost_items:
     currency: BRL
     detail: 4 pneus novos Bridgestone
     category: Manutenção
+    en:
+      description: Tire mounting
+      category: Maintenance
+      detail: 4 new Bridgestone tires
+      unit: unit
   - source_row: 195
     description: Oléo do motor
     quantity: 1
@@ -1796,6 +2675,11 @@ cost_items:
     currency: BRL
     detail: 3 L ? Lubrax
     category: Manutenção
+    en:
+      description: Engine oil
+      category: Maintenance
+      detail: 3 L ? Lubrax
+      unit: unit
   - source_row: 196
     description: Aditivo radiador
     quantity: 1
@@ -1804,6 +2688,10 @@ cost_items:
     amount: 15.9
     currency: BRL
     category: Manutenção
+    en:
+      description: Radiator additive
+      category: Maintenance
+      unit: unit
   - source_row: 197
     description: Painel MDF
     quantity: 1
@@ -1813,7 +2701,12 @@ cost_items:
     currency: BRL
     detail: Revestimento portas traseiras
     category: Revestimento
-    system_ids: [furniture-interiors]
+    system_ids: [ furniture-interiors ]
+    en:
+      description: MDF panel
+      category: Interior finishes
+      detail: Rear-door covering
+      unit: unit
   - source_row: 198
     description: Tubo galvanizado quadrado 20x20x1,11
     quantity: 1
@@ -1823,8 +2716,13 @@ cost_items:
     currency: BRL
     detail: Reforço interno do teto
     category: Estrutura
-    system_ids: [thermal-insulation]
+    system_ids: [ thermal-insulation ]
     allocation_uncertain: true
+    en:
+      description: 20 × 20 × 1.11 galvanized square tube
+      category: Structure
+      detail: Internal roof reinforcement
+      unit: unit
   - source_row: 199
     description: Cantoneira metálica
     detail: 1.1/2" × 1/8" para o suporte dos painéis; outra compra
@@ -1836,6 +2734,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Metal angle
+      category: Electrical
+      detail: 1 1/2 × 1/8 in for the panel support; another purchase
+      unit: unit
   - source_row: 200
     description: Mangueira 1.1/2"
     quantity: 1
@@ -1845,7 +2748,12 @@ cost_items:
     currency: BRL
     detail: Para união dos tanques de água limpa
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: 1 1/2-inch hose
+      category: Plumbing
+      detail: For joining the fresh-water tanks
+      unit: unit
   - source_row: 201
     description: Selante PU branco
     quantity: 2
@@ -1855,7 +2763,12 @@ cost_items:
     currency: BRL
     detail: Instalação clarabóia ? Sika
     category: Estrutura
-    system_ids: [windows]
+    system_ids: [ windows ]
+    en:
+      description: White PU sealant
+      category: Structure
+      detail: Roof-vent installation ? Sika
+      unit: unit
   - source_row: 202
     description: Parafusos Allen
     detail: Cabeça chata M6 × 20 para os painéis no rack
@@ -1867,6 +2780,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Allen bolts
+      category: Electrical
+      detail: M6 × 20 flat-head screws for the rack panels
+      unit: unit
   - source_row: 203
     description: Parafusos sextavados
     detail: Classe 8.8 M6 × 20 para os painéis no rack
@@ -1878,6 +2796,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Hex-head bolts
+      category: Electrical
+      detail: Class 8.8 M6 × 20 for the rack panels
+      unit: unit
   - source_row: 204
     description: Parafusos sextavados
     detail: Classe 8.8 M6 × 35
@@ -1889,6 +2812,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Hex-head bolts
+      category: Electrical
+      detail: Class 8.8 M6 × 35
+      unit: unit
   - source_row: 205
     description: Porcas Parlock
     detail: M6
@@ -1900,6 +2828,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Parlock nuts
+      category: Electrical
+      detail: M6
+      unit: unit
   - source_row: 206
     description: Porcas sextavadas
     detail: Classe 8.8 M6
@@ -1911,6 +2844,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Hex nuts
+      category: Electrical
+      detail: Class 8.8 M6
+      unit: unit
   - source_row: 207
     description: Rebite pop nut M6 com rosca
     quantity: 10
@@ -1920,7 +2858,12 @@ cost_items:
     currency: BRL
     detail: Fixação da bomba de água
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Threaded M6 rivnut
+      category: Plumbing
+      detail: Water-pump fastening
+      unit: unit
   - source_row: 208
     description: Parafuso Mitofix cara chata philips 4,5 x 60
     quantity: 30
@@ -1929,7 +2872,11 @@ cost_items:
     amount: 5.4
     currency: BRL
     category: Móveis
-    system_ids: [furniture-interiors]
+    system_ids: [ furniture-interiors ]
+    en:
+      description: Mitofix 4.5 × 60 Phillips flat-head screw
+      category: Furniture
+      unit: unit
   - source_row: 209
     description: Parafusos de fixação
     detail: Classe 8.8 M8 × 100 para suporte dos painéis e bateria
@@ -1941,6 +2888,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Fastening screws
+      category: Electrical
+      detail: Class 8.8 M8 × 100 for the panel and battery support
+      unit: unit
   - source_row: 210
     description: Arruela lanterneiro 5/16"
     quantity: 8
@@ -1950,7 +2902,12 @@ cost_items:
     currency: BRL
     detail: Fixação tanques de água
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Fender washer 5/16"
+      category: Plumbing
+      detail: Water-tank fastening
+      unit: unit
   - source_row: 211
     description: Ripas de madeira Pinus
     quantity: 1
@@ -1960,7 +2917,12 @@ cost_items:
     currency: BRL
     detail: 8 ripas de madeira reaproveitada
     category: Móveis
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: Pine wood slats
+      category: Furniture
+      detail: 8 reclaimed wood slats
+      unit: unit
   - source_row: 212
     description: Parafuso M4 x 35
     quantity: 10
@@ -1969,8 +2931,12 @@ cost_items:
     amount: 1.8
     currency: BRL
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
     allocation_uncertain: true
+    en:
+      description: M4 × 35 screw
+      category: Plumbing
+      unit: unit
   - source_row: 213
     description: Rebite pop nut M4 com rosca
     quantity: 10
@@ -1979,8 +2945,12 @@ cost_items:
     amount: 4.5
     currency: BRL
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
     allocation_uncertain: true
+    en:
+      description: Threaded M4 rivnut
+      category: Plumbing
+      unit: unit
   - source_row: 214
     description: Arruela lisa zincada 1/4"
     quantity: 10
@@ -1989,8 +2959,12 @@ cost_items:
     amount: 0.7
     currency: BRL
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
     allocation_uncertain: true
+    en:
+      description: Zinc-plated flat washer 1/4"
+      category: Plumbing
+      unit: unit
   - source_row: 215
     description: Arruela lisa zincada 5/32"
     quantity: 10
@@ -1999,8 +2973,12 @@ cost_items:
     amount: 0.3
     currency: BRL
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
     allocation_uncertain: true
+    en:
+      description: Zinc-plated flat washer 5/32"
+      category: Plumbing
+      unit: unit
   - source_row: 216
     description: Parafuso sextavado 8.8 M6 x 45
     quantity: 10
@@ -2009,8 +2987,12 @@ cost_items:
     amount: 3.5
     currency: BRL
     category: Estrutura
-    system_ids: [thermal-insulation]
+    system_ids: [ thermal-insulation ]
     allocation_uncertain: true
+    en:
+      description: Hex-head bolt 8.8 M6 x 45
+      category: Structure
+      unit: unit
   - source_row: 217
     description: Selante PU branco
     quantity: 2
@@ -2020,7 +3002,12 @@ cost_items:
     currency: BRL
     detail: Instalação clarabóia ? Sika
     category: Estrutura
-    system_ids: [windows]
+    system_ids: [ windows ]
+    en:
+      description: White PU sealant
+      category: Structure
+      detail: Roof-vent installation ? Sika
+      unit: unit
   - source_row: 218
     description: Solda em tubo
     quantity: 1
@@ -2031,6 +3018,10 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Tube solder
+      category: Electrical
+      unit: unit
   - source_row: 219
     description: Conexões diversas pa tanques de água
     quantity: 1
@@ -2040,7 +3031,12 @@ cost_items:
     currency: BRL
     detail: "15 peças "
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Assorted fittings for water tanks
+      category: Plumbing
+      detail: 15 pieces
+      unit: unit
   - source_row: 220
     description: Mangueiras de água
     quantity: 1
@@ -2050,7 +3046,12 @@ cost_items:
     currency: BRL
     detail: 7m de 1" e 3m 1 1/2"
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Water hoses
+      category: Plumbing
+      detail: 7 m of 1-inch and 3 m of 1 1/2-inch
+      unit: unit
   - source_row: 221
     description: Conexões diversas pa tanques de água
     quantity: 3
@@ -2060,7 +3061,12 @@ cost_items:
     currency: BRL
     detail: Adaptadores 1/2"
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Assorted fittings for water tanks
+      category: Plumbing
+      detail: 1/2-inch adapters
+      unit: unit
   - source_row: 222
     description: Porca olhal 3/8"
     quantity: 1
@@ -2070,7 +3076,12 @@ cost_items:
     currency: BRL
     detail: Para "tiedown" no piso do porta malas
     category: Estrutura
-    system_ids: [flooring]
+    system_ids: [ flooring ]
+    en:
+      description: 3/8-inch eye nut
+      category: Structure
+      detail: For a tie-down in the luggage-compartment floor
+      unit: unit
   - source_row: 223
     description: Carpete sem resina preto
     quantity: 1
@@ -2080,7 +3091,12 @@ cost_items:
     currency: BRL
     detail: Revestimento móvel cabine
     category: Revestimento
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Black resin-free carpet
+      category: Interior finishes
+      detail: Cab furniture covering
+      unit: unit
   - source_row: 224
     description: "Cola de contato "
     quantity: 1
@@ -2090,8 +3106,13 @@ cost_items:
     currency: BRL
     detail: FCC
     category: Revestimento
-    system_ids: [furniture-interiors]
+    system_ids: [ furniture-interiors ]
     allocation_uncertain: true
+    en:
+      description: Contact adhesive
+      category: Interior finishes
+      detail: FCC
+      unit: unit
   - source_row: 225
     description: MDF revestido Branco + fita de borda
     quantity: 1
@@ -2101,8 +3122,13 @@ cost_items:
     currency: BRL
     detail: Estrutura dos móveis
     category: Móveis
-    system_ids: [furniture-interiors, kitchen]
+    system_ids: [ furniture-interiors, kitchen ]
     allocation_uncertain: true
+    en:
+      description: White-faced MDF + edge banding
+      category: Furniture
+      detail: Furniture structure
+      unit: unit
   - source_row: 226
     description: "Tubo de exaustão 90mm "
     quantity: 1
@@ -2112,7 +3138,12 @@ cost_items:
     currency: BRL
     detail: Chaminé do aquecedor de água
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: 90 mm exhaust duct
+      category: Bathroom
+      detail: Water-heater flue
+      unit: unit
   - source_row: 227
     description: Torneira com filtro
     quantity: 1
@@ -2122,7 +3153,12 @@ cost_items:
     currency: BRL
     detail: Equation
     category: Cozinha
-    system_ids: [kitchen, plumbing]
+    system_ids: [ kitchen, plumbing ]
+    en:
+      description: Tap with filter
+      category: Kitchen
+      detail: Equation
+      unit: unit
   - source_row: 228
     description: Sifão
     quantity: 1
@@ -2132,7 +3168,12 @@ cost_items:
     currency: BRL
     detail: Equation
     category: Cozinha
-    system_ids: [kitchen, plumbing]
+    system_ids: [ kitchen, plumbing ]
+    en:
+      description: Trap
+      category: Kitchen
+      detail: Equation
+      unit: unit
   - source_row: 229
     description: Registro para botijão de gás
     quantity: 1
@@ -2141,7 +3182,11 @@ cost_items:
     amount: 20.59
     currency: BRL
     category: GLP
-    system_ids: [gas]
+    system_ids: [ gas ]
+    en:
+      description: Gas-cylinder shutoff valve
+      category: LPG
+      unit: unit
   - source_row: 230
     description: Espumas para colchão e poltrona
     quantity: 1
@@ -2151,8 +3196,13 @@ cost_items:
     currency: BRL
     detail: D33 com 8cm de altura
     category: Móveis
-    system_ids: [furniture-interiors, bed]
+    system_ids: [ furniture-interiors, bed ]
     allocation_uncertain: true
+    en:
+      description: Mattress and armchair foam
+      category: Furniture
+      detail: D33, 8 cm thick
+      unit: unit
   - source_row: 231
     description: Espaguete termorretrátil
     detail: Para emendas de fios
@@ -2164,6 +3214,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Heat-shrink tubing
+      category: Electrical
+      detail: For wire splices
+      unit: unit
   - source_row: 232
     description: Terminais de conexão
     detail: Conexão na bateria e frigobar; incluímos algumas peças de sobra
@@ -2173,7 +3228,12 @@ cost_items:
     amount: 4.2
     currency: BRL
     category: Elétrica
-    system_ids: [solar-power, kitchen]
+    system_ids: [ solar-power, kitchen ]
+    en:
+      description: Connection terminals
+      category: Electrical
+      detail: Battery and mini-fridge connection; we included some spare parts
+      unit: unit
   - source_row: 233
     description: Conexão 1/2" - corrugado de 5/8"
     quantity: 1
@@ -2183,7 +3243,12 @@ cost_items:
     currency: BRL
     detail: Pra agua fria do aquecedor
     category: Hidráulica
-    system_ids: [plumbing, bathroom]
+    system_ids: [ plumbing, bathroom ]
+    en:
+      description: 1/2-inch connection to 5/8-inch corrugated hose
+      category: Plumbing
+      detail: For the water-heater cold-water connection
+      unit: unit
   - source_row: 234
     description: Luva roscada 1/2"
     quantity: 1
@@ -2193,7 +3258,12 @@ cost_items:
     currency: BRL
     detail: Pra agua fria do aquecedor
     category: Hidráulica
-    system_ids: [plumbing, bathroom]
+    system_ids: [ plumbing, bathroom ]
+    en:
+      description: 1/2-inch threaded coupling
+      category: Plumbing
+      detail: For the water-heater cold-water connection
+      unit: unit
   - source_row: 235
     description: Adaptador 1/2" - corrugado
     quantity: 1
@@ -2203,7 +3273,12 @@ cost_items:
     currency: BRL
     detail: Para entrada do gás no aquecedor
     category: GLP
-    system_ids: [gas, bathroom]
+    system_ids: [ gas, bathroom ]
+    en:
+      description: 1/2-inch adapter to corrugated hose
+      category: LPG
+      detail: For the water-heater gas inlet
+      unit: unit
   - source_row: 236
     description: Conexão TEE
     quantity: 1
@@ -2213,7 +3288,12 @@ cost_items:
     currency: BRL
     detail: Para divisão do gás entre aquecedor e fogão
     category: GLP
-    system_ids: [gas, bathroom]
+    system_ids: [ gas, bathroom ]
+    en:
+      description: Tee fitting
+      category: LPG
+      detail: For splitting the gas between the water heater and cooktop
+      unit: unit
   - source_row: 237
     description: Pistões a gás
     quantity: 13
@@ -2224,7 +3304,12 @@ cost_items:
     currency: BRL
     detail: para armários aéreos
     category: Móveis
-    system_ids: [furniture-interiors]
+    system_ids: [ furniture-interiors ]
+    en:
+      description: Gas struts
+      category: Furniture
+      detail: For overhead cabinets
+      unit: unit
   - source_row: 238
     description: "Parafuso auto brocante 4,2x25 "
     quantity: 100
@@ -2234,7 +3319,12 @@ cost_items:
     currency: BRL
     detail: Cabeça flangeada (O cabeça cônica que coloquei no piso soltou com vibração)
     category: Banheiro
-    system_ids: [flooring]
+    system_ids: [ flooring ]
+    en:
+      description: Self-tapping screw 4,2x25
+      category: Bathroom
+      detail: Flanged head (the countersunk head installed in the floor came loose from vibration)
+      unit: unit
   - source_row: 239
     description: Parafuso sextavado 6x50
     quantity: 2
@@ -2244,7 +3334,12 @@ cost_items:
     currency: BRL
     detail: Pra instalar porca rebite do aquecedor
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: Hex-head bolt 6x50
+      category: Bathroom
+      detail: For installing the water-heater rivet nut
+      unit: unit
   - source_row: 240
     description: Parafuso sextavado 6x30
     quantity: 4
@@ -2254,7 +3349,12 @@ cost_items:
     currency: BRL
     detail: Fixacão do aquecedor
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: Hex-head bolt 6x30
+      category: Bathroom
+      detail: Water-heater fastening
+      unit: unit
   - source_row: 241
     description: Rebite pop nut M6 com rosca
     quantity: 6
@@ -2264,7 +3364,12 @@ cost_items:
     currency: BRL
     detail: Fixação do aquecedor
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: Threaded M6 rivnut
+      category: Bathroom
+      detail: Water-heater fastening
+      unit: unit
   - source_row: 242
     description: Conexão 1/2" - corrugado de 5/8"
     quantity: 1
@@ -2274,7 +3379,12 @@ cost_items:
     currency: BRL
     detail: Para entrada de água da torneira da cozinha
     category: Cozinha
-    system_ids: [kitchen, plumbing]
+    system_ids: [ kitchen, plumbing ]
+    en:
+      description: 1/2-inch connection to 5/8-inch corrugated hose
+      category: Kitchen
+      detail: For the kitchen-tap water inlet
+      unit: unit
   - source_row: 243
     description: Luva roscada 1/2"
     quantity: 1
@@ -2284,7 +3394,12 @@ cost_items:
     currency: BRL
     detail: Para entrada de água da torneira da cozinha
     category: Cozinha
-    system_ids: [kitchen, plumbing]
+    system_ids: [ kitchen, plumbing ]
+    en:
+      description: 1/2-inch threaded coupling
+      category: Kitchen
+      detail: For the kitchen-tap water inlet
+      unit: unit
   - source_row: 244
     description: Mangueira corrugada
     detail: 1/2" para os fios no porta-malas
@@ -2296,6 +3411,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Corrugated hose
+      category: Electrical
+      detail: 1/2-inch fitting for the luggage-compartment wires
+      unit: m
   - source_row: 245
     description: Fio das luminárias
     detail: Paralelo 2 × 1,5 mm² branco
@@ -2307,6 +3427,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Light-fixture wire
+      category: Electrical
+      detail: White 2 × 1.5 mm² parallel cable
+      unit: m
   - source_row: 246
     description: Tomadas duplas
     detail: Tramontina 10 A 250 V
@@ -2318,6 +3443,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Duplex outlets
+      category: Electrical
+      detail: Tramontina 10 A 250 V
+      unit: unit
   - source_row: 247
     description: Interruptores simples
     detail: Tramontina
@@ -2329,6 +3459,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Single-pole switches
+      category: Electrical
+      detail: Tramontina
+      unit: unit
   - source_row: 248
     description: Fita com catraca emborrachada 680kg 4,5m
     quantity: 1
@@ -2339,7 +3474,12 @@ cost_items:
     currency: BRL
     detail: 2 unid. Uma pra fixar frigobar outra pra prender carga no porta malas
     category: Estrutura
-    system_ids: [flooring, kitchen]
+    system_ids: [ flooring, kitchen ]
+    en:
+      description: Rubberized ratchet strap, 680 kg, 4.5 m
+      category: Structure
+      detail: "2 units: one to secure the mini-fridge and another to tie down cargo in the luggage compartment"
+      unit: unit
   - source_row: 249
     description: Par de puxadores de porta
     quantity: 1
@@ -2350,7 +3490,12 @@ cost_items:
     currency: BRL
     detail: Para portas dianteiras
     category: Manutenção
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Pair of door handles
+      category: Maintenance
+      detail: For the front doors
+      unit: unit
   - source_row: 250
     description: MDF cru 6mm
     quantity: 2
@@ -2360,7 +3505,12 @@ cost_items:
     currency: BRL
     detail: Revestimento interno do banheio
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: Raw MDF 6mm
+      category: Bathroom
+      detail: Bathroom interior covering
+      unit: unit
   - source_row: 251
     description: MDF revestido Branco 3mm
     quantity: 2
@@ -2370,7 +3520,12 @@ cost_items:
     currency: BRL
     detail: Revestimento externo do banheiro
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: 3 mm white-faced MDF
+      category: Bathroom
+      detail: Bathroom exterior covering
+      unit: unit
   - source_row: 252
     description: Conjunto ponta PH2
     quantity: 1
@@ -2380,6 +3535,11 @@ cost_items:
     currency: BRL
     detail: Ponteira para parafusadeira - Uma veio torta a outra quebrou (ERA PROMOÇÃO SEM TROCA)
     category: Banheiro
+    en:
+      description: PH2 bit set
+      category: Bathroom
+      detail: "Screwdriver bit: one arrived bent and the other broke (SALE ITEM, NO EXCHANGE)"
+      unit: unit
   - source_row: 253
     description: Formica branca para impermeabilização do banheiro
     quantity: 4
@@ -2389,7 +3549,12 @@ cost_items:
     currency: BRL
     detail: Sobra de material da loja, por isso foi barato
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: White Formica for waterproofing the bathroom
+      category: Bathroom
+      detail: Store offcut, which is why it was inexpensive
+      unit: unit
   - source_row: 254
     description: Tinta preta 225ml
     quantity: 1
@@ -2399,7 +3564,12 @@ cost_items:
     currency: BRL
     detail: Pintar PU da janela do banheiro
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: 225 ml black paint
+      category: Bathroom
+      detail: Paint the PU sealant at the bathroom window
+      unit: unit
   - source_row: 255
     description: Spray branco
     quantity: 1
@@ -2409,8 +3579,13 @@ cost_items:
     currency: BRL
     detail: uso geral
     category: Estrutura
-    system_ids: [thermal-insulation]
+    system_ids: [ thermal-insulation ]
     allocation_uncertain: true
+    en:
+      description: White spray paint
+      category: Structure
+      detail: General use
+      unit: unit
   - source_row: 256
     description: Aguarrás
     quantity: 1
@@ -2420,8 +3595,13 @@ cost_items:
     currency: BRL
     detail: Limpeza
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
     allocation_uncertain: true
+    en:
+      description: Mineral spirits
+      category: Bathroom
+      detail: Cleaning
+      unit: unit
   - source_row: 257
     description: Parafusos, arruelas, porcas e uma tesoura
     quantity: 1
@@ -2431,7 +3611,12 @@ cost_items:
     currency: BRL
     detail: Montagem do banheiro
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: Screws, washers, nuts, and scissors
+      category: Bathroom
+      detail: Bathroom assembly
+      unit: unit
   - source_row: 258
     description: Dobradiça FGV 110 graus curva sem parafuso
     quantity: 18
@@ -2441,7 +3626,12 @@ cost_items:
     currency: BRL
     detail: Montagem dos móveis ? FGV
     category: Móveis
-    system_ids: [furniture-interiors]
+    system_ids: [ furniture-interiors ]
+    en:
+      description: FGV 110-degree curved hinge without screw
+      category: Furniture
+      detail: Furniture assembly ? FGV
+      unit: unit
   - source_row: 259
     description: Fio paralelo
     detail: 2 × 1,0 mm² branco
@@ -2453,6 +3643,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Parallel cable
+      category: Electrical
+      detail: 2 × 1.0 mm² white cable
+      unit: unit
   - source_row: 260
     description: Carpete para forrar painel
     quantity: 1
@@ -2462,7 +3657,12 @@ cost_items:
     currency: BRL
     detail: Cinza
     category: Móveis
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Carpet for panel upholstery
+      category: Furniture
+      detail: Gray
+      unit: unit
   - source_row: 261
     description: Tecido para forrar volante
     quantity: 1
@@ -2471,7 +3671,11 @@ cost_items:
     amount: 4
     currency: BRL
     category: Móveis
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Fabric for covering the steering wheel
+      category: Furniture
+      unit: unit
   - source_row: 262
     description: Parafusos e porcas rebites M6
     quantity: 1
@@ -2481,7 +3685,12 @@ cost_items:
     currency: BRL
     detail: Fixação do aquecedor na parede do banheiro
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: M6 screws and rivet nuts
+      category: Bathroom
+      detail: Water-heater fastening on the bathroom wall
+      unit: unit
   - source_row: 263
     description: Capas para colchão e poltrona
     quantity: 1
@@ -2491,8 +3700,13 @@ cost_items:
     currency: BRL
     detail: Mão de obra de 3 capas + tecido
     category: Móveis
-    system_ids: [furniture-interiors, bed]
+    system_ids: [ furniture-interiors, bed ]
     allocation_uncertain: true
+    en:
+      description: Mattress and armchair covers
+      category: Furniture
+      detail: Labor for three covers plus fabric
+      unit: unit
   - source_row: 264
     description: Ponteira philips para parafusadeira
     quantity: 1
@@ -2501,6 +3715,10 @@ cost_items:
     amount: 15.15
     currency: BRL
     category: Banheiro
+    en:
+      description: Phillips screwdriver bit
+      category: Bathroom
+      unit: unit
   - source_row: 265
     description: "Cola de contato "
     quantity: 4
@@ -2510,7 +3728,12 @@ cost_items:
     currency: BRL
     detail: Colagem do plastico nas paredes do banheiro para impermeabilização
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: Contact adhesive
+      category: Bathroom
+      detail: Gluing plastic to the bathroom walls for waterproofing
+      unit: unit
   - source_row: 266
     description: Espaguete corrugado
     detail: Para os fios no porta-malas
@@ -2522,6 +3745,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Corrugated conduit
+      category: Electrical
+      detail: For the wires in the luggage compartment
+      unit: unit
   - source_row: 267
     description: Selante PU branco
     quantity: 3
@@ -2531,7 +3759,12 @@ cost_items:
     currency: BRL
     detail: Para quinas do banheiro ? Sica
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: White PU sealant
+      category: Bathroom
+      detail: For bathroom corners ? Sica
+      unit: unit
   - source_row: 268
     description: Parafusos diversos
     quantity: 1
@@ -2541,7 +3774,12 @@ cost_items:
     currency: BRL
     detail: Fixação das paredes do banheiro
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: Assorted screws
+      category: Bathroom
+      detail: Bathroom-wall fastening
+      unit: unit
   - source_row: 269
     description: Válvula para tanque
     quantity: 1
@@ -2551,7 +3789,12 @@ cost_items:
     currency: BRL
     detail: Ralo para banheiro
     category: Hidráulica
-    system_ids: [plumbing, bathroom]
+    system_ids: [ plumbing, bathroom ]
+    en:
+      description: Tank valve
+      category: Plumbing
+      detail: Bathroom drain
+      unit: unit
   - source_row: 270
     description: Conexões para ralo do banheiro
     quantity: 1
@@ -2560,7 +3803,11 @@ cost_items:
     amount: 14.2
     currency: BRL
     category: Hidráulica
-    system_ids: [plumbing, bathroom]
+    system_ids: [ plumbing, bathroom ]
+    en:
+      description: Fittings for the bathroom drain
+      category: Plumbing
+      unit: unit
   - source_row: 271
     description: Cotovelo para ralo do banheiro
     quantity: 1
@@ -2569,7 +3816,11 @@ cost_items:
     amount: 11.6
     currency: BRL
     category: Hidráulica
-    system_ids: [plumbing, bathroom]
+    system_ids: [ plumbing, bathroom ]
+    en:
+      description: Elbow for the bathroom drain
+      category: Plumbing
+      unit: unit
   - source_row: 272
     description: Botijão de gás vazio
     quantity: 1
@@ -2579,7 +3830,12 @@ cost_items:
     currency: BRL
     detail: Botijão usado
     category: GLP
-    system_ids: [gas]
+    system_ids: [ gas ]
+    en:
+      description: Empty gas cylinder
+      category: LPG
+      detail: Used cylinder
+      unit: unit
   - source_row: 273
     description: Recarga de gás
     quantity: 1
@@ -2588,7 +3844,11 @@ cost_items:
     amount: 65
     currency: BRL
     category: GLP
-    system_ids: [gas]
+    system_ids: [ gas ]
+    en:
+      description: Gas refill
+      category: LPG
+      unit: unit
   - source_row: 274
     description: Painel MDF branco 3mm
     quantity: 1
@@ -2598,7 +3858,12 @@ cost_items:
     currency: BRL
     detail: revestimento das paredes
     category: Revestimento
-    system_ids: [furniture-interiors]
+    system_ids: [ furniture-interiors ]
+    en:
+      description: White MDF panel 3mm
+      category: Interior finishes
+      detail: Wall covering
+      unit: unit
   - source_row: 275
     description: Fitas LED RGB
     detail: Sanca 5050 de 5 m com controle e fonte
@@ -2611,6 +3876,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: RGB LED strips
+      category: Electrical
+      detail: 5 m 5050 LED strip with controller and power supply
+      unit: unit
   - source_row: 276
     description: Spots LED
     detail: De embutir no teto; 3 W e 12 V
@@ -2622,6 +3892,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: LED spotlights
+      category: Electrical
+      detail: Recessed in the ceiling; 3 W and 12 V
+      unit: unit
   - source_row: 277
     description: Desviador para ducha de mão
     quantity: 1
@@ -2632,7 +3907,12 @@ cost_items:
     currency: BRL
     detail: Válvula pro chuveiro
     category: Hidráulica
-    system_ids: [plumbing, bathroom]
+    system_ids: [ plumbing, bathroom ]
+    en:
+      description: Hand-shower diverter
+      category: Plumbing
+      detail: Shower valve
+      unit: unit
   - source_row: 278
     description: Parafusos e porcas rebites M6
     quantity: 1
@@ -2642,7 +3922,12 @@ cost_items:
     currency: BRL
     detail: Fixação dos móveis nas colunas da van
     category: Móveis
-    system_ids: [furniture-interiors]
+    system_ids: [ furniture-interiors ]
+    en:
+      description: M6 screws and rivet nuts
+      category: Furniture
+      detail: Furniture fastening to the van pillars
+      unit: unit
   - source_row: 279
     description: Furadeira / Parafusadeira
     quantity: 1
@@ -2652,6 +3937,11 @@ cost_items:
     currency: BRL
     detail: Black & Decker
     category: Ferramentas
+    en:
+      description: Drill/driver
+      category: Tools
+      detail: Black & Decker
+      unit: unit
   - source_row: 280
     description: Gazebo 3x3m Trixx
     quantity: 1
@@ -2662,6 +3952,11 @@ cost_items:
     currency: BRL
     detail: Nautika
     category: Acessórios
+    en:
+      description: Trixx 3 × 3 m gazebo
+      category: Accessories
+      detail: Nautika
+      unit: unit
   - source_row: 281
     description: Formica branca para impermeabilização do banheiro
     quantity: 1
@@ -2671,7 +3966,12 @@ cost_items:
     currency: BRL
     detail: Repondo uma que rasgou
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: White Formica for waterproofing the bathroom
+      category: Bathroom
+      detail: Replacing one that tore
+      unit: unit
   - source_row: 282
     description: MDF 15mm Cor Nogal Terracota
     quantity: 1
@@ -2681,8 +3981,13 @@ cost_items:
     currency: BRL
     detail: Para portas, mesa e pia
     category: Móveis
-    system_ids: [furniture-interiors, kitchen]
+    system_ids: [ furniture-interiors, kitchen ]
     allocation_uncertain: true
+    en:
+      description: 15 mm MDF, terracotta walnut color
+      category: Furniture
+      detail: For doors, table, and sink
+      unit: unit
   - source_row: 283
     description: Puxador branco 64mm
     quantity: 15
@@ -2692,7 +3997,12 @@ cost_items:
     currency: BRL
     detail: Pauma
     category: Móveis
-    system_ids: [furniture-interiors]
+    system_ids: [ furniture-interiors ]
+    en:
+      description: 64 mm white pull handle
+      category: Furniture
+      detail: Pauma
+      unit: unit
   - source_row: 284
     description: Spray Branco
     quantity: 1
@@ -2702,8 +4012,13 @@ cost_items:
     currency: BRL
     detail: Pinturas de metais diversos
     category: Estrutura
-    system_ids: [thermal-insulation]
+    system_ids: [ thermal-insulation ]
     allocation_uncertain: true
+    en:
+      description: White spray paint
+      category: Structure
+      detail: Painting assorted metal parts
+      unit: unit
   - source_row: 285
     description: Cortina blackout cinza
     quantity: 1
@@ -2713,7 +4028,12 @@ cost_items:
     currency: BRL
     detail: Para isolar cabine da casa
     category: Estrutura
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Gray blackout curtain
+      category: Structure
+      detail: To separate the cab from the living area
+      unit: unit
   - source_row: 286
     description: Medidores de nível d'água dos tanques
     quantity: 2
@@ -2723,7 +4043,11 @@ cost_items:
     amount: 175
     currency: BRL
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Tank water-level gauges
+      category: Plumbing
+      unit: one
   - source_row: 287
     description: Cabo de bateria
     detail: 500 A e 2,5 m
@@ -2735,6 +4059,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Battery cable
+      category: Electrical
+      detail: 500 A and 2.5 m
+      unit: unit
   - source_row: 288
     description: Spray anti respingo de solda
     quantity: 1
@@ -2743,8 +4072,12 @@ cost_items:
     amount: 13.9
     currency: BRL
     category: Estrutura
-    system_ids: [thermal-insulation]
+    system_ids: [ thermal-insulation ]
     allocation_uncertain: true
+    en:
+      description: Anti-spatter welding spray
+      category: Structure
+      unit: unit
   - source_row: 289
     description: Disjuntores diversos
     detail: Conjunto com seis disjuntores
@@ -2756,6 +4089,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Assorted circuit breakers
+      category: Electrical
+      detail: Set of six circuit breakers
+      unit: unit
   - source_row: 290
     description: Alicate de pressão
     quantity: 1
@@ -2764,6 +4102,10 @@ cost_items:
     amount: 24.99
     currency: BRL
     category: Ferramentas
+    en:
+      description: Locking pliers
+      category: Tools
+      unit: unit
   - source_row: 291
     description: Conexão TE para gás
     quantity: 1
@@ -2772,7 +4114,11 @@ cost_items:
     amount: 4.5
     currency: BRL
     category: GLP
-    system_ids: [gas]
+    system_ids: [ gas ]
+    en:
+      description: Gas tee fitting
+      category: LPG
+      unit: unit
   - source_row: 292
     description: Tubos PVC, conexões, veda rosca, etc
     quantity: 1
@@ -2782,7 +4128,12 @@ cost_items:
     currency: BRL
     detail: Instalação do ralo da pia
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: PVC pipes, fittings, thread sealant, etc.
+      category: Plumbing
+      detail: Sink-drain installation
+      unit: unit
   - source_row: 293
     description: Conectores em barra
     detail: 10 mm para os fios no armário e no porta-malas
@@ -2794,6 +4145,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Terminal-block connectors
+      category: Electrical
+      detail: 10 mm for the cabinet and luggage-compartment wires
+      unit: unit
   - source_row: 294
     description: Torneira de PVC
     quantity: 1
@@ -2803,7 +4159,12 @@ cost_items:
     currency: BRL
     detail: Para porta malas
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: PVC tap
+      category: Plumbing
+      detail: For the luggage compartment
+      unit: unit
   - source_row: 295
     description: Trinco para frigobar
     quantity: 1
@@ -2812,7 +4173,11 @@ cost_items:
     amount: 8.5
     currency: BRL
     category: Eletrodomésticos
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: Mini-fridge latch
+      category: Appliances
+      unit: unit
   - source_row: 296
     description: Trinco, parafusos, brocas
     quantity: 1
@@ -2821,8 +4186,12 @@ cost_items:
     amount: 16.21
     currency: BRL
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
     allocation_uncertain: true
+    en:
+      description: Latch, screws, and drill bits
+      category: Bathroom
+      unit: unit
   - source_row: 297
     description: Suportes para disjuntores
     detail: Metálicos
@@ -2834,6 +4203,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Circuit-breaker supports
+      category: Electrical
+      detail: Metal
+      unit: unit
   - source_row: 298
     description: Perfil 20x20x1,1mm
     quantity: 1
@@ -2843,7 +4217,12 @@ cost_items:
     currency: BRL
     detail: Para estrutura dos bancos dianteiros
     category: Estrutura
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: 20 × 20 × 1.1 mm section
+      category: Structure
+      detail: For the front-seat frame
+      unit: unit
   - source_row: 299
     description: Espuma expansiva
     quantity: 1
@@ -2853,7 +4232,12 @@ cost_items:
     currency: BRL
     detail: Para gaps nas paredes
     category: Estrutura
-    system_ids: [thermal-insulation]
+    system_ids: [ thermal-insulation ]
+    en:
+      description: Expanding foam
+      category: Structure
+      detail: For gaps in the walls
+      unit: unit
   - source_row: 300
     description: Painel MDF branco 3mm
     quantity: 1
@@ -2863,7 +4247,12 @@ cost_items:
     currency: BRL
     detail: Revestimento das paredes
     category: Revestimento
-    system_ids: [furniture-interiors]
+    system_ids: [ furniture-interiors ]
+    en:
+      description: White MDF panel 3mm
+      category: Interior finishes
+      detail: Wall covering
+      unit: unit
   - source_row: 301
     description: Cabo de rede
     quantity: 12
@@ -2873,7 +4262,12 @@ cost_items:
     currency: BRL
     detail: Para instalação do medidor de nível dos tanques
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Network cable
+      category: Plumbing
+      detail: For installing the tank level gauge
+      unit: m
   - source_row: 302
     description: Arame de solda MIG sem gás
     quantity: 1
@@ -2883,7 +4277,12 @@ cost_items:
     currency: BRL
     detail: Para estrutura dos bancos
     category: Estrutura
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Gasless MIG welding wire
+      category: Structure
+      detail: For the seat frame
+      unit: unit
   - source_row: 303
     description: Espuma expansiva
     quantity: 1
@@ -2893,7 +4292,12 @@ cost_items:
     currency: BRL
     detail: Para gaps nas paredes
     category: Estrutura
-    system_ids: [thermal-insulation]
+    system_ids: [ thermal-insulation ]
+    en:
+      description: Expanding foam
+      category: Structure
+      detail: For gaps in the walls
+      unit: unit
   - source_row: 304
     description: Parafusos, arruelas e porcas
     quantity: 1
@@ -2903,8 +4307,13 @@ cost_items:
     currency: BRL
     detail: Para suporte dos bancos e fixação das paredes
     category: Estrutura
-    system_ids: [cabin, furniture-interiors]
+    system_ids: [ cabin, furniture-interiors ]
     allocation_uncertain: true
+    en:
+      description: Screws, washers, and nuts
+      category: Structure
+      detail: For seat supports and wall fastening
+      unit: unit
   - source_row: 305
     description: Caixa de esgoto chuveiro de barco e motorhome
     quantity: 1
@@ -2914,7 +4323,12 @@ cost_items:
     currency: BRL
     detail: Água do ralo não escoava por gravidade, então instalei essa caixa com bomba automática
     category: Hidráulica
-    system_ids: [plumbing]
+    system_ids: [ plumbing ]
+    en:
+      description: Boat and motorhome shower sump box
+      category: Plumbing
+      detail: The drain water would not flow by gravity,       so we installed this automatic-pump box
+      unit: unit
   - source_row: 306
     description: Cabo de embreagem
     quantity: 1
@@ -2923,6 +4337,10 @@ cost_items:
     amount: 45
     currency: BRL
     category: Manutenção
+    en:
+      description: Clutch cable
+      category: Maintenance
+      unit: unit
   - source_row: 307
     description: Fechadura mecânismo interno porta corrediça
     quantity: 1
@@ -2931,6 +4349,10 @@ cost_items:
     amount: 70
     currency: BRL
     category: Manutenção
+    en:
+      description: Sliding-door internal lock mechanism
+      category: Maintenance
+      unit: unit
   - source_row: 308
     description: Maçaneta porta corrediça
     quantity: 1
@@ -2940,6 +4362,10 @@ cost_items:
     amount: 98
     currency: BRL
     category: Manutenção
+    en:
+      description: Sliding-door handle
+      category: Maintenance
+      unit: unit
   - source_row: 309
     description: Borracha para cabine, chapas de aço e fita de aço
     quantity: 1
@@ -2949,8 +4375,13 @@ cost_items:
     currency: BRL
     detail: Para cabine, porta malas e chapas para proteção dos tanques
     category: Piso
-    system_ids: [flooring, cabin, plumbing]
+    system_ids: [ flooring, cabin, plumbing ]
     allocation_uncertain: true
+    en:
+      description: Cab rubber, steel sheets, and steel tape
+      category: Flooring
+      detail: For the cab, luggage compartment, and sheets protecting the tanks
+      unit: unit
   - source_row: 310
     description: Fio de 6 mm²
     detail: Compra de 3 m
@@ -2962,6 +4393,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: 6 mm² wire
+      category: Electrical
+      detail: 3 m purchase
+      unit: unit
   - source_row: 311
     description: Fio de 2,5 mm²
     detail: Compra de 6 m
@@ -2973,6 +4409,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: 2.5 mm² wire
+      category: Electrical
+      detail: 6 m purchase
+      unit: unit
   - source_row: 312
     description: Suportes para disjuntores
     detail: Metálicos; outra compra
@@ -2984,6 +4425,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Circuit-breaker supports
+      category: Electrical
+      detail: Metal; another purchase
+      unit: unit
   - source_row: 313
     description: Parafusos e porcas M8
     quantity: 1
@@ -2993,7 +4439,12 @@ cost_items:
     currency: BRL
     detail: Para cinto de segurança
     category: Estrutura
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: M8 screws and nuts
+      category: Structure
+      detail: For the seat belt
+      unit: unit
   - source_row: 314
     description: Travessa dianteira do chassi
     quantity: 1
@@ -3003,6 +4454,11 @@ cost_items:
     currency: BRL
     detail: Peça usada comprada no desmanche
     category: Manutenção
+    en:
+      description: Front chassis crossmember
+      category: Maintenance
+      detail: Used part bought at a scrapyard
+      unit: unit
   - source_row: 315
     description: Lanterna traseira esquerda
     quantity: 1
@@ -3012,6 +4468,11 @@ cost_items:
     currency: BRL
     detail: Lanterna completa
     category: Manutenção
+    en:
+      description: Left rear lamp
+      category: Maintenance
+      detail: Complete lamp
+      unit: unit
   - source_row: 316
     description: Lanterna traseira direita
     quantity: 1
@@ -3021,6 +4482,11 @@ cost_items:
     currency: BRL
     detail: Lanterna completa
     category: Manutenção
+    en:
+      description: Right rear lamp
+      category: Maintenance
+      detail: Complete lamp
+      unit: unit
   - source_row: 317
     description: Flexível do freio dianteiro esquerdo
     quantity: 1
@@ -3030,6 +4496,11 @@ cost_items:
     currency: BRL
     detail: O atual estava curto demais
     category: Manutenção
+    en:
+      description: Left front brake hose
+      category: Maintenance
+      detail: The current one was too short
+      unit: unit
   - source_row: 318
     description: Flexível do freio dianteiro direito
     quantity: 1
@@ -3039,6 +4510,11 @@ cost_items:
     currency: BRL
     detail: O atual estava curto demais
     category: Manutenção
+    en:
+      description: Right front brake hose
+      category: Maintenance
+      detail: The current one was too short
+      unit: unit
   - source_row: 319
     description: Extintor de incêndio ABC
     quantity: 2
@@ -3049,6 +4525,11 @@ cost_items:
     currency: BRL
     detail: Um pra cabine outro pra casa
     category: Manutenção
+    en:
+      description: ABC fire extinguisher
+      category: Maintenance
+      detail: One for the cab and one for the living area
+      unit: unit
   - source_row: 320
     description: Troca do termostato do Frigobar
     quantity: 1
@@ -3057,7 +4538,11 @@ cost_items:
     amount: 100
     currency: BRL
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: Mini-fridge thermostat replacement
+      category: Kitchen
+      unit: unit
   - source_row: 321
     description: Trava do cinto de segurança
     quantity: 1
@@ -3065,7 +4550,11 @@ cost_items:
     amount: 0
     currency: BRL
     category: Acessórios
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Seat-belt buckle
+      category: Accessories
+      unit: unit
   - source_row: 322
     description: Capa protetora do cinto de segurança
     quantity: 2
@@ -3075,7 +4564,11 @@ cost_items:
     amount: 39.96
     currency: BRL
     category: Acessórios
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Seat-belt protective cover
+      category: Accessories
+      unit: unit
   - source_row: 323
     description: "Trava de volante "
     quantity: 1
@@ -3085,7 +4578,11 @@ cost_items:
     amount: 120
     currency: BRL
     category: Acessórios
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Steering-wheel lock
+      category: Accessories
+      unit: unit
   - source_row: 324
     description: Tecido Brim Laranja
     quantity: 5
@@ -3095,7 +4592,12 @@ cost_items:
     currency: BRL
     detail: Para cortinas das janelas
     category: Decoração
-    system_ids: [furniture-interiors]
+    system_ids: [ furniture-interiors ]
+    en:
+      description: Orange denim fabric
+      category: Decor
+      detail: For the window curtains
+      unit: m²
   - source_row: 325
     description: Porta escova de dentes
     quantity: 1
@@ -3104,7 +4606,11 @@ cost_items:
     amount: 4.99
     currency: BRL
     category: Decoração
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: Toothbrush holder
+      category: Decor
+      unit: unit
   - source_row: 326
     description: Saco p/ limpeza xadrez
     quantity: 2
@@ -3114,8 +4620,13 @@ cost_items:
     currency: BRL
     detail: Pano de chão
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
     allocation_uncertain: true
+    en:
+      description: Checkered cleaning bag
+      category: Kitchen
+      detail: Floor cloth
+      unit: unit
   - source_row: 327
     description: Pano de copa buzios estampado
     quantity: 1
@@ -3125,7 +4636,12 @@ cost_items:
     currency: BRL
     detail: pano de louça
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: Printed dish towel with shell design
+      category: Kitchen
+      detail: Dish towel
+      unit: unit
   - source_row: 328
     description: Pano de limpeza superflex rolo 15 x 0,33
     quantity: 1
@@ -3135,8 +4651,13 @@ cost_items:
     currency: BRL
     detail: Pano de microfibra
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
     allocation_uncertain: true
+    en:
+      description: Superflex cleaning-cloth roll, 15 × 0.33
+      category: Kitchen
+      detail: Microfiber cloth
+      unit: unit
   - source_row: 329
     description: Suporte para celular com ventosa
     quantity: 1
@@ -3146,7 +4667,12 @@ cost_items:
     currency: BRL
     detail: Para uso na cabine
     category: Acessórios
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Suction-cup phone holder
+      category: Accessories
+      detail: For use in the cab
+      unit: unit
   - source_row: 330
     description: Pá de lixo
     quantity: 1
@@ -3155,8 +4681,12 @@ cost_items:
     amount: 3.5
     currency: BRL
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
     allocation_uncertain: true
+    en:
+      description: Dustpan
+      category: Kitchen
+      unit: unit
   - source_row: 331
     description: "Lixeira 6L "
     quantity: 1
@@ -3165,7 +4695,11 @@ cost_items:
     amount: 13.5
     currency: BRL
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: 6 L trash bin
+      category: Kitchen
+      unit: unit
   - source_row: 332
     description: Rodo para pia
     quantity: 1
@@ -3174,7 +4708,11 @@ cost_items:
     amount: 2.9
     currency: BRL
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: Sink squeegee
+      category: Kitchen
+      unit: unit
   - source_row: 333
     description: Pano de prato
     quantity: 2
@@ -3183,7 +4721,11 @@ cost_items:
     amount: 7.2
     currency: BRL
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: Dish towel
+      category: Kitchen
+      unit: unit
   - source_row: 334
     description: Varal c/ 8 prenderores
     quantity: 1
@@ -3192,8 +4734,12 @@ cost_items:
     amount: 6.9
     currency: BRL
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
     allocation_uncertain: true
+    en:
+      description: Clothesline with 8 clothespins
+      category: Kitchen
+      unit: unit
   - source_row: 335
     description: Escorredor de louça opaco
     quantity: 1
@@ -3202,7 +4748,11 @@ cost_items:
     amount: 19.9
     currency: BRL
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: Opaque dish drainer
+      category: Kitchen
+      unit: unit
   - source_row: 336
     description: Caixa organizadora 5L baixa
     quantity: 1
@@ -3212,7 +4762,12 @@ cost_items:
     currency: BRL
     detail: Para talheres
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: Low 5 L organizer box
+      category: Kitchen
+      detail: For cutlery
+      unit: unit
   - source_row: 337
     description: Ganchos auto adesivos 8 unidades
     quantity: 1
@@ -3222,7 +4777,12 @@ cost_items:
     currency: BRL
     detail: Para banheiro e cozinha
     category: Banheiro
-    system_ids: [bathroom, kitchen]
+    system_ids: [ bathroom, kitchen ]
+    en:
+      description: 8 self-adhesive hooks
+      category: Bathroom
+      detail: For the bathroom and kitchen
+      unit: unit
   - source_row: 338
     description: Cesto multiuso
     quantity: 2
@@ -3232,7 +4792,12 @@ cost_items:
     currency: BRL
     detail: Porta shampoo
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: Multipurpose basket
+      category: Bathroom
+      detail: Shampoo holder
+      unit: unit
   - source_row: 339
     description: Revisão completa do eixo Cardan
     quantity: 1
@@ -3242,6 +4807,11 @@ cost_items:
     currency: BRL
     detail: Troca de cruzetas, rolamentos, ponteira e balanceamento
     category: Manutenção
+    en:
+      description: Complete driveshaft overhaul
+      category: Maintenance
+      detail: Replacement of U-joints, bearings, end fitting, and balancing
+      unit: unit
   - source_row: 340
     description: Jogo de juntas do motor
     quantity: 1
@@ -3250,6 +4820,10 @@ cost_items:
     amount: 250
     currency: BRL
     category: Manutenção
+    en:
+      description: Engine gasket set
+      category: Maintenance
+      unit: unit
   - source_row: 341
     description: Junta do cabeçote 1.40
     quantity: 1
@@ -3258,6 +4832,10 @@ cost_items:
     amount: 89
     currency: BRL
     category: Manutenção
+    en:
+      description: 1.40 cylinder-head gasket
+      category: Maintenance
+      unit: unit
   - source_row: 342
     description: Jogo de anéis standard conico
     quantity: 4
@@ -3266,6 +4844,10 @@ cost_items:
     amount: 300
     currency: BRL
     category: Manutenção
+    en:
+      description: Standard tapered ring set
+      category: Maintenance
+      unit: unit
   - source_row: 343
     description: Respiro do motor 3 saídas
     quantity: 1
@@ -3274,6 +4856,10 @@ cost_items:
     amount: 49
     currency: BRL
     category: Manutenção
+    en:
+      description: Three-outlet engine breather
+      category: Maintenance
+      unit: unit
   - source_row: 344
     description: Oléo do motor
     quantity: 8
@@ -3282,6 +4868,10 @@ cost_items:
     amount: 136
     currency: BRL
     category: Manutenção
+    en:
+      description: Engine oil
+      category: Maintenance
+      unit: unit
   - source_row: 345
     description: Filtro lubrificante
     quantity: 1
@@ -3290,6 +4880,10 @@ cost_items:
     amount: 38
     currency: BRL
     category: Manutenção
+    en:
+      description: Oil filter
+      category: Maintenance
+      unit: unit
   - source_row: 346
     description: Filtro Diesel
     quantity: 1
@@ -3298,6 +4892,10 @@ cost_items:
     amount: 22
     currency: BRL
     category: Manutenção
+    en:
+      description: Diesel filter
+      category: Maintenance
+      unit: unit
   - source_row: 347
     description: CORREIA DENTADA (154 DENTES)
     quantity: 1
@@ -3306,6 +4904,10 @@ cost_items:
     amount: 145
     currency: BRL
     category: Manutenção
+    en:
+      description: Timing belt (154 teeth)
+      category: Maintenance
+      unit: unit
   - source_row: 348
     description: Filtro de ar pequeno
     quantity: 1
@@ -3314,6 +4916,10 @@ cost_items:
     amount: 45
     currency: BRL
     category: Manutenção
+    en:
+      description: Small air filter
+      category: Maintenance
+      unit: unit
   - source_row: 349
     description: Retífica do bloco e virabrequim do motor
     quantity: 1
@@ -3322,6 +4928,10 @@ cost_items:
     amount: 2120
     currency: BRL
     category: Manutenção
+    en:
+      description: Engine block and crankshaft machining
+      category: Maintenance
+      unit: unit
   - source_row: 350
     description: Bronzina de mancal 0,75mm
     quantity: 1
@@ -3330,6 +4940,10 @@ cost_items:
     amount: 370
     currency: BRL
     category: Manutenção
+    en:
+      description: 0.75 mm main-bearing shell
+      category: Maintenance
+      unit: unit
   - source_row: 351
     description: Bronzina de biela 0,75mm
     quantity: 1
@@ -3338,6 +4952,10 @@ cost_items:
     amount: 160
     currency: BRL
     category: Manutenção
+    en:
+      description: 0.75 mm connecting-rod bearing shell
+      category: Maintenance
+      unit: unit
   - source_row: 352
     description: Espaguete termoretrátil
     quantity: 1
@@ -3346,6 +4964,10 @@ cost_items:
     amount: 6.42
     currency: BRL
     category: Manutenção
+    en:
+      description: Heat-shrink tubing
+      category: Maintenance
+      unit: unit
   - source_row: 353
     description: Lâmpadas p/ lanternas traseiras
     quantity: 1
@@ -3354,6 +4976,10 @@ cost_items:
     amount: 39.4
     currency: BRL
     category: Manutenção
+    en:
+      description: Bulbs for the rear lamps
+      category: Maintenance
+      unit: unit
   - source_row: 354
     description: Funilaria e pintura do capo, frente, para-choque e paralama
     quantity: 1
@@ -3362,6 +4988,10 @@ cost_items:
     amount: 650
     currency: BRL
     category: Manutenção
+    en:
+      description: Bodywork and painting of the hood, front, bumper, and fender
+      category: Maintenance
+      unit: unit
   - source_row: 355
     description: Bomba injetora e bicos
     quantity: 1
@@ -3371,6 +5001,11 @@ cost_items:
     currency: BRL
     detail: "Revisão completa  "
     category: Manutenção
+    en:
+      description: Injection pump and injectors
+      category: Maintenance
+      detail: Complete overhaul
+      unit: unit
   - source_row: 356
     description: Fio de aterramento
     detail: 1 m de fio de 25 mm² e quatro conectores para o negativo na carcaça
@@ -3382,6 +5017,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Manutenção
+    en:
+      description: Ground wire
+      category: Maintenance
+      detail: 1 m of 25 mm² wire and four connectors for the ground to the body
+      unit: unit
   - source_row: 357
     description: Adesivos para o Chivunk
     quantity: 3
@@ -3391,6 +5031,11 @@ cost_items:
     currency: BRL
     detail: Diversos adesivos
     category: Manutenção
+    en:
+      description: Chivunk decals
+      category: Maintenance
+      detail: Various decals
+      unit: m²
   - source_row: 358
     description: Fio de 25 mm²
     detail: Ligação entre alternador e bateria estacionária
@@ -3402,6 +5047,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: 25 mm² wire
+      category: Electrical
+      detail: Connection between the alternator and house battery
+      unit: m
   - source_row: 359
     description: Chaves tipo gangorra
     detail: Para segredo e LED
@@ -3413,6 +5063,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Rocker switches
+      category: Electrical
+      detail: For privacy switches and LED lighting
+      unit: unit
   - source_row: 360
     description: Alarme
     quantity: 1
@@ -3422,6 +5077,11 @@ cost_items:
     currency: BRL
     detail: Simples com sensor de presença
     category: Acessórios
+    en:
+      description: Alarm system
+      category: Accessories
+      detail: Simple alarm with occupancy sensor
+      unit: unit
   - source_row: 361
     description: Válvula termostática moderna
     quantity: 1
@@ -3430,6 +5090,10 @@ cost_items:
     amount: 120
     currency: BRL
     category: Manutenção
+    en:
+      description: Modern thermostat
+      category: Maintenance
+      unit: unit
   - source_row: 362
     description: Defletor do radiador
     quantity: 1
@@ -3439,6 +5103,11 @@ cost_items:
     currency: BRL
     detail: Para aumentar a eficiência do motoventilador
     category: Manutenção
+    en:
+      description: Radiator deflector
+      category: Maintenance
+      detail: To increase the blower efficiency
+      unit: unit
   - source_row: 363
     description: Carcaça da válvula termostática
     quantity: 1
@@ -3448,6 +5117,11 @@ cost_items:
     currency: BRL
     detail: Parafuso oxidou e travou na antiga
     category: Manutenção
+    en:
+      description: Thermostat housing
+      category: Maintenance
+      detail: The screw oxidized and seized in the old part
+      unit: unit
   - source_row: 364
     description: Mão de obra para serviços no motor
     quantity: 1
@@ -3457,6 +5131,11 @@ cost_items:
     currency: BRL
     detail: Estão inclusos outros serviços
     category: Manutenção
+    en:
+      description: Labor for engine work
+      category: Maintenance
+      detail: Other services are included
+      unit: unit
   - source_row: 365
     description: Filtro da direção hidráulica
     quantity: 1
@@ -3465,6 +5144,10 @@ cost_items:
     amount: 14
     currency: BRL
     category: Manutenção
+    en:
+      description: Power-steering filter
+      category: Maintenance
+      unit: unit
   - source_row: 366
     description: Mangueira de combustível lonada
     quantity: 1
@@ -3474,6 +5157,11 @@ cost_items:
     currency: BRL
     detail: A mangueira de retorno do combustível estava ressecada e quebrou
     category: Manutenção
+    en:
+      description: Reinforced fuel hose
+      category: Maintenance
+      detail: The fuel-return hose was dried out and broke
+      unit: unit
   - source_row: 367
     description: "10m de manguerira, engate rápido e cabo de aço "
     quantity: 1
@@ -3482,6 +5170,10 @@ cost_items:
     amount: 53.61
     currency: BRL
     category: Manutenção
+    en:
+      description: 10 m of hose, quick coupling, and steel cable
+      category: Maintenance
+      unit: unit
   - source_row: 368
     description: 04 Puxadores e 10 cantoneiras pequenas
     quantity: 1
@@ -3491,7 +5183,12 @@ cost_items:
     currency: BRL
     detail: Para montagem do balcão da cozinha
     category: Móveis
-    system_ids: [furniture-interiors, kitchen]
+    system_ids: [ furniture-interiors, kitchen ]
+    en:
+      description: 4 handles and 10 small angle brackets
+      category: Furniture
+      detail: For assembling the kitchen counter
+      unit: unit
   - source_row: 369
     description: Tecido carpete e courvim
     quantity: 1
@@ -3501,7 +5198,12 @@ cost_items:
     currency: BRL
     detail: Para revestir parede da cabine e volante
     category: Revestimento
-    system_ids: [cabin]
+    system_ids: [ cabin ]
+    en:
+      description: Carpet fabric and synthetic leather
+      category: Interior finishes
+      detail: For covering the cab wall and steering wheel
+      unit: unit
   - source_row: 370
     description: Terminais isolados
     detail: Olhal para ligação entre alternador e bateria estacionária
@@ -3513,6 +5215,11 @@ cost_items:
     system_ids:
       - solar-power
     category: Elétrica
+    en:
+      description: Insulated terminals
+      category: Electrical
+      detail: Eye terminal for the connection between the alternator and house battery
+      unit: unit
   - source_row: 371
     description: Parafusos e fechos de rolete
     quantity: 1
@@ -3522,7 +5229,12 @@ cost_items:
     currency: BRL
     detail: Para portas dos armários
     category: Móveis
-    system_ids: [furniture-interiors]
+    system_ids: [ furniture-interiors ]
+    en:
+      description: Screws and roller catches
+      category: Furniture
+      detail: For cabinet doors
+      unit: unit
   - source_row: 372
     description: Clips para fechamento de embalagens
     quantity: 1
@@ -3532,7 +5244,12 @@ cost_items:
     currency: BRL
     detail: 20 unidades
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: Package-sealing clips
+      category: Kitchen
+      detail: 20 units
+      unit: unit
   - source_row: 373
     description: Tapete 36x50cm
     quantity: 1
@@ -3541,8 +5258,12 @@ cost_items:
     amount: 7.9
     currency: BRL
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
     allocation_uncertain: true
+    en:
+      description: 36 × 50 cm mat
+      category: Bathroom
+      unit: unit
   - source_row: 374
     description: Cantoneira branca, barra de rosca e corda para cortina
     quantity: 1
@@ -3551,8 +5272,12 @@ cost_items:
     amount: 30
     currency: BRL
     category: Estrutura
-    system_ids: [furniture-interiors]
+    system_ids: [ furniture-interiors ]
     allocation_uncertain: true
+    en:
+      description: White angle, threaded rod, and curtain cord
+      category: Structure
+      unit: unit
   - source_row: 375
     description: Buchas, vassoura e escova de limpeza
     quantity: 1
@@ -3561,8 +5286,12 @@ cost_items:
     amount: 12.97
     currency: BRL
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
     allocation_uncertain: true
+    en:
+      description: Wall plugs, broom, and cleaning brush
+      category: Bathroom
+      unit: unit
   - source_row: 376
     description: Brocas 3mm e 2,5mm
     quantity: 1
@@ -3572,8 +5301,13 @@ cost_items:
     currency: BRL
     detail: Para furação de parafusos na lataria
     category: Estrutura
-    system_ids: [thermal-insulation]
+    system_ids: [ thermal-insulation ]
     allocation_uncertain: true
+    en:
+      description: 3 mm and 2.5 mm drill bits
+      category: Structure
+      detail: For drilling screw holes in the bodywork
+      unit: unit
   - source_row: 377
     description: Tampa do comando de válvulas
     quantity: 1
@@ -3584,6 +5318,11 @@ cost_items:
     currency: BRL
     detail: Motor IVECO 2.8
     category: Manutenção
+    en:
+      description: Valve-gear cover
+      category: Maintenance
+      detail: IVECO 2.8 engine
+      unit: unit
   - source_row: 378
     description: Sulfato de cobre
     quantity: 1
@@ -3594,7 +5333,12 @@ cost_items:
     currency: BRL
     detail: Para fazer líquido para o porta potti
     category: Banheiro
-    system_ids: [bathroom]
+    system_ids: [ bathroom ]
+    en:
+      description: Copper sulfate
+      category: Bathroom
+      detail: For making Porta Potti chemical fluid
+      unit: unit
   - source_row: 379
     description: Mini ventilador USB
     quantity: 1
@@ -3605,7 +5349,12 @@ cost_items:
     currency: BRL
     detail: Para usar como exaustor no fogão
     category: Cozinha
-    system_ids: [kitchen]
+    system_ids: [ kitchen ]
+    en:
+      description: Mini USB fan
+      category: Kitchen
+      detail: For use as a cooktop extractor
+      unit: unit
   - source_row: 380
     description: Arco de serra
     quantity: 1
@@ -3615,6 +5364,11 @@ cost_items:
     currency: BRL
     detail: Irwin
     category: Ferramentas
+    en:
+      description: Hacksaw frame
+      category: Tools
+      detail: Irwin
+      unit: unit
   - source_row: 381
     description: "Arame de solda  "
     quantity: 1
@@ -3623,6 +5377,10 @@ cost_items:
     amount: 6.35
     currency: BRL
     category: Ferramentas
+    en:
+      description: Welding wire
+      category: Tools
+      unit: unit
   - source_row: 382
     description: Ferramenta para sacar filtros
     quantity: 1
@@ -3631,6 +5389,10 @@ cost_items:
     amount: 44
     currency: BRL
     category: Ferramentas
+    en:
+      description: Filter-removal tool
+      category: Tools
+      unit: unit
   - source_row: 383
     description: Lavagem do tanque de combustível
     quantity: 1
@@ -3639,6 +5401,10 @@ cost_items:
     amount: 100
     currency: BRL
     category: Manutenção
+    en:
+      description: Fuel-tank cleaning
+      category: Maintenance
+      unit: unit
 videos:
   - video_id: NFc-9WhVAIY
     youtube_url: https://www.youtube.com/watch?v=NFc-9WhVAIY
@@ -3780,7 +5546,7 @@ playlist_order:
 systems:
   - system_id: planning
     title: Planejamento e projeto 3D
-    video_ids: [NFc-9WhVAIY, jWKbwh202hg, 1asypqExBhA, qukRFG4Uxmw, 9b_Pe5VWjAU, CTWd2t3xvYA]
+    video_ids: [ NFc-9WhVAIY, jWKbwh202hg, 1asypqExBhA, qukRFG4Uxmw, 9b_Pe5VWjAU, CTWd2t3xvYA ]
     technologies:
       - SketchUp
     processes:
@@ -3789,15 +5555,30 @@ systems:
       - Definição das dimensões dos móveis a partir dos equipamentos e do espaço útil.
       - Organização da sequência da obra para reduzir retrabalho.
       - Organização dos custos da construção em planilha.
+    en:
+      title: 3D planning and design
+      technologies:
+        - SketchUp
+      processes:
+        - 3D design of the van’s interior layout.
+        - Full-size layout tests before building the furniture.
+        - Defining the furniture dimensions from the equipment and usable space.
+        - Organizing the construction sequence to reduce rework.
+        - Organizing construction costs in a spreadsheet.
   - system_id: thermal-insulation
     title: Isolamento térmico e acústico
-    video_ids: [pBVVlorqkBU, 8Y2hkStLF14]
+    video_ids: [ pBVVlorqkBU, 8Y2hkStLF14 ]
     materials:
       - Material similar ao 3TC, sem marca confirmada.
       - Lã de rocha nos locais de difícil acesso.
+    en:
+      title: Thermal and acoustic insulation
+      materials:
+        - Material similar to 3TC, with no confirmed brand.
+        - Rock wool in hard-to-reach places.
   - system_id: flooring
     title: Piso e assoalho
-    video_ids: [WBOeLFDTGbo]
+    video_ids: [ WBOeLFDTGbo ]
     materials:
       - Compensado naval para o piso.
       - Revestimento em piso vinílico.
@@ -3806,9 +5587,19 @@ systems:
       - Recuperação do assoalho metálico, com retirada de ferrugem e soldagem.
       - Preparação e montagem do piso de madeira, com corte, encaixe e verniz.
       - Acabamento com piso vinílico.
+    en:
+      title: Floor and subfloor
+      materials:
+        - Marine plywood for the floor.
+        - Vinyl-floor covering.
+        - Varnish and aluminum trim for the finish.
+      processes:
+        - Repairing the metal floor, including rust removal and welding.
+        - Preparing and installing the wooden floor, with cutting, fitting, and varnish.
+        - Finishing with vinyl flooring.
   - system_id: windows
     title: Janelas
-    video_ids: [lM10PvYTkGA, yRH7NiOk9BQ, wuOiO7XYDgQ]
+    video_ids: [ lM10PvYTkGA, yRH7NiOk9BQ, wuOiO7XYDgQ ]
     equipment:
       - Janelas Finestra Car.
       - Claraboia com abertura manual, sem ventoinha.
@@ -3819,9 +5610,21 @@ systems:
       - Aplicador de selante.
     processes:
       - Instalação das janelas na van.
+    en:
+      title: Windows
+      equipment:
+        - Finestra Car windows.
+        - Manually opening roof vent without a fan.
+      materials:
+        - PU sealant when installing the windows.
+      tools:
+        - Jigsaw.
+        - Sealant applicator.
+      processes:
+        - Installing the van windows.
   - system_id: solar-power
     title: Sistema elétrico fotovoltaico off-grid
-    video_ids: [gJeIieF7oiY, 8Y2hkStLF14, WgPm5eI12Ls, tq5C4Fi2Brg, C28HvEzwIPk, L-FMpSbwU3M, wuOiO7XYDgQ, ZUPpQwlqrsg]
+    video_ids: [ gJeIieF7oiY, 8Y2hkStLF14, WgPm5eI12Ls, tq5C4Fi2Brg, C28HvEzwIPk, L-FMpSbwU3M, wuOiO7XYDgQ, ZUPpQwlqrsg ]
     equipment:
       - Rack artesanal para os painéis solares.
       - Uma bateria estacionária de chumbo-ácido Heliar Freedom DF4001 de 240 Ah.
@@ -3845,9 +5648,34 @@ systems:
     precautions:
       - O relato do rack alerta para o uso de ferramentas perigosas e de equipamentos de proteção individual.
       - A descrição da instalação elétrica desaconselha o uso frequente da ligação de emergência ao alternador.
+    en:
+      title: Off-grid photovoltaic electrical system
+      equipment:
+        - Hand-built rack for the solar panels.
+        - One 240 Ah Heliar Freedom DF4001 lead-acid house battery.
+        - Two polycrystalline 275 Wp Canadian Solar panels.
+        - Epever TRIRON 3210N MPPT charge controller, 30 A, 12/24 V.
+        - Hayonik 500 W inverter, 12 V input and 127 V output, with a 1,000 W peak.
+      materials:
+        - PP cables for the electrical installation.
+        - Galvanized steel angles, screws, nuts, and washers for the rack.
+        - PU sealant to seal the roof fastenings.
+      tools:
+        - Welding machine.
+        - Angle grinder.
+        - Bench drill.
+      technologies:
+        - Off-grid photovoltaic solar power.
+      processes:
+        - Building the solar-panel support.
+        - Sizing equipment consumption in a spreadsheet.
+        - Installing the van’s electrical system.
+      precautions:
+        - The rack account warns about dangerous tools and the use of personal protective equipment.
+        - The electrical-installation description advises against frequent use of the emergency alternator connection.
   - system_id: plumbing
     title: Sistema hidráulico e água servida
-    video_ids: [8Y2hkStLF14, nEwzvhLczJ8, EYaOv9tWOps, BC2eZ3QBvTU, TMszKJB0tSI, wuOiO7XYDgQ, -_VZvjJXmwc]
+    video_ids: [ 8Y2hkStLF14, nEwzvhLczJ8, EYaOv9tWOps, BC2eZ3QBvTU, TMszKJB0tSI, wuOiO7XYDgQ, -_VZvjJXmwc ]
     equipment:
       - Reservatórios de água PPVille.
       - Reservatório de água com capacidade aproximada de 200 litros.
@@ -3863,17 +5691,41 @@ systems:
     processes:
       - Instalação das mangueiras e dos medidores de nível.
       - Instalação da caixa de água servida para auxiliar o escoamento.
+    en:
+      title: Plumbing and gray water
+      equipment:
+        - PPVille water tanks.
+        - Fresh-water tank capacity of approximately 200 liters.
+        - Seaflo gray-water sump box.
+        - Water-level gauges.
+        - Matsuri pressure pump.
+        - 70-liter gray-water tank.
+      materials:
+        - Flexible hoses.
+      technologies:
+        - Water distribution with a pressure pump.
+        - Electrical measurement of the tank levels.
+      processes:
+        - Installing the hoses and level gauges.
+        - Installing the gray-water box to assist drainage.
   - system_id: gas
     title: Sistema de gás
-    video_ids: [8Y2hkStLF14, TMszKJB0tSI, wuOiO7XYDgQ]
+    video_ids: [ 8Y2hkStLF14, TMszKJB0tSI, wuOiO7XYDgQ ]
     materials:
       - Mangueiras para instalação de gás.
     equipment:
       - Válvula ou registro de gás.
       - Botijão de gás de 13 kg.
+    en:
+      title: Gas system
+      materials:
+        - Hoses for the gas installation.
+      equipment:
+        - Gas shutoff valve.
+        - 13 kg gas cylinder.
   - system_id: bed
     title: Cama removível e colchões
-    video_ids: [D4As-ZLi1wU, wuOiO7XYDgQ, MZ_rUN7TPPg]
+    video_ids: [ D4As-ZLi1wU, wuOiO7XYDgQ, MZ_rUN7TPPg ]
     materials:
       - Aproximadamente 7 metros de perfil retangular de 40 × 20 mm.
       - Cantoneiras, porcas rebite e parafusos.
@@ -3882,18 +5734,36 @@ systems:
       - Capas com zíper em tecido Acquablock.
     processes:
       - Construção de uma estrutura de cama removível.
+    en:
+      title: Removable bed and mattresses
+      materials:
+        - Approximately 7 meters of 40 × 20 mm rectangular steel section.
+        - Angles, rivet nuts, and screws.
+        - Furniture MDF offcuts used for the slatted base.
+        - D33 foam, 8 cm thick, selected after tests in the store.
+        - Zippered Acquablock covers.
+      processes:
+        - Building a removable bed structure.
   - system_id: climate-control
     title: Climatizador Maxiclima Fusion
-    video_ids: [Sj5SnDLPo_A, wuOiO7XYDgQ, aaZcWMbDNZo]
+    video_ids: [ Sj5SnDLPo_A, wuOiO7XYDgQ, aaZcWMbDNZo ]
     equipment:
       - Climatizador Maxiclima Fusion.
     processes:
       - Instalação do climatizador e da bomba de água.
     precautions:
       - O relato de uso não descreve o equipamento como capaz de refrigerar toda a van fechada.
+    en:
+      title: Maxiclima Fusion evaporative cooler
+      equipment:
+        - Maxiclima Fusion evaporative cooler.
+      processes:
+        - Installing the evaporative cooler and water pump.
+      precautions:
+        - The account of its use does not describe the equipment as capable of cooling the entire enclosed van.
   - system_id: bathroom
     title: Banheiro
-    video_ids: [ReYewD_68hE, fYhPvrB5Fbs, LcJMFLZUHP4, wuOiO7XYDgQ]
+    video_ids: [ ReYewD_68hE, fYhPvrB5Fbs, LcJMFLZUHP4, wuOiO7XYDgQ ]
     materials:
       - Madeira pinus reaproveitada para a estrutura.
       - MDF de 6 mm no revestimento interno e de 3 mm no externo.
@@ -3908,9 +5778,25 @@ systems:
       - Construção da estrutura, revestimento e impermeabilização do banheiro.
     precautions:
       - A descrição informa que a especificação técnica do plástico reaproveitado não era conhecida.
+    en:
+      title: Bathroom
+      materials:
+        - Reclaimed pine for the structure.
+        - 6 mm MDF for the interior covering and 3 mm MDF for the exterior.
+        - Reclaimed plastic and PU sealant.
+        - Contact adhesive for the interior covering.
+      equipment:
+        - Porta Potti portable toilet.
+        - Lorenzetti gas water heater.
+      tools:
+        - Table saw.
+      processes:
+        - Building the bathroom structure, covering it, and making it waterproof.
+      precautions:
+        - The description states that the technical specification of the reclaimed plastic was unknown.
   - system_id: furniture-interiors
     title: Móveis e revestimento interno
-    video_ids: [qHJbU6IYn1I, lcmL0jd1fT4, bEbICB_8g1Y, wuOiO7XYDgQ]
+    video_ids: [ qHJbU6IYn1I, lcmL0jd1fT4, bEbICB_8g1Y, wuOiO7XYDgQ ]
     materials:
       - MDF de 15 mm nos móveis.
       - MDF branco de 3 mm no revestimento das paredes e do teto.
@@ -3922,17 +5808,37 @@ systems:
       - Planejamento dos móveis a partir das dimensões dos equipamentos e do espaço da cama.
       - Montagem dos armários e instalação dos pistões a gás.
       - Revestimento das paredes e do teto.
+    en:
+      title: Furniture and interior finishes
+      materials:
+        - 15 mm MDF for the furniture.
+        - 3 mm white MDF for the wall and ceiling coverings.
+      equipment:
+        - 100 N gas struts on the cabinet doors.
+      tools:
+        - Pocket-hole jig.
+      processes:
+        - Planning the furniture from the equipment dimensions and bed space.
+        - Assembling the cabinets and installing the gas struts.
+        - Covering the walls and ceiling.
   - system_id: kitchen
     title: Cozinha
-    video_ids: [qHJbU6IYn1I, wuOiO7XYDgQ, Zjj-DIcmFCI]
+    video_ids: [ qHJbU6IYn1I, wuOiO7XYDgQ, Zjj-DIcmFCI ]
     equipment:
       - Pia de inox.
       - Cooktop de duas bocas.
       - Frigobar convertido para 12 V.
       - Torneira com filtro integrado.
+    en:
+      title: Kitchen
+      equipment:
+        - Stainless-steel sink.
+        - Two-burner cooktop.
+        - Mini-fridge converted to 12 V.
+        - Tap with integrated filter.
   - system_id: cabin
     title: Reforma da cabine
-    video_ids: [Egs9kjhoBcU]
+    video_ids: [ Egs9kjhoBcU ]
     equipment:
       - Bancos usados de Peugeot para a cabine.
     materials:
@@ -3943,45 +5849,57 @@ systems:
     processes:
       - Substituição dos bancos e construção de novas bases.
       - Reforma do baú, painel, volante e forros das portas dianteiras.
+    en:
+      title: Cab refurbishment
+      equipment:
+        - Used Peugeot seats for the cab.
+      materials:
+        - Galvanized steel sections in the seat bases.
+        - Reclaimed marine plywood in the storage box above the cab.
+        - Carpet or felt and synthetic leather for the finishes.
+        - Rubber for the cab and luggage-compartment floors.
+      processes:
+        - Replacing the seats and building new bases.
+        - Refurbishing the storage box, dashboard, steering wheel, and front-door panels.
 decisions:
   - solution: Construção artesanal da motorcasa.
     reason: Os preços dos motorhomes no Brasil motivaram a escolha pela montagem própria.
     system_id: planning
-    video_ids: [qukRFG4Uxmw]
+    video_ids: [ qukRFG4Uxmw ]
   - solution: Uso de mangueiras flexíveis na hidráulica.
     reason: Facilitar as curvas e evitar as quebras que preocupavam no uso de tubos rígidos.
     system_id: plumbing
-    video_ids: [8Y2hkStLF14]
+    video_ids: [ 8Y2hkStLF14 ]
   - solution: Instalação de caixa de água servida Seaflo.
     reason: Após a construção da pia e do banheiro, a água servida não escoaria sozinha para o reservatório.
     system_id: plumbing
-    video_ids: [nEwzvhLczJ8]
+    video_ids: [ nEwzvhLczJ8 ]
   - solution: Estrutura removível para a cama.
     reason: Permitir sua retirada durante a construção e em manutenções que exigissem mais espaço.
     system_id: bed
-    video_ids: [D4As-ZLi1wU]
+    video_ids: [ D4As-ZLi1wU ]
   - solution: Compra da pia, do frigobar e do cooktop antes do planejamento do armário da cozinha.
     reason: Usar as dimensões reais dos equipamentos no projeto dos móveis.
     system_id: furniture-interiors
-    video_ids: [qHJbU6IYn1I]
+    video_ids: [ qHJbU6IYn1I ]
   - solution: Uso de MDF branco de 3 mm nas paredes e no teto.
     reason: Esperávamos uma montagem mais rápida e prática com placas grandes.
     system_id: furniture-interiors
-    video_ids: [bEbICB_8g1Y]
+    video_ids: [ bEbICB_8g1Y ]
   - solution: Instalação do climatizador Maxiclima Fusion.
     reason: Buscávamos conforto para dormir com um investimento menor do que em ar-condicionado e sistema elétrico mais robusto.
     system_id: climate-control
-    video_ids: [aaZcWMbDNZo]
+    video_ids: [ aaZcWMbDNZo ]
 tips:
   - description: Planejar os móveis considerando as dimensões dos equipamentos que ficarão embutidos.
     system_id: furniture-interiors
-    video_ids: [qHJbU6IYn1I]
+    video_ids: [ qHJbU6IYn1I ]
   - description: Testar as opções de espuma na loja, nas posições de uso, em vez de tratar uma densidade como ideal para todas as pessoas.
     system_id: bed
-    video_ids: [MZ_rUN7TPPg]
+    video_ids: [ MZ_rUN7TPPg ]
   - description: Avaliar o custo e o tempo de manutenção do veículo-base, não somente seu preço de compra.
     system_id: planning
-    video_ids: [CTWd2t3xvYA]
+    video_ids: [ CTWd2t3xvYA ]
 duration:
   - description: Período total aproximado da construção, incluindo pausas distribuídas.
     value: 8
@@ -3999,59 +5917,46 @@ duration:
     value: 2
     unit: days
     system_id: solar-power
-    video_ids: [gJeIieF7oiY]
+    video_ids: [ gJeIieF7oiY ]
 notes: >
-  Consolidação preliminar dos títulos e descrições dos 45 vídeos e da única
-  transcrição local disponível. A sequência completa inclui conteúdos
-  complementares e outros veículos, discriminados no registro de revisão;
-  sua presença na playlist não os torna etapas da construção da Iveco.
-  A planilha original fornecida pelo proprietário registra 380 itens, com
-  total histórico de 64.564,62 BRL, incluindo veículo, manutenção e demais
-  categorias. Os três subtotais em main_costs são disjuntos e somam esse total;
-  não representam apenas a conversão. Há lançamentos posteriores a julho de
-  2019 e uma data aparentemente incorreta, preservados no original e
-  discriminados na revisão. Não são preços atuais. Fotos de detalhes e
-  comparações antes/depois permanecem ausentes por falta de evidência
-  suficiente nesta etapa. A página principal foi aprovada para publicação pelo
-  proprietário em 15/11/2026. Essa aprovação não constitui validação técnica
-  das instalações. O ponto do mapa representa a cidade, não o endereço da garagem.
+  Consolidação preliminar dos títulos e descrições dos 45 vídeos e da única transcrição local disponível. A sequência completa inclui conteúdos complementares e outros veículos, discriminados no registro de revisão; sua presença na playlist não os torna etapas da construção da Iveco. A planilha original fornecida pelo proprietário registra 380 itens, com total histórico de 64.564,62 BRL, incluindo veículo, manutenção e demais categorias. Os três subtotais em main_costs são disjuntos e somam esse total; não representam apenas a conversão. Há lançamentos posteriores a julho de 2019 e uma data aparentemente incorreta, preservados no original e discriminados na revisão. Não são preços atuais. Fotos de detalhes e comparações antes/depois permanecem ausentes por falta de evidência suficiente nesta etapa. A página principal foi aprovada para publicação pelo proprietário em 15/11/2026. Essa aprovação não constitui validação técnica das instalações. O ponto do mapa representa a cidade, não o endereço da garagem.
 provenance:
   - source_type: manual
     verification_status: reviewed
     source_id: owner-grouped-costs-policy-2026-11-17
-    fields: ["cost_items.system_ids", "cost_items.allocation_uncertain"]
+    fields: [ "cost_items.system_ids", "cost_items.allocation_uncertain" ]
   - source_type: external_source
     verification_status: reviewed
     source_id: "transcripts/motorhome-projects/iveco-daily-3510/editorial-review.md:quatro-paginas-agrupadas-2026-11-17"
-    fields: [systems, cost_items]
+    fields: [ systems, cost_items ]
   - source_type: transcript
     verification_status: reviewed
     source_id: "transcripts/motorhome-projects/iveco-daily-3510/qukRFG4Uxmw.raw.pt-orig.vtt:00:06:00-00:26:59"
-    fields: ["systems[0].technologies", "systems[0].processes"]
+    fields: [ "systems[0].technologies", "systems[0].processes" ]
   - source_type: transcript
     verification_status: reviewed
     source_id: "transcripts/motorhome-projects/iveco-daily-3510/1asypqExBhA.raw.pt-orig.vtt:00:01:00-00:10:59"
-    fields: ["systems[0].processes"]
+    fields: [ "systems[0].processes" ]
   - source_type: transcript
     verification_status: reviewed
     source_id: "transcripts/motorhome-projects/iveco-daily-3510/jWKbwh202hg.raw.pt-orig.vtt:00:01:00-00:08:59"
-    fields: ["systems[0].processes"]
+    fields: [ "systems[0].processes" ]
   - source_type: manual
     verification_status: confirmed
     source_id: owner-solar-costs-interview-2026-11-15
-    fields: ["cost_items[352].system_ids"]
+    fields: [ "cost_items[352].system_ids" ]
   - source_type: external_source
     verification_status: reviewed
     source_id: "public/downloads/motorhome-projects/iveco-daily-3510/custos-motorhome-odisseia-mundana.xlsx:Sheet1"
-    fields: [cost_items]
+    fields: [ cost_items ]
   - source_type: transcript
     verification_status: reviewed
     source_id: "transcripts/motorhome-projects/iveco-daily-3510/gJeIieF7oiY.raw.pt-orig.vtt:00:03-00:06"
-    fields: ["systems[4].materials", "systems[4].tools"]
+    fields: [ "systems[4].materials", "systems[4].tools" ]
   - source_type: external_source
     verification_status: reviewed
     source_id: https://pt.wikipedia.org/wiki/S%C3%A3o_Jos%C3%A9_dos_Campos
-    fields: [representative_point]
+    fields: [ representative_point ]
   - source_type: manual
     verification_status: confirmed
     source_id: owner-motorhome-model-instructions-2026-11-15
@@ -4061,107 +5966,107 @@ provenance:
   - source_type: manual
     verification_status: confirmed
     source_id: owner-motorhome-build-interview-2026-11-15
-    fields: [chassis, build_location, build_period, "duration[0]", "duration[1]", "duration[2]"]
+    fields: [ chassis, build_location, build_period, "duration[0]", "duration[1]", "duration[2]" ]
   - source_type: external_source
     verification_status: reviewed
     source_id: https://www.youtube.com/playlist?list=PLA8vGdq_0fiMR3RYUXQ-0xKridLUsSf1f
-    fields: [playlist_id, playlist_order]
+    fields: [ playlist_id, playlist_order ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: imports/youtube/channel/playlists_videos_mapa.csv
-    fields: [videos]
+    fields: [ videos ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:NFc-9WhVAIY:description; youtube:jWKbwh202hg:description"
-    fields: ["systems[0]"]
+    fields: [ "systems[0]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:pBVVlorqkBU:description"
-    fields: ["systems[1]"]
+    fields: [ "systems[1]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:WBOeLFDTGbo:description"
-    fields: ["systems[2]"]
+    fields: [ "systems[2]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:lM10PvYTkGA:description"
-    fields: ["systems[3]"]
+    fields: [ "systems[3]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:gJeIieF7oiY:description; youtube:8Y2hkStLF14:description; youtube:WgPm5eI12Ls:description; youtube:tq5C4Fi2Brg:description; youtube:L-FMpSbwU3M:description"
-    fields: ["systems[4]", "duration[3]"]
+    fields: [ "systems[4]", "duration[3]" ]
   - source_type: transcript
     verification_status: reviewed
     source_id: "youtube:ZUPpQwlqrsg:pt.srt:07:58-08:28"
-    fields: ["systems[4].equipment[1]"]
+    fields: [ "systems[4].equipment[1]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:8Y2hkStLF14:description; youtube:nEwzvhLczJ8:description; youtube:EYaOv9tWOps:description; youtube:TMszKJB0tSI:description"
-    fields: ["systems[5]"]
+    fields: [ "systems[5]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:8Y2hkStLF14:description"
-    fields: ["systems[6]", "decisions[1]"]
+    fields: [ "systems[6]", "decisions[1]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:D4As-ZLi1wU:description; youtube:MZ_rUN7TPPg:description"
-    fields: ["systems[7]", "decisions[3]", "tips[1]"]
+    fields: [ "systems[7]", "decisions[3]", "tips[1]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:Sj5SnDLPo_A:description; youtube:aaZcWMbDNZo:description"
-    fields: ["systems[8]", "decisions[6]"]
+    fields: [ "systems[8]", "decisions[6]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:ReYewD_68hE:description; youtube:fYhPvrB5Fbs:description; youtube:LcJMFLZUHP4:title"
-    fields: ["systems[9]"]
+    fields: [ "systems[9]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:qHJbU6IYn1I:description; youtube:lcmL0jd1fT4:description; youtube:bEbICB_8g1Y:description"
-    fields: ["systems[10]", "decisions[4]", "decisions[5]", "tips[0]"]
+    fields: [ "systems[10]", "decisions[4]", "decisions[5]", "tips[0]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:Zjj-DIcmFCI:description"
-    fields: ["systems[11]"]
+    fields: [ "systems[11]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:Egs9kjhoBcU:title-and-description-introduction"
-    fields: ["systems[12]"]
+    fields: [ "systems[12]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:qukRFG4Uxmw:description"
-    fields: ["decisions[0]"]
+    fields: [ "decisions[0]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:nEwzvhLczJ8:description"
-    fields: ["decisions[2]"]
+    fields: [ "decisions[2]" ]
   - source_type: youtube_metadata
     verification_status: reviewed
     source_id: "youtube:CTWd2t3xvYA:description"
-    fields: ["tips[2]"]
+    fields: [ "tips[2]" ]
   - source_type: ai_inference
     verification_status: unverified
     source_id: motorhome-local-editorial-synthesis-2026-11-15
-    fields: [summary]
+    fields: [ summary ]
   - source_type: external_source
     verification_status: reviewed
     source_id: "public/downloads/motorhome-projects/iveco-daily-3510/custos-motorhome-odisseia-mundana.xlsx#Sheet1!B4:O387"
-    fields: [main_costs]
+    fields: [ main_costs ]
   - source_type: manual
     verification_status: confirmed
     source_id: owner-motorhome-spreadsheet-download-approval-2026-11-15
-    fields: [downloads]
+    fields: [ downloads ]
   - source_type: manual
     verification_status: confirmed
     source_id: owner-motorhome-solar-configuration-interview-2026-11-15
-    fields: ["systems[4].equipment[1]", "systems[4].equipment[2]", "systems[4].equipment[3]", "systems[4].equipment[4]"]
+    fields: [ "systems[4].equipment[1]", "systems[4].equipment[2]", "systems[4].equipment[3]", "systems[4].equipment[4]" ]
   - source_type: manual
     verification_status: confirmed
     source_id: owner-motorhome-insulation-interview-2026-11-15
-    fields: ["systems[1].materials[0]"]
+    fields: [ "systems[1].materials[0]" ]
   - source_type: manual
     verification_status: confirmed
     source_id: owner-motorhome-plumbing-interview-2026-11-15
-    fields: ["systems[5].equipment[4]", "systems[5].equipment[5]"]
+    fields: [ "systems[5].equipment[4]", "systems[5].equipment[5]" ]
 photo_gallery:
   status: published
   pages:
@@ -4230,233 +6135,379 @@ photos:
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-001.webp
     alt: Interior da van durante a montagem, com piso de madeira e estrutura das paredes exposta.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/20190310_191938.jpg; SHA-256: 9f34002a77190f9b5550ae690971e58c6165bf49b4da5439ee0c3d125dd4587a"
+    en:
+      alt: Interior of the van during assembly, with a wooden floor and exposed wall framing.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/20190310_191938.jpg; SHA-256: 9f34002a77190f9b5550ae690971e58c6165bf49b4da5439ee0c3d125dd4587a"
   - photo_id: construction-002
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-002.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-002.webp
     alt: Durante a construção, fazemos uma pausa na oficina usando máscara de proteção.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/20190406_131908.jpg; SHA-256: e2e31e06094481b2f06f8aa45d215c84a7ede1fb199a4a6bf286e50c143314aa"
+    en:
+      alt: We take a break in the workshop during construction while wearing a protective mask.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/20190406_131908.jpg; SHA-256: e2e31e06094481b2f06f8aa45d215c84a7ede1fb199a4a6bf286e50c143314aa"
   - photo_id: construction-003
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-003.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-003.webp
     alt: Vista em perspectiva do modelo 3D com a disposição dos móveis do motorhome.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/20190411_182216.jpg; SHA-256: 17e574db9086dce4650a32a9dfaa3aac9990f405e75702d20de820327920d595"
+    en:
+      alt: Perspective view of the 3D model showing the motorhome furniture layout.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/20190411_182216.jpg; SHA-256: 17e574db9086dce4650a32a9dfaa3aac9990f405e75702d20de820327920d595"
   - photo_id: construction-004
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-004.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-004.webp
     alt: Outra perspectiva do projeto 3D, mostrando cama, armários e bancada.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/20190411_182410.jpg; SHA-256: 42c55151f93af445890ed5ad174235bbbbfc638ee3b004a66b1b2246803360f5"
+    en:
+      alt: Another perspective of the 3D project, showing the bed, cabinets, and counter.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/20190411_182410.jpg; SHA-256: 42c55151f93af445890ed5ad174235bbbbfc638ee3b004a66b1b2246803360f5"
   - photo_id: construction-005
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-005.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-005.webp
     alt: Vista superior do modelo 3D com a distribuição dos ambientes.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/20190411_182446.jpg; SHA-256: 9d54720ed7f48b36a579a4bf4d70c1d7d87aea4af6849b28d75c0cd85f9d5d23"
+    en:
+      alt: Top view of the 3D model showing the layout of the spaces.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/20190411_182446.jpg; SHA-256: 9d54720ed7f48b36a579a4bf4d70c1d7d87aea4af6849b28d75c0cd85f9d5d23"
   - photo_id: construction-006
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-006.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-006.webp
     alt: Compartimento técnico com bomba, tubulações e botijão de gás.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/20190426_172020.jpg; SHA-256: 967ba2d54de509b4633bbd7b44e57809eef80b455daae60fcfcf28d56ed0b9be"
+    en:
+      alt: Technical compartment with a pump, pipes, and gas cylinder.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/20190426_172020.jpg; SHA-256: 967ba2d54de509b4633bbd7b44e57809eef80b455daae60fcfcf28d56ed0b9be"
   - photo_id: construction-007
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-007.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-007.webp
     alt: Posamos diante do motorhome já caracterizado com a identidade da Odisseia Mundana.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/20190713_155323.jpg; SHA-256: 67e867725232457e7f933d3b73dce8114d2ad76c877503727c8e1b4d4b9e76d5"
+    en:
+      alt: We pose in front of the motorhome after adding the Odisseia Mundana branding.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/20190713_155323.jpg; SHA-256: 67e867725232457e7f933d3b73dce8114d2ad76c877503727c8e1b4d4b9e76d5"
   - photo_id: construction-009
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-009.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-009.webp
     alt: Vista aérea lateral do motorhome com painéis solares no teto e porta aberta.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/DJI_0451.JPG; SHA-256: acf0b1b9e64dbb1420e97d2754eec65ef7177cb105c4d4ad312d9092a1c1a47f"
+    en:
+      alt: Aerial side view of the motorhome with solar panels on the roof and the door open.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/DJI_0451.JPG; SHA-256: acf0b1b9e64dbb1420e97d2754eec65ef7177cb105c4d4ad312d9092a1c1a47f"
   - photo_id: construction-010
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-010.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-010.webp
     alt: Vista superior do teto com dois painéis solares e equipamentos de ventilação.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/DJI_0454.JPG; SHA-256: 0de930cf854c73ea19ee63e7a96b517359e52d6ca22659917f9213f0735f14cd"
+    en:
+      alt: Top view of the roof with two solar panels and ventilation equipment.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/DJI_0454.JPG; SHA-256: 0de930cf854c73ea19ee63e7a96b517359e52d6ca22659917f9213f0735f14cd"
   - photo_id: construction-011
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-011.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-011.webp
     alt: Três reservatórios retangulares dispostos no chão antes da instalação.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG-20190110-WA0024.jpg; SHA-256: 9ad0d95ecc51cc3238bfff63ed34cdeaaa24dec8d0fc0ca3e340eb4c1cc8d888"
+    en:
+      alt: Three rectangular tanks placed on the ground before installation.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG-20190110-WA0024.jpg; SHA-256: 9ad0d95ecc51cc3238bfff63ed34cdeaaa24dec8d0fc0ca3e340eb4c1cc8d888"
   - photo_id: construction-012
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-012.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-012.webp
     alt: Trabalhamos na estrutura metálica de um banco da cabine.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1237.JPG; SHA-256: 3833bd2a03ebb92457652f0908266fbd7c5f38cf952ebe5977b2246ee869da42"
+    en:
+      alt: We work on the metal frame of a cab seat.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1237.JPG; SHA-256: 3833bd2a03ebb92457652f0908266fbd7c5f38cf952ebe5977b2246ee869da42"
   - photo_id: construction-013
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-013.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-013.webp
     alt: Caixa de esgoto aberta, com conexões laterais e componentes internos visíveis.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1297.JPG; SHA-256: 5f6bf37aaf668c78249392507044a85ee535179503f282c76200c38889e44979"
+    en:
+      alt: Open sump box with side connections and visible internal components.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1297.JPG; SHA-256: 5f6bf37aaf668c78249392507044a85ee535179503f282c76200c38889e44979"
   - photo_id: construction-014
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-014.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-014.webp
     alt: Trabalho com ferramenta que produz faíscas na região do teto da van.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1312.JPG; SHA-256: ec6029c1962ed8089a68cc522fa931e895edc39e9868a674e84af352544e4608"
+    en:
+      alt: A tool produces sparks as we work near the van roof.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1312.JPG; SHA-256: ec6029c1962ed8089a68cc522fa931e895edc39e9868a674e84af352544e4608"
   - photo_id: construction-015
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-015.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-015.webp
     alt: Fixamos o revestimento branco na parede interna da van.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1319.JPG; SHA-256: e6a69b1bdec67d6160d27c7cf83b6ff3077d5620fe5f93fd13872c51b68093ab"
+    en:
+      alt: We fasten the white covering to the inside wall of the van.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1319.JPG; SHA-256: e6a69b1bdec67d6160d27c7cf83b6ff3077d5620fe5f93fd13872c51b68093ab"
   - photo_id: construction-016
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-016.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-016.webp
     alt: Trabalhamos deitados no compartimento sob a cama, com ferramentas ao lado.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1400.JPG; SHA-256: d0a5d150ee608c0d5ad560300041000dfd7a3ff8171e2dd3326ca30de43f3a1c"
+    en:
+      alt: We work lying in the compartment under the bed, with tools beside us.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1400.JPG; SHA-256: d0a5d150ee608c0d5ad560300041000dfd7a3ff8171e2dd3326ca30de43f3a1c"
   - photo_id: construction-017
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-017.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-017.webp
     alt: Compartimento sob a cama com bateria e cabeamento visíveis.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1403.JPG; SHA-256: 2019cc2ecae092c202017aff4869b762851f7dc1706ca3a1b43794faaa72ef01"
+    en:
+      alt: Compartment under the bed with the battery and wiring visible.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1403.JPG; SHA-256: 2019cc2ecae092c202017aff4869b762851f7dc1706ca3a1b43794faaa72ef01"
   - photo_id: construction-018
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-018.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-018.webp
     alt: Sentamos na cama montada, acima do compartimento técnico traseiro.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1406.JPG; SHA-256: bb17220291753dbaa221635ae36b5ec68095d6a8ad52176acb3f69a937f9903b"
+    en:
+      alt: We sit on the assembled bed above the rear technical compartment.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1406.JPG; SHA-256: bb17220291753dbaa221635ae36b5ec68095d6a8ad52176acb3f69a937f9903b"
   - photo_id: construction-019
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-019.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-019.webp
     alt: Bancos da cabine com acabamento escuro após a reforma.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1414.JPG; SHA-256: f8737a2783cab3c4ae8e26d5d08e574c824d526627091628b9b8034946d6d055"
+    en:
+      alt: Cab seats with a dark finish after refurbishment.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1414.JPG; SHA-256: f8737a2783cab3c4ae8e26d5d08e574c824d526627091628b9b8034946d6d055"
   - photo_id: construction-020
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-020.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-020.webp
     alt: Vista lateral do interior da cabine e de seus bancos.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1417.JPG; SHA-256: 1f7f69a01ad68b3094cacbea42eabc90ebe85496c3253944f221bbcabc8fc10c"
+    en:
+      alt: Side view of the cab interior and its seats.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1417.JPG; SHA-256: 1f7f69a01ad68b3094cacbea42eabc90ebe85496c3253944f221bbcabc8fc10c"
   - photo_id: construction-021
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-021.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-021.webp
     alt: Comparação dos bancos da cabine antes e depois do revestimento.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1428.JPG; SHA-256: 3c7bb7dee9d75ffb936ec37b02711762b50a7e9d52f832d5937b0962852eeff6"
+    en:
+      alt: Comparison of the cab seats before and after reupholstery.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1428.JPG; SHA-256: 3c7bb7dee9d75ffb936ec37b02711762b50a7e9d52f832d5937b0962852eeff6"
   - photo_id: construction-022
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-022.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-022.webp
     alt: Cabine vista pela porta, com bancos, painel e acabamento do teto.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1449.JPG; SHA-256: 25c6fa2d743b48e0cfac14d03021ad107d66c13184ba7fe82ca2311d1d97f535"
+    en:
+      alt: Cab viewed through the door, with seats, dashboard, and roof finish.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1449.JPG; SHA-256: 25c6fa2d743b48e0cfac14d03021ad107d66c13184ba7fe82ca2311d1d97f535"
   - photo_id: construction-023
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-023.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-023.webp
     alt: Apresentamos um colchão com estampa de folhagens na oficina.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1460.JPG; SHA-256: 5d7f3a691b903bb08959d74929add59d85c52173c86bddf2b69aacad4adceeed"
+    en:
+      alt: We show a mattress with a foliage pattern in the workshop.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1460.JPG; SHA-256: 5d7f3a691b903bb08959d74929add59d85c52173c86bddf2b69aacad4adceeed"
   - photo_id: construction-024
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-024.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-024.webp
     alt: Interior do motorhome com colchão, assentos e mesa em montagem.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1464.jpg; SHA-256: 6574bf16092bced7ec38e7a33afe092b250d6c5acba3ee7fcdae6c234ae49022"
+    en:
+      alt: Motorhome interior with the mattress, seats, and table being assembled.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1464.jpg; SHA-256: 6574bf16092bced7ec38e7a33afe092b250d6c5acba3ee7fcdae6c234ae49022"
   - photo_id: construction-025
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-025.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-025.webp
     alt: Trabalhamos com uma ferramenta sobre a bancada da oficina.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1857.JPG; SHA-256: a693d1bf6381baa4aee3f3f7ec33d13713cbcd34c81735d381565913875ac9df"
+    en:
+      alt: We work with a tool on the workshop bench.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1857.JPG; SHA-256: a693d1bf6381baa4aee3f3f7ec33d13713cbcd34c81735d381565913875ac9df"
   - photo_id: construction-026
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-026.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-026.webp
     alt: Apresentamos uma peça de madeira durante a montagem dos móveis.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1890.JPG; SHA-256: 39dfc80af44ec64a0eab4a72e8939f993c9ae962f28ac6bfde1463578b760833"
+    en:
+      alt: We show a piece of wood while assembling the furniture.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1890.JPG; SHA-256: 39dfc80af44ec64a0eab4a72e8939f993c9ae962f28ac6bfde1463578b760833"
   - photo_id: construction-027
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-027.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-027.webp
     alt: Interior em montagem com bases de móveis, armários e revestimentos.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1896.JPG; SHA-256: 229539f40997e2abf656cad13ca00af85ea56736a53500d5edee1834db910988"
+    en:
+      alt: Interior under construction with furniture bases, cabinets, and coverings.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1896.JPG; SHA-256: 229539f40997e2abf656cad13ca00af85ea56736a53500d5edee1834db910988"
   - photo_id: construction-028
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-028.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-028.webp
     alt: Base da cama com furos circulares durante a montagem interna.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1904.JPG; SHA-256: 79f1fe3549f95316e0eb96a9b02ac14d9d18393ee4b67826fa36d8dab5facf6d"
+    en:
+      alt: Bed base with circular holes during the interior assembly.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1904.JPG; SHA-256: 79f1fe3549f95316e0eb96a9b02ac14d9d18393ee4b67826fa36d8dab5facf6d"
   - photo_id: construction-029
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-029.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-029.webp
     alt: Durante a montagem, posamos junto aos móveis com acabamento amadeirado.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1932.JPG; SHA-256: d9012ab3b37b89ba5d45b07b3dad5ea5b04b69e1c591b590cda06fec41946bb0"
+    en:
+      alt: During assembly, we pose beside the wood-finish furniture.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_1932.JPG; SHA-256: d9012ab3b37b89ba5d45b07b3dad5ea5b04b69e1c591b590cda06fec41946bb0"
   - photo_id: construction-031
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-031.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-031.webp
     alt: Sentamos na abertura traseira da van ainda com o interior sem acabamento.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_20190119_171927.jpg; SHA-256: 7e26540c0df05270e65966337de69125eeeb1ab04b319cf84001782d37dde802"
+    en:
+      alt: We sit at the rear opening of the van while the interior is still unfinished.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_20190119_171927.jpg; SHA-256: 7e26540c0df05270e65966337de69125eeeb1ab04b319cf84001782d37dde802"
   - photo_id: construction-032
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-032.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-032.webp
     alt: Interior da van com isolamento refletivo e componentes aguardando instalação.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_20190213_140745.jpg; SHA-256: 6746a74ce5348be6010f8d17c6c8b21018d0726036d0223a56bd2b37134fb3d4"
+    en:
+      alt: Van interior with reflective insulation and components waiting to be installed.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_20190213_140745.jpg; SHA-256: 6746a74ce5348be6010f8d17c6c8b21018d0726036d0223a56bd2b37134fb3d4"
   - photo_id: construction-033
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-033.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-033.webp
     alt: Ajustamos o revestimento do piso no interior da van.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_20190310_154222.jpg; SHA-256: 340cecf9e71cc3aec7e6d800bfbac9fe83c64600433c5df127ac976fced77a06"
+    en:
+      alt: We adjust the floor covering inside the van.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_20190310_154222.jpg; SHA-256: 340cecf9e71cc3aec7e6d800bfbac9fe83c64600433c5df127ac976fced77a06"
   - photo_id: construction-034
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-034.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-034.webp
     alt: Durante a construção, sentamos ao lado de peças de espuma recortadas.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_20190328_160525.jpg; SHA-256: 546f2483c22b820c53ba4d42d3d4b309df7970b00a7265ef61bef99569545b03"
+    en:
+      alt: During construction, we sit beside cut pieces of foam.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_20190328_160525.jpg; SHA-256: 546f2483c22b820c53ba4d42d3d4b309df7970b00a7265ef61bef99569545b03"
   - photo_id: construction-035
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-035.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-035.webp
     alt: Montamos um móvel branco sobre a bancada da oficina.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_20190414_132030.jpg; SHA-256: acbf00bbd971b782874d91d7dedbd503fc9c2f5fdc15aee571a147c86acd46a5"
+    en:
+      alt: We assemble a white cabinet on the workshop bench.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_20190414_132030.jpg; SHA-256: acbf00bbd971b782874d91d7dedbd503fc9c2f5fdc15aee571a147c86acd46a5"
   - photo_id: construction-038
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-038.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-038.webp
     alt: Cozinha pronta com pia, fogão, torneira e armários com acabamento amadeirado.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_2417.JPG; SHA-256: 7102e0a8c0d9c61447a89e39dfd3c32166a441c19f51905cec21190c53083b43"
+    en:
+      alt: Finished kitchen with sink, cooktop, tap, and wood-finish cabinets.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_2417.JPG; SHA-256: 7102e0a8c0d9c61447a89e39dfd3c32166a441c19f51905cec21190c53083b43"
   - photo_id: construction-039
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-039.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-039.webp
     alt: Vista longitudinal do interior pronto, com cozinha e corredor até a cabine.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_2422.JPG; SHA-256: edffcee5510458cd23bbd2e09fef8802454fc15b2272995701bd22613cded899"
+    en:
+      alt: Long view of the finished interior, with kitchen and aisle leading to the cab.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_2422.JPG; SHA-256: edffcee5510458cd23bbd2e09fef8802454fc15b2272995701bd22613cded899"
   - photo_id: construction-040
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-040.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-040.webp
     alt: Detalhe da bancada com fogão de duas bocas, pia e armários superiores.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_2471.JPG; SHA-256: a074bf1aab21f6bc7b66ccfe9be007d2124cb704d0a7199624b7c9d79b62bfc5"
+    en:
+      alt: Detail of the counter with a two-burner cooktop, sink, and overhead cabinets.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_2471.JPG; SHA-256: a074bf1aab21f6bc7b66ccfe9be007d2124cb704d0a7199624b7c9d79b62bfc5"
   - photo_id: construction-041
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-041.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-041.webp
     alt: Sentamos sobre a cama, vista pela abertura traseira do motorhome.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_2521.JPG; SHA-256: 91594003f71385ae394291203b28d6065f45e651186b5aad0ade894504df03e4"
+    en:
+      alt: We sit on the bed, seen through the rear opening of the motorhome.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_2521.JPG; SHA-256: 91594003f71385ae394291203b28d6065f45e651186b5aad0ade894504df03e4"
   - photo_id: construction-042
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-042.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-042.webp
     alt: Vista traseira do motorhome com cama e compartimento inferior de armazenamento.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_2523.JPG; SHA-256: a73cea2e2a5d5041844e3ebd8417272790c0715138b43c881005e567248f70e0"
+    en:
+      alt: Rear view of the motorhome with the bed and lower storage compartment.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_2523.JPG; SHA-256: a73cea2e2a5d5041844e3ebd8417272790c0715138b43c881005e567248f70e0"
   - photo_id: construction-043
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-043.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-043.webp
     alt: Vista da cozinha, dos assentos e da cama com o interior concluído.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_2535.jpg; SHA-256: 968cc18684f73f54794fd06885cc0d20e828139dfae8274a63d8589364bed3d5"
+    en:
+      alt: View of the kitchen, seats, and bed with the interior complete.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_2535.jpg; SHA-256: 968cc18684f73f54794fd06885cc0d20e828139dfae8274a63d8589364bed3d5"
   - photo_id: construction-044
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-044.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-044.webp
     alt: Outra vista do interior concluído, com pia, armários e cama ao fundo.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_2540.JPG; SHA-256: f1e065602a7d39f208905274c81e534cd6615d2d23fd4822293ed7a7fb0b6510"
+    en:
+      alt: Another view of the completed interior, with sink, cabinets, and bed in the background.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_2540.JPG; SHA-256: f1e065602a7d39f208905274c81e534cd6615d2d23fd4822293ed7a7fb0b6510"
   - photo_id: construction-045
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-045.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-045.webp
     alt: Abertura e equipamento no teto com isolamento refletivo ao redor.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_4030.jpg; SHA-256: 81d95a4186864de431e9b20de166ae72a19c34490abcaa4c0d06ca2579c2ea6e"
+    en:
+      alt: Roof opening and equipment surrounded by reflective insulation.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_4030.jpg; SHA-256: 81d95a4186864de431e9b20de166ae72a19c34490abcaa4c0d06ca2579c2ea6e"
   - photo_id: construction-046
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-046.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-046.webp
     alt: Trabalhamos no teto da van, com isolamento refletivo nas paredes.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_4041.jpg; SHA-256: 673cea72ad575a001ab3916cd8586edbd9c0bff48101908c7292b0f3dff3b882"
+    en:
+      alt: We work on the van roof, with reflective insulation on the walls.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_4041.jpg; SHA-256: 673cea72ad575a001ab3916cd8586edbd9c0bff48101908c7292b0f3dff3b882"
   - photo_id: construction-047
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-047.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-047.webp
     alt: Painéis solares instalados no teto, vistos de uma posição elevada.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_4078.jpg; SHA-256: 9ee215f58ce784e86fab05c8b538f68487122d49cfc97bcc8ac8535a4766b26a"
+    en:
+      alt: Solar panels installed on the roof, seen from an elevated position.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_4078.jpg; SHA-256: 9ee215f58ce784e86fab05c8b538f68487122d49cfc97bcc8ac8535a4766b26a"
   - photo_id: construction-048
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-048.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-048.webp
     alt: Janela lateral instalada na carroceria branca da van.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_4155.jpg; SHA-256: 222145bc7385c0368da3dd1facb7a7d4f4f205222ad912e1690bb05a9d7a16e9"
+    en:
+      alt: Side window installed in the van’s white bodywork.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/IMG_4155.jpg; SHA-256: 222145bc7385c0368da3dd1facb7a7d4f4f205222ad912e1690bb05a9d7a16e9"
   - photo_id: construction-055
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-055.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-055.webp
     alt: Posamos ao lado da van branca antes da caracterização externa do motorhome.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/Photo Album (52).JPG; SHA-256: a388d51d405dcffdb2aa748aa0bc4c5645d0b3bf1fd78547ba7d08c57f4216cf"
+    en:
+      alt: We pose beside the white van before the external motorhome branding.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/Photo Album (52).JPG; SHA-256: a388d51d405dcffdb2aa748aa0bc4c5645d0b3bf1fd78547ba7d08c57f4216cf"
   - photo_id: construction-060
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-060.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-060.webp
     alt: Sentamos à mesa interna junto à janela com vista para uma paisagem aberta.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/Photo Album (57).JPG; SHA-256: 122f7ec6d99c2e9a4f1478179333262599461e6615f4b9e98f48b321e8341c26"
+    en:
+      alt: We sit at the interior table by the window, overlooking an open landscape.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/Photo Album (57).JPG; SHA-256: 122f7ec6d99c2e9a4f1478179333262599461e6615f4b9e98f48b321e8341c26"
   - photo_id: construction-062
     src: media/journeys/2018-construction-motorhome-iveco/optimized/construction-062.webp
     thumbnail: media/journeys/2018-construction-motorhome-iveco/thumbnails/construction-062.webp
     alt: Outra vista da mesa interna e da janela durante o uso do motorhome.
     detail: "Origem: imports/photos/construction-motorhome-iveco/batch-20261117/Photo Album (59).JPG; SHA-256: f39827332273c1a4940984625c7931c4d5df28a5e493f5b8f13162855e07f754"
+    en:
+      alt: Another view of the interior table and window while using the motorhome.
+      detail: "Source: imports/photos/construction-motorhome-iveco/batch-20261117/Photo Album (59).JPG; SHA-256: f39827332273c1a4940984625c7931c4d5df28a5e493f5b8f13162855e07f754"
+en:
+  title: Hand-Building the Iveco Daily 35.10 Motorhome
+  summary: We built our hand-crafted motorhome in an Iveco Daily 35.10 van in our home garage. We brought together the planning, systems, and conversion decisions, along with the build videos and supporting content.
+  build_location: São José dos Campos, São Paulo
+  notes: Preliminary consolidation of the titles and descriptions of 45 videos and the only locally available transcript. The full sequence also includes supporting content and other vehicles, itemized in the review record; their presence in the playlist does not make them stages in the Iveco conversion. The original spreadsheet supplied by the owner records 380 items, with a historical total of BRL 64,564.62, including the vehicle, maintenance, and other categories. The three main_costs subtotals do not overlap and add up to that total; they do not represent only the conversion. There are entries after July 2019 and one apparently incorrect date, preserved in the original and itemized in the review. These are not current prices. Detail photos and before-and-after comparisons remain absent because sufficient evidence was unavailable at this stage. The owner approved the main page for   publication on 15/11/2026. That approval is not a technical validation of the installations. The map point represents the city, not the address of the garage.

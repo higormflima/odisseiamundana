@@ -1,47 +1,51 @@
 ---
 import { supportChannels, visibleSupportChannels } from '../../lib/support.ts';
 import { assetPath } from '../../i18n/site.ts';
+import { langFromUrl } from '../../i18n/site.ts';
+import { getSolarText } from '../../i18n/solar.ts';
 
 const channels = visibleSupportChannels(supportChannels);
 const hasChannels = Boolean(channels.pix || channels.githubSponsorsUrl);
+const lang = Astro.props.lang ?? langFromUrl(Astro.url);
+const t = getSolarText(lang);
 ---
 
 {hasChannels && (
   <section class="solar-support" aria-labelledby="solar-support-title" data-solar-support>
-    <h3 id="solar-support-title">Gostou da ferramenta? Apoie o projeto</h3>
-    <p>O Planejador Elétrico é gratuito, sem anúncios e sem cadastro. Se ele ajudou no seu projeto, você pode contribuir com qualquer valor para mantermos a ferramenta e o catálogo atualizados.</p>
+    <h3 id="solar-support-title">{t.supportTitle}</h3>
+    <p>{t.supportIntro}</p>
     <div class="solar-support-channels">
       {channels.pix && (
         <div class="solar-support-pix">
           <h4>Pix</h4>
           {channels.pix.qrImageSrc && (
-            <img src={assetPath(channels.pix.qrImageSrc)} alt="QR Code Pix para contribuir com o Planejador Elétrico" width="180" height="180" loading="lazy" />
+            <img src={assetPath(channels.pix.qrImageSrc)} alt={t.pixAlt} width="180" height="180" loading="lazy" />
           )}
-          <p class="solar-field-note">Aponte a câmera do app do banco para o QR Code ou, no celular, copie o código e use a opção Pix Copia e Cola. Você escolhe o valor.</p>
+          <p class="solar-field-note">{t.pixHelp}</p>
           <div class="solar-support-actions">
             <button class="button" type="button" data-copy-pix data-copy-value={channels.pix.copyPasteCode ?? channels.pix.key}>
-              {channels.pix.copyPasteCode ? 'Copiar código Pix' : 'Copiar chave Pix'}
+              {channels.pix.copyPasteCode ? t.copyPixCode : t.copyPixKey}
             </button>
             {channels.pix.paymentUrl && (
-              <a class="button button-secondary" href={channels.pix.paymentUrl} target="_blank" rel="noopener noreferrer">Abrir página de pagamento</a>
+              <a class="button button-secondary" href={channels.pix.paymentUrl} target="_blank" rel="noopener noreferrer">{t.paymentPage}</a>
             )}
           </div>
           <p class="solar-field-note" data-copy-pix-status role="status" aria-live="polite"></p>
-          <p class="solar-field-note">Chave aleatória: <code data-pix-key>{channels.pix.key}</code><br />Recebedor: {channels.pix.recipientNamePt}</p>
+          <p class="solar-field-note">{t.randomKey} <code data-pix-key>{channels.pix.key}</code><br />{t.recipient} {channels.pix.recipientNamePt}</p>
         </div>
       )}
       {channels.githubSponsorsUrl && (
         <div class="solar-support-github">
           <h4>GitHub Sponsors</h4>
-          <p class="solar-field-note">Contribuição única ou mensal com cartão, para quem tem conta no GitHub.</p>
-          <a class="button button-secondary" href={channels.githubSponsorsUrl} target="_blank" rel="noopener noreferrer">Apoiar no GitHub</a>
+          <p class="solar-field-note">{t.sponsorHelp}</p>
+          <a class="button button-secondary" href={channels.githubSponsorsUrl} target="_blank" rel="noopener noreferrer">{t.supportGithub}</a>
         </div>
       )}
     </div>
   </section>
 )}
 
-<script>
+<script define:vars={{ copied: t.pixCopied, prompt: t.copyPixPrompt }}>
   const button = document.querySelector<HTMLButtonElement>('[data-copy-pix]');
   const status = document.querySelector<HTMLElement>('[data-copy-pix-status]');
   button?.addEventListener('click', async () => {
@@ -49,9 +53,9 @@ const hasChannels = Boolean(channels.pix || channels.githubSponsorsUrl);
     const value = button.dataset.copyValue ?? '';
     try {
       await navigator.clipboard.writeText(value);
-      status.textContent = 'Copiado. No app do seu banco, escolha Pix Copia e Cola (ou Pix com chave) e cole.';
+      status.textContent = copied;
     } catch {
-      window.prompt('Copie o código Pix:', value);
+      window.prompt(prompt, value);
     }
   });
 </script>

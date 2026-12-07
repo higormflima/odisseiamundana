@@ -1,41 +1,43 @@
 # Odisseia Mundana
 
-**Revista digital de viagens • Histórias reais • Travel on a Budget**
+**English** · [Português](README.pt-BR.md)
 
-🌍 **Site oficial:** https://odisseiamundana.com  
+**Digital travel magazine • Real stories • Travel on a Budget**
+
+🌍 **Official website:** https://odisseiamundana.com
 ▶️ **YouTube:** https://youtube.com/@odisseiamundana  
 📷 **Instagram:** https://www.instagram.com/odisseiamundana/
 
-A **Odisseia Mundana** é um projeto de viagens e exploração criado por Higor (brasileiro) e Maja (polonesa). Compartilhamos nossas viagens, aventuras, descobertas culturais e experiências de vida entre o Brasil, a Polônia, a Europa e outros destinos.
+**Odisseia Mundana** is a travel and exploration project created by Higor (Brazilian) and Maja (Polish). We share our journeys, adventures, cultural discoveries, and life experiences across Brazil, Poland, Europe, and other destinations.
 
-Nosso estilo é **travel on a budget**: acreditamos que grandes experiências não precisam de grandes orçamentos. Por isso, além de mostrar lugares e contar histórias, publicamos dicas para economizar, planejar melhor as viagens e aproveitar cada destino. Também compartilhamos projetos práticos, como a construção artesanal de um motorhome, tutoriais, planilhas e outros materiais relacionados às nossas experiências.
+Our style is **travel on a budget**: we believe that great experiences do not require big budgets. In addition to showcasing places and telling stories, we publish tips to save money, plan trips more effectively, and make the most of every destination. We also share practical projects, such as the handcrafted construction of a motorhome, tutorials, spreadsheets, and other materials related to our experiences.
 
-Este repositório é a base digital do projeto: reúne o conteúdo editorial, dados estruturados das viagens, transcrições, imagens otimizadas, ferramentas de validação e o código do site. O objetivo é preservar e organizar conhecimento de viagem de forma reutilizável e apresentá-lo em uma revista digital visual, com fotografias, vídeos e conteúdo editorial.
+This repository is the digital foundation of the project. It brings together editorial content, structured travel data, transcripts, optimized images, validation tools, and the website's code. The goal is to preserve and organize travel knowledge so it can be reused, and to present it in a visual digital magazine with photographs, videos, and editorial content.
 
-## O que você encontra no site
+## What you can find on the website
 
-- **Viagens pela Europa:** destinos, roteiros, experiências e descobertas.
-- **Construção de motorhome:** nossa experiência de planejamento e construção artesanal.
-- **Vida na Polônia:** cultura, cotidiano e informações para brasileiros interessados no país.
-- **Mais sobre nós:** nossa história e outros conteúdos do projeto.
+- **Travel across Europe:** destinations, itineraries, experiences, and discoveries.
+- **Motorhome construction:** our planning and handcrafted construction experience.
+- **Life in Poland:** culture, everyday life, and information for Brazilians interested in the country.
+- **More about us:** our story and other project content.
 
-Acesse o [site oficial](https://odisseiamundana.com) para explorar os conteúdos publicados. Os vídeos e materiais complementares também estão disponíveis no [canal do YouTube](https://youtube.com/@odisseiamundana).
+Visit the [official website](https://odisseiamundana.com) to explore the published content. Videos and supplementary materials are also available on the [YouTube channel](https://youtube.com/@odisseiamundana).
 
-## Ambiente de desenvolvimento
+## Development environment
 
-Requisitos: Node.js 22.12 ou superior e pnpm 11.25 ou superior.
+Requirements: Node.js 22.12 or newer and pnpm 11.25 or newer.
 
 ```powershell
 pnpm install
 pnpm dev
 ```
 
-A política de scripts de dependências fica em `pnpm-workspace.yaml`. O script de
-pós-instalação de `core-js` está explicitamente bloqueado: ele apenas exibe uma
-mensagem de apoio e não é necessário para gerar o PDF. Ao adicionar dependências,
-revise os scripts pendentes e registre a decisão nesse arquivo antes do push.
+The dependency script policy is stored in `pnpm-workspace.yaml`. The
+`core-js` post-install script is explicitly blocked: it only displays a
+support message and is not needed to generate the PDF. When adding dependencies,
+review pending scripts and record the decision in that file before pushing.
 
-Abra o endereço local exibido pelo Astro. Para validar e gerar o website estático:
+Open the local address displayed by Astro. To validate and generate the static website:
 
 ```powershell
 pnpm test
@@ -43,84 +45,84 @@ pnpm build
 pnpm preview
 ```
 
-Os testes verificam casos válidos e inválidos dos contratos JSON Schema e referências entre páginas editoriais e viagens. O build valida os metadados YAML contra os contratos JSON Schema antes de gerar as páginas.
+The tests check valid and invalid JSON Schema contract cases and references between editorial pages and journeys. The build validates the YAML metadata against the JSON Schema contracts before generating the pages.
 
-## Organização do conteúdo
+## Content organization
 
-- `metadata/`: dados estruturados em YAML, separados da apresentação.
-- `schemas/`: contratos JSON Schema para validação.
-- `content/`: páginas editoriais Markdown/MDX. Cada viagem pode ter uma visão geral e páginas para seus vídeos por roteiro, cidade ou assunto.
-- `transcripts/`: transcrições originais preservadas e registros de revisão em arquivos separados.
-- `imports/`: exportações brutas de fontes externas (por exemplo Google Maps), preservadas antes da conversão em metadados.
-- `media/`: imagens otimizadas usadas pelo site.
-- `src/`: páginas, layouts e componentes Astro.
+- `metadata/`: structured YAML data, separated from the presentation.
+- `schemas/`: JSON Schema validation contracts.
+- `content/`: editorial Markdown/MDX pages. Each journey may have an overview and pages for its videos by route, city, or topic.
+- `transcripts/`: preserved original transcripts and review records in separate files.
+- `imports/`: raw exports from external sources (for example, Google Maps), preserved before conversion into metadata.
+- `media/`: optimized images used by the website.
+- `src/`: Astro pages, layouts, and components.
 
-O status de publicação de uma página MDX deve ser `draft` até que conteúdo, fontes e revisão estejam adequados. O website lista e gera apenas páginas com status `published`.
+An MDX page's publication status must be `draft` until the content, sources, and review are ready. The website lists and generates only pages with the `published` status.
 
-## Metadados
+## Metadata
 
-Os arquivos em `metadata/journeys/` são processados por `yaml` e validados com Ajv contra `schemas/journey.schema.json`. O contrato JSON Schema é a fonte única das regras dos dados.
+Files in `metadata/journeys/` are processed by `yaml` and validated with Ajv against `schemas/journey.schema.json`. The JSON Schema contract is the single source of truth for the data rules.
 
-Para cadastrar projetos de parceria, imagens e vídeos na seção de colaborações, consulte [Colaborações](docs/collaborations.md).
+To register partnership projects, images, and videos in the collaborations section, see [Collaborations](docs/collaborations.pt-BR.md).
 
-Para documentar construções, conversões e melhorias de veículos, consulte
-[Projetos de motorhome](docs/motorhome-projects.md). O modelo é independente das
-viagens e seu cadastro não cria páginas no site.
+To document vehicle builds, conversions, and upgrades, see
+[Motorhome Projects](docs/motorhome-projects.md). The model is independent of
+journeys, and registering a project does not create website pages.
 
-## Preparação de fotografias
+## Photograph preparation
 
-Para transferir fotos de outro computador sem processamento, use o [recebimento pelo GitHub](imports/photos/README.md), em `imports/photos/<journey-id>/<batch-id>/`. Esse é um fluxo autorizado de entrada, separado da preparação abaixo: os lotes aguardam pedido explícito do proprietário e não são publicados automaticamente. Como os arquivos são versionados, continuam no histórico mesmo após exclusão.
+To transfer photos from another computer without processing them, use the [GitHub intake process](imports/photos/README.md), under `imports/photos/<journey-id>/<batch-id>/`. This is an authorized intake flow, separate from the preparation process below: batches await an explicit request from the owner and are not published automatically. Because the files are versioned, they remain in the history even after deletion.
 
-A primeira etapa do novo fluxo prepara e valida imagens, mas **ainda não as adiciona à galeria pública**. As galerias existentes permanecem independentes.
+The first stage of the new workflow prepares and validates images but **does not yet add them to the public gallery**. Existing galleries remain independent.
 
-1. Crie uma pasta local como `.gallery-input/finland-2026/` e coloque nela cópias das fotos editadas. Essa pasta é ignorada pelo Git; mantenha os originais em seu armazenamento pessoal.
-2. Para registrar uma nova foto, execute:
+1. Create a local folder such as `.gallery-input/finland-2026/` and place copies of the edited photos in it. This folder is ignored by Git; keep the originals in your personal storage.
+2. To register a new photo, run:
 
    ```powershell
    pnpm gallery:process --collection finland-2026 --file ".gallery-input/finland-2026/foto.jpg" --new
    ```
 
-3. O comando informa o ID permanente e gera variantes JPEG e WebP em `media/gallery/` e um registro YAML em `metadata/gallery/`. Não envie a pasta `.gallery-input/` nem fotos originais ao Git, exceto nos lotes de transferência autorizados em `imports/photos/`.
-4. Uma foto idêntica é reconhecida mesmo após renomeação. Se uma foto já registrada for editada ou convertida, use o ID informado no registro para conservar sua identidade:
+3. The command reports the permanent ID and generates JPEG and WebP variants in `media/gallery/` and a YAML record in `metadata/gallery/`. Do not submit the `.gallery-input/` folder or original photos to Git, except in the authorized transfer batches under `imports/photos/`.
+4. An identical photo is recognized even after being renamed. If a registered photo has been edited or converted, use the ID reported in the record to preserve its identity:
 
    ```powershell
    pnpm gallery:process --collection finland-2026 --file ".gallery-input/finland-2026/foto-editada.jpg" --id ID-DA-FOTO
    ```
 
-   Use `--new` apenas para uma foto realmente nova. A associação de uma imagem alterada ao ID é uma decisão manual; o sistema não identifica conteúdo parecido automaticamente.
-5. Se necessário, edite no YAML o campo opcional `overrides` da foto com `date` (`AAAA-MM-DD`), `country`, `region`, `city`, `alt` ou `featured`. A data EXIF extraída em `captured_at` não tem fuso horário e deve ser conferida; dados ausentes não são inventados.
-6. Execute `pnpm gallery:validate`. O comando verifica registros, IDs, variantes, dimensões e metadados privados e informa o tamanho das variantes registradas por coleção e no total. Opcionalmente, defina `$env:GALLERY_MAX_MIB = '100'` antes do comando para receber um aviso quando o total ultrapassar esse valor.
+   Use `--new` only for a genuinely new photo. Associating a changed image with the ID is a manual decision; the system does not automatically identify similar content.
+5. If necessary, edit the photo's optional `overrides` field in the YAML with `date` (`AAAA-MM-DD`), `country`, `region`, `city`, `alt`, or `featured`. The EXIF date extracted into `captured_at` has no time zone and must be checked; missing data is not invented.
+6. Run `pnpm gallery:validate`. The command checks records, IDs, variants, dimensions, and private metadata and reports the size of the registered variants by collection and in total. Optionally, set `$env:GALLERY_MAX_MIB = '100'` before the command to receive a warning when the total exceeds that value.
 
-O processamento aplica a orientação EXIF, preserva o perfil de cor quando disponível e remove EXIF, XMP e IPTC das cópias geradas; não envia coordenadas a serviços externos. Versões antigas de uma foto atualizada não são apagadas automaticamente: o relatório conta apenas as variantes referenciadas e não mede arquivos antigos ou o repositório inteiro. A migração das 63 fotos existentes, a publicação dos derivados e a escolha de um serviço de localização serão tratadas nas próximas etapas.
+Processing applies EXIF orientation, preserves the color profile when available, and removes EXIF, XMP, and IPTC from generated copies; it does not send coordinates to external services. Older versions of an updated photo are not deleted automatically: the report counts only referenced variants and does not measure old files or the entire repository. Migration of the 63 existing photos, publication of the derivatives, and selection of a geolocation service will be handled in the next stages.
 
-### Galeria fotográfica
+### Photo gallery
 
-Execute `pnpm dev` e acesse `/pt/galeria/` no endereço local exibido pelo Astro. A galeria reúne as fotos já disponíveis das viagens publicadas e inclui páginas para cada coleção. A ordem das coleções usa a data da viagem, não a data individual das fotos.
+Run `pnpm dev` and access `/pt/galeria/` at the local address displayed by Astro. The gallery brings together the photos currently available from published journeys and includes a page for each collection. Collection order uses the journey date, not the individual photo date.
 
-A galeria e seu link no menu também são gerados no build de produção. A galeria global e as coleções usam um mosaico com carregamento progressivo de 24 miniaturas, busca, filtros por continente e país da viagem, ordenação e visualizador próprio; as galerias dos relatos permanecem independentes. Busca e filtros geográficos utilizam os metadados da viagem, não uma localização individual presumida para cada imagem. A ordenação cronológica usa a data da viagem, pois as datas individuais ainda não estão disponíveis. URLs individuais, compartilhamento, coleções temáticas e integração com os IDs permanentes ainda serão implementados. As fotos existentes ainda não foram migradas para o novo registro.
+The gallery and its menu link are also generated in the production build. The global gallery and collections use a mosaic with progressive loading of 24 thumbnails, search, filters by the journey's continent and country, sorting, and a dedicated viewer; galleries within stories remain independent. Search and geographic filters use journey metadata, not an assumed individual location for each image. Chronological sorting uses the journey date because individual dates are not yet available. Individual URLs, sharing, thematic collections, and integration with permanent IDs will be implemented later. The existing photos have not yet been migrated to the new registry.
 
-Somente nas fotos ampliadas, a galeria, as coleções, os destaques e os relatos mostram uma identificação discreta no canto inferior direito da área visível da imagem, acompanhando seu tamanho e o zoom. O texto usa `gallery.collection_title` (ou `title`) e o mês inicial/ano em `dates`, por exemplo `México · Fev 2024`. Esses dados descrevem o contexto da viagem, não a localização ou data exata da fotografia; em viagens que atravessam meses, mantém-se o mês inicial. Não são criados metadados por foto nem alteradas as imagens. Sem mês e ano conhecidos, o período é omitido; sem contexto disponível, a identificação fica oculta. As miniaturas permanecem sem sobreposição e as legendas descritivas dos relatos são preservadas.
+Only on enlarged photos, the gallery, collections, highlights, and stories display a discreet identification in the lower-right corner of the visible image area, following its size and zoom. The text uses `gallery.collection_title` (or `title`) and the starting month/year in `dates`, for example, `México · Fev 2024`. These details describe the journey's context, not the photograph's exact location or date; for journeys spanning multiple months, the starting month is retained. No per-photo metadata is created, and the images are not modified. If the month and year are unknown, the period is omitted; if no context is available, the identification is hidden. Thumbnails remain without overlays, and the stories' descriptive captions are preserved.
 
-Na página inicial, a chamada para a galeria usa uma seleção editorial de até seis miniaturas de viagens publicadas, definida em `src/pages/pt/index.astro`. Imagens indisponíveis ou de viagens não publicadas são omitidas; a seleção pode ser atualizada sem alterar a galeria principal.
+On the homepage, the gallery feature uses an editorial selection of up to six thumbnails from published journeys, defined in `src/pages/pt/index.astro`. Unavailable images or images from unpublished journeys are omitted; the selection can be updated without changing the main gallery.
 
-A página inicial usa animações discretas: entrada única do retrato com fade e expansão a partir do centro, órbita de 60 segundos do arco e dos pontos, respiração suave de uma circunferência, entrada única dos marcadores do mapa, halo suave repetido a cada cinco segundos em cada ponto e dois ciclos adicionais de destaque no marcador selecionado. O halo contínuo anima apenas escala e opacidade, mantendo o centro do marcador parado. No layout de uma coluna, o espaço antes do texto acomoda também a circunferência externa do retrato. Os efeitos usam CSS e JavaScript nativos, respeitam `prefers-reduced-motion` e ficam pausados fora da área visível ou com a aba oculta. O mapa não recebe zoom ou deslocamento automático adicional; essas animações são ativadas somente na página inicial.
+The homepage uses understated animations: a single-entry fade and center-out expansion of the portrait, a 60-second orbit of the arc and dots, the gentle breathing of a circle, a single-entry animation for map markers, a soft halo repeated every five seconds on each point, and two additional highlight cycles on the selected marker. The continuous halo animates only scale and opacity, keeping the center of the marker still. In the single-column layout, the space before the text also accommodates the portrait's outer circle. The effects use native CSS and JavaScript, respect `prefers-reduced-motion`, and pause when outside the visible area or when the tab is hidden. The map receives no additional automatic zoom or movement; these animations are enabled only on the homepage.
 
-As capas principais escolhem entre a miniatura e a imagem otimizada disponível conforme o tamanho de tela; o mosaico usa apenas miniaturas e carrega imagens fora da área visível de forma adiada. O campo opcional `focal_point: { x: 32, y: 40 }` em uma foto de `gallery.photos` ajusta seu recorte nos cards de coleção, com percentuais de 0 a 100; sem esse campo, o recorte continua centralizado. As imagens completas da coleção e do visualizador não são recortadas por esse campo. Ao ampliar uma foto no visualizador, use as setas do teclado para percorrê-la; os botões anterior e próxima continuam disponíveis.
+Main covers choose between the available thumbnail and optimized image according to the screen size; the mosaic uses only thumbnails and lazy-loads images outside the visible area. The optional `focal_point: { x: 32, y: 40 }` field on a photo in `gallery.photos` adjusts its crop in collection cards, with percentages from 0 to 100; without this field, the crop remains centered. This field does not crop full collection and viewer images. When a photo is enlarged in the viewer, use the keyboard arrow keys to browse; previous and next buttons remain available.
 
-Para adicionar fotos à galeria atual, mantenha somente cópias otimizadas em `media/journeys/` e informe os caminhos `src` e `thumbnail` e o texto alternativo factual em `gallery.photos` do YAML da viagem. Marque uma foto com `featured: true` para incluí-la nos destaques e outra com `cover: true` para usá-la como capa da coleção. Sem capa marcada, usa-se o primeiro destaque ou, na ausência deste, a primeira foto. O campo opcional `gallery.collection_title` define o título da coleção sem alterar o título da viagem. A abertura geral usa uma foto escolhida em `src/pages/pt/galeria/[...path].astro` entre as coleções publicadas; se ela não estiver disponível, usa o primeiro destaque. Uma coleção aparece na galeria somente se tiver fotos e um resumo de viagem publicado. Os campos `geography.continents`, `countries`, `regions` e `destinations` alimentam os filtros e a busca por dados da viagem.
+To add photos to the current gallery, keep only optimized copies in `media/journeys/` and provide the `src` and `thumbnail` paths and factual alternative text in the journey YAML's `gallery.photos`. Mark a photo with `featured: true` to include it in highlights and another with `cover: true` to use it as the collection cover. If no cover is marked, the first highlighted photo is used or, if there are no highlights, the first photo. The optional `gallery.collection_title` field defines the collection title without changing the journey title. The general gallery landing view uses a photo selected in `src/pages/pt/galeria/[...path].astro` from the published collections; if it is unavailable, it uses the first highlighted photo. A collection appears in the gallery only if it has photos and a published journey summary. The `geography.continents`, `countries`, `regions`, and `destinations` fields power the filters and the search by journey data.
 
-Nas viagens Amazônia, Omã, Quênia e Tour du Mont Blanc, os arquivos recebidos ficam preservados em `media/journeys/<journey_id>/photos/`, enquanto as cópias para o site ficam em `optimized/photos/` e `optimized/thumbnails/`. Somente os diretórios `optimized/` dessas viagens são sincronizados para a mídia pública. Os arquivos HEIC foram convertidos em cópias JPEG sem alterar os originais. Os derivados usam orientação corrigida e não incluem EXIF, XMP ou IPTC. A abertura geral usa uma foto escolhida em `src/pages/pt/galeria/[...path].astro` entre as coleções publicadas; se ela não estiver disponível, usa o primeiro destaque. Uma coleção aparece na galeria somente se tiver fotos e um resumo de viagem publicado. Os campos `geography.continents`, `countries`, `regions` e `destinations` alimentam os filtros e a busca por dados da viagem.
+For the Amazon, Oman, Kenya, and Tour du Mont Blanc journeys, the received files are preserved in `media/journeys/<journey_id>/photos/`, while the copies for the website are in `optimized/photos/` and `optimized/thumbnails/`. Only the `optimized/` directories for these journeys are synchronized to the public media. HEIC files were converted into JPEG copies without modifying the originals. The derivatives use corrected orientation and include no EXIF, XMP, or IPTC metadata. The general gallery landing view uses a photo selected in `src/pages/pt/galeria/[...path].astro` from the published collections; if it is unavailable, it uses the first highlighted photo. A collection appears in the gallery only if it has photos and a published journey summary. The `geography.continents`, `countries`, `regions`, and `destinations` fields power the filters and the search by journey data.
 
-Na viagem ao México, todos os arquivos de mídia ficam em `media/journeys/20240208-mexico/`: `photos/` preserva os 22 originais, `optimized/photos/` contém as fotos otimizadas, `optimized/thumbnails/` contém as miniaturas da galeria e `thumbnails/` contém as miniaturas dos nove vídeos. Os caminhos em `gallery.photos` apontam para os derivados em `optimized/`. Somente `optimized/` e `thumbnails/` são sincronizados por `scripts/sync-public-media.mjs`; os originais não são publicados. As datas reais são as registradas no YAML, não as sugeridas pelo ID técnico. A galeria pública e o marcador de Cancún são incluídos automaticamente quando o resumo editorial passa para `published`.
+For the Mexico journey, all media files are in `media/journeys/20240208-mexico/`: `photos/` preserves all 22 originals, `optimized/photos/` contains the optimized photos, `optimized/thumbnails/` contains the gallery thumbnails, and `thumbnails/` contains the nine video thumbnails. The paths in `gallery.photos` point to the derivatives in `optimized/`. Only `optimized/` and `thumbnails/` are synchronized by `scripts/sync-public-media.mjs`; the originals are not published. The actual dates are those recorded in the YAML, not those suggested by the technical ID. The public gallery and the Cancún marker are included automatically when the editorial summary changes to `published`.
 
-Esse fluxo atual é independente do comando `gallery:process`: criar um registro em `metadata/gallery/` **não adiciona a foto ao site**. As correções `overrides` do registro técnico também ainda não são apresentadas na galeria. Antes de publicar novas fotos, verifique manualmente sua autorização, conteúdo, otimização e ausência de metadados privados; execute `pnpm test` e `pnpm build` e revise a prévia local. O relatório `gallery:validate` cobre apenas variantes do registro técnico, não as fotos antigas nem o tamanho total do repositório.
+This current workflow is independent of the `gallery:process` command: creating a record in `metadata/gallery/` **does not add the photo to the website**. The technical record's `overrides` corrections are also not yet displayed in the gallery. Before publishing new photos, manually verify their authorization, content, optimization, and absence of private metadata; run `pnpm test` and `pnpm build`, and review the local preview. The `gallery:validate` report covers only variants in the technical registry, not older photos or the repository's total size.
 
-## Publicação
+## Publishing
 
-O site é gerado com Astro e publicado via GitHub Actions no GitHub Pages, usando o domínio personalizado https://odisseiamundana.com. O deploy ocorre após push para `main`; a configuração do workflow, por si só, não publica alterações locais.
+The website is generated with Astro and published through GitHub Actions to GitHub Pages using the custom domain https://odisseiamundana.com. Deployment occurs after a push to `main`; the workflow configuration alone does not publish local changes.
 
-## Idioma e contribuição
+## Language and contribution
 
-O idioma editorial atual do site e da documentação é português brasileiro. Identificadores técnicos, nomes de arquivos e propriedades seguem convenções em inglês. A estrutura para a versão em inglês (`/en/`) está descrita em [Site em português e inglês](docs/i18n.md); enquanto uma página não tiver tradução publicada, visitantes podem usar a [tradução automática do navegador](docs/browser-translation.md).
+The current editorial language of the website and documentation is Brazilian Portuguese. Technical identifiers, filenames, and properties follow English conventions. The structure for the English version (`/en/`) is described in [Portuguese and English site](docs/i18n.md); until a page has a published translation, visitors can use [automatic browser translation](docs/browser-translation.pt-BR.md).
 
-Este é um projeto pessoal em desenvolvimento. Alterações na arquitetura, nos contratos de metadados ou na identidade visual devem respeitar as orientações documentadas no repositório, especialmente `AGENTS.md`, `PROJECT_BRIEF.md` e `media/branding/BRAND_GUIDELINES.md`.
+This is a personal project under development. Changes to the architecture, metadata contracts, or visual identity must comply with the repository's documented guidelines, especially `AGENTS.md`, `PROJECT_BRIEF.md`, and `media/branding/BRAND_GUIDELINES.md`.

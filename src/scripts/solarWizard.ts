@@ -20,17 +20,24 @@ import { buildSolarReport } from '../lib/solar/report.ts';
 import type { SolarReportSolarInput } from '../lib/solar/report.ts';
 import { describeBatteryBank, describeChargeControllers, presentSolarReport } from '../lib/solar/report-presentation.ts';
 import type { SolarReportDocument } from '../lib/solar/report-presentation.ts';
-import { localizeValidation } from '../lib/solar/validation.ts';
 import { createSolarPdfPreview } from '../lib/solar/pdf-preview.ts';
 import { createSolarReportWorkbook } from '../lib/solar/report-xlsx.ts';
 import { applyFields, clearStoredState, collectFields, readStoredState, writeStoredState } from './solarWizardStorage.ts';
 import { pageLang } from '../i18n/config.ts';
 import { intlLocale } from '../i18n/format.ts';
+import { batteryProfileName, categoryLabel as localizeCategoryLabel, countryName, equipmentName, getSolarText, profileNames, solarTerm, validationMessage } from '../i18n/solar.ts';
 
 type CustomLoadEntry = { name: string; categoryId: string; load: ElectricalLoad };
 
 const solarApplicationVersion = '0.3.0';
 export function initSolarWizard(root: HTMLElement): void {
+  const lang = pageLang();
+  const text = getSolarText(lang);
+  const tr = (pt: string, en: string) => solarTerm(lang, pt, en);
+  const localizeValidation = (field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
+    field.setCustomValidity('');
+    if (field.willValidate && !field.validity.valid) field.setCustomValidity(validationMessage(field, lang));
+  };
   const get = <T extends HTMLElement>(selector: string): T => {
     const element = root.querySelector<T>(selector);
     if (!element) throw new Error(`Elemento obrigatório não encontrado: ${selector}`);
@@ -60,7 +67,7 @@ export function initSolarWizard(root: HTMLElement): void {
   }
 
   const format = (value: number, maximumFractionDigits = 1) =>
-    new Intl.NumberFormat(intlLocale(pageLang()), { maximumFractionDigits }).format(value);
+    new Intl.NumberFormat(intlLocale(lang), { maximumFractionDigits }).format(value);
   const numeric = (selector: string): number | undefined => {
     const raw = get<HTMLInputElement | HTMLSelectElement>(selector).value.trim();
     if (!raw) return undefined;
@@ -71,7 +78,7 @@ export function initSolarWizard(root: HTMLElement): void {
     get<HTMLInputElement>('input[name="systemVoltageV"]:checked').value === '24' ? 24 : 12;
   const selectedChemistry = (): BatteryChemistry => {
     const value = get<HTMLInputElement>('input[name="batteryChemistry"]:checked').value;
-    if (value !== 'lead-acid' && value !== 'lifepo4' && value !== 'agm') throw new TypeError('Tecnologia de bateria não suportada.');
+    if (value !== 'lead-acid' && value !== 'lifepo4' && value !== 'agm') throw new TypeError(tr('Tecnologia de bateria não suportada.', 'Unsupported battery technology.'));
     return value;
   };
 
@@ -86,11 +93,11 @@ export function initSolarWizard(root: HTMLElement): void {
       if (index === activeStep) item.setAttribute('aria-current', 'step');
       else item.removeAttribute('aria-current');
     });
-    get<HTMLElement>('[data-progress-count]').textContent = `Etapa ${activeStep + 1} de ${panels.length}`;
+    get<HTMLElement>('[data-progress-count]').textContent = text.stepCount(activeStep + 1, panels.length);
     get<HTMLButtonElement>('[data-step-back]').disabled = activeStep === 0;
     get<HTMLButtonElement>('[data-step-next]').hidden = activeStep === panels.length - 1;
     get<HTMLButtonElement>('[data-step-next]').textContent =
-      activeStep === panels.length - 2 ? 'Gerar relatório' : 'Continuar';
+      activeStep === panels.length - 2 ? text.generateReport : text.next;
     stepStatus.textContent = '';
     updateSummary();
     scheduleSave();
@@ -109,7 +116,7 @@ export function initSolarWizard(root: HTMLElement): void {
       return false;
     }
     if (panels[activeStep].hasAttribute('data-loads-step') && getCompatibleLoads().length === 0) {
-      stepStatus.textContent = 'Adicione ao menos uma carga compatível com a tensão escolhida para calcular o consumo.';
+      stepStatus.textContent = tr('Adicione ao menos uma carga compatível com a tensão escolhida para calcular o consumo.', 'Add at least one load compatible with the selected voltage to calculate consumption.');
       return false;
     }
     return true;
@@ -154,13 +161,13 @@ export function initSolarWizard(root: HTMLElement): void {
       const text = document.createElement('span');
       text.textContent = entry.name;
       const quantityLabel = document.createElement('label');
-      quantityLabel.textContent = 'Quantidade ';
+      quantityLabel.textContent = `${tr('Quantidade', 'Quantity')} `;
       const quantityInput = document.createElement('input');
       quantityInput.type = 'number';
       quantityInput.min = '1';
       quantityInput.step = '1';
       quantityInput.value = String(entry.load.quantity);
-      quantityInput.setAttribute('aria-label', `Quantidade de ${entry.name}`);
+      quantityInput.setAttribute('aria-label', tr(`Quantidade de ${entry.name}`, `Quantity of ${entry.name}`));
       quantityInput.addEventListener('input', () => {
         entry.load.quantity = Number(quantityInput.value);
         updateSummary();
@@ -169,8 +176,8 @@ export function initSolarWizard(root: HTMLElement): void {
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'solar-remove-load';
-      remove.textContent = 'Remover';
-      remove.setAttribute('aria-label', `Remover ${entry.name}`);
+      remove.textContent = tr('Remover', 'Remove');
+      remove.setAttribute('aria-label', tr(`Remover ${entry.name}`, `Remove ${entry.name}`));
       remove.addEventListener('click', () => {
         customLoads.splice(index, 1);
         renderSelectedLoads();
@@ -208,7 +215,7 @@ export function initSolarWizard(root: HTMLElement): void {
       const compatible = mode !== 'incompatible';
       if (!compatible && choice.checked) {
         choice.checked = false;
-        unchecked.push(item.namePt);
+        unchecked.push(equipmentName(lang, item));
       }
       if (!compatible) unavailable += 1;
       const matches = terms.every((term) => (card.dataset.searchText ?? '').includes(term));
@@ -227,10 +234,10 @@ export function initSolarWizard(root: HTMLElement): void {
         const only = item.applicableSystemVoltagesV.join('/');
         voltageNote.hidden = mode === 'native';
         voltageNote.textContent = mode === 'converter'
-          ? `Aparelho de ${only} V ligado pelo conversor 24→12 V; as perdas do conversor entram no consumo.`
+          ? tr(`Aparelho de ${only} V ligado pelo conversor 24→12 V; as perdas do conversor entram no consumo.`, `${only} V appliance connected through the 24→12 V converter; converter losses are included in consumption.`)
           : voltage === 24 && item.applicableSystemVoltagesV.includes(12) && item.defaultLoad.supply === 'dc'
-            ? `Só ${only} V. No banco de 24 V, ative o conversor 24→12 V acima ou escolha um modelo de 24 V.`
-            : `Só ${only} V: não é compatível com o banco de ${voltage} V.`;
+            ? tr(`Só ${only} V. No banco de 24 V, ative o conversor 24→12 V acima ou escolha um modelo de 24 V.`, `${only} V only. On a 24 V bank, enable the 24→12 V converter above or choose a 24 V model.`)
+            : tr(`Só ${only} V: não é compatível com o banco de ${voltage} V.`, `${only} V only: it is incompatible with the ${voltage} V bank.`);
       }
     });
     let visibleTotal = 0;
@@ -244,17 +251,17 @@ export function initSolarWizard(root: HTMLElement): void {
       const empty = category.querySelector<HTMLElement>('[data-category-empty]');
       if (empty) empty.hidden = visible > 0;
       const count = category.querySelector<HTMLElement>('[data-category-count]');
-      const itemsLabel = `${visible} ${visible === 1 ? 'item' : 'itens'}`;
-      if (count) count.textContent = selected ? `${selected} ${selected === 1 ? 'selecionado' : 'selecionados'} · ${itemsLabel}` : itemsLabel;
+      const itemsLabel = `${visible} ${visible === 1 ? 'item' : tr('itens', 'items')}`;
+      if (count) count.textContent = selected ? `${selected} ${selected === 1 ? tr('selecionado', 'selected') : tr('selecionados', 'selected')} · ${itemsLabel}` : itemsLabel;
     });
     get<HTMLElement>('[data-catalog-no-results]').hidden = visibleTotal > 0;
     const voltageNote = get<HTMLElement>('[data-catalog-voltage-note]');
     if (unchecked.length) {
-      voltageNote.textContent = `Desmarcamos ${unchecked.join('; ')}: ${unchecked.length === 1 ? 'esse modelo não é compatível' : 'esses modelos não são compatíveis'} com o banco de ${voltage} V.${voltage === 24 ? ' Para usar aparelhos de 12 V, ative o conversor 24→12 V.' : ''}`;
+      voltageNote.textContent = tr(`Desmarcamos ${unchecked.join('; ')}: ${unchecked.length === 1 ? 'esse modelo não é compatível' : 'esses modelos não são compatíveis'} com o banco de ${voltage} V.${voltage === 24 ? ' Para usar aparelhos de 12 V, ative o conversor 24→12 V.' : ''}`, `We cleared ${unchecked.join('; ')}: ${unchecked.length === 1 ? 'this model is incompatible' : 'these models are incompatible'} with the ${voltage} V bank.${voltage === 24 ? ' To use 12 V appliances, enable the 24→12 V converter.' : ''}`);
       voltageNote.dataset.uncheckedNotice = 'true';
     } else if (voltageNote.dataset.uncheckedNotice !== 'true') {
       voltageNote.textContent = unavailable
-        ? `${unavailable} ${unavailable === 1 ? 'modelo de fabricante aparece desabilitado' : 'modelos de fabricante aparecem desabilitados'} porque ${unavailable === 1 ? 'só existe' : 'só existem'} em outra tensão.`
+        ? tr(`${unavailable} ${unavailable === 1 ? 'modelo de fabricante aparece desabilitado' : 'modelos de fabricante aparecem desabilitados'} porque ${unavailable === 1 ? 'só existe' : 'só existem'} em outra tensão.`, `${unavailable} manufacturer ${unavailable === 1 ? 'model is disabled because it exists' : 'models are disabled because they exist'} at another voltage.`)
         : '';
     }
     renderSelectedLoads();
@@ -270,8 +277,9 @@ export function initSolarWizard(root: HTMLElement): void {
     const profile = loadProfiles.find((item) => item.id === profileId);
     if (!profile) return;
     const choices = Array.from(root.querySelectorAll<HTMLInputElement>('[data-catalog-choice]'));
+    const profileName = lang === 'en' ? profileNames[profile.id] ?? profile.namePt : profile.namePt;
     if (choices.some((choice) => choice.checked)
-      && !window.confirm(`Substituir a seleção atual do catálogo pelo perfil “${profile.namePt}”? Os equipamentos adicionados manualmente serão mantidos.`)) return;
+      && !window.confirm(tr(`Substituir a seleção atual do catálogo pelo perfil “${profileName}”? Os equipamentos adicionados manualmente serão mantidos.`, `Replace the current catalog selection with the “${profileName}” profile? Manually added appliances will be kept.`))) return;
     const voltage = systemVoltage();
     const quantities = new Map(profile.items.map((item) => {
       const original = equipmentCatalog.find((equipment) => equipment.id === item.equipmentId);
@@ -311,23 +319,23 @@ export function initSolarWizard(root: HTMLElement): void {
       return !item || catalogItemMode(item) === 'incompatible';
     });
     get<HTMLElement>('[data-profile-status]').textContent = unavailable.length
-      ? `Perfil “${profile.namePt}” aplicado. ${unavailable.length} ${unavailable.length === 1 ? 'item ficou de fora' : 'itens ficaram de fora'} por não ser compatível com o banco de ${systemVoltage()} V.`
-      : `Perfil “${profile.namePt}” aplicado. Ajuste os valores à sua rotina.`;
+      ? tr(`Perfil “${profileName}” aplicado. ${unavailable.length} ${unavailable.length === 1 ? 'item ficou de fora' : 'itens ficaram de fora'} por não ser compatível com o banco de ${systemVoltage()} V.`, `Profile “${profileName}” applied. ${unavailable.length} ${unavailable.length === 1 ? 'item was excluded' : 'items were excluded'} because ${unavailable.length === 1 ? 'it is' : 'they are'} incompatible with the ${systemVoltage()} V bank.`)
+      : tr(`Perfil “${profileName}” aplicado. Ajuste os valores à sua rotina.`, `Profile “${profileName}” applied. Adjust the values for your routine.`);
   }
 
   function updateLoadTotal() {
     const node = get<HTMLElement>('[data-load-total]');
     const loads = getCompatibleLoads();
     if (!loads.length) {
-      node.textContent = 'Nenhum equipamento selecionado';
+      node.textContent = tr('Nenhum equipamento selecionado', 'No equipment selected');
       return;
     }
     try {
       const total = loads.reduce((sum, load) =>
         sum + calculateDailyConsumption([load], systemVoltage(), 1, 0, 0).loads[0].applianceEnergyWhPerDay, 0);
-      node.textContent = `${loads.length} ${loads.length === 1 ? 'equipamento' : 'equipamentos'} · ${format(total)} Wh/dia antes das perdas do inversor`;
+      node.textContent = tr(`${loads.length} ${loads.length === 1 ? 'equipamento' : 'equipamentos'} · ${format(total)} Wh/dia antes das perdas do inversor`, `${loads.length} ${loads.length === 1 ? 'appliance' : 'appliances'} · ${format(total)} Wh/day before inverter losses`);
     } catch {
-      node.textContent = `${loads.length} ${loads.length === 1 ? 'equipamento' : 'equipamentos'} · revise os valores informados`;
+      node.textContent = tr(`${loads.length} ${loads.length === 1 ? 'equipamento' : 'equipamentos'} · revise os valores informados`, `${loads.length} ${loads.length === 1 ? 'appliance' : 'appliances'} · review the entered values`);
     }
   }
 
@@ -337,10 +345,10 @@ export function initSolarWizard(root: HTMLElement): void {
     const countryRecord = solarResourceCountries.find((item) => item.countryIso3 === country);
     if (country === 'manual') {
       hsp.value = '';
-      get<HTMLElement>('[data-hsp-status]').textContent = 'Informe a HSP de uma fonte ou local de referência. O aplicativo não estima esse valor.';
+      get<HTMLElement>('[data-hsp-status]').textContent = tr('Informe a HSP de uma fonte ou local de referência. O aplicativo não estima esse valor.', 'Enter PSH from a reference source or location. The app does not estimate this value.');
     } else if (countryRecord) {
       hsp.value = String(countryRecord.peakSunHours);
-      get<HTMLElement>('[data-hsp-status]').textContent = 'Média nacional anual do catálogo. Para viajar no inverno ou em regiões de pouco sol, informe um valor menor.';
+      get<HTMLElement>('[data-hsp-status]').textContent = tr('Média nacional anual do catálogo. Para viajar no inverno ou em regiões de pouco sol, informe um valor menor.', 'Annual national catalog average. For winter travel or low-sun regions, enter a lower value.');
     }
     updateSummary();
   }
@@ -420,7 +428,7 @@ export function initSolarWizard(root: HTMLElement): void {
     if (!name || quantity === undefined || !Number.isInteger(quantity) || quantity < 1 || !basis
       || (supply === 'ac' && (ratedPowerW === undefined || ratedPowerW <= 0))
       || (startupPowerW !== undefined && startupPowerW <= 0)) {
-      error.textContent = 'Preencha o nome, a quantidade e os valores necessários para a base de consumo escolhida.';
+      error.textContent = tr('Preencha o nome, a quantidade e os valores necessários para a base de consumo escolhida.', 'Enter the name, quantity and values required for the selected consumption basis.');
       error.hidden = false;
       return;
     }
@@ -438,7 +446,7 @@ export function initSolarWizard(root: HTMLElement): void {
       calculateDailyConsumption([load], systemVoltage(), 1, 0, 0);
     } catch (calculationError) {
       if (!(calculationError instanceof TypeError || calculationError instanceof RangeError)) throw calculationError;
-      error.textContent = calculationError.message;
+      error.textContent = lang === 'en' ? 'Review the values entered for this load.' : calculationError.message;
       error.hidden = false;
       return;
     }
@@ -460,7 +468,7 @@ export function initSolarWizard(root: HTMLElement): void {
 
   function applyLifepo4Profile(profileId: string) {
     const profile = batteryCatalog.find((item) => item.id === profileId);
-    if (!profile) throw new Error(`Perfil de bateria não encontrado: ${profileId}`);
+    if (!profile) throw new Error(tr(`Perfil de bateria não encontrado: ${profileId}`, `Battery profile not found: ${profileId}`));
     get<HTMLSelectElement>('[data-battery-profile]').value = profile.id;
     get<HTMLInputElement>('[data-lfp-nominal-voltage]').value = String(profile.parameters.nominalVoltageV);
     get<HTMLInputElement>('[data-lfp-capacity]').value = String(profile.nominalCapacityAh);
@@ -472,10 +480,14 @@ export function initSolarWizard(root: HTMLElement): void {
     get<HTMLInputElement>('[data-lfp-max-charge]').value = String(profile.parameters.maxChargeCurrentA ?? '');
     get<HTMLInputElement>('[data-lfp-max-discharge]').value = String(profile.parameters.maxContinuousDischargeCurrentA ?? '');
     get<HTMLInputElement>('[data-lfp-max-peak]').value = String(profile.parameters.maxPeakDischargeCurrentA ?? '');
-    get<HTMLElement>('[data-battery-profile-note]').textContent = `${profile.notePt} ${profile.depthOfDischargeBasisPt}`;
+    get<HTMLElement>('[data-battery-profile-note]').textContent = lang === 'en'
+      ? (profile.id === 'npp-lfp12-8-100'
+        ? 'Editable model-specific reference, not a universal LiFePO₄ profile. The peak limit is published for less than 100 ms. Efficiencies apply only at the stated rates and temperature; the catalog does not extrapolate them to other conditions. 100% DoD is the published condition for the cycle-life test at 0.2C, not a guarantee of longevity for every use case.'
+        : 'Editable model-specific reference, not a universal LiFePO₄ profile. The datasheet publishes maximum charge and continuous discharge current, but no peak discharge limit was recorded. Efficiencies apply only at the stated rates and temperature; the catalog does not extrapolate them to other conditions. 100% DoD is the published condition for the cycle-life test at 0.2C, not a guarantee of longevity for every use case.')
+      : `${profile.notePt} ${profile.depthOfDischargeBasisPt}`;
     const source = get<HTMLAnchorElement>('[data-battery-source]');
     source.href = profile.sources[0].url;
-    source.textContent = `Abrir ficha técnica do perfil ${profile.namePt}`;
+    source.textContent = tr(`Abrir ficha técnica do perfil ${profile.namePt}`, `Open datasheet for the ${batteryProfileName(lang, profile.id, profile.namePt)} profile`);
   }
 
   function updateBatteryChoice() {
@@ -551,14 +563,14 @@ export function initSolarWizard(root: HTMLElement): void {
     }
     referenceNote.hidden = !hasAcLoads || !useReference.checked;
     get<HTMLElement>('[data-inverter-status]').textContent = useReference.checked
-      ? 'Perfil de referência: eficiência máxima e consumo sem carga do modelo Victron correspondente a 12/24 V; ajuste as horas em espera.'
-      : initialInverterScenario.notePt;
+      ? tr('Perfil de referência: eficiência máxima e consumo sem carga do modelo Victron correspondente a 12/24 V; ajuste as horas em espera.', 'Reference profile: maximum efficiency and no-load consumption of the matching 12/24 V Victron model; adjust standby hours.')
+      : tr(initialInverterScenario.notePt, 'Editable starting scenario: 2,000 W for planning common loads, 90% efficiency, 20 W at no load and 8 h/day without powering appliances. These are planning assumptions, not statistical averages or a model guarantee. Check your inverter values and actual use time.');
     updateSummary();
   }
 
   function applyInverterReference() {
     const inverter = inverterCatalog.find((item) => item.batteryVoltageV === systemVoltage() && item.outputVoltageV === 230);
-    if (!inverter) throw new Error(`Perfil de inversor 230 V não encontrado para ${systemVoltage()} V.`);
+    if (!inverter) throw new Error(tr(`Perfil de inversor 230 V não encontrado para ${systemVoltage()} V.`, `230 V inverter profile not found for ${systemVoltage()} V.`));
     get<HTMLInputElement>('[data-inverter-rated-power]').value = String(inverter.continuousOutputPowerW);
     get<HTMLInputElement>('[data-inverter-efficiency]').value = String(inverter.maximumEfficiency * 100);
     get<HTMLInputElement>('[data-inverter-standby]').value = String(inverter.zeroLoadPowerW);
@@ -688,7 +700,7 @@ export function initSolarWizard(root: HTMLElement): void {
     const countryIso3 = get<HTMLSelectElement>('[data-country]').value;
     const country = solarResourceCountries.find((item) => item.countryIso3 === countryIso3);
     return {
-      countryLabelPt: country?.countryNamePt ?? 'Informada pelo usuário',
+      countryLabelPt: country ? countryName(lang, country) : tr('Informada pelo usuário', 'Entered by the user'),
       peakSunHours,
       moduleDeratingFactor,
       systemDeratingFactor,
@@ -704,36 +716,36 @@ export function initSolarWizard(root: HTMLElement): void {
     results.replaceChildren();
     status.textContent = '';
     if (!solarEnabled()) {
-      summaryNode.textContent = 'Opcional · etapa 4';
+      summaryNode.textContent = tr('Opcional · etapa 4', 'Optional · step 4');
       return;
     }
     const config = readSolarConfig();
     if (dailyEnergyWh === undefined || !config) {
-      summaryNode.textContent = 'Aguardando dados';
+      summaryNode.textContent = tr('Aguardando dados', 'Awaiting data');
       status.textContent = dailyEnergyWh === undefined
-        ? 'Complete as cargas e o inversor para calcular a energia solar.'
-        : 'Informe a HSP e os fatores de perda para calcular a energia solar.';
+        ? tr('Complete as cargas e o inversor para calcular a energia solar.', 'Complete the loads and inverter to calculate solar energy.')
+        : tr('Informe a HSP e os fatores de perda para calcular a energia solar.', 'Enter PSH and loss factors to calculate solar energy.');
       return;
     }
     try {
       const coverage = calculateSolarCoverage({ ...config, dailyEnergyAtBatteryBusWh: dailyEnergyWh, systemVoltageV: systemVoltage() });
       const rows: Array<[string, string]> = [
-        ['Potência ideal de painéis', `${format(Math.ceil(coverage.idealArrayPowerWp), 0)} Wp`],
+        [tr('Potência ideal de painéis', 'Ideal panel power'), `${format(Math.ceil(coverage.idealArrayPowerWp), 0)} Wp`],
       ];
       if (coverage.coverageFraction !== undefined) {
         rows.push(
-          ['Geração estimada', `${format(coverage.estimatedGenerationWhPerDay ?? 0)} Wh/dia`],
-          ['Cobertura do consumo', coverage.coverageFraction >= 1 ? '100% ou mais' : `${format(coverage.coverageFraction * 100)}%`],
-          ['Déficit diário', (coverage.deficitWhPerDay ?? 0) > 0 ? `${format(coverage.deficitWhPerDay ?? 0)} Wh/dia` : 'Sem déficit'],
+          [tr('Geração estimada', 'Estimated generation'), `${format(coverage.estimatedGenerationWhPerDay ?? 0)} ${tr('Wh/dia', 'Wh/day')}`],
+          [tr('Cobertura do consumo', 'Consumption coverage'), coverage.coverageFraction >= 1 ? tr('100% ou mais', '100% or more') : `${format(coverage.coverageFraction * 100)}%`],
+          [tr('Déficit diário', 'Daily deficit'), (coverage.deficitWhPerDay ?? 0) > 0 ? `${format(coverage.deficitWhPerDay ?? 0)} ${tr('Wh/dia', 'Wh/day')}` : tr('Sem déficit', 'No deficit')],
         );
       }
-      const controllers = describeChargeControllers(coverage);
+      const controllers = describeChargeControllers(coverage, lang);
       if (coverage.availableArrayPowerWp !== undefined && coverage.availableArrayPowerWp > coverage.idealArrayPowerWp) {
-        rows.push(['Potência recomendada para instalar', `${format(Math.ceil(coverage.idealArrayPowerWp), 0)} Wp`]);
+        rows.push([tr('Potência recomendada para instalar', 'Recommended installation power'), `${format(Math.ceil(coverage.idealArrayPowerWp), 0)} Wp`]);
       }
       rows.push(
-        ['Controlador (MPPT): corrente mínima', controllers.minimumPt],
-        ['Controlador sugerido', controllers.suggestionPt],
+        [tr('Controlador (MPPT): corrente mínima', 'Controller (MPPT): minimum current'), controllers.minimumPt],
+        [tr('Controlador sugerido', 'Suggested controller'), controllers.suggestionPt],
       );
       rows.forEach(([label, value]) => {
         const row = document.createElement('div');
@@ -745,17 +757,17 @@ export function initSolarWizard(root: HTMLElement): void {
         results.append(row);
       });
       summaryNode.textContent = coverage.coverageFraction === undefined
-        ? `${format(Math.ceil(coverage.idealArrayPowerWp), 0)} Wp ideais`
-        : `Cobertura de ${coverage.coverageFraction >= 1 ? '100% ou mais' : `${format(coverage.coverageFraction * 100, 0)}%`}`;
+        ? tr(`${format(Math.ceil(coverage.idealArrayPowerWp), 0)} Wp ideais`, `${format(Math.ceil(coverage.idealArrayPowerWp), 0)} Wp ideal`)
+        : tr(`Cobertura de ${coverage.coverageFraction >= 1 ? '100% ou mais' : `${format(coverage.coverageFraction * 100, 0)}%`}`, `${coverage.coverageFraction >= 1 ? '100% or more' : `${format(coverage.coverageFraction * 100, 0)}%`} coverage`);
       status.textContent = coverage.coverageFraction === undefined
-        ? 'Informe a potência que cabe no veículo para ver a cobertura do consumo.'
+        ? tr('Informe a potência que cabe no veículo para ver a cobertura do consumo.', 'Enter the panel power that fits the vehicle to see consumption coverage.')
         : (coverage.deficitWhPerDay ?? 0) > 0
-          ? 'O déficit pode vir do alternador (carregador DC-DC), de tomada externa ou da redução do consumo.'
-          : 'Com a HSP informada, os painéis repõem o consumo diário. Em dias nublados a geração cai.';
+          ? tr('O déficit pode vir do alternador (carregador DC-DC), de tomada externa ou da redução do consumo.', 'The deficit can come from the alternator (DC-DC charger), shore power or reduced consumption.')
+          : tr('Com a HSP informada, os painéis repõem o consumo diário. Em dias nublados a geração cai.', 'At the entered PSH, the panels replace daily consumption. Generation falls on cloudy days.');
     } catch (calculationError) {
       if (!(calculationError instanceof TypeError || calculationError instanceof RangeError)) throw calculationError;
-      summaryNode.textContent = 'Verifique os dados solares';
-      status.textContent = calculationError.message;
+      summaryNode.textContent = tr('Verifique os dados solares', 'Review solar data');
+      status.textContent = lang === 'en' ? 'Review the solar values entered.' : calculationError.message;
     }
   }
 
@@ -792,7 +804,7 @@ export function initSolarWizard(root: HTMLElement): void {
       const row = document.createElement('tr');
       [load.name, load.quantity, load.basis, load.energy].forEach((value, index) => {
         const cell = document.createElement('td');
-        cell.dataset.label = ['Equipamento', 'Quantidade', 'Uso por unidade', 'Energia por dia'][index];
+        cell.dataset.label = [tr('Equipamento', 'Appliance'), tr('Quantidade', 'Quantity'), tr('Uso por unidade', 'Use per unit'), tr('Energia por dia', 'Energy per day')][index];
         if (index === 0) {
           const name = document.createElement('strong');
           name.textContent = value;
@@ -834,7 +846,7 @@ export function initSolarWizard(root: HTMLElement): void {
     const button = get<HTMLButtonElement>('[data-download-pdf]');
     button.disabled = false;
     button.removeAttribute('aria-busy');
-    button.textContent = 'Gerar PDF';
+    button.textContent = tr('Gerar PDF', 'Generate PDF');
   }
 
   function renderReport(): SolarReportDocument | undefined {
@@ -851,24 +863,25 @@ export function initSolarWizard(root: HTMLElement): void {
     const autonomyDays = numeric('[data-autonomy]');
     const solar = solarEnabled() ? readSolarConfig() : undefined;
     if (!loads.length || !inverter || !batteryConfig || autonomyDays === undefined || (solarEnabled() && !solar)) {
-      status.textContent = 'Não foi possível gerar o relatório. Revise as cargas, a autonomia, os dados da bateria/inversor e, se ativada, a etapa solar.';
+      status.textContent = tr('Não foi possível gerar o relatório. Revise as cargas, a autonomia, os dados da bateria/inversor e, se ativada, a etapa solar.', 'The report could not be generated. Review loads, autonomy, battery/inverter data and, if enabled, the solar step.');
       return;
     }
 
     try {
       const vehicle = get<HTMLSelectElement>('[data-vehicle-type]');
-      const vehicleLabelPt = vehicle.selectedOptions[0]?.dataset.labelPt || 'Não informado';
+      const selectedVehicle = vehicle.selectedOptions[0];
+      const vehicleLabelPt = lang === 'en' ? selectedVehicle?.dataset.labelEn || 'Not provided' : selectedVehicle?.dataset.labelPt || 'Não informado';
       const categoryLabel = (categoryId: string) =>
-        equipmentCategories.find((category) => category.id === categoryId)?.labelPt ?? 'Outros';
+        localizeCategoryLabel(lang, categoryId, equipmentCategories.find((category) => category.id === categoryId)?.labelPt ?? 'Outros');
       const reportLoads = loads.map((load) => {
         const catalogItem = equipmentCatalog.find((item) => item.id === load.id);
         if (catalogItem) {
           return {
-            name: catalogItem.namePt,
+            name: equipmentName(lang, catalogItem),
             categoryLabelPt: categoryLabel(catalogItem.categoryId),
             originLabelPt: `${catalogItem.referenceKind === 'usage-example'
-              ? 'Cenário genérico de uso; valores editáveis'
-              : load.quantity === 1 ? 'Referência do catálogo (editável)' : 'Referência do catálogo; quantidade ajustada'}${load.dcConverterEfficiency === undefined ? '' : ' · via conversor 24→12 V'}`,
+              ? tr('Cenário genérico de uso; valores editáveis', 'Generic usage scenario; editable values')
+              : load.quantity === 1 ? tr('Referência do catálogo (editável)', 'Catalog reference (editable)') : tr('Referência do catálogo; quantidade ajustada', 'Catalog reference; adjusted quantity')}${load.dcConverterEfficiency === undefined ? '' : tr(' · via conversor 24→12 V', ' · via 24→12 V converter')}`,
             load,
           };
         }
@@ -877,20 +890,21 @@ export function initSolarWizard(root: HTMLElement): void {
         return {
           name: customItem.name,
           categoryLabelPt: categoryLabel(customItem.categoryId),
-          originLabelPt: 'Dados informados pelo usuário',
+          originLabelPt: tr('Dados informados pelo usuário', 'User-entered data'),
           load,
         };
       });
       const batteryProfile = batteryCatalog.find((item) => item.id === get<HTMLSelectElement>('[data-battery-profile]').value);
       const batteryProfileLabelPt = selectedChemistry() === 'lifepo4'
-        ? batteryProfile?.namePt ?? 'Referência LiFePO₄'
+        ? batteryProfileName(lang, batteryProfile?.id ?? '', batteryProfile?.namePt ?? 'Referência LiFePO₄')
         : selectedChemistry() === 'agm'
-          ? 'AGM — capacidade de descarga informada; referência inicial Rolls S12-230AGM-RE'
-          : 'Chumbo-ácido — capacidade de descarga informada; referência inicial Freedom DF4100';
+          ? tr('AGM — capacidade de descarga informada; referência inicial Rolls S12-230AGM-RE', 'AGM — entered discharge capacity; initial reference Rolls S12-230AGM-RE')
+          : tr('Chumbo-ácido — capacidade de descarga informada; referência inicial Freedom DF4100', 'Lead-acid — entered discharge capacity; initial reference Freedom DF4100');
       const generatedAt = new Date();
       const report = buildSolarReport({
+        lang,
         projectName: get<HTMLInputElement>('[data-project-name]').value.trim(),
-        generatedAt: generatedAt.toLocaleString('pt-BR'),
+        generatedAt: generatedAt.toLocaleString(intlLocale(lang)),
         applicationVersion: solarApplicationVersion,
         vehicleLabelPt,
         systemVoltageV: systemVoltage(),
@@ -917,7 +931,7 @@ export function initSolarWizard(root: HTMLElement): void {
         const card = root.querySelector<HTMLElement>(`[data-equipment-id="${item.id}"]`);
         const choice = card?.querySelector<HTMLInputElement>('[data-catalog-choice]');
         return choice?.checked && catalogItemMode(item) === 'incompatible'
-          ? [item.namePt]
+          ? [equipmentName(lang, item)]
           : [];
       });
       const reportDocument = presentSolarReport(report, excludedCatalogLoads, get<HTMLInputElement>('[data-use-victron-reference]').checked);
@@ -954,12 +968,12 @@ export function initSolarWizard(root: HTMLElement): void {
       get<HTMLElement>('[data-report-disclaimer]').textContent = reportDocument.disclaimer;
       reportContent.hidden = false;
       downloadButton.disabled = false;
-      status.textContent = 'Guia atualizado com as estimativas de consumo, bateria e inversor.';
+      status.textContent = tr('Guia atualizado com as estimativas de consumo, bateria e inversor.', 'Guide updated with consumption, battery and inverter estimates.');
       lastReportDocument = reportDocument;
       return reportDocument;
     } catch (calculationError) {
       if (!(calculationError instanceof TypeError || calculationError instanceof RangeError)) throw calculationError;
-      status.textContent = `Não foi possível gerar o relatório: ${calculationError.message}`;
+      status.textContent = tr(`Não foi possível gerar o relatório: ${calculationError.message}`, 'The report could not be generated. Review the entered values.');
     }
   }
 
@@ -968,7 +982,7 @@ export function initSolarWizard(root: HTMLElement): void {
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '') || 'planejador-eletrico';
+      .replace(/^-|-$/g, '') || tr('planejador-eletrico', 'electrical-planner');
   }
 
   let summaryBusEnergyWh: number | undefined;
@@ -983,7 +997,10 @@ export function initSolarWizard(root: HTMLElement): void {
 
   function updateSummaryCore() {
     const vehicle = get<HTMLSelectElement>('[data-vehicle-type]');
-    get<HTMLElement>('[data-summary-vehicle]').textContent = vehicle.selectedOptions[0]?.dataset.labelPt || 'Aguardando seleção';
+    const selectedVehicle = vehicle.selectedOptions[0];
+    get<HTMLElement>('[data-summary-vehicle]').textContent = lang === 'en'
+      ? selectedVehicle?.dataset.labelEn || 'Awaiting selection'
+      : selectedVehicle?.dataset.labelPt || 'Aguardando seleção';
     get<HTMLElement>('[data-summary-voltage]').textContent = `${systemVoltage()} V`;
 
     const loads = getCompatibleLoads();
@@ -994,10 +1011,10 @@ export function initSolarWizard(root: HTMLElement): void {
     const summaryNote = get<HTMLElement>('[data-summary-note]');
     summaryNote.textContent = '';
     if (!loads.length) {
-      energyNode.textContent = 'Selecione as cargas';
-      capacityNode.textContent = 'Aguardando consumo';
+      energyNode.textContent = tr('Selecione as cargas', 'Select loads');
+      capacityNode.textContent = tr('Aguardando consumo', 'Awaiting consumption');
       countNode.textContent = '—';
-      summaryStatus.textContent = 'Adicione uma carga compatível com a tensão selecionada.';
+      summaryStatus.textContent = tr('Adicione uma carga compatível com a tensão selecionada.', 'Add a load compatible with the selected voltage.');
       return;
     }
 
@@ -1007,19 +1024,19 @@ export function initSolarWizard(root: HTMLElement): void {
         sum + calculateDailyConsumption([load], systemVoltage(), 1, 0, 0).loads[0].applianceEnergyWhPerDay, 0);
     } catch (calculationError) {
       if (!(calculationError instanceof TypeError || calculationError instanceof RangeError)) throw calculationError;
-      energyNode.textContent = 'Verifique quantidade e tensão';
-      capacityNode.textContent = 'Corrija os dados das cargas';
+      energyNode.textContent = tr('Verifique quantidade e tensão', 'Review quantity and voltage');
+      capacityNode.textContent = tr('Corrija os dados das cargas', 'Correct the load data');
       countNode.textContent = '—';
-      summaryStatus.textContent = calculationError.message;
+      summaryStatus.textContent = lang === 'en' ? 'Review the load values entered.' : calculationError.message;
       return;
     }
     const inverter = readInverterConfig();
     if (!inverter) {
-      energyNode.textContent = 'Pendente: dados do inversor';
-      capacityNode.textContent = 'Pendente: perdas AC';
+      energyNode.textContent = tr('Pendente: dados do inversor', 'Pending: inverter data');
+      capacityNode.textContent = tr('Pendente: perdas AC', 'Pending: AC losses');
       countNode.textContent = '—';
-      summaryStatus.textContent = `As cargas representam ${format(applianceEnergy)} Wh/dia antes das perdas do inversor.`;
-      summaryNote.textContent = 'Informe eficiência, consumo sem carga e horas em espera do inversor para incluir as cargas AC no banco.';
+      summaryStatus.textContent = tr(`As cargas representam ${format(applianceEnergy)} Wh/dia antes das perdas do inversor.`, `Loads account for ${format(applianceEnergy)} Wh/day before inverter losses.`);
+      summaryNote.textContent = tr('Informe eficiência, consumo sem carga e horas em espera do inversor para incluir as cargas AC no banco.', 'Enter inverter efficiency, no-load consumption and standby hours to include AC loads in the bank.');
       return;
     }
 
@@ -1031,14 +1048,14 @@ export function initSolarWizard(root: HTMLElement): void {
         inverter.standbyPowerW,
         inverter.standbyHoursPerDay,
       );
-      energyNode.textContent = `${format(consumption.totalAtBatteryBusWhPerDay)} Wh/dia`;
+      energyNode.textContent = `${format(consumption.totalAtBatteryBusWhPerDay)} ${tr('Wh/dia', 'Wh/day')}`;
       summaryBusEnergyWh = consumption.totalAtBatteryBusWhPerDay;
       const autonomyDays = numeric('[data-autonomy]');
       const batteryConfig = readBatteryConfig();
       if (autonomyDays === undefined || !batteryConfig) {
-        capacityNode.textContent = autonomyDays === undefined ? 'Informe a autonomia' : 'Complete os dados da bateria';
+        capacityNode.textContent = autonomyDays === undefined ? tr('Informe a autonomia', 'Enter autonomy') : tr('Complete os dados da bateria', 'Complete battery data');
         countNode.textContent = '—';
-        summaryStatus.textContent = 'Consumo calculado; capacidade depende da autonomia e dos parâmetros completos da bateria.';
+        summaryStatus.textContent = tr('Consumo calculado; capacidade depende da autonomia e dos parâmetros completos da bateria.', 'Consumption calculated; capacity depends on autonomy and complete battery parameters.');
         return;
       }
       const sizing = calculateBatteryCapacity(
@@ -1052,34 +1069,34 @@ export function initSolarWizard(root: HTMLElement): void {
         ? 1
         : systemVoltage() / batteryConfig.unitVoltageV;
       if (!Number.isInteger(seriesCount) || seriesCount < 1) {
-        countNode.textContent = 'Verifique a tensão por bateria';
-        summaryStatus.textContent = 'A tensão da unidade não forma um banco compatível com o sistema selecionado.';
+        countNode.textContent = tr('Verifique a tensão por bateria', 'Check voltage per battery');
+        summaryStatus.textContent = tr('A tensão da unidade não forma um banco compatível com o sistema selecionado.', 'Unit voltage does not form a bank compatible with the selected system.');
         return;
       }
       const parallelCount = Math.ceil(sizing.nominalCapacityAh / batteryConfig.unitCapacityAh);
       if (batteryConfig.maxParallelBatteries !== undefined && parallelCount > batteryConfig.maxParallelBatteries) {
-        countNode.textContent = `Excede ${batteryConfig.maxParallelBatteries} em paralelo`;
-        summaryStatus.textContent = 'A capacidade calculada supera a configuração em paralelo publicada para esse perfil. Não há recomendação de quantidade.';
+        countNode.textContent = tr(`Excede ${batteryConfig.maxParallelBatteries} em paralelo`, `Exceeds ${batteryConfig.maxParallelBatteries} in parallel`);
+        summaryStatus.textContent = tr('A capacidade calculada supera a configuração em paralelo publicada para esse perfil. Não há recomendação de quantidade.', 'Calculated capacity exceeds the published parallel configuration for this profile. No quantity recommendation is available.');
         return;
       }
       const bankDescription = describeBatteryBank({
-        chemistryLabel: { lifepo4: 'LiFePO4', agm: 'AGM', 'lead-acid': 'Chumbo-ácido' }[selectedChemistry()],
+        chemistryLabel: { lifepo4: 'LiFePO4', agm: 'AGM', 'lead-acid': tr('Chumbo-ácido', 'Lead-acid') }[selectedChemistry()],
         unitVoltageV: batteryConfig.unitVoltageV,
         unitCapacityAh: batteryConfig.unitCapacityAh,
         seriesCount,
         parallelCount,
-      });
+      }, lang);
       countNode.textContent = `${bankDescription.headline} (${bankDescription.unitPt}), ${bankDescription.connectionShortPt}`;
-      summaryStatus.textContent = `Estimativa para ${format(autonomyDays)} ${autonomyDays === 1 ? 'dia' : 'dias'} de autonomia; confira os limites da bateria e da instalação.`;
+      summaryStatus.textContent = tr(`Estimativa para ${format(autonomyDays)} ${autonomyDays === 1 ? 'dia' : 'dias'} de autonomia; confira os limites da bateria e da instalação.`, `Estimate for ${format(autonomyDays)} ${autonomyDays === 1 ? 'day' : 'days'} of autonomy; check battery and installation limits.`);
       summaryNote.textContent = `${bankDescription.connectionPt} ${selectedChemistry() !== 'lifepo4'
-        ? 'Confirme no manual da bateria a montagem e os limites de corrente.'
-        : 'Revise o perfil, as eficiências e a condição de uso antes de escolher a bateria.'}`;
+        ? tr('Confirme no manual da bateria a montagem e os limites de corrente.', 'Confirm the arrangement and current limits in the battery manual.')
+        : tr('Revise o perfil, as eficiências e a condição de uso antes de escolher a bateria.', 'Review the profile, efficiencies and operating condition before choosing the battery.')}`;
     } catch (calculationError) {
       if (!(calculationError instanceof TypeError || calculationError instanceof RangeError)) throw calculationError;
-      energyNode.textContent = 'Não foi possível calcular';
-      capacityNode.textContent = 'Verifique os valores informados';
+      energyNode.textContent = tr('Não foi possível calcular', 'Calculation unavailable');
+      capacityNode.textContent = tr('Verifique os valores informados', 'Review the entered values');
       countNode.textContent = '—';
-      summaryStatus.textContent = calculationError.message;
+      summaryStatus.textContent = lang === 'en' ? 'Review the entered values.' : calculationError.message;
     }
   }
 
@@ -1091,7 +1108,7 @@ export function initSolarWizard(root: HTMLElement): void {
   get<HTMLInputElement>('[data-hsp]').addEventListener('input', () => {
     const status = get<HTMLElement>('[data-hsp-status]');
     if (get<HTMLSelectElement>('[data-country]').value !== 'manual') {
-      status.textContent = 'Valor editado pelo usuário; a média nacional do catálogo pode não representar a região ou estação.';
+      status.textContent = tr('Valor editado pelo usuário; a média nacional do catálogo pode não representar a região ou estação.', 'User-edited value; the catalog’s national average may not represent the region or season.');
     }
     updateSummary();
   });
@@ -1180,7 +1197,7 @@ export function initSolarWizard(root: HTMLElement): void {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    get<HTMLElement>('[data-project-file-status]').textContent = 'Planilha baixada. Ela abre no Excel, no Numbers e no Google Planilhas, com as abas Resumo e Consumo.';
+    get<HTMLElement>('[data-project-file-status]').textContent = tr('Planilha baixada. Ela abre no Excel, no Numbers e no Google Planilhas, com as abas Resumo e Consumo.', 'Spreadsheet downloaded. It opens in Excel, Numbers and Google Sheets with Summary and Consumption tabs.');
   });
   get<HTMLButtonElement>('[data-download-pdf]').addEventListener('click', async (event) => {
     const reportDocument = renderReport();
@@ -1190,8 +1207,8 @@ export function initSolarWizard(root: HTMLElement): void {
     const generation = pdfGeneration;
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
-    button.textContent = 'Gerando PDF…';
-    status.textContent = 'Preparando seu PDF neste dispositivo…';
+    button.textContent = tr('Gerando PDF…', 'Generating PDF…');
+    status.textContent = tr('Preparando seu PDF neste dispositivo…', 'Preparing your PDF on this device…');
     try {
       const toBase64 = async (response: Response) => {
         const bytes = new Uint8Array(await response.arrayBuffer());
@@ -1201,7 +1218,7 @@ export function initSolarWizard(root: HTMLElement): void {
         import('../lib/solar/report-pdf.ts'),
         Promise.all(['Manrope-Regular.ttf', 'Manrope-Bold.ttf', 'DMSerifDisplay-Regular.ttf'].map(async (filename) => {
           const response = await fetch(`${import.meta.env.BASE_URL}media/branding/fonts/${filename}`);
-          if (!response.ok) throw new Error('Não foi possível carregar as fontes do PDF.');
+          if (!response.ok) throw new Error(tr('Não foi possível carregar as fontes do PDF.', 'PDF fonts could not be loaded.'));
           return toBase64(response);
         })),
         // O logo é opcional: sem ele, o PDF continua sendo gerado.
@@ -1223,44 +1240,44 @@ export function initSolarWizard(root: HTMLElement): void {
       get<HTMLButtonElement>('[data-share-pdf]').hidden = !canShareFile;
       downloadLink.hidden = canShareFile;
       status.textContent = canShareFile
-        ? 'PDF pronto. Toque em Salvar/Compartilhar PDF para abrir o menu do dispositivo. No iPhone, escolha Salvar em Arquivos.'
-        : 'PDF pronto. Toque em Baixar PDF para salvar o arquivo. O compartilhamento de arquivos não está disponível neste navegador.';
+        ? tr('PDF pronto. Toque em Salvar/Compartilhar PDF para abrir o menu do dispositivo. No iPhone, escolha Salvar em Arquivos.', 'PDF ready. Tap Save/Share PDF to open the device menu. On iPhone, choose Save to Files.')
+        : tr('PDF pronto. Toque em Baixar PDF para salvar o arquivo. O compartilhamento de arquivos não está disponível neste navegador.', 'PDF ready. Tap Download PDF to save the file. File sharing is unavailable in this browser.');
     } catch (error) {
-      console.error('Falha ao gerar o relatório PDF.', error);
+      console.error(tr('Falha ao gerar o relatório PDF.', 'Failed to generate the PDF report.'), error);
       if (generation === pdfGeneration) {
-        status.textContent = 'Não foi possível gerar o PDF. Confira sua conexão para carregar os arquivos da ferramenta e tente novamente. Seus dados continuam no formulário.';
+        status.textContent = tr('Não foi possível gerar o PDF. Confira sua conexão para carregar os arquivos da ferramenta e tente novamente. Seus dados continuam no formulário.', 'The PDF could not be generated. Check your connection to load the tool files and try again. Your form data is preserved.');
       }
     } finally {
       if (generation === pdfGeneration) {
         button.disabled = false;
         button.removeAttribute('aria-busy');
-        button.textContent = preparedPdfFile ? 'Gerar novamente' : 'Gerar PDF';
+        button.textContent = preparedPdfFile ? tr('Gerar novamente', 'Generate again') : tr('Gerar PDF', 'Generate PDF');
       }
     }
   });
   get<HTMLButtonElement>('[data-share-pdf]').addEventListener('click', async (event) => {
     const status = get<HTMLElement>('[data-project-file-status]');
     if (!preparedPdfFile) {
-      status.textContent = 'Gere o PDF antes de salvar ou compartilhar.';
+      status.textContent = tr('Gere o PDF antes de salvar ou compartilhar.', 'Generate the PDF before saving or sharing.');
       return;
     }
     const button = event.currentTarget as HTMLButtonElement;
     const generation = pdfGeneration;
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
-    status.textContent = 'Escolha o destino no menu do dispositivo. No iPhone, use Salvar em Arquivos.';
+    status.textContent = tr('Escolha o destino no menu do dispositivo. No iPhone, use Salvar em Arquivos.', 'Choose the destination in the device menu. On iPhone, use Save to Files.');
     try {
       await navigator.share({ files: [preparedPdfFile] });
       if (generation === pdfGeneration) {
-        status.textContent = 'Confira no destino escolhido se o PDF foi salvo ou compartilhado.';
+        status.textContent = tr('Confira no destino escolhido se o PDF foi salvo ou compartilhado.', 'Check the selected destination to confirm the PDF was saved or shared.');
       }
     } catch (error) {
       const canceled = error instanceof DOMException && error.name === 'AbortError';
-      if (!canceled) console.error('Falha ao compartilhar o relatório PDF.', error);
+      if (!canceled) console.error(tr('Falha ao compartilhar o relatório PDF.', 'Failed to share the PDF report.'), error);
       if (generation === pdfGeneration) {
         status.textContent = canceled
-          ? 'O menu do dispositivo foi fechado. Se você escolheu salvar, confira o PDF no destino. Para tentar novamente, use Salvar/Compartilhar PDF.'
-          : 'Não foi possível concluir o compartilhamento do dispositivo. Tente novamente usando Salvar/Compartilhar PDF.';
+          ? tr('O menu do dispositivo foi fechado. Se você escolheu salvar, confira o PDF no destino. Para tentar novamente, use Salvar/Compartilhar PDF.', 'The device menu was closed. If you chose to save, check the PDF at the destination. To try again, use Save/Share PDF.')
+          : tr('Não foi possível concluir o compartilhamento do dispositivo. Tente novamente usando Salvar/Compartilhar PDF.', 'Device sharing could not be completed. Try again using Save/Share PDF.');
       }
     } finally {
       if (generation === pdfGeneration) {
@@ -1271,7 +1288,7 @@ export function initSolarWizard(root: HTMLElement): void {
   });
   get<HTMLButtonElement>('[data-open-pdf]').addEventListener('click', () => {
     if (!preparedPdfFile) {
-      get<HTMLElement>('[data-project-file-status]').textContent = 'Gere o PDF antes de visualizar.';
+      get<HTMLElement>('[data-project-file-status]').textContent = tr('Gere o PDF antes de visualizar.', 'Generate the PDF before viewing it.');
       return;
     }
     void pdfPreview.open(preparedPdfFile);
@@ -1280,7 +1297,7 @@ export function initSolarWizard(root: HTMLElement): void {
   form.addEventListener('input', scheduleSave);
   form.addEventListener('change', scheduleSave);
   root.querySelector<HTMLButtonElement>('[data-reset-wizard]')?.addEventListener('click', () => {
-    if (!window.confirm('Apagar os dados salvos neste navegador e recomeçar o planejamento?')) return;
+    if (!window.confirm(tr('Apagar os dados salvos neste navegador e recomeçar o planejamento?', 'Delete the data saved in this browser and start planning again?'))) return;
     window.clearTimeout(saveTimer);
     clearStoredState();
     window.location.reload();
@@ -1310,6 +1327,6 @@ export function initSolarWizard(root: HTMLElement): void {
     const savedStep = Number.isInteger(stored.activeStep) ? Math.min(Math.max(stored.activeStep, 0), panels.length - 1) : 0;
     if (savedStep > 0) setPanel(savedStep);
     const restoreNote = root.querySelector<HTMLElement>('[data-storage-status]');
-    if (restoreNote) restoreNote.textContent = 'Retomamos o planejamento salvo neste navegador.';
+    if (restoreNote) restoreNote.textContent = tr('Retomamos o planejamento salvo neste navegador.', 'Your plan saved in this browser has been resumed.');
   }
 }

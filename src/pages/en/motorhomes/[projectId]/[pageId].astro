@@ -1,0 +1,14 @@
+---
+import MotorhomeSystemPage from '../../../../views/MotorhomeSystemPage.astro';
+import { motorhomeSystemPaths } from '../../../../views/paths.ts';
+
+export const getStaticPaths = () => motorhomeSystemPaths('en');
+---
+
+<MotorhomeSystemPage
+  lang="en"
+  entry={Astro.props.entry}
+  project={Astro.props.project}
+  topic={Astro.props.topic}
+  metadataPath={Astro.props.metadataPath}
+/>

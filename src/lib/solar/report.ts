@@ -5,6 +5,8 @@ import {
   calculateSolarCoverage,
 } from './calculations.ts';
 import type { BatteryCapacityParameters, DailyConsumption, ElectricalLoad, InverterSizing, SolarCoverage } from './calculations.ts';
+import type { Lang } from '../../i18n/config.ts';
+import { solarTerm } from '../../i18n/solar.ts';
 
 export interface SolarReportLoadInput {
   name: string;
@@ -23,6 +25,7 @@ export interface SolarReportSolarInput {
 }
 
 export interface SolarReportInput {
+  lang?: Lang;
   projectName: string;
   generatedAt: string;
   applicationVersion: string;
@@ -62,6 +65,7 @@ export interface SolarReportLoad {
 }
 
 export interface SolarReport {
+  lang: Lang;
   projectName: string;
   generatedAt: string;
   applicationVersion: string;
@@ -94,37 +98,39 @@ export interface SolarReport {
   calculationNotes: string[];
 }
 
-const numberFormat = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
-const displayNumber = (value: number) => numberFormat.format(value);
-
-function describeLoadBasis(load: ElectricalLoad): string {
+function describeLoadBasis(load: ElectricalLoad, lang: Lang): string {
+  const displayNumber = (value: number) => new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'pt-BR', { maximumFractionDigits: 2 }).format(value);
+  const tr = (pt: string, en: string) => solarTerm(lang, pt, en);
   const basis = load.basis;
   switch (basis.kind) {
     case 'power-time':
-      return `${displayNumber(basis.powerW)} W × ${basis.hoursPerDay > 0 && basis.hoursPerDay < 1 ? `${displayNumber(basis.hoursPerDay * 60)} min/dia` : `${displayNumber(basis.hoursPerDay)} h/dia`}`;
+      return `${displayNumber(basis.powerW)} W × ${basis.hoursPerDay > 0 && basis.hoursPerDay < 1 ? `${displayNumber(basis.hoursPerDay * 60)} ${tr('min/dia', 'min/day')}` : `${displayNumber(basis.hoursPerDay)} ${tr('h/dia', 'h/day')}`}`;
     case 'average-power-24h':
-      return `${displayNumber(basis.averagePowerW)} W médios × 24 h/dia`;
+      return `${displayNumber(basis.averagePowerW)} W ${tr('médios', 'average')} × 24 ${tr('h/dia', 'h/day')}`;
     case 'compressor-cycle':
-      return `${displayNumber(basis.runningPowerW)} W × ${displayNumber(basis.operatingWindowHoursPerDay)} h/dia × ${displayNumber(basis.dutyCycle * 100)}%`;
+      return `${displayNumber(basis.runningPowerW)} W × ${displayNumber(basis.operatingWindowHoursPerDay)} ${tr('h/dia', 'h/day')} × ${displayNumber(basis.dutyCycle * 100)}%`;
     case 'daily-energy':
-      return `${displayNumber(basis.energyWhPerDay)} Wh/dia informado`;
+      return tr(`${displayNumber(basis.energyWhPerDay)} Wh/dia informado`, `${displayNumber(basis.energyWhPerDay)} Wh/day entered`);
     case 'current-time':
-      return `${displayNumber(basis.currentA)} A × ${displayNumber(basis.voltageV)} V × ${displayNumber(basis.hoursPerDay)} h/dia`;
+      return `${displayNumber(basis.currentA)} A × ${displayNumber(basis.voltageV)} V × ${displayNumber(basis.hoursPerDay)} ${tr('h/dia', 'h/day')}`;
     case 'monthly-energy':
-      return `${displayNumber(basis.energyKWhPerMonth)} kWh/mês ÷ 30 dias`;
+      return tr(`${displayNumber(basis.energyKWhPerMonth)} kWh/mês ÷ 30 dias`, `${displayNumber(basis.energyKWhPerMonth)} kWh/month ÷ 30 days`);
     case 'amp-hours-per-day':
-      return `${displayNumber(basis.ampHoursPerDay)} Ah/dia × ${displayNumber(basis.voltageV)} V`;
+      return `${displayNumber(basis.ampHoursPerDay)} ${tr('Ah/dia', 'Ah/day')} × ${displayNumber(basis.voltageV)} V`;
   }
 }
 
 export function buildSolarReport(input: SolarReportInput): SolarReport {
+  const lang = input.lang ?? 'pt';
+  const tr = (pt: string, en: string) => solarTerm(lang, pt, en);
+  const displayNumber = (value: number) => new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'pt-BR', { maximumFractionDigits: 2 }).format(value);
   if (input.inverter.ratedPowerW !== undefined
     && (!Number.isFinite(input.inverter.ratedPowerW) || input.inverter.ratedPowerW <= 0)) {
-    throw new RangeError('Informe uma potência do inversor maior que zero.');
+    throw new RangeError(tr('Informe uma potência do inversor maior que zero.', 'Enter an inverter power greater than zero.'));
   }
   if (!Number.isFinite(input.unitCapacityAh) || input.unitCapacityAh <= 0
     || !Number.isFinite(input.unitVoltageV) || input.unitVoltageV <= 0) {
-    throw new RangeError('Informe tensão e capacidade por bateria maiores que zero.');
+    throw new RangeError(tr('Informe tensão e capacidade por bateria maiores que zero.', 'Enter battery voltage and capacity greater than zero.'));
   }
   const loads = input.loads.map((item) => item.load);
   const consumption = calculateDailyConsumption(
@@ -144,7 +150,7 @@ export function buildSolarReport(input: SolarReportInput): SolarReport {
     ? 1
     : input.systemVoltageV / input.unitVoltageV;
   if (!Number.isInteger(seriesCount) || seriesCount < 1) {
-    throw new RangeError('A tensão por bateria não forma uma configuração compatível com o banco.');
+    throw new RangeError(tr('A tensão por bateria não forma uma configuração compatível com o banco.', 'The battery voltage does not form a configuration compatible with the bank.'));
   }
   const parallelCount = Math.ceil(battery.nominalCapacityAh / input.unitCapacityAh);
   const hasAcLoads = loads.some((load) => load.supply === 'ac');
@@ -159,7 +165,7 @@ export function buildSolarReport(input: SolarReportInput): SolarReport {
     originLabelPt: item.originLabelPt,
     supply: load.supply,
     quantity: load.quantity,
-    basisSummaryPt: describeLoadBasis(load),
+    basisSummaryPt: describeLoadBasis(load, lang),
     energyWhPerDay: energyByLoadId.get(load.id) ?? 0,
   }));
   const withinKnownLimit = input.maxParallelBatteries === undefined
@@ -178,17 +184,18 @@ export function buildSolarReport(input: SolarReportInput): SolarReport {
   } : undefined;
   const warnings = [
     ...(inverter && input.inverter.ratedPowerW !== undefined && inverter.minimumContinuousPowerW > input.inverter.ratedPowerW
-      ? [`A potência contínua escolhida para o inversor (${displayNumber(input.inverter.ratedPowerW)} W) é menor que a exigida pelas cargas simultâneas (${displayNumber(inverter.minimumContinuousPowerW)} W). Escolha um inversor maior ou reduza a simultaneidade.`]
+      ? [tr(`A potência contínua escolhida para o inversor (${displayNumber(input.inverter.ratedPowerW)} W) é menor que a exigida pelas cargas simultâneas (${displayNumber(inverter.minimumContinuousPowerW)} W). Escolha um inversor maior ou reduza a simultaneidade.`, `The selected continuous inverter power (${displayNumber(input.inverter.ratedPowerW)} W) is lower than required by simultaneous loads (${displayNumber(inverter.minimumContinuousPowerW)} W). Choose a larger inverter or reduce simultaneity.`)]
       : []),
     ...(inverter?.compatibility === 'exceeds-known-limits'
-      ? ['A corrente calculada do inversor excede um limite de descarga informado para a bateria/BMS.']
+      ? [tr('A corrente calculada do inversor excede um limite de descarga informado para a bateria/BMS.', 'The calculated inverter current exceeds a specified battery/BMS discharge limit.')]
       : []),
     ...(!withinKnownLimit
-      ? [`A quantidade em paralelo calculada (${parallelCount}) excede o limite publicado de ${input.maxParallelBatteries}; não há recomendação de configuração.`]
+      ? [tr(`A quantidade em paralelo calculada (${parallelCount}) excede o limite publicado de ${input.maxParallelBatteries}; não há recomendação de configuração.`, `The calculated parallel quantity (${parallelCount}) exceeds the published limit of ${input.maxParallelBatteries}; no configuration is recommended.`)]
       : []),
   ];
 
   return {
+    lang,
     projectName: input.projectName,
     generatedAt: input.generatedAt,
     applicationVersion: input.applicationVersion,
@@ -219,27 +226,27 @@ export function buildSolarReport(input: SolarReportInput): SolarReport {
     inverterStandbyHoursPerDay: input.inverter.standbyHoursPerDay,
     warnings,
     calculationNotes: [
-      'Consumo da bateria: soma dos equipamentos DC, dos equipamentos AC com as perdas do inversor e do consumo do inversor ligado sem carga.',
+      tr('Consumo da bateria: soma dos equipamentos DC, dos equipamentos AC com as perdas do inversor e do consumo do inversor ligado sem carga.', 'Battery consumption: sum of DC equipment, AC equipment with inverter losses, and inverter consumption while on without load.'),
       ...(consumption.dcConverterLossWhPerDay > 0
-        ? ['Conversor 24→12 V: a energia dos aparelhos de 12 V é dividida pela eficiência informada do conversor; o consumo sem carga do conversor não foi incluído.']
+        ? [tr('Conversor 24→12 V: a energia dos aparelhos de 12 V é dividida pela eficiência informada do conversor; o consumo sem carga do conversor não foi incluído.', '24→12 V converter: 12 V appliance energy is divided by the entered converter efficiency; converter no-load consumption was not included.')]
         : []),
       battery.capacityBasis === 'published-discharge'
-        ? `Capacidade publicada: usamos a descarga da referência ${battery.chemistry === 'agm' ? 'Rolls S12-230AGM-RE' : 'Freedom DF4100'} em C20 a 25 °C. A energia em Wh é aproximada; não foi presumida eficiência de 100%. Valores editados precisam corresponder à bateria escolhida.`
-        : 'Capacidade do banco: consideramos o consumo diário, a autonomia, a profundidade de descarga (DoD) e a eficiência de descarga informada.',
+        ? tr(`Capacidade publicada: usamos a descarga da referência ${battery.chemistry === 'agm' ? 'Rolls S12-230AGM-RE' : 'Freedom DF4100'} em C20 a 25 °C. A energia em Wh é aproximada; não foi presumida eficiência de 100%. Valores editados precisam corresponder à bateria escolhida.`, `Published capacity: we use the ${battery.chemistry === 'agm' ? 'Rolls S12-230AGM-RE' : 'Freedom DF4100'} discharge reference at C20 and 25 °C. Wh energy is approximate; 100% efficiency was not assumed. Edited values must match the selected battery.`)
+        : tr('Capacidade do banco: consideramos o consumo diário, a autonomia, a profundidade de descarga (DoD) e a eficiência de descarga informada.', 'Bank capacity: we consider daily consumption, autonomy, depth of discharge (DoD), and the entered discharge efficiency.'),
       ...(battery.capacityBasis === 'published-discharge' ? [
         battery.chemistry === 'agm'
-          ? 'DoD inicial de 50%: segue a orientação geral da Rolls para equilibrar capacidade e vida útil em sistemas off-grid; não é um limite máximo específico deste modelo.'
-          : 'DoD inicial de 20%: é a condição de vida útil publicada pela Freedom, não o limite máximo de descarga.',
+          ? tr('DoD inicial de 50%: segue a orientação geral da Rolls para equilibrar capacidade e vida útil em sistemas off-grid; não é um limite máximo específico deste modelo.', 'Initial 50% DoD: follows Rolls’ general guidance for balancing capacity and service life in off-grid systems; it is not a model-specific maximum.')
+          : tr('DoD inicial de 20%: é a condição de vida útil publicada pela Freedom, não o limite máximo de descarga.', 'Initial 20% DoD: this is Freedom’s published service-life condition, not the maximum discharge limit.'),
       ] : []),
-      'Autonomia real: temperatura, envelhecimento, regime de descarga e perdas da instalação podem reduzir o tempo disponível. A contagem por capacidade não aprova a montagem em série/paralelo.',
+      tr('Autonomia real: temperatura, envelhecimento, regime de descarga e perdas da instalação podem reduzir o tempo disponível. A contagem por capacidade não aprova a montagem em série/paralelo.', 'Actual autonomy: temperature, aging, discharge rate and installation losses can reduce available time. Capacity-based counting does not validate the series/parallel arrangement.'),
       ...(inverter ? [
-        'Inversor: usamos apenas as cargas AC marcadas como simultâneas e os picos informados. A escolha final também depende dos limites de descarga da bateria e da duração das partidas.',
+        tr('Inversor: usamos apenas as cargas AC marcadas como simultâneas e os picos informados. A escolha final também depende dos limites de descarga da bateria e da duração das partidas.', 'Inverter: we use only AC loads marked as simultaneous and the entered startup peaks. Final selection also depends on battery discharge limits and startup duration.'),
       ] : []),
       ...(solar ? [
-        'Energia solar: método do mês crítico do Manual de Engenharia para Sistemas Fotovoltaicos (CRESESB/CEPEL, 2014), com a HSP informada. Médias anuais escondem os meses de pouco sol; para uso no inverno, informe a HSP do mês mais crítico do local.',
-        'Controlador de carga: a corrente mínima é uma estimativa conservadora (potência nominal dos painéis ÷ tensão do banco). Confira na ficha do controlador e dos painéis a tensão máxima de entrada, sobretudo em dias frios, quando a tensão dos módulos aumenta.',
+        tr('Energia solar: método do mês crítico do Manual de Engenharia para Sistemas Fotovoltaicos (CRESESB/CEPEL, 2014), com a HSP informada. Médias anuais escondem os meses de pouco sol; para uso no inverno, informe a HSP do mês mais crítico do local.', 'Solar energy: critical-month method from the Photovoltaic Systems Engineering Manual (CRESESB/CEPEL, 2014), using the entered PSH. Annual averages hide low-sun months; for winter use, enter the local critical-month PSH.'),
+        tr('Controlador de carga: a corrente mínima é uma estimativa conservadora (potência nominal dos painéis ÷ tensão do banco). Confira na ficha do controlador e dos painéis a tensão máxima de entrada, sobretudo em dias frios, quando a tensão dos módulos aumenta.', 'Charge controller: minimum current is a conservative estimate (panel nominal power ÷ bank voltage). Check maximum input voltage on the controller and panel datasheets, especially on cold days when module voltage rises.'),
       ] : []),
-      `Fora deste guia: ${solar ? '' : 'painéis, controlador, '}carregadores, cabos, proteções e energia/tempo de recarga não foram dimensionados aqui. Esses itens precisam do projeto da instalação e das normas brasileiras aplicáveis ao veículo.`,
+      tr(`Fora deste guia: ${solar ? '' : 'painéis, controlador, '}carregadores, cabos, proteções e energia/tempo de recarga não foram dimensionados aqui. Esses itens precisam do projeto da instalação e das normas brasileiras aplicáveis ao veículo.`, `Outside this guide: ${solar ? '' : 'panels, controller, '}chargers, cables, protections, and recharge energy/time were not sized here. These items require the installation design and applicable vehicle regulations.`),
     ],
   };
 }

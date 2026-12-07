@@ -1,0 +1,8 @@
+---
+import CollaborationPage from '../../../views/CollaborationPage.astro';
+import { collaborationPaths } from '../../../views/paths.ts';
+
+export const getStaticPaths = () => collaborationPaths('en');
+---
+
+<CollaborationPage lang="en" project={Astro.props.project} />

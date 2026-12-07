@@ -1,8 +1,7 @@
 journey_id: philippines-palawan
 title: Duas semanas em Palawan
-summary: >
-  Um roteiro de cerca de duas semanas pelas Filipinas, com chegada por Manila
-  e paradas em Puerto Princesa, Port Barton e El Nido, em Palawan.
+summary: |
+  Um roteiro de cerca de duas semanas pelas Filipinas, com chegada por Manila e paradas em Puerto Princesa, Port Barton e El Nido, em Palawan.
 dates:
   year: 2025
   month: 12
@@ -24,6 +23,20 @@ geography:
     coordinates:
       lat: 11.183333
       lng: 119.383333
+    en:
+      name: El Nido
+  en:
+    continents:
+      - Asia
+    countries:
+      - Philippines
+    regions:
+      - Palawan
+    destinations:
+      - Manila
+      - Puerto Princesa
+      - Port Barton
+      - El Nido
 transport:
   flights:
     - route:
@@ -37,45 +50,32 @@ activities:
   - activity_id: puerto-princesa-firefly-watching
     name: Firefly Watching
     provider: passeio de barco pelos manguezais
-    notes: >
-      O passeio incluía jantar. A transcrição registra um valor pouco claro
-      como 100 pesos e em seguida diz que o valor correto seria inserido na
-      tela; não usar como preço confirmado.
+    notes: |
+      O passeio incluía jantar. A transcrição registra um valor pouco claro como 100 pesos e em seguida diz que o valor correto seria inserido na tela; não usar como preço confirmado.
   - activity_id: port-barton-beaches
     name: Praias de Port Barton
-    notes: >
-      Visitamos Coconut Beach e White Beach. A taxa de acesso foi relatada
-      como cerca de 50 pesos filipinos por pessoa em cada praia.
+    notes: |
+      Visitamos Coconut Beach e White Beach. A taxa de acesso foi relatada como cerca de 50 pesos filipinos por pessoa em cada praia.
   - activity_id: scooter-rental
     name: Aluguel de scooter
     notes: Cerca de 500 pesos filipinos por dia; combustível foi relatado à parte.
   - activity_id: el-nido-tour-d
     name: Tour D
     provider: Spider
-    notes: >
-      Barco menor e sem música. Paradas citadas: Cadlao Lagoon, Small Lagoon,
-      pontos de snorkeling, parada para almoço e Paradise Beach. Valores
-      transcritos: 1.200 pesos, mais 200 de outra taxa e 400 de taxa ambiental
-      válida por cinco dias. O início do trecho de preços contém um valor
-      conflitante reconhecido como provável erro de transcrição.
+    notes: |
+      Barco menor e sem música. Paradas citadas: Cadlao Lagoon, Small Lagoon, pontos de snorkeling, parada para almoço e Paradise Beach. Valores transcritos: 1.200 pesos, mais 200 de outra taxa e 400 de taxa ambiental válida por cinco dias. O início do trecho de preços contém um valor conflitante reconhecido como provável erro de transcrição.
   - activity_id: el-nido-tour-a
     name: Tour A
     provider: Happy Life, associada ao Friends Hostel
-    notes: >
-      Barco maior, música e snorkeling incluído. Valor aproximado de 1.290
-      pesos; a taxa ambiental de 400 pesos vale por cinco dias, a entrada da
-      Big Lagoon foi relatada como 200 pesos e o caiaque como 300 pesos.
+    notes: |
+      Barco maior, música e snorkeling incluído. Valor aproximado de 1.290 pesos; a taxa ambiental de 400 pesos vale por cinco dias, a entrada da Big Lagoon foi relatada como 200 pesos e o caiaque como 300 pesos.
   - activity_id: underground-river
     name: Rio Subterrâneo
     notes: Foi considerado, mas não visitamos.
 budget:
   currency: PHP
-  notes: >
-    Médias relatadas: hospedagem por volta de 3.000 pesos filipinos; refeições
-    em torno de 500 pesos, com pratos de 400 a 600 e nenhum acima de 700. Os
-    valores são aproximados e não representam preços atuais. A tarifa exata
-    do Firefly Watching não pôde ser confirmada na transcrição. Não há total:
-    as quantias misturam médias, diárias e preços avulsos.
+  notes: |
+    Médias relatadas: hospedagem por volta de 3.000 pesos filipinos; refeições em torno de 500 pesos, com pratos de 400 a 600 e nenhum acima de 700. Os valores são aproximados e não representam preços atuais. A tarifa exata do Firefly Watching não pôde ser confirmada na transcrição. Não há total: as quantias misturam médias, diárias e preços avulsos.
 trip_card:
   overall_rating: 6
   ratings:
@@ -94,123 +94,204 @@ gallery:
     - src: media/journeys/philippines-palawan/photos/philippines-001.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-001.jpg
       alt: Vista aérea de uma praia tropical entre coqueiros, areia clara e mar em tons de azul e verde.
+      en:
+        alt: Aerial view of a tropical beach among coconut palms, pale sand, and a sea in shades of blue and green.
     - src: media/journeys/philippines-palawan/photos/philippines-002.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-002.jpg
       alt: Praia de areia clara acompanhando uma fileira de coqueiros e uma encosta coberta de mata.
+      en:
+        alt: Pale-sand beach beside a row of coconut palms and a hillside covered in vegetation.
     - src: media/journeys/philippines-palawan/photos/philippines-003.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-003.jpg
       alt: Vista aérea da linha costeira, com mar raso de um lado e vegetação tropical do outro.
+      en:
+        alt: Aerial view of the coastline, with shallow sea on one side and tropical vegetation on the other.
     - src: media/journeys/philippines-palawan/photos/philippines-004.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-004.jpg
       alt: Enseada de águas turquesa e praia clara cercada por floresta tropical.
+      en:
+        alt: Cove with turquoise water and a pale beach surrounded by tropical forest.
     - src: media/journeys/philippines-palawan/photos/philippines-005.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-005.jpg
       alt: Baía cercada por falésias calcárias e barcos tradicionais sobre o mar.
+      en:
+        alt: Bay surrounded by limestone cliffs and traditional boats on the sea.
     - src: media/journeys/philippines-palawan/photos/philippines-006.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-006.jpg
       alt: Vista vertical de barcos tradicionais e caiaques em águas transparentes entre rochas.
+      en:
+        alt: Vertical view of traditional boats and kayaks in transparent water between rocks.
     - src: media/journeys/philippines-palawan/photos/philippines-007.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-007.jpg
       alt: Baía entre grandes paredões de pedra, vista do alto.
+      en:
+        alt: Bay between large stone cliffs, seen from above.
     - src: media/journeys/philippines-palawan/photos/philippines-008.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-008.jpg
       alt: Vista aérea de uma lagoa estreita entre paredões cobertos de vegetação.
+      en:
+        alt: Aerial view of a narrow lagoon between cliffs covered in vegetation.
     - src: media/journeys/philippines-palawan/photos/philippines-009.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-009.jpg
       alt: Pequena praia de areia clara cercada por paredões e floresta tropical.
+      en:
+        alt: Small pale-sand beach surrounded by cliffs and tropical forest.
     - src: media/journeys/philippines-palawan/photos/philippines-010.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-010.jpg
       alt: Pessoas e caiaques em uma praia isolada entre paredões calcários.
+      en:
+        alt: People and kayaks on an isolated beach between limestone cliffs.
     - src: media/journeys/philippines-palawan/photos/philippines-011.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-011.jpg
       alt: Ilhas e mar azul vistos de uma enseada tropical.
+      en:
+        alt: Islands and blue sea seen from a tropical cove.
     - src: media/journeys/philippines-palawan/photos/philippines-012.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-012.jpg
       alt: Barcos tradicionais e caiaques espalhados sobre o mar azul-turquesa.
+      en:
+        alt: Traditional boats and kayaks scattered across turquoise-blue sea.
     - src: media/journeys/philippines-palawan/photos/philippines-013.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-013.jpg
       alt: Lagoa rasa e clara entre paredões de pedra, com caiaques na água.
       featured: true
+      en:
+        alt: Shallow, clear lagoon between stone cliffs, with kayaks in the water.
     - src: media/journeys/philippines-palawan/photos/philippines-014.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-014.jpg
       alt: Vista de cima de uma lagoa de águas verdes e azul-escuras entre rochas.
       cover: true
+      en:
+        alt: View from above of a lagoon with green and dark-blue water between rocks.
     - src: media/journeys/philippines-palawan/photos/philippines-015.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-015.jpg
       alt: Praia tropical e barcos tradicionais vistos do alto.
+      en:
+        alt: Tropical beach and traditional boats seen from above.
     - src: media/journeys/philippines-palawan/photos/philippines-016.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-016.jpg
       alt: Baía com barcos tradicionais junto a uma praia cercada por vegetação e falésias.
+      en:
+        alt: Bay with traditional boats beside a beach surrounded by vegetation and cliffs.
     - src: media/journeys/philippines-palawan/photos/philippines-017.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-017.jpg
       alt: Vista aérea de uma praia movimentada e barcos tradicionais em águas turquesa.
+      en:
+        alt: Aerial view of a busy beach and traditional boats in turquoise water.
     - src: media/journeys/philippines-palawan/photos/philippines-018.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-018.jpg
       alt: Selfie do casal em um restaurante ao ar livre junto a coqueiros.
+      en:
+        alt: Selfie of the couple at an outdoor restaurant beside coconut palms.
     - src: media/journeys/philippines-palawan/photos/philippines-019.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-019.jpg
       alt: Praia tropical com coqueiros, gramado e mar azul ao fundo.
+      en:
+        alt: Tropical beach with coconut palms, a lawn, and blue sea in the background.
     - src: media/journeys/philippines-palawan/photos/philippines-020.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-020.jpg
       alt: Selfie do casal usando capacetes de scooter diante de coqueiros e do mar.
+      en:
+        alt: Selfie of the couple wearing scooter helmets in front of coconut palms and the sea.
     - src: media/journeys/philippines-palawan/photos/philippines-021.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-021.jpg
       alt: Mulher sentada em um tronco de coqueiro sobre a água, com o mar ao fundo.
+      en:
+        alt: Woman sitting on a coconut palm trunk over the water, with the sea behind her.
     - src: media/journeys/philippines-palawan/photos/philippines-022.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-022.jpg
       alt: Homem em pé sobre um tronco de coqueiro, cercado pelo mar e por palmeiras.
+      en:
+        alt: Man standing on a coconut palm trunk, surrounded by the sea and palm trees.
     - src: media/journeys/philippines-palawan/photos/philippines-023.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-023.jpg
       alt: Rua movimentada de El Nido, com fachadas, lanternas e montanhas ao fundo.
       caption: El Nido
+      en:
+        alt: Busy street in El Nido, with façades, lanterns, and mountains in the background.
+        caption: El Nido
     - src: media/journeys/philippines-palawan/photos/philippines-024.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-024.jpg
       alt: Vista da cidade costeira e da baía entre montanhas, sob céu azul.
       caption: El Nido
+      en:
+        alt: View of the coastal town and bay between mountains under a blue sky.
+        caption: El Nido
     - src: media/journeys/philippines-palawan/photos/philippines-025.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-025.jpg
       alt: Selfie do casal com capacetes de scooter diante de campos alagados e vegetação tropical.
+      en:
+        alt: Selfie of the couple wearing scooter helmets in front of flooded fields and tropical vegetation.
     - src: media/journeys/philippines-palawan/photos/philippines-026.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-026.jpg
       alt: Selfie do casal em um caiaque amarelo sobre águas claras entre paredões.
+      en:
+        alt: Selfie of the couple in a yellow kayak on clear water between cliffs.
     - src: media/journeys/philippines-palawan/photos/philippines-027.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-027.jpg
       alt: Casal em pé na água rasa de uma lagoa entre altas falésias calcárias.
+      en:
+        alt: Couple standing in the shallow water of a lagoon between tall limestone cliffs.
     - src: media/journeys/philippines-palawan/photos/philippines-028.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-028.jpg
       alt: Praia sombreada por árvores, com barcos ancorados junto à areia.
+      en:
+        alt: Tree-shaded beach with boats anchored by the sand.
     - src: media/journeys/philippines-palawan/photos/philippines-029.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-029.jpg
       alt: Casal em uma varanda diante da baía e de ilhas ao fundo.
       caption: El Nido
+      en:
+        alt: Couple on a balcony overlooking the bay and islands in the background.
+        caption: El Nido
     - src: media/journeys/philippines-palawan/photos/philippines-030.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-030.jpg
       alt: Pôr do sol sobre o mar, com barcos tradicionais em silhueta.
-
+      en:
+        alt: Sunset over the sea, with traditional boats silhouetted.
     - src: media/journeys/philippines-palawan/photos/philippines-031.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-031.jpg
       alt: Passeio de barco tradicional em mar azul, com passageiros a bordo.
+      en:
+        alt: Traditional boat trip on blue sea, with passengers aboard.
     - src: media/journeys/philippines-palawan/photos/philippines-032.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-032.jpg
       alt: Casal usando capacetes em uma scooter, parado junto a campos alagados e vegetação tropical.
+      en:
+        alt: Couple wearing helmets on a scooter, stopped beside flooded fields and tropical vegetation.
     - src: media/journeys/philippines-palawan/photos/philippines-033.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-033.jpg
       alt: Barco tradicional navega em águas azuis entre ilhas e montanhas.
+      en:
+        alt: Traditional boat sails on blue water between islands and mountains.
     - src: media/journeys/philippines-palawan/photos/philippines-034.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-034.jpg
       alt: Homem em pé na proa de um barco, com mar turquesa ao redor.
+      en:
+        alt: Man standing at the bow of a boat, surrounded by turquoise sea.
     - src: media/journeys/philippines-palawan/photos/philippines-035.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-035.jpg
       alt: Casal em um caiaque sobre águas claras diante de paredões rochosos.
+      en:
+        alt: Couple in a kayak on clear water in front of rock cliffs.
     - src: media/journeys/philippines-palawan/photos/philippines-036.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-036.jpg
       alt: Casal em uma scooter em uma estrada cercada por vegetação tropical.
+      en:
+        alt: Couple on a scooter on a road surrounded by tropical vegetation.
     - src: media/journeys/philippines-palawan/photos/philippines-037.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-037.jpg
       alt: Pessoa nadando com máscara e snorkel sob a água azul-clara.
+      en:
+        alt: Person swimming with a mask and snorkel underwater in clear blue water.
     - src: media/journeys/philippines-palawan/photos/philippines-038.jpg
       thumbnail: media/journeys/philippines-palawan/thumbnails/philippines-038.jpg
       alt: Homem em pé sobre a estrutura de um barco em águas turquesa.
+      en:
+        alt: Man standing on the structure of a boat in turquoise water.
+  en:
+    title: Palawan beaches and landscapes
+    collection_title: Palawan, Philippines
 provenance:
   - source_type: transcript
     verification_status: unverified
@@ -262,3 +343,6 @@ provenance:
       - dates.start_date
       - dates.year
       - dates.month
+en:
+  title: Two weeks in Palawan
+  summary: An itinerary of about two weeks through the Philippines, arriving via Manila and stopping in Puerto Princesa, Port Barton, and El Nido in Palawan.
