@@ -1,5 +1,5 @@
 import type { ReportEntry, SolarReportDocument } from './report-presentation.ts';
-import { plannerDisplayUrl, plannerShareUrl } from './links.ts';
+import { plannerLinks, solarTerm } from '../../i18n/solar.ts';
 
 /*
  * Planilha .xlsx sem dependências: um pacote ZIP (sem compressão) com as partes mínimas do
@@ -179,31 +179,34 @@ function entryRows(title: string, entries: ReportEntry[]): Row[] {
 }
 
 export function createSolarReportWorkbook(report: SolarReportDocument): Uint8Array {
+  const lang = report.lang;
+  const tr = (pt: string, en: string) => solarTerm(lang, pt, en);
+  const planner = plannerLinks(lang, 'relatorio-excel');
   const summarySheet: Sheet = {
-    name: 'Resumo',
+    name: tr('Resumo', 'Summary'),
     columnWidths: [40, 90],
     rows: [
       [{ value: report.title, style: 'title' }],
-      ['Guia básico do sistema elétrico — Odisseia Mundana'],
-      ['Gerado no Planejador Elétrico', { link: plannerShareUrl('relatorio-excel'), text: plannerDisplayUrl }],
+      [tr('Guia básico do sistema elétrico — Odisseia Mundana', 'Basic electrical system guide — Odisseia Mundana')],
+      [tr('Gerado no Planejador Elétrico', 'Generated in the Electrical Planner'), { link: planner.url, text: planner.display }],
       [],
-      ...entryRows('Identificação', report.identification),
-      ...entryRows('Seu sistema em resumo', report.summary.map((metric) => [metric.label, `${metric.value} — ${metric.detail}`])),
-      ...entryRows('Banco de baterias estimado', report.battery),
-      ...entryRows('Inversor', report.inverter),
-      ...entryRows('Energia solar e controlador', report.solar),
-      ...(report.warnings.length ? [[{ value: 'Atenção antes de usar os resultados', style: 'bold' }] as Row, ...report.warnings.map((warning): Row => ['', { value: warning, style: 'wrap' }]), []] : []),
-      [{ value: 'Premissas e limites', style: 'bold' }],
+      ...entryRows(tr('Identificação', 'Identification'), report.identification),
+      ...entryRows(tr('Seu sistema em resumo', 'Your system at a glance'), report.summary.map((metric) => [metric.label, `${metric.value} — ${metric.detail}`])),
+      ...entryRows(tr('Banco de baterias estimado', 'Estimated battery bank'), report.battery),
+      ...entryRows('Inverter', report.inverter),
+      ...entryRows(tr('Energia solar e controlador', 'Solar energy and controller'), report.solar),
+      ...(report.warnings.length ? [[{ value: tr('Atenção antes de usar os resultados', 'Important before using the results'), style: 'bold' }] as Row, ...report.warnings.map((warning): Row => ['', { value: warning, style: 'wrap' }]), []] : []),
+      [{ value: tr('Premissas e limites', 'Assumptions and limits'), style: 'bold' }],
       ...report.notes.map((note): Row => ['', { value: note, style: 'wrap' }]),
       [],
       ['', { value: report.disclaimer, style: 'wrap' }],
     ],
   };
   const consumptionSheet: Sheet = {
-    name: 'Consumo',
+    name: tr('Consumo', 'Consumption'),
     columnWidths: [48, 26, 13, 12, 30, 20],
     rows: [
-      ['Equipamento', 'Categoria', 'Alimentação', 'Quantidade', 'Uso por unidade', 'Energia por dia (Wh)']
+      [tr('Equipamento', 'Appliance'), tr('Categoria', 'Category'), tr('Alimentação', 'Supply'), tr('Quantidade', 'Quantity'), tr('Uso por unidade', 'Use per unit'), tr('Energia por dia (Wh)', 'Energy per day (Wh)')]
         .map((header): Cell => ({ value: header, style: 'bold' })),
       ...report.loads.map((load): Row => [
         load.name,
@@ -214,7 +217,7 @@ export function createSolarReportWorkbook(report: SolarReportDocument): Uint8Arr
         { value: load.energyWhPerDay, style: 'number' },
       ]),
       [],
-      [{ value: 'Composição do consumo diário', style: 'bold' }, null, null, null, null, { value: 'Wh/dia', style: 'bold' }],
+      [{ value: tr('Composição do consumo diário', 'Daily consumption breakdown'), style: 'bold' }, null, null, null, null, { value: tr('Wh/dia', 'Wh/day'), style: 'bold' }],
       ...report.consumptionWh.map(([label, value], index, all): Row => {
         const isTotal = index === all.length - 1;
         return [isTotal ? { value: label, style: 'bold' } : label, null, null, null, null, { value, style: isTotal ? 'boldNumber' : 'number' }];

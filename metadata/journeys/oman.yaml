@@ -1,8 +1,7 @@
 journey_id: oman
 title: Omã — Roadtrip
-summary: >
-  Uma viagem de carro entre Mascate, as montanhas de Jebel Shams, o deserto
-  de Wahiba Sands e os wadis da costa de Omã.
+summary: |
+  Uma viagem de carro entre Mascate, as montanhas de Jebel Shams, o deserto de Wahiba Sands e os wadis da costa de Omã.
 dates:
   year: 2024
   month: 4
@@ -29,13 +28,29 @@ geography:
     coordinates:
       lat: 23.58413
       lng: 58.40778
+    en:
+      name: Muscat
+  en:
+    continents:
+      - Asia
+    countries:
+      - Oman
+    destinations:
+      - Muscat
+      - Jebel Shams
+      - Nizwa
+      - Birkat Al Mouz
+      - Wahiba Sands
+      - Wadi Bani Khalid
+      - Ras Al Jinz
+      - Wadi Tiwi
+      - Wadi Shab
+      - Bimmah Sinkhole
 budget:
   currency: OMR
   party_size: 2
-  notes: >
-    Estimativa relatada para o casal de aproximadamente 608 riais omanenses,
-    incluindo carro com equipamento e seguro, combustível, hospedagens,
-    restaurantes e extras; passagens aéreas não incluídas.
+  notes: |
+    Estimativa relatada para o casal de aproximadamente 608 riais omanenses, incluindo carro com equipamento e seguro, combustível, hospedagens, restaurantes e extras; passagens aéreas não incluídas.
 trip_card:
   overall_rating: 10
   ratings:
@@ -51,30 +66,131 @@ gallery:
   title: Nossa viagem por Omã em imagens
   collection_title: Omã
   photos:
-    - { src: media/journeys/oman/optimized/photos/oman-001.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-001.jpg, alt: "Pessoas caminham sob uma formação rochosa com montanhas ao fundo." }
-    - { src: media/journeys/oman/optimized/photos/oman-002.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-002.jpg, alt: "Pessoa ao lado de carro em uma estrada nas montanhas." }
-    - { src: media/journeys/oman/optimized/photos/oman-003.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-003.jpg, alt: "Pessoa em uma trilha nas montanhas junto a um cânion." }
-    - { src: media/journeys/oman/optimized/photos/oman-004.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-004.jpg, alt: "Carro com barraca de teto em uma área montanhosa ao entardecer." }
-    - { src: media/journeys/oman/optimized/photos/oman-005.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-005.jpg, alt: "Pessoa sobre o teto de um carro." }
-    - { src: media/journeys/oman/optimized/photos/oman-006.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-006.jpg, alt: "Casal em selfie diante de dunas no deserto." }
-    - { src: media/journeys/oman/optimized/photos/oman-007.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-007.jpg, alt: "Mulher no deserto com camelos ao fundo." }
-    - { src: media/journeys/oman/optimized/photos/oman-008.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-008.jpg, alt: "Pessoa sobre carro em meio às dunas." }
-    - { src: media/journeys/oman/optimized/photos/oman-009.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-009.jpg, alt: "Camelo em uma paisagem de areia." }
-    - { src: media/journeys/oman/optimized/photos/oman-010.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-010.jpg, alt: "Pessoa de braços abertos sobre um carro no deserto." }
-    - { src: media/journeys/oman/optimized/photos/oman-011.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-011.jpg, alt: "Arco enquadra pátio e minarete de uma mesquita." }
-    - { src: media/journeys/oman/optimized/photos/oman-012.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-012.jpg, alt: "Pessoa diante de uma piscina natural entre rochas e uma queda-d'água." }
-    - { src: media/journeys/oman/optimized/photos/oman-013.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-013.jpg, alt: "Carro com barraca de teto estacionado em uma praia de pedras." }
-    - { src: media/journeys/oman/optimized/photos/oman-014.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-014.jpg, alt: "Pessoa em selfie diante de uma piscina entre rochas." }
-    - { src: media/journeys/oman/optimized/photos/oman-015.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-015.jpg, alt: "Vista de cima de carro em uma duna de areia." }
-    - { src: media/journeys/oman/optimized/photos/oman-016.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-016.jpg, alt: "Mulher em uma sequência de arcos de uma mesquita." }
-    - { src: media/journeys/oman/optimized/photos/oman-017.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-017.jpg, alt: "Carro com barraca de teto aberta em uma montanha ao entardecer." }
-    - { src: media/journeys/oman/optimized/photos/oman-018.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-018.jpg, alt: "Mulher diante de palmeiras e montanhas." }
-    - { src: media/journeys/oman/optimized/photos/oman-019.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-019.jpg, alt: "Dois camelos na carroceria de uma caminhonete em uma estrada." }
-    - { src: media/journeys/oman/optimized/photos/oman-020.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-020.jpg, alt: "Mulher em corredor de arcos com reflexos no chão." }
-    - { src: media/journeys/oman/optimized/photos/oman-021.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-021.jpg, alt: "Pessoa de pé sobre uma duna." }
-    - { src: media/journeys/oman/optimized/photos/oman-022.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-022.jpg, alt: "Mulher sentada sobre uma duna." }
-    - { src: media/journeys/oman/optimized/photos/oman-023.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-023.jpg, alt: "Mulher sentada sobre uma duna de areia alaranjada.", featured: true }
-    - { src: media/journeys/oman/optimized/photos/oman-024.jpg, thumbnail: media/journeys/oman/optimized/thumbnails/oman-024.jpg, alt: "Carro com pessoas diante de dunas no deserto.", cover: true }
+    - src: media/journeys/oman/optimized/photos/oman-001.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-001.jpg
+      alt: Pessoas caminham sob uma formação rochosa com montanhas ao fundo.
+      en:
+        alt: People walk beneath a rock formation with mountains in the background.
+    - src: media/journeys/oman/optimized/photos/oman-002.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-002.jpg
+      alt: Pessoa ao lado de carro em uma estrada nas montanhas.
+      en:
+        alt: Person beside a car on a mountain road.
+    - src: media/journeys/oman/optimized/photos/oman-003.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-003.jpg
+      alt: Pessoa em uma trilha nas montanhas junto a um cânion.
+      en:
+        alt: Person on a mountain trail beside a canyon.
+    - src: media/journeys/oman/optimized/photos/oman-004.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-004.jpg
+      alt: Carro com barraca de teto em uma área montanhosa ao entardecer.
+      en:
+        alt: Car with a rooftop tent in a mountainous area at dusk.
+    - src: media/journeys/oman/optimized/photos/oman-005.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-005.jpg
+      alt: Pessoa sobre o teto de um carro.
+      en:
+        alt: Person on the roof of a car.
+    - src: media/journeys/oman/optimized/photos/oman-006.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-006.jpg
+      alt: Casal em selfie diante de dunas no deserto.
+      en:
+        alt: Couple taking a selfie in front of desert dunes.
+    - src: media/journeys/oman/optimized/photos/oman-007.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-007.jpg
+      alt: Mulher no deserto com camelos ao fundo.
+      en:
+        alt: Woman in the desert with camels in the background.
+    - src: media/journeys/oman/optimized/photos/oman-008.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-008.jpg
+      alt: Pessoa sobre carro em meio às dunas.
+      en:
+        alt: Person on a car among the dunes.
+    - src: media/journeys/oman/optimized/photos/oman-009.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-009.jpg
+      alt: Camelo em uma paisagem de areia.
+      en:
+        alt: Camel in a sandy landscape.
+    - src: media/journeys/oman/optimized/photos/oman-010.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-010.jpg
+      alt: Pessoa de braços abertos sobre um carro no deserto.
+      en:
+        alt: Person with arms open on a car in the desert.
+    - src: media/journeys/oman/optimized/photos/oman-011.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-011.jpg
+      alt: Arco enquadra pátio e minarete de uma mesquita.
+      en:
+        alt: Arch frames a courtyard and a mosque minaret.
+    - src: media/journeys/oman/optimized/photos/oman-012.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-012.jpg
+      alt: Pessoa diante de uma piscina natural entre rochas e uma queda-d'água.
+      en:
+        alt: Person in front of a natural pool between rocks and a waterfall.
+    - src: media/journeys/oman/optimized/photos/oman-013.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-013.jpg
+      alt: Carro com barraca de teto estacionado em uma praia de pedras.
+      en:
+        alt: Car with a rooftop tent parked on a pebble beach.
+    - src: media/journeys/oman/optimized/photos/oman-014.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-014.jpg
+      alt: Pessoa em selfie diante de uma piscina entre rochas.
+      en:
+        alt: Person taking a selfie in front of a pool between rocks.
+    - src: media/journeys/oman/optimized/photos/oman-015.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-015.jpg
+      alt: Vista de cima de carro em uma duna de areia.
+      en:
+        alt: View from above of a car on a sand dune.
+    - src: media/journeys/oman/optimized/photos/oman-016.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-016.jpg
+      alt: Mulher em uma sequência de arcos de uma mesquita.
+      en:
+        alt: Woman in a sequence of mosque arches.
+    - src: media/journeys/oman/optimized/photos/oman-017.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-017.jpg
+      alt: Carro com barraca de teto aberta em uma montanha ao entardecer.
+      en:
+        alt: Car with an open rooftop tent on a mountain at dusk.
+    - src: media/journeys/oman/optimized/photos/oman-018.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-018.jpg
+      alt: Mulher diante de palmeiras e montanhas.
+      en:
+        alt: Woman in front of palm trees and mountains.
+    - src: media/journeys/oman/optimized/photos/oman-019.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-019.jpg
+      alt: Dois camelos na carroceria de uma caminhonete em uma estrada.
+      en:
+        alt: Two camels in the bed of a pickup truck on a road.
+    - src: media/journeys/oman/optimized/photos/oman-020.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-020.jpg
+      alt: Mulher em corredor de arcos com reflexos no chão.
+      en:
+        alt: Woman in a corridor of arches with reflections on the floor.
+    - src: media/journeys/oman/optimized/photos/oman-021.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-021.jpg
+      alt: Pessoa de pé sobre uma duna.
+      en:
+        alt: Person standing on a dune.
+    - src: media/journeys/oman/optimized/photos/oman-022.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-022.jpg
+      alt: Mulher sentada sobre uma duna.
+      en:
+        alt: Woman sitting on a dune.
+    - src: media/journeys/oman/optimized/photos/oman-023.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-023.jpg
+      alt: Mulher sentada sobre uma duna de areia alaranjada.
+      featured: true
+      en:
+        alt: Woman sitting on an orange sand dune.
+    - src: media/journeys/oman/optimized/photos/oman-024.jpg
+      thumbnail: media/journeys/oman/optimized/thumbnails/oman-024.jpg
+      alt: Carro com pessoas diante de dunas no deserto.
+      cover: true
+      en:
+        alt: Car with people in front of desert dunes.
+  en:
+    title: Our trip through Oman in images
+    collection_title: Oman
 provenance:
   - source_type: youtube_metadata
     verification_status: confirmed
@@ -107,3 +223,6 @@ provenance:
     source_id: owner-trip-card-2026-11-13
     fields:
       - trip_card
+en:
+  title: Oman — Road Trip
+  summary: A road trip between Muscat, the mountains of Jebel Shams, the Wahiba Sands desert, and the wadis along the Omani coast.

@@ -1,6 +1,6 @@
 import { jsPDF } from 'jspdf';
 import type { ReportEntry, SolarReportDocument } from './report-presentation.ts';
-import { plannerDisplayUrl, plannerShareUrl } from './links.ts';
+import { plannerLinks, solarTerm } from '../../i18n/solar.ts';
 
 export interface SolarPdfFonts {
   regular: string;
@@ -12,14 +12,17 @@ export interface SolarPdfFonts {
 
 export function createSolarReportPdf(report: SolarReportDocument, fonts: SolarPdfFonts): jsPDF {
   const pdf = new jsPDF({ unit: 'mm', format: 'a4', compress: true, putOnlyUsedFonts: true });
+  const lang = report.lang;
+  const tr = (pt: string, en: string) => solarTerm(lang, pt, en);
+  const planner = plannerLinks(lang, 'relatorio-pdf');
   pdf.addFileToVFS('Manrope-Regular.ttf', fonts.regular);
   pdf.addFont('Manrope-Regular.ttf', 'Manrope', 'normal');
   pdf.addFileToVFS('Manrope-Bold.ttf', fonts.bold);
   pdf.addFont('Manrope-Bold.ttf', 'Manrope', 'bold');
   pdf.addFileToVFS('DMSerifDisplay-Regular.ttf', fonts.display);
   pdf.addFont('DMSerifDisplay-Regular.ttf', 'DM Serif Display', 'normal');
-  pdf.setProperties({ title: report.title, author: 'Odisseia Mundana', subject: 'Guia básico do sistema elétrico' });
-  pdf.setLanguage('pt-BR');
+  pdf.setProperties({ title: report.title, author: 'Odisseia Mundana', subject: tr('Guia básico do sistema elétrico', 'Basic electrical system guide') });
+  pdf.setLanguage(lang === 'en' ? 'en-US' : 'pt-BR');
 
   const margin = 18;
   const width = pdf.internal.pageSize.getWidth() - 2 * margin;
@@ -39,7 +42,7 @@ export function createSolarReportPdf(report: SolarReportDocument, fonts: SolarPd
 
   function pageHeader() {
     font(8, true, ocean);
-    pdf.text('ODISSEIA MUNDANA  /  PLANEJADOR ELÉTRICO', margin, 11);
+    pdf.text(tr('ODISSEIA MUNDANA  /  PLANEJADOR ELÉTRICO', 'ODISSEIA MUNDANA  /  ELECTRICAL PLANNER'), margin, 11);
     pdf.setDrawColor('#D18E59');
     pdf.setLineWidth(0.45);
     pdf.line(margin, 14, margin + width, 14);
@@ -92,14 +95,14 @@ export function createSolarReportPdf(report: SolarReportDocument, fonts: SolarPd
   const titleWidth = fonts.logoPng ? width - logoSize - 4 : width;
   if (fonts.logoPng) {
     pdf.addImage(`data:image/png;base64,${fonts.logoPng}`, 'PNG', margin + width - logoSize, y - 2, logoSize, logoSize);
-    pdf.link(margin + width - logoSize, y - 2, logoSize, logoSize, { url: plannerShareUrl('relatorio-pdf') });
+    pdf.link(margin + width - logoSize, y - 2, logoSize, logoSize, { url: planner.url });
   }
-  paragraph('GUIA BÁSICO DO SISTEMA ELÉTRICO', 9, true, copper, 'Manrope', titleWidth);
+  paragraph(tr('GUIA BÁSICO DO SISTEMA ELÉTRICO', 'BASIC ELECTRICAL SYSTEM GUIDE'), 9, true, copper, 'Manrope', titleWidth);
   paragraph(report.title, 22, false, ocean, 'DM Serif Display', titleWidth);
-  paragraph('Consumo, baterias, inversor e energia solar: um ponto de partida para planejar seu veículo.', 10, false, muted, 'Manrope', titleWidth);
+  paragraph(tr('Consumo, baterias, inversor e energia solar: um ponto de partida para planejar seu veículo.', 'Consumption, batteries, inverter and solar energy: a starting point for planning your vehicle.'), 10, false, muted, 'Manrope', titleWidth);
   entries(report.identification);
 
-  heading(1, 'Seu sistema em resumo');
+  heading(1, tr('Seu sistema em resumo', 'Your system at a glance'));
   for (const metric of report.summary) {
     const height = [[metric.label, 9], [metric.value, 16], [metric.detail, 9]].reduce((total, [text, size]) => {
       font(Number(size));
@@ -113,16 +116,16 @@ export function createSolarReportPdf(report: SolarReportDocument, fonts: SolarPd
   }
   if (report.warnings.length) {
     ensureSpace(20);
-    paragraph('Atenção antes de usar os resultados', 11, true, copper);
+    paragraph(tr('Atenção antes de usar os resultados', 'Important before using the results'), 11, true, copper);
     for (const warning of report.warnings) paragraph(`• ${warning}`, 10, true, copper);
   }
 
-  heading(2, 'Consumo dos equipamentos');
-  paragraph('A energia de cada equipamento inclui a quantidade escolhida, mas ainda não as perdas do inversor.', 9, false, muted);
+  heading(2, tr('Consumo dos equipamentos', 'Equipment consumption'));
+  paragraph(tr('A energia de cada equipamento inclui a quantidade escolhida, mas ainda não as perdas do inversor.', 'The energy for each appliance includes the selected quantity, but not inverter losses yet.'), 9, false, muted);
   const columns = [73, 12, 51, width - 136];
   const lineHeight = 4.7;
   function tableHeader() {
-    const headers = ['Equipamento / referência', 'Qtd.', 'Uso por unidade', 'Energia por dia'];
+    const headers = [tr('Equipamento / referência', 'Appliance / reference'), tr('Qtd.', 'Qty.'), tr('Uso por unidade', 'Use per unit'), tr('Energia por dia', 'Energy per day')];
     pdf.setFillColor(ocean);
     pdf.rect(margin, y, width, 10, 'F');
     font(8, true, '#FFFFFF');
@@ -162,22 +165,22 @@ export function createSolarReportPdf(report: SolarReportDocument, fonts: SolarPd
     }
   });
   y += 5;
-  paragraph('Composição do consumo diário', 11, true, ocean);
+  paragraph(tr('Composição do consumo diário', 'Daily consumption breakdown'), 11, true, ocean);
   entries(report.consumption);
   if (report.excludedLoadsNote) paragraph(report.excludedLoadsNote, 10, true, copper);
 
-  heading(3, 'Banco de baterias estimado');
+  heading(3, tr('Banco de baterias estimado', 'Estimated battery bank'));
   entries(report.battery);
-  heading(4, 'Inversor');
+  heading(4, 'Inverter');
   entries(report.inverter);
   if (report.inverterNote) paragraph(report.inverterNote, 9, false, muted);
   let section = 5;
   if (report.solar.length) {
-    heading(section++, 'Energia solar e controlador');
+    heading(section++, tr('Energia solar e controlador', 'Solar energy and controller'));
     entries(report.solar);
     if (report.solarNote) paragraph(report.solarNote, 9, false, muted);
   }
-  heading(section, 'Premissas e limites');
+  heading(section, tr('Premissas e limites', 'Assumptions and limits'));
   for (const note of report.notes) paragraph(`• ${note}`, 9, false, muted);
   y += 3;
   paragraph(report.disclaimer, 10, true);
@@ -187,21 +190,21 @@ export function createSolarReportPdf(report: SolarReportDocument, fonts: SolarPd
   pdf.setLineWidth(0.3);
   pdf.line(margin, y, margin + width, y);
   y += 5;
-  paragraph('Ajuste seu planejamento ou compartilhe a ferramenta gratuita:', 10, true, ocean);
+  paragraph(tr('Ajuste seu planejamento ou compartilhe a ferramenta gratuita:', 'Adjust your plan or share the free tool:'), 10, true, ocean);
   font(11, true, copper);
-  pdf.textWithLink(plannerDisplayUrl, margin, y + 3.9, { url: plannerShareUrl('relatorio-pdf') });
+  pdf.textWithLink(planner.display, margin, y + 3.9, { url: planner.url });
   y += 8;
 
   const pages = pdf.getNumberOfPages();
   for (let page = 1; page <= pages; page += 1) {
     pdf.setPage(page);
     font(8, false, muted);
-    const footerLead = 'Gerado no Planejador Elétrico · ';
+    const footerLead = tr('Gerado no Planejador Elétrico · ', 'Generated in the Electrical Planner · ');
     pdf.text(footerLead, margin, 285);
     font(8, true, ocean);
-    pdf.textWithLink(plannerDisplayUrl, margin + pdf.getTextWidth(footerLead), 285, { url: plannerShareUrl('relatorio-pdf') });
+    pdf.textWithLink(planner.display, margin + pdf.getTextWidth(footerLead), 285, { url: planner.url });
     font(8, false, muted);
-    pdf.text(`não substitui projeto executivo · ${page} / ${pages}`, margin + width, 285, { align: 'right' });
+    pdf.text(tr(`não substitui projeto executivo · ${page} / ${pages}`, `not an executive design · ${page} / ${pages}`), margin + width, 285, { align: 'right' });
   }
   return pdf;
 }

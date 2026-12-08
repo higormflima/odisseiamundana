@@ -5,66 +5,67 @@ import SolarStepLoads from './solar/SolarStepLoads.astro';
 import SolarStepBattery from './solar/SolarStepBattery.astro';
 import SolarStepReport from './solar/SolarStepReport.astro';
 import SolarSummary from './solar/SolarSummary.astro';
+import { getSolarText } from '../i18n/solar.ts';
+import { langFromUrl } from '../i18n/site.ts';
 import '../styles/solar-wizard.css';
+
+const lang = Astro.props.lang ?? langFromUrl(Astro.url);
+const t = getSolarText(lang);
 ---
 
 <section class="solar-page" data-solar-wizard>
   <header class="solar-intro">
-    <p class="eyebrow">Planejador Elétrico · sistemas off-grid</p>
-    <h1>Planejador Elétrico para Motorhome e Van</h1>
-    <p>Some o consumo dos seus equipamentos e descubra o banco de baterias, o inversor e os painéis solares de que você precisa. Tudo é calculado neste dispositivo.</p>
-    <p class="solar-storage-note"><span data-storage-status>Seu progresso fica salvo apenas neste navegador.</span> <button class="solar-text-button" type="button" data-reset-wizard>Recomeçar</button></p>
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h1>{t.title}</h1>
+    <p>{t.intro}</p>
+    <p class="solar-storage-note"><span data-storage-status>{t.storage}</span> <button class="solar-text-button" type="button" data-reset-wizard>{t.reset}</button></p>
   </header>
 
   <div class="solar-progress">
-    <ol aria-label="Etapas da configuração">
-      <li data-progress-item aria-current="step"><span>01</span> Veículo</li>
-      <li data-progress-item><span>02</span> Cargas</li>
-      <li data-progress-item><span>03</span> Bateria</li>
-      <li data-progress-item><span>04</span> Solar</li>
-      <li data-progress-item><span>05</span> Relatório</li>
+    <ol aria-label={t.stepsAria}>
+      {t.stepNames.map((step, index) => <li data-progress-item aria-current={index === 0 ? 'step' : undefined}><span>{String(index + 1).padStart(2, '0')}</span> {step}</li>)}
     </ol>
-    <p data-progress-count>Etapa 1 de 5</p>
+    <p data-progress-count>{t.stepCount(1, 5)}</p>
   </div>
 
   <div class="solar-layout">
     <form class="solar-form" data-solar-form novalidate>
-      <SolarStepVehicle />
-      <SolarStepLoads />
-      <SolarStepBattery />
-      <SolarStepSun />
-      <SolarStepReport />
+      <SolarStepVehicle lang={lang} />
+      <SolarStepLoads lang={lang} />
+      <SolarStepBattery lang={lang} />
+      <SolarStepSun lang={lang} />
+      <SolarStepReport lang={lang} />
 
-      <nav class="solar-step-actions" aria-label="Navegação da configuração">
-        <button class="button button-secondary" type="button" data-step-back disabled>Voltar</button>
+      <nav class="solar-step-actions" aria-label={t.navigation}>
+        <button class="button button-secondary" type="button" data-step-back disabled>{t.back}</button>
         <p data-step-status role="status" aria-live="polite"></p>
-        <button class="button" type="button" data-step-next>Continuar</button>
+        <button class="button" type="button" data-step-next>{t.next}</button>
       </nav>
     </form>
 
-    <SolarSummary />
+    <SolarSummary lang={lang} />
   </div>
 
   <aside class="solar-disclaimer" role="note">
-    <strong>Importante:</strong> os resultados são estimativas de pré-dimensionamento baseadas nos dados informados e nos parâmetros de referência. A instalação deve ser verificada por profissional qualificado e atender às normas aplicáveis no local de utilização.
+    <strong>{t.disclaimerStrong}</strong> {t.disclaimer}
   </aside>
 
   <dialog class="solar-pdf-preview" aria-labelledby="solar-pdf-preview-title" data-pdf-preview>
     <header class="solar-pdf-preview-header">
-      <h2 id="solar-pdf-preview-title">Visualizar PDF</h2>
-      <button class="button button-secondary" type="button" data-pdf-preview-close autofocus>Fechar</button>
+      <h2 id="solar-pdf-preview-title">{t.pdfPreviewTitle}</h2>
+      <button class="button button-secondary" type="button" data-pdf-preview-close autofocus>{t.close}</button>
     </header>
-    <p class="solar-field-note">Este é o arquivo PDF gerado. Para leitura com tecnologia assistiva, o relatório também está disponível na página, fora desta janela.</p>
-    <nav class="solar-pdf-preview-controls" aria-label="Páginas e ampliação do PDF">
-      <button class="button button-secondary" type="button" data-pdf-preview-previous disabled>Anterior</button>
-      <button class="button button-secondary" type="button" data-pdf-preview-next disabled>Próxima</button>
-      <button class="button button-secondary" type="button" aria-pressed="false" data-pdf-preview-zoom disabled>Ampliar</button>
+    <p class="solar-field-note">{t.pdfPreviewHelp}</p>
+    <nav class="solar-pdf-preview-controls" aria-label={t.pdfControls}>
+      <button class="button button-secondary" type="button" data-pdf-preview-previous disabled>{t.previous}</button>
+      <button class="button button-secondary" type="button" data-pdf-preview-next disabled>{t.nextPdf}</button>
+      <button class="button button-secondary" type="button" aria-pressed="false" data-pdf-preview-zoom disabled>{t.zoom}</button>
     </nav>
     <p class="solar-file-status" role="status" aria-live="polite" data-pdf-preview-status></p>
-    <div class="solar-pdf-preview-stage" tabindex="0" role="region" aria-label="Página do PDF; role para ler quando ampliada" data-pdf-preview-stage></div>
+    <div class="solar-pdf-preview-stage" tabindex="0" role="region" aria-label={t.pdfStage} data-pdf-preview-stage></div>
   </dialog>
 
-  <noscript><p class="solar-noscript">Ative o JavaScript do navegador para usar o assistente. Os cálculos são feitos localmente e os dados não são enviados a um servidor.</p></noscript>
+  <noscript><p class="solar-noscript">{t.noscript}</p></noscript>
 </section>
 
 <script>

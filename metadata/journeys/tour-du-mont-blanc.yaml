@@ -1,8 +1,7 @@
 journey_id: tour-du-mont-blanc
 title: Tour du Mont Blanc — Suíça e França
-summary: >
-  Nossa caminhada de três dias entre Champex-Lac, Trient, Le Tour e
-  Chamonix, por um trecho do Tour du Mont Blanc.
+summary: |
+  Nossa caminhada de três dias entre Champex-Lac, Trient, Le Tour e Chamonix, por um trecho do Tour du Mont Blanc.
 dates:
   year: 2025
   month: 9
@@ -25,12 +24,24 @@ geography:
     coordinates:
       lat: 45.916667
       lng: 6.866667
+    en:
+      name: Chamonix
+  en:
+    continents:
+      - Europe
+    countries:
+      - Switzerland
+      - France
+    destinations:
+      - Champex-Lac
+      - Trient
+      - Le Tour
+      - Lac Blanc
+      - Chamonix
 budget:
   party_size: 3
-  notes: >
-    Para três pessoas, as hospedagens custaram 210 francos suíços em Trient
-    e 318 euros na França, incluindo café da manhã nas três e jantar nas
-    duas primeiras. Valores de setembro de 2025, sem outros gastos.
+  notes: |
+    Para três pessoas, as hospedagens custaram 210 francos suíços em Trient e 318 euros na França, incluindo café da manhã nas três e jantar nas duas primeiras. Valores de setembro de 2025, sem outros gastos.
 trip_card:
   overall_rating: 7
   ratings:
@@ -45,19 +56,75 @@ gallery:
   title: Nossa caminhada pelo Tour du Mont Blanc em imagens
   collection_title: Tour du Mont Blanc
   photos:
-    - { src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-001.jpg, thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-001.jpg, alt: "Pessoas em um terraço de montanha com mesas e vista para os Alpes." }
-    - { src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-002.jpg, thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-002.jpg, alt: "Caminhantes em trilha com montanhas ao fundo." }
-    - { src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-003.jpg, thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-003.jpg, alt: "Caminhantes atravessam um trecho rochoso nas montanhas." }
-    - { src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-004.jpg, thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-004.jpg, alt: "Caminhante em encosta cercada por nuvens." }
-    - { src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-005.jpg, thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-005.jpg, alt: "Pessoas atravessam uma ponte suspensa sobre um curso d'água." }
-    - { src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-006.jpg, thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-006.jpg, alt: "Pessoa de casaco vermelho diante de montanhas nevadas.", cover: true }
-    - { src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-007.jpg, thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-007.jpg, alt: "Pessoa de casaco vermelho posa diante de uma montanha nevada." }
-    - { src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-008.jpg, thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-008.jpg, alt: "Montanhas nevadas acima das nuvens." }
-    - { src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-009.jpg, thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-009.jpg, alt: "Cabra selvagem de chifres curvos em uma encosta." }
-    - { src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-010.jpg, thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-010.jpg, alt: "Trilha desce por um vale cercado por montanhas." }
-    - { src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-011.jpg, thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-011.jpg, alt: "Ovelhas pastam perto de uma construção nas montanhas." }
-    - { src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-012.jpg, thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-012.jpg, alt: "Pessoas em trilha rochosa diante de montanhas." }
-    - { src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-013.jpg, thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-013.jpg, alt: "Trilha e pequena construção em encosta com árvores." }
+    - src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-001.jpg
+      thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-001.jpg
+      alt: Pessoas em um terraço de montanha com mesas e vista para os Alpes.
+      en:
+        alt: People on a mountain terrace with tables and a view of the Alps.
+    - src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-002.jpg
+      thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-002.jpg
+      alt: Caminhantes em trilha com montanhas ao fundo.
+      en:
+        alt: Hikers on a trail with mountains in the background.
+    - src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-003.jpg
+      thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-003.jpg
+      alt: Caminhantes atravessam um trecho rochoso nas montanhas.
+      en:
+        alt: Hikers cross a rocky section in the mountains.
+    - src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-004.jpg
+      thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-004.jpg
+      alt: Caminhante em encosta cercada por nuvens.
+      en:
+        alt: Hiker on a slope surrounded by clouds.
+    - src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-005.jpg
+      thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-005.jpg
+      alt: Pessoas atravessam uma ponte suspensa sobre um curso d'água.
+      en:
+        alt: People cross a suspension bridge over a watercourse.
+    - src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-006.jpg
+      thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-006.jpg
+      alt: Pessoa de casaco vermelho diante de montanhas nevadas.
+      cover: true
+      en:
+        alt: Person in a red jacket in front of snow-covered mountains.
+    - src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-007.jpg
+      thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-007.jpg
+      alt: Pessoa de casaco vermelho posa diante de uma montanha nevada.
+      en:
+        alt: Person in a red jacket poses in front of a snow-covered mountain.
+    - src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-008.jpg
+      thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-008.jpg
+      alt: Montanhas nevadas acima das nuvens.
+      en:
+        alt: Snow-covered mountains above the clouds.
+    - src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-009.jpg
+      thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-009.jpg
+      alt: Cabra selvagem de chifres curvos em uma encosta.
+      en:
+        alt: Wild goat with curved horns on a mountainside.
+    - src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-010.jpg
+      thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-010.jpg
+      alt: Trilha desce por um vale cercado por montanhas.
+      en:
+        alt: A trail descends through a valley surrounded by mountains.
+    - src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-011.jpg
+      thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-011.jpg
+      alt: Ovelhas pastam perto de uma construção nas montanhas.
+      en:
+        alt: Sheep graze near a building in the mountains.
+    - src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-012.jpg
+      thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-012.jpg
+      alt: Pessoas em trilha rochosa diante de montanhas.
+      en:
+        alt: People on a rocky trail in front of mountains.
+    - src: media/journeys/tour-du-mont-blanc/optimized/photos/tour-du-mont-blanc-013.jpg
+      thumbnail: media/journeys/tour-du-mont-blanc/optimized/thumbnails/tour-du-mont-blanc-013.jpg
+      alt: Trilha e pequena construção em encosta com árvores.
+      en:
+        alt: A trail and small building on a wooded slope.
+  en:
+    title: Our Tour du Mont Blanc hike in images
+    collection_title: Tour du Mont Blanc
 provenance:
   - source_type: manual
     verification_status: confirmed
@@ -81,3 +148,6 @@ provenance:
     source_id: owner-trip-card-2026-11-13
     fields:
       - trip_card
+en:
+  title: Tour du Mont Blanc — Switzerland and France
+  summary: Our three-day hike between Champex-Lac, Trient, Le Tour, and Chamonix, along a section of the Tour du Mont Blanc.

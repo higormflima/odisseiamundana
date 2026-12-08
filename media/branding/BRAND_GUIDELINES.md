@@ -1,67 +1,69 @@
-# Diretrizes de identidade visual — Odisseia Mundana
+# Brand Identity Guidelines — Odisseia Mundana
 
-## Conceito da marca
+**English** · [Português](BRAND_GUIDELINES.pt-BR.md)
 
-Odisseia Mundana une viagem, aventura e exploração do mundo. Sua expressão visual combina referências náuticas, cartográficas e clássicas com uma apresentação editorial contemporânea. O site deve parecer uma revista digital de viagens, com histórias e fotografias reais no centro da experiência.
+## Brand concept
 
-## Elementos oficiais
+Odisseia Mundana brings together travel, adventure and exploration of the world. Its visual expression combines nautical, cartographic and classical references with a contemporary editorial presentation. The website should resemble a digital travel magazine, with real stories and photographs at the center of the experience.
 
-- **Timão:** navegação e jornada.
-- **Globo:** exploração mundial.
-- **Ondas:** movimento e aventura.
-- **Faixa e lettering:** personalidade e reconhecimento da marca.
-- **Logo completo:** assinatura institucional principal.
+## Official elements
 
-Os arquivos originais fornecidos estão preservados em `media/branding/`: composições em `logos/`, elementos em `components/`, originais em `source/`, materiais históricos em `youtube/` e `social/`, e fotografias em `profile/`. Arquivos derivados para uso digital ficam em `public/media/branding/optimized/`.
+- **Ship's wheel:** navigation and journey.
+- **Globe:** world exploration.
+- **Waves:** movement and adventure.
+- **Ribbon and lettering:** personality and brand recognition.
+- **Full logo:** primary institutional signature.
 
-## Paleta de cores
+The supplied original files are preserved in `media/branding/`: compositions in `logos/`, elements in `components/`, originals in `source/`, historical materials in `youtube/` and `social/`, and photographs in `profile/`. Derived files for digital use are stored in `public/media/branding/optimized/`.
 
-| Cor | HEX | Aplicação preferencial |
+## Color palette
+
+| Color | HEX | Preferred use |
 |---|---|---|
-| Marrom náutico | `#784330` | Detalhes de identidade |
-| Cobre | `#D18E59` | Acentos discretos |
-| Dourado | `#C39F51` | Destaques editoriais pontuais |
-| Grafite | `#282829` | Texto e contraste |
-| Azul ciano | `#00AFEF` | Links, foco e ênfases |
-| Azul oceano | `#314B7B` | Elementos complementares |
-| Verde | `#00A859` | Uso pontual ligado ao globo |
-| Branco | `#FEFEFE` | Superfície e contraste |
+| Nautical brown | `#784330` | Brand details |
+| Copper | `#D18E59` | Subtle accents |
+| Gold | `#C39F51` | Occasional editorial highlights |
+| Graphite | `#282829` | Text and contrast |
+| Cyan blue | `#00AFEF` | Links, focus and emphasis |
+| Ocean blue | `#314B7B` | Complementary elements |
+| Green | `#00A859` | Occasional use related to the globe |
+| White | `#FEFEFE` | Surface and contrast |
 
-Priorizar fundos neutros, texto grafite e ciano como destaque. Marrom, cobre e dourado são acentos; verde deve aparecer com parcimônia. Não usar toda a paleta simultaneamente. Garantir contraste legível, especialmente em textos pequenos e estados interativos.
+Prioritize neutral backgrounds, graphite text and cyan as the highlight color. Brown, copper and gold are accents; green should be used sparingly. Do not use the entire palette at once. Ensure readable contrast, especially for small text and interactive states.
 
-## Tipografia aprovada
+## Approved typography
 
-- **DM Serif Display:** títulos principais, títulos de viagem, seções editoriais e chamadas.
-- **Manrope:** corpo, menus, navegação, botões, legendas, metadados e informação técnica.
+- **DM Serif Display:** main headings, journey titles, editorial sections and calls to action.
+- **Manrope:** body text, menus, navigation, buttons, captions, metadata and technical information.
 
-Preservar essa combinação. As famílias são carregadas via Google Fonts com `display=swap`, preconnect e alternativas locais de fallback.
+Preserve this pairing. The font families are loaded through Google Fonts with `display=swap`, preconnect and local fallback alternatives.
 
-## Direção visual
+## Visual direction
 
-- Fotografia real em primeiro plano, sem filtros artificiais.
-- Ritmo editorial, espaços em branco e leitura confortável.
-- Interface limpa, responsiva e fácil de navegar.
-- Cards consistentes, sem bordas ou sombras pesadas.
-- Elementos náuticos discretos, sem repetir timão, ondas ou globo em toda seção.
-- Evitar aparência de dashboard, documentação, blog genérico ou banner promocional.
+- Real photography in the foreground, without artificial filters.
+- Editorial rhythm, white space and comfortable reading.
+- Clean, responsive and easy-to-navigate interface.
+- Consistent cards without heavy borders or shadows.
+- Subtle nautical elements, without repeating the ship's wheel, waves or globe in every section.
+- Avoid the appearance of a dashboard, documentation site, generic blog or promotional banner.
 
-## Uso do logo
+## Logo usage
 
-Usar a composição oficial sem redesenhar, recolorir, distorcer ou mudar proporções. O logo principal é a assinatura institucional e pode aparecer no cabeçalho e em apresentações da marca. Em espaços pequenos, usar apenas uma versão compacta oficial existente e legível; não inventar símbolo ou abreviação. Manter área livre suficiente e contraste com o fundo.
+Use the official composition without redesigning, recoloring, distorting or changing its proportions. The primary logo is the institutional signature and may appear in the header and brand presentations. In small spaces, use only an existing, legible official compact version; do not invent a symbol or abbreviation. Maintain sufficient clear space and contrast with the background.
 
-## Diretrizes de fotografia
+## Photography guidelines
 
-Valorizar paisagens, experiências e momentos originais. Usar imagens grandes com recorte responsivo cuidadoso, sem esconder o assunto principal. Manter os arquivos de origem inalterados; criar cópias otimizadas separadas quando necessárias. Os banners antigos são referência histórica, não layouts prontos para páginas.
+Prioritize landscapes, experiences and original moments. Use large images with careful responsive cropping without hiding the main subject. Keep source files unchanged; create separate optimized copies when needed. Old banners are historical references, not ready-made page layouts.
 
-## Aplicação nos componentes
+## Component application
 
-Homepage, cabeçalho, navegação, rodapé, arquivo de viagens, artigos, botões, links, galerias e players devem compartilhar os tokens CSS globais. Estados de foco precisam ser visíveis e contrastantes. Em mobile, preservar legibilidade, proporção do logo e enquadramento fotográfico.
+The homepage, header, navigation, footer, journey archive, articles, buttons, links, galleries and players must share the global CSS tokens. Focus states must be visible and high-contrast. On mobile, preserve legibility, logo proportions and photographic framing.
 
-## Regras para o Codex
+## Rules for Codex
 
-1. Consultar este documento antes de qualquer alteração visual.
-2. Preservar arquivos originais e usar cópias para otimização.
-3. Não redesenhar ou alterar o logo oficial.
-4. Não introduzir outras famílias tipográficas nem dependências visuais sem autorização.
-5. Não inventar conteúdo de viagem nem ampliar o escopo funcional durante tarefas de identidade visual.
-6. Manter componentes consistentes com os tokens CSS e verificar responsividade, acessibilidade e caminhos de assets no GitHub Pages.
+1. Consult this document before any visual change.
+2. Preserve original files and use copies for optimization.
+3. Do not redesign or alter the official logo.
+4. Do not introduce other font families or visual dependencies without authorization.
+5. Do not invent travel content or expand functional scope during brand identity tasks.
+6. Keep components consistent with the CSS tokens and verify responsiveness, accessibility and asset paths on GitHub Pages.

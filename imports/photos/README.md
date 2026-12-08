@@ -1,10 +1,12 @@
-# Recebimento de fotos pelo GitHub
+[Português (Brasil)](README.pt-BR.md) | **English**
 
-Esta pasta recebe fotos de outro computador, sem necessidade de agente, clone local ou processamento no computador de origem. O processamento posterior depende de pedido explícito do proprietário para o lote.
+# Receiving photos through GitHub
 
-## Organização
+This folder receives photos from another computer, without requiring an agent, a local clone, or processing on the source computer. Any later processing depends on an explicit request from the owner for the batch.
 
-Use uma subpasta por viagem e por envio:
+## Organization
+
+Use one subfolder per journey and upload:
 
 ```text
 imports/photos/
@@ -13,33 +15,33 @@ imports/photos/
       foto-original.jpg
 ```
 
-Use identificadores em inglês, sem espaços, como `finland-2026/batch-01`. O exemplo ilustra apenas a organização; nenhum lote é criado automaticamente. Use um novo identificador para cada envio, sem sobrescrever arquivos anteriores. As fotos podem ser renomeadas antes ou depois do envio para padronizar os nomes, preservando seu conteúdo.
+Use English identifiers without spaces, such as `finland-2026/batch-01`. The example only illustrates the organization; no batch is created automatically. Use a new identifier for each upload, without overwriting earlier files. Photos may be renamed before or after the upload to standardize their names while preserving their content.
 
-## Como enviar pelo navegador
+## How to upload through the browser
 
-1. No computador de origem, organize cópias das fotos em uma pasta `<journey-id>` com uma subpasta `<batch-id>`. Mantenha sua cópia pessoal de segurança.
-2. Entre na sua conta e abra [`imports/photos/` no GitHub](https://github.com/higormflima/odisseiamundana/tree/main/imports/photos), na branch `main`.
-3. Selecione **Add file → Upload files** e arraste a pasta da viagem, preservando a estrutura do lote.
-4. Confira os caminhos e os arquivos antes de confirmar. Não substitua arquivos existentes.
-5. Escreva uma mensagem como `Recebe fotos de finland-2026, lote batch-01` e confirme o commit diretamente na `main`.
-6. Avise no chat qual pasta recebeu os arquivos. O simples aviso de chegada não autoriza processamento; indique explicitamente quando quiser iniciar a análise ou preparação do lote.
+1. On the source computer, organize copies of the photos in a `<journey-id>` folder with a `<batch-id>` subfolder. Keep your own backup copy.
+2. Sign in to your account and open [`imports/photos/` on GitHub](https://github.com/higormflima/odisseiamundana/tree/main/imports/photos), on the `main` branch.
+3. Select **Add file → Upload files** and drag the journey folder, preserving the batch structure.
+4. Check the paths and files before confirming. Do not replace existing files.
+5. Write a message such as `Recebe fotos de finland-2026, lote batch-01` and commit directly to `main`.
+6. Notify the chat which folder received the files. A simple arrival notice does not authorize processing; explicitly indicate when you want analysis or preparation of the batch to begin.
 
-O [upload pelo navegador](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository) permite até 100 arquivos por envio e 25 MiB por arquivo. Se precisar dividir um lote em vários envios, mantenha a mesma pasta e envie apenas os arquivos restantes. Arquivos acima desse limite exigem combinar outra forma de transferência; não os converta automaticamente.
+The [browser upload](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository) allows up to 100 files per upload and 25 MiB per file. If you need to split a batch across multiple uploads, keep the same folder and upload only the remaining files. Files above this limit require agreeing on another transfer method; do not convert them automatically.
 
-## Regras para agentes
+## Rules for agents
 
-- A presença de arquivos nesta pasta, um commit ou um `git pull` não autorizam abrir ou analisar as fotos.
-- Antes da autorização, limite-se, se solicitado, a confirmar recebimento, nomes, quantidade e tamanho dos arquivos, sem interpretar imagens ou extrair EXIF.
-- Quando o proprietário solicitar, renomeie as fotos na própria pasta conforme o padrão indicado, sem exigir cópias com os nomes antigos. Renomear não autoriza analisar ou processar imagens. Confira colisões antes da operação e não sobrescreva outros arquivos.
-- Não converta, comprima, redimensione, gere miniaturas, crie legendas ou metadados, execute `gallery:process` nem integre fotos ao site sem pedido explícito para o lote.
-- Após autorização de processamento, preserve o conteúdo dos arquivos recebidos e grave os derivados separadamente, conforme o fluxo aprovado para a tarefa. Essa preservação não impede a renomeação solicitada pelo proprietário.
-- Não sobrescreva ou exclua arquivos recebidos sem autorização explícita, inclusive depois de processá-los.
-- Não acrescente automações que processem ou publiquem esta pasta.
+- The presence of files in this folder, a commit, or a `git pull` does not authorize opening or analyzing the photos.
+- Before authorization, if asked, limit yourself to confirming receipt, names, file count, and file sizes, without interpreting images or extracting EXIF data.
+- When the owner asks, rename the photos in the same folder according to the specified pattern, without requiring copies with the old names. Renaming does not authorize analyzing or processing images. Check for collisions before the operation and do not overwrite other files.
+- Do not convert, compress, resize, generate thumbnails, create captions or metadata, run `gallery:process`, or integrate photos into the site without an explicit request for the batch.
+- After processing is authorized, preserve the contents of the received files and save derivatives separately, according to the approved workflow for the task. This preservation does not prevent renaming requested by the owner.
+- Do not overwrite or delete received files without explicit authorization, including after processing them.
+- Do not add automations that process or publish this folder.
 
-## Publicação e armazenamento
+## Publishing and storage
 
-Esta pasta não é uma galeria e não é copiada para o site pelo fluxo atual. O envio à `main` aciona os workflows habituais de validação e deploy, mas não processa nem publica essas fotos nas páginas.
+This folder is not a gallery and is not copied to the site by the current workflow. Uploading to `main` triggers the usual validation and deployment workflows, but it does not process or publish these photos on pages.
 
-O repositório é público: os arquivos recebidos ficam acessíveis pelo GitHub, mesmo sem aparecer no site. Esta transferência é uma exceção autorizada à recomendação geral de manter fotos originais fora do Git.
+The repository is public: received files are accessible through GitHub even if they do not appear on the site. This transfer is an authorized exception to the general recommendation to keep original photos outside Git.
 
-Apagar um lote posteriormente não apaga suas versões anteriores do histórico nem recupera o espaço correspondente no Git. Não trate esta pasta como armazenamento temporário descartável e mantenha sua própria cópia de segurança dos originais.
+Deleting a batch later does not remove its earlier versions from the history or recover the corresponding space in Git. Do not treat this folder as disposable temporary storage, and keep your own backup copy of the originals.

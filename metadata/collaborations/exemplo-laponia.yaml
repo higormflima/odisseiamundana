@@ -6,17 +6,30 @@ title: Uma experiência na Lapônia
 description: Um exemplo ilustrativo de como apresentamos experiências e projetos em imagens.
 destination: Lapônia
 country: Finlândia
+en:
+  title: An experience in Lapland
+  description: An illustrative example of how we present experiences and projects through images.
+  destination: Lapland
+  country: Finland
 cover:
   src: media/journeys/finland-2026/photos/finland-004.jpg
   thumbnail: media/journeys/finland-2026/thumbnails/finland-004.jpg
   alt: Aurora boreal verde sobre uma floresta escura e um campo nevado.
+  en:
+    alt: Green northern lights above a dark forest and a snow-covered field.
 photos:
   - src: media/journeys/finland-2026/photos/finland-001.jpg
     thumbnail: media/journeys/finland-2026/thumbnails/finland-001.jpg
     alt: Casal em uma trilha entre árvores cobertas de neve na Lapônia.
+    en:
+      alt: Couple on a trail among snow-covered trees in Lapland.
   - src: media/journeys/finland-2026/photos/finland-008.jpg
     thumbnail: media/journeys/finland-2026/thumbnails/finland-008.jpg
     alt: Cabana de madeira e família durante uma nevasca.
+    en:
+      alt: Wooden cabin and family during a snowstorm.
   - src: media/journeys/finland-2026/photos/finland-012.jpg
     thumbnail: media/journeys/finland-2026/thumbnails/finland-012.jpg
     alt: Casal caminha entre pinheiros cobertos de neve.
+    en:
+      alt: Couple walking among snow-covered pine trees.

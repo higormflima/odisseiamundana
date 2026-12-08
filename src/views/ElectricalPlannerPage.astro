@@ -27,5 +27,5 @@ const structuredData = {
 
 <SiteLayout lang={lang} title={t.title} description={t.description} alternates={alternatesFor('electricalPlanner')}>
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
-  <SolarConfigurationWizard />
+  <SolarConfigurationWizard lang={lang} />
 </SiteLayout>

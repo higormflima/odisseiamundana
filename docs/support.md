@@ -1,24 +1,26 @@
-# Contribuições voluntárias
+[English](support.md) | [Português (Brasil)](support.pt-BR.md)
 
-O Planejador Elétrico mostra, na etapa do relatório, o bloco **"Gostou da ferramenta? Apoie o projeto"**. A configuração fica em `src/lib/support.ts` e o bloco em `src/components/solar/SolarSupport.astro`. Cada canal só aparece quando está ativo e completo; sem nenhum canal, o bloco não é renderizado.
+# Voluntary contributions
+
+The Electrical Planner displays the **"Gostou da ferramenta? Apoie o projeto"** block at the report stage. Configuration is in `src/lib/support.ts`, and the block is in `src/components/solar/SolarSupport.astro`. Each channel appears only when it is active and complete; when no channels are configured, the block is not rendered.
 
 ## Pix
 
-- Use somente uma **chave Pix aleatória** (formato UUID, criada no app do banco). Chaves de CPF, e-mail ou telefone exporiam dados pessoais em uma página pública; a validação rejeita esses formatos.
-- Preencha `pix.key` e `pix.recipientNamePt` (nome que o doador verá no app do banco para conferência).
-- QR Code: `public/media/support/pix-qr.png` foi recortado do QR gerado no app do Nubank, convertido para módulos escuros sobre fundo branco com margem de silêncio e conferido por leitura automática (OpenCV). É um Pix estático, sem valor definido.
-- `pix.copyPasteCode` guarda o código "Pix copia e cola" decodificado desse QR. O botão **Copiar código Pix** copia esse código; sem ele, copia a chave. A validação exige que o código seja um BR Code da mesma chave.
-- `pix.paymentUrl` guarda o link de cobrança do Nubank, exibido como **Abrir página de pagamento**.
-- Se a chave mudar, gere um novo QR no app do banco e atualize os quatro campos juntos.
+- Use only a **random Pix key** (UUID format, created in the banking app). CPF, email, or phone-number keys would expose personal data on a public page; validation rejects those formats.
+- Fill in `pix.key` and `pix.recipientNamePt` (the name the donor sees in the banking app for verification).
+- QR Code: `public/media/support/pix-qr.png` was cropped from the QR code generated in the Nubank app, converted to dark modules on a white background with a quiet zone, and verified by automatic reading (OpenCV). It is a static Pix code with no amount set.
+- `pix.copyPasteCode` stores the "Pix copia e cola" code decoded from this QR code. The **Copiar código Pix** button copies that code; without it, the key is copied. Validation requires the code to be a BR Code for the same key.
+- `pix.paymentUrl` stores the Nubank payment-request link, displayed as **Abrir página de pagamento**.
+- If the key changes, generate a new QR code in the banking app and update all four fields together.
 
 ## GitHub Sponsors
 
-A conta pessoal `higormflima` foi inscrita em 27/11/2026 e aguarda aprovação do GitHub. Requisitos do GitHub: autenticação em dois fatores, perfil de patrocínio, faixas de valor, conta bancária no país de residência via Stripe Connect e formulário fiscal W-8BEN. Doações de contas pessoais não têm taxa do GitHub; quem doa precisa ter conta no GitHub.
+The personal account `higormflima` was registered on 27/11/2026 and is awaiting GitHub approval. GitHub requirements: two-factor authentication, a sponsorship profile, tier amounts, a bank account in the country of residence through Stripe Connect, and a W-8BEN tax form. Donations from personal accounts have no GitHub fee; donors need a GitHub account.
 
-Para ativar depois da aprovação:
+To activate it after approval:
 
-1. Confira que `https://github.com/sponsors/higormflima` abre o perfil com as faixas publicadas.
-2. Em `src/lib/support.ts`, altere `githubSponsors.enabled` para `true`.
-3. Crie `.github/FUNDING.yml` com `github: higormflima` para exibir o botão **Sponsor** no repositório.
-4. Atualize o teste `configuração publicada é válida, exibe o Pix e mantém o GitHub Sponsors desligado até a aprovação` em `tests/support.test.mjs`, que hoje garante o canal desligado.
-5. Rode `pnpm.cmd test` e `pnpm.cmd build` antes de publicar.
+1. Verify that `https://github.com/sponsors/higormflima` opens the profile with the published tiers.
+2. In `src/lib/support.ts`, change `githubSponsors.enabled` to `true`.
+3. Create `.github/FUNDING.yml` with `github: higormflima` to display the **Sponsor** button in the repository.
+4. Update the `configuração publicada é válida, exibe o Pix e mantém o GitHub Sponsors desligado até a aprovação` test in `tests/support.test.mjs`, which currently verifies that the channel is disabled.
+5. Run `pnpm.cmd test` and `pnpm.cmd build` before publishing.

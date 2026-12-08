@@ -1,36 +1,38 @@
-# Tabelas de custos
+[English](cost-tables.md) | [Português (Brasil)](cost-tables.pt-BR.md)
 
-Toda tabela de preços ou custos de viagem nas páginas MDX usa o componente `src/components/CostTable.astro`. Não use tabelas Markdown para custos: o componente garante o mesmo layout em todas as viagens, no desktop e no celular.
+# Cost tables
 
-## Uso
+Every travel price or cost table on MDX pages uses the `src/components/CostTable.astro` component. Do not use Markdown tables for costs: the component ensures the same layout across all journeys on desktop and mobile.
+
+## Usage
 
 ```mdx
 import CostTable from '../../../src/components/CostTable.astro';
 
 <CostTable
-  caption="O que pagamos nesta viagem, em fevereiro de 2026 — não são preços atuais."
-  amountLabel="Total do casal"
+  caption="What we paid on this journey in February 2026 — these are not current prices."
+  amountLabel="Total for the couple"
   rows={[
-    { item: 'Passagem aérea', detail: '330€ por pessoa + 65€ de mala extra', amount: '725€' },
-    { item: 'Cabana', detail: '4 noites', amount: '710€' },
+    { item: 'Airfare', detail: '330€ per person + 65€ for extra baggage', amount: '725€' },
+    { item: 'Cabin', detail: '4 nights', amount: '710€' },
   ]}
-  total={{ label: 'Total aproximado', amount: '~2.537€' }}
+  total={{ label: 'Approximate total', amount: '~2.537€' }}
 />
 ```
 
-## Regras de conteúdo
+## Content rules
 
-- **Duas colunas.** A primeira traz o item; a segunda, o valor. Não acrescente colunas.
-- **Valor para o grupo inteiro, salvo exceção aprovada.** A coluna normalmente mostra quanto o grupo pagou, e `amountLabel` nomeia esse grupo ("Total do casal", "Total da família"). No Tour du Mont Blanc, o proprietário aprovou valores por pessoa; nesse caso, identifique claramente a base em `amountLabel` e use-a em todas as linhas e no total.
-- **Preço unitário no detalhe.** Quando a coluna mostra o valor do grupo, preço por pessoa, por noite ou por dia pode ficar em `detail`, junto de duração, quantidade e do que não foi comprado, em frase curta.
-- **Itens curtos.** `item` é um nome de duas ou três palavras. Quantidades como "5 dias" ou "4 noites" vão no detalhe.
-- **Valores aproximados com `~`.** Use `~` quando o valor for estimado ("cerca de 50€ de combustível") e no total, se ele for aproximado.
-- **Linha de total quando os valores somam.** Ela fecha a tabela e confere com a soma das linhas. Se não conferir, verifique antes de publicar. Omita `total` quando os valores forem médias, diárias ou preços avulsos que não podem ser somados.
-- **Etapas do motorhome.** Por decisão do proprietário, as tabelas podem repetir compras compartilhadas entre etapas e não mostram total. Incluem materiais, equipamentos e serviços diretamente relacionados, com quantidade, unitário e frete em `detail`, além do link para a planilha completa após a tabela. Isso não altera o total histórico da visão geral.
-- **Ordem nas etapas do motorhome.** Ordenar pelo valor pago, do maior para o menor. Compras com `allocation_uncertain: true` aparecem no final, também em ordem decrescente, com “Uso não individualizado na planilha” no detalhe, conforme autorização do proprietário. Ferramentas de uso geral sem aplicação comprovada ficam só na planilha completa. A planilha completa mantém a ordem original.
-- **Legenda com o contexto.** `caption` diz quando os valores foram pagos e que não são preços atuais. Ela substitui o parágrafo de aviso antes da tabela.
-- **Formato dos números.** Padrão brasileiro: vírgula decimal e ponto de milhar (`26,50€`, `2.537€`), com o símbolo da moeda colado ao número.
+- **Two columns.** The first contains the item; the second contains the amount. Do not add columns.
+- **Amount for the entire group, unless an exception is approved.** The column normally shows what the group paid, and `amountLabel` identifies that group ("Total for the couple", "Total for the family"). For the Tour du Mont Blanc, the owner approved per-person amounts; in that case, clearly identify the basis in `amountLabel` and use it on every row and in the total.
+- **Unit price in the detail.** When the column shows the group amount, the per-person, per-night, or per-day price can appear in `detail`, along with duration, quantity, and anything not purchased, in a short sentence.
+- **Short items.** `item` is a two- or three-word label. Quantities such as "5 days" or "4 nights" go in the detail.
+- **Approximate amounts with `~`.** Use `~` when the amount is estimated ("about 50€ in fuel") and in the total when it is approximate.
+- **Total row when amounts add up.** It closes the table and must match the sum of the rows. If it does not, verify it before publishing. Omit `total` for averages, daily rates, or standalone prices that cannot be added.
+- **Motorhome stages.** By the owner's decision, tables may repeat purchases shared between stages and do not show a total. They include directly related materials, equipment, and services, with quantity, unit cost, and shipping in `detail`, plus the link to the full spreadsheet after the table. This does not change the historical total in the overview.
+- **Motorhome stage order.** Sort by amount paid, highest to lowest. Purchases with `allocation_uncertain: true` appear at the end, also in descending order, with “Use not itemized in the spreadsheet” in the detail, as authorized by the owner. General-purpose tools without a verified application appear only in the full spreadsheet. The full spreadsheet retains the original order.
+- **Caption with context.** `caption` states when the amounts were paid and that they are not current prices. It replaces the warning paragraph before the table.
+- **Number format.** Brazilian standard: decimal comma and thousands period (`26,50€`, `2.537€`), with the currency symbol attached to the number.
 
-## Fontes
+## Sources
 
-Os valores seguem as regras gerais do projeto: vêm das transcrições e das confirmações registradas nos arquivos de revisão, sem inventar dados. Quando o vídeo não deixa claro se um preço é por pessoa ou por grupo, confirme com o proprietário e registre a confirmação no arquivo de revisão da transcrição e nos metadados YAML da viagem (`cost_eur` ou `cost_eur_per_person`).
+Amounts follow the project's general rules: they come from transcripts and confirmations recorded in review files, without inventing data. When a video does not clarify whether a price is per person or per group, confirm it with the owner and record the confirmation in the transcript review file and the journey's YAML metadata (`cost_eur` or `cost_eur_per_person`).

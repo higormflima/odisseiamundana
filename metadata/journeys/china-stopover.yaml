@@ -1,8 +1,7 @@
 journey_id: china-stopover
 title: "Escala em Pequim: nossa visita à Grande Muralha"
-summary: >
-  Uma conexão de cerca de 13 horas entre Varsóvia e Manila nos permitiu visitar
-  Mutianyu, um trecho da Grande Muralha nos arredores de Pequim.
+summary: |
+  Uma conexão de cerca de 13 horas entre Varsóvia e Manila nos permitiu visitar Mutianyu, um trecho da Grande Muralha nos arredores de Pequim.
 dates:
   year: 2025
   month: 11
@@ -22,6 +21,18 @@ geography:
     coordinates:
       lat: 39.90667
       lng: 116.3975
+    en:
+      name: Beijing
+  en:
+    continents:
+      - Asia
+    countries:
+      - China
+    regions:
+      - Beijing
+    destinations:
+      - Beijing
+      - Mutianyu
 transport:
   flights:
     - route:
@@ -33,14 +44,12 @@ activities:
   - activity_id: mutianyu-great-wall
     name: Grande Muralha em Mutianyu
     provider: Mutianyu
-    notes: >
-      Didi: 160 na ida e 109 na volta. Entrada, shuttle e teleférico: cerca de
-      400 para duas pessoas. Moeda confirmada pelo proprietário: yuan chinês (CNY).
+    notes: |
+      Didi: 160 na ida e 109 na volta. Entrada, shuttle e teleférico: cerca de 400 para duas pessoas. Moeda confirmada pelo proprietário: yuan chinês (CNY).
 budget:
   currency: CNY
-  notes: >
-    Didi 269 no total das duas corridas. Entrada, shuttle e teleférico cerca
-    de 400 para duas pessoas. Total aproximado de 669 yuan.
+  notes: |
+    Didi 269 no total das duas corridas. Entrada, shuttle e teleférico cerca de 400 para duas pessoas. Total aproximado de 669 yuan.
 trip_card:
   overall_rating: 7
   ratings:
@@ -59,43 +68,70 @@ gallery:
     - src: media/journeys/china-stopover/photos/china-001.jpg
       thumbnail: media/journeys/china-stopover/thumbnails/china-001.jpg
       alt: Trecho da Grande Muralha serpenteia por montanhas, visto através de uma pessoa em primeiro plano.
+      en:
+        alt: A section of the Great Wall winds through mountains, seen past a person in the foreground.
     - src: media/journeys/china-stopover/photos/china-002.jpg
       thumbnail: media/journeys/china-stopover/thumbnails/china-002.jpg
       alt: Mulher posa com os braços abertos sobre os degraus da Grande Muralha, com montanhas ao fundo.
+      en:
+        alt: Woman poses with her arms open on the steps of the Great Wall, with mountains in the background.
     - src: media/journeys/china-stopover/photos/china-003.jpg
       thumbnail: media/journeys/china-stopover/thumbnails/china-003.jpg
       alt: Homem posa em um trecho de escadaria da Grande Muralha, cercado por muralhas de pedra.
+      en:
+        alt: Man poses on a stairway of the Great Wall, surrounded by stone walls.
     - src: media/journeys/china-stopover/photos/china-004.jpg
       thumbnail: media/journeys/china-stopover/thumbnails/china-004.jpg
       alt: Sol baixo ilumina as montanhas e um trecho da Grande Muralha no horizonte.
+      en:
+        alt: Low sun lights the mountains and a section of the Great Wall on the horizon.
     - src: media/journeys/china-stopover/photos/china-005.jpg
       thumbnail: media/journeys/china-stopover/thumbnails/china-005.jpg
       alt: Casal posa junto à muralha de pedra, com montanhas ao fundo.
       caption: Um registro do nosso passeio pela Grande Muralha em Mutianyu.
       cover: true
+      en:
+        alt: Couple poses beside the stone wall, with mountains in the background.
+        caption: A memento of our visit to the Great Wall at Mutianyu.
     - src: media/journeys/china-stopover/photos/china-006.jpg
       thumbnail: media/journeys/china-stopover/thumbnails/china-006.jpg
       alt: Mulher sentada sob um arco de pedra, com a Grande Muralha ao fundo.
+      en:
+        alt: Woman sits beneath a stone arch, with the Great Wall behind her.
     - src: media/journeys/china-stopover/photos/china-007.jpg
       thumbnail: media/journeys/china-stopover/thumbnails/china-007.jpg
       alt: Homem em pé sobre a Grande Muralha diante das montanhas.
+      en:
+        alt: Man stands on the Great Wall in front of the mountains.
     - src: media/journeys/china-stopover/photos/china-008.jpg
       thumbnail: media/journeys/china-stopover/thumbnails/china-008.jpg
       alt: Selfie do casal diante de um portal tradicional em uma rua de Pequim.
+      en:
+        alt: Couple taking a selfie in front of a traditional gateway on a Beijing street.
     - src: media/journeys/china-stopover/photos/china-009.jpg
       thumbnail: media/journeys/china-stopover/thumbnails/china-009.jpg
       alt: Casal brinca junto à muralha de pedra em um trecho cercado por montanhas.
+      en:
+        alt: Couple play beside the stone wall in a section surrounded by mountains.
     - src: media/journeys/china-stopover/photos/china-010.jpg
       thumbnail: media/journeys/china-stopover/thumbnails/china-010.jpg
       alt: Vista panorâmica da Grande Muralha com o casal em primeiro plano.
+      en:
+        alt: Panoramic view of the Great Wall with the couple in the foreground.
     - src: media/journeys/china-stopover/photos/china-011.jpg
       thumbnail: media/journeys/china-stopover/thumbnails/china-011.jpg
       alt: Casal caminha pela Grande Muralha sob o sol, visto de cima.
+      en:
+        alt: Couple walk along the Great Wall in the sun, seen from above.
     - src: media/journeys/china-stopover/photos/china-012.jpg
       thumbnail: media/journeys/china-stopover/thumbnails/china-012.jpg
       alt: Casal posa junto à muralha com o sol e as montanhas ao fundo.
       featured: true
-
+      en:
+        alt: Couple poses beside the wall with the sun and mountains in the background.
+  en:
+    title: Our visit to the Great Wall of China
+    collection_title: Beijing, China
 provenance:
   - source_type: transcript
     verification_status: unverified
@@ -119,3 +155,6 @@ provenance:
       - budget.currency
       - dates.year
       - dates.start_date
+en:
+  title: "Beijing layover: our visit to the Great Wall"
+  summary: A connection of about 13 hours between Warsaw and Manila allowed us to visit Mutianyu, a section of the Great Wall outside Beijing.

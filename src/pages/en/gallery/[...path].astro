@@ -1,0 +1,8 @@
+---
+import GalleryPage from '../../../views/GalleryPage.astro';
+import { galleryPaths } from '../../../views/paths.ts';
+
+export const getStaticPaths = () => galleryPaths('en');
+---
+
+<GalleryPage lang="en" collections={Astro.props.collections} collection={Astro.props.collection} />

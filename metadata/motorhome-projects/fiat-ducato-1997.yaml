@@ -1,6 +1,23 @@
 project_id: fiat-ducato-1997
 title: Camper FIAT Ducato
 summary: Nosso camper Fiat Ducato de 1997, uma nova casa sobre rodas para nossas aventuras na Europa.
+en:
+  title: FIAT Ducato Camper
+  summary: Our 1997 Fiat Ducato camper, a new home on wheels for our adventures in Europe.
+  notes: >-
+    Specification sheet received in 2026: length 6.0 m, height 3.10 m,
+    maximum authorized mass 2,800 kg, five registered seats, and
+    144,932 km on the date of the sheet. Technical inspection on 05/10/2026.
+    Reported maintenance: timing belt at 101,000 km; oil change on
+    01/09/2025 at 142,677 km; repairs to the brakes, front suspension, and
+    water pump. Information provided by the seller, pending verification.
+    Other unconfirmed details from the sheet: 140 × 200 cm mattress and
+    wooden step; Electrolux refrigerator with freezer, three gas
+    and smoke sensors, and 11-liter propane cylinder; 20-liter Thetford cassette;
+    440 Wp JaSolar Tiger Neo N-type panel, 108 cells, and 1,762 × 1,134 × 30 mm;
+    Volt Polska SOL MPPT charge controller for 12 or 24 V; 12 V, 1,800 Wh
+    Green Cell AGM32 VRLA battery; 12 V, 95 Ah Jenox Gold starter battery;
+    12 V, 1200 VA Victron Energy Phoenix inverter with pure sine wave.
 vehicle_model: Fiat Ducato 1997
 chassis: Motor 1.9 diesel e câmbio manual de cinco marchas.
 notes: >-
@@ -31,21 +48,33 @@ photos:
     thumbnail: media/motorhome-projects/fiat-ducato-1997/thumbnails/front.webp
     alt: Vista frontal do camper Fiat Ducato.
     detail: "IMG_0310.jpeg; SHA-256: e3acb5f4d8a16dcd52e27768096ce20bcdb43516ce0a8ae29fcc9fcc6b3186fe; placa borrada nos derivados."
+    en:
+      alt: Front view of the Fiat Ducato camper.
+      detail: "IMG_0310.jpeg; SHA-256: e3acb5f4d8a16dcd52e27768096ce20bcdb43516ce0a8ae29fcc9fcc6b3186fe; license plate blurred in the derivatives."
   - photo_id: left-side
     src: media/motorhome-projects/fiat-ducato-1997/optimized/left-side.webp
     thumbnail: media/motorhome-projects/fiat-ducato-1997/thumbnails/left-side.webp
     alt: Vista lateral esquerda do camper Fiat Ducato.
     detail: "IMG_0309.jpeg; SHA-256: bfc539d0d1ee2997f727f5c24330ae3361a4078165e0ff46ff2f910b92baa707."
+    en:
+      alt: Left-side view of the Fiat Ducato camper.
+      detail: "IMG_0309.jpeg; SHA-256: bfc539d0d1ee2997f727f5c24330ae3361a4078165e0ff46ff2f910b92baa707."
   - photo_id: rear
     src: media/motorhome-projects/fiat-ducato-1997/optimized/rear.webp
     thumbnail: media/motorhome-projects/fiat-ducato-1997/thumbnails/rear.webp
     alt: Vista traseira do camper Fiat Ducato.
     detail: "IMG_0314.jpeg; SHA-256: 9df9b0bd69d8afac41f3be7e4e6d023e55eb67b05897cb2ae0c9c2f0c94a0d85; placa borrada nos derivados."
+    en:
+      alt: Rear view of the Fiat Ducato camper.
+      detail: "IMG_0314.jpeg; SHA-256: 9df9b0bd69d8afac41f3be7e4e6d023e55eb67b05897cb2ae0c9c2f0c94a0d85; license plate blurred in the derivatives."
   - photo_id: right-side
     src: media/motorhome-projects/fiat-ducato-1997/optimized/right-side.webp
     thumbnail: media/motorhome-projects/fiat-ducato-1997/thumbnails/right-side.webp
     alt: Vista lateral direita do camper Fiat Ducato.
     detail: "IMG_0312.jpeg; SHA-256: f55294608853e3cedb88c303c140ea8a8f42c168d29f156c02d4f5cd37bb9443."
+    en:
+      alt: Right-side view of the Fiat Ducato camper.
+      detail: "IMG_0312.jpeg; SHA-256: f55294608853e3cedb88c303c140ea8a8f42c168d29f156c02d4f5cd37bb9443."
 videos:
   - video_id: jUec9aofo50
     youtube_url: https://www.youtube.com/watch?v=jUec9aofo50
@@ -58,6 +87,12 @@ systems:
       - Banco conversível em cama de solteiro.
     video_ids:
       - jUec9aofo50
+    en:
+      title: Living area and beds
+      equipment:
+        - Double bed over the cab.
+        - Table and benches that convert into a second double bed.
+        - Bench that converts into a single bed.
   - system_id: kitchen-and-gas
     title: Cozinha e gás
     equipment:
@@ -66,6 +101,12 @@ systems:
       - Aquecimento do ambiente e da água a gás.
     video_ids:
       - jUec9aofo50
+    en:
+      title: Kitchen and gas
+      equipment:
+        - Two-burner gas stove and sink.
+        - Refrigerator powered by gas, the vehicle battery, or an external power supply.
+        - Gas-powered space and water heating.
   - system_id: water-and-bathroom
     title: Água e banheiro
     equipment:
@@ -75,6 +116,13 @@ systems:
       - Reservatório de água usada de 60 litros.
     video_ids:
       - jUec9aofo50
+    en:
+      title: Water and bathroom
+      equipment:
+        - Two fresh-water tanks holding 100 and 80 liters.
+        - 10-liter Truma water heater.
+        - Bathroom with a shower and cassette toilet.
+        - 60-liter gray-water tank.
   - system_id: electrical
     title: Sistema elétrico
     equipment:
@@ -85,6 +133,14 @@ systems:
       - Conexão para energia externa.
     video_ids:
       - jUec9aofo50
+    en:
+      title: Electrical system
+      equipment:
+        - 440 W solar panel.
+        - 30 A solar charge controller.
+        - 150 Ah AGM house battery.
+        - Victron inverter.
+        - Shore-power connection.
 provenance:
   - source_type: transcript
     verification_status: unverified
