@@ -24,6 +24,7 @@ const publicMediaDirectories = [
   'journeys/philippines-palawan/thumbnails',
   'journeys/tour-du-mont-blanc/thumbnails',
   'journeys/tour-du-mont-blanc/optimized',
+  'journeys/tatra-poland/optimized',
   'collaborations',
 ];
 

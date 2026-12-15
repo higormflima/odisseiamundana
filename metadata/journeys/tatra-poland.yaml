@@ -1,0 +1,147 @@
+journey_id: tatra-poland
+title: Montanhas Tatra: trilhas e abrigos de montanha
+summary: |
+  Reunimos vídeos de duas visitas a Zakopane e ao Parque Nacional dos Tatra: trilhas, hospedagens em abrigos e dicas para explorar as montanhas do sul da Polônia.
+en:
+  title: Tatra Mountains: trails and mountain shelters
+  summary: |
+    We brought together videos from two visits to Zakopane and Tatra National Park: trails, mountain shelters, and tips for exploring southern Poland's mountains.
+geography:
+  continents:
+    - Europa
+  countries:
+    - Polônia
+  regions:
+    - Montanhas Tatra
+    - Zakopane
+  destinations:
+    - Zakopane
+    - Parque Nacional dos Tatra
+    - Nosal
+    - Hala Gąsienicowa
+    - Dolina Chochołowska
+    - Dolina Pięciu Stawów
+    - Morskie Oko
+  en:
+    continents:
+      - Europe
+    countries:
+      - Poland
+    regions:
+      - Tatra Mountains
+      - Zakopane
+    destinations:
+      - Zakopane
+      - Tatra National Park
+      - Nosal
+      - Hala Gąsienicowa
+      - Chochołowska Valley
+      - Five Lakes Valley
+      - Morskie Oko
+  representative_point:
+    name: Zakopane, Polônia
+    coordinates:
+      lat: 49.2990
+      lng: 19.9489
+    en:
+      name: Zakopane, Poland
+trip_card:
+  overall_rating: 9
+  ratings:
+    nature: 10
+    experiences: 10
+    food: 10
+    prices: 8
+    infrastructure: 10
+    accessibility: 10
+    culture: 9
+    safety: 10
+gallery:
+  title: Nossa viagem pelas montanhas Tatra em imagens
+  collection_title: Montanhas Tatra
+  en:
+    title: Our Tatra Mountains journey in photos
+    collection_title: Tatra Mountains
+  photos:
+    - src: media/journeys/tatra-poland/optimized/photos/tatra-poland-001.jpg
+      thumbnail: media/journeys/tatra-poland/optimized/thumbnails/tatra-poland-001.jpg
+      alt: Viajante sentado à beira de um lago de montanha, com encostas rochosas ao fundo.
+      caption: Uma pausa junto ao lago durante a caminhada.
+      cover: true
+      en:
+        alt: Hiker sitting beside a mountain lake, with rocky slopes in the background.
+        caption: A break by the lake during the hike.
+    - src: media/journeys/tatra-poland/optimized/photos/tatra-poland-002.jpg
+      thumbnail: media/journeys/tatra-poland/optimized/thumbnails/tatra-poland-002.jpg
+      alt: Panorama de um lago cercado por montanhas altas sob um céu azul com nuvens.
+      caption: Um vale de montanha visto da trilha.
+      en:
+        alt: Panorama of a lake surrounded by high mountains beneath a blue, cloud-filled sky.
+        caption: A mountain valley viewed from the trail.
+    - src: media/journeys/tatra-poland/optimized/photos/tatra-poland-003.jpg
+      thumbnail: media/journeys/tatra-poland/optimized/thumbnails/tatra-poland-003.jpg
+      alt: Viajante em pé sobre uma rocha junto a um lago, diante de uma encosta dos Tatras.
+      caption: Uma parada para apreciar a paisagem.
+      en:
+        alt: Hiker standing on a rock beside a lake, facing a Tatra Mountains slope.
+        caption: A stop to take in the scenery.
+    - src: media/journeys/tatra-poland/optimized/photos/tatra-poland-004.jpg
+      thumbnail: media/journeys/tatra-poland/optimized/thumbnails/tatra-poland-004.jpg
+      alt: Viajante agachado junto à água de um lago alpino, com uma trilha de pedras à esquerda.
+      caption: A trilha acompanha a margem do lago.
+      en:
+        alt: Hiker crouching by an alpine lake, with a stone trail on the left.
+        caption: The trail follows the lakeshore.
+    - src: media/journeys/tatra-poland/optimized/photos/tatra-poland-005.jpg
+      thumbnail: media/journeys/tatra-poland/optimized/thumbnails/tatra-poland-005.jpg
+      alt: Vista aérea de uma vila aos pés de uma longa cadeia de montanhas.
+      caption: Casas de Zakopane e as montanhas ao fundo.
+      en:
+        alt: Aerial view of a village at the foot of a long mountain range.
+        caption: Houses in Zakopane with the mountains in the background.
+    - src: media/journeys/tatra-poland/optimized/photos/tatra-poland-006.jpg
+      thumbnail: media/journeys/tatra-poland/optimized/thumbnails/tatra-poland-006.jpg
+      alt: Vista aérea de casas e campos verdes em uma vila cercada por montanhas.
+      caption: Paisagem da região de Zakopane.
+      en:
+        alt: Aerial view of houses and green fields in a village surrounded by mountains.
+        caption: Scenery in the Zakopane area.
+    - src: media/journeys/tatra-poland/optimized/photos/tatra-poland-007.jpg
+      thumbnail: media/journeys/tatra-poland/optimized/thumbnails/tatra-poland-007.jpg
+      alt: Panorama de lagos e encostas verdes entre montanhas dos Tatras.
+      caption: Lagos de montanha vistos de um ponto elevado.
+      en:
+        alt: Panorama of lakes and green slopes among the Tatra Mountains.
+        caption: Mountain lakes seen from above.
+provenance:
+  - source_type: youtube_metadata
+    verification_status: reviewed
+    source_id: PLA8vGdq_0fiPozcOsSmYHKa2YCgPpOnDN
+    fields:
+      - title
+      - summary
+      - geography
+      - video_series
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-provided-images
+    fields:
+      - gallery.photos
+  - source_type: external_source
+    verification_status: reviewed
+    source_id: https://dateandtime.info/pl/citycoordinates.php?id=3080866
+    fields:
+      - geography.representative_point
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-provided-trip-ratings
+    fields:
+      - trip_card.overall_rating
+      - trip_card.ratings.nature
+      - trip_card.ratings.experiences
+      - trip_card.ratings.food
+      - trip_card.ratings.prices
+      - trip_card.ratings.infrastructure
+      - trip_card.ratings.accessibility
+      - trip_card.ratings.culture
+      - trip_card.ratings.safety
