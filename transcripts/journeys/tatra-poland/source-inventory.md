@@ -4,6 +4,7 @@
 - Canal: Odisseia Mundana
 - Escopo: coleção temática com vídeos de duas visitas a Zakopane e ao Parque Nacional dos Tatra. Os títulos, IDs e ordem abaixo foram conferidos no inventário local da playlist; descrições locais fornecem contexto e datas parciais.
 - Estado: transcrições não localizadas; descrições ainda não revisadas integralmente. A página permanece em rascunho.
+- Galeria: sete fotos fornecidas pelo proprietário, com originais preservados nos diretórios de origem e versões JPEG otimizadas em `media/journeys/tatra-poland/optimized/`.
 
 ## Vídeos e fontes locais
 
@@ -28,3 +29,15 @@
 - As descrições dos vídeos 7, 9 e 12 situam uma caminhada de quatro dias em setembro de 2023, com pernoites em Murowaniec, Pięć Stawów e Morskie Oko. O vídeo 8 apresenta o abrigo Murowaniec. O vídeo 10 apresenta Morskie Oko, mas sua relação temporal com a caminhada de 2023 não é explicitada na descrição.
 - A descrição do vídeo 11 apresenta o hostel Good Bye Lenin, sem confirmar a data da visita.
 - As descrições são fontes preservadas em `imports/`; nenhuma transcrição foi encontrada em `transcripts/` para estes IDs.
+
+## Fotos da galeria
+
+| Arquivo original | Diretório de origem | Uso na galeria |
+|---|---|---|
+| `5 Stawow.00_15_02_12.Still005.png` | `D:/IMAGENS 2023/20230920 Tatras Fran/` | Viajante junto a um lago de montanha |
+| `IMG_0095.jpeg` | `D:/IMAGENS 2023/20230920 Tatras Fran/` | Panorama do vale e do lago |
+| `IMG_4008.jpeg` | `D:/IMAGENS 2023/20230920 Tatras Fran/` | Viajante junto ao lago |
+| `IMG_4016.jpeg` | `D:/IMAGENS 2023/20230920 Tatras Fran/` | Trilha à margem do lago |
+| `DJI_0921.JPG` | `G:/IMAGENS 2020 - 22/Mavic Air 2020-22/20200808 Zakopane/` | Vista aérea da vila e das montanhas |
+| `DJI_0925.JPG` | `G:/IMAGENS 2020 - 22/Mavic Air 2020-22/20200808 Zakopane/` | Vista aérea da vila e das montanhas |
+| `photo_2021-05-26_23-03-58.jpg` | `G:/IMAGENS 2020 - 22/Mavic Air 2020-22/20200808 Zakopane/` | Panorama de lagos e montanhas |

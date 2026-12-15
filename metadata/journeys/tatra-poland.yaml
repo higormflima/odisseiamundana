@@ -38,6 +38,63 @@ geography:
       - Chochołowska Valley
       - Five Lakes Valley
       - Morskie Oko
+gallery:
+  title: Nossa viagem pelas montanhas Tatra em imagens
+  collection_title: Montanhas Tatra
+  en:
+    title: Our Tatra Mountains journey in photos
+    collection_title: Tatra Mountains
+  photos:
+    - src: media/journeys/tatra-poland/optimized/photos/tatra-poland-001.jpg
+      thumbnail: media/journeys/tatra-poland/optimized/thumbnails/tatra-poland-001.jpg
+      alt: Viajante sentado à beira de um lago de montanha, com encostas rochosas ao fundo.
+      caption: Uma pausa junto ao lago durante a caminhada.
+      cover: true
+      en:
+        alt: Hiker sitting beside a mountain lake, with rocky slopes in the background.
+        caption: A break by the lake during the hike.
+    - src: media/journeys/tatra-poland/optimized/photos/tatra-poland-002.jpg
+      thumbnail: media/journeys/tatra-poland/optimized/thumbnails/tatra-poland-002.jpg
+      alt: Panorama de um lago cercado por montanhas altas sob um céu azul com nuvens.
+      caption: Um vale de montanha visto da trilha.
+      en:
+        alt: Panorama of a lake surrounded by high mountains beneath a blue, cloud-filled sky.
+        caption: A mountain valley viewed from the trail.
+    - src: media/journeys/tatra-poland/optimized/photos/tatra-poland-003.jpg
+      thumbnail: media/journeys/tatra-poland/optimized/thumbnails/tatra-poland-003.jpg
+      alt: Viajante em pé sobre uma rocha junto a um lago, diante de uma encosta dos Tatras.
+      caption: Uma parada para apreciar a paisagem.
+      en:
+        alt: Hiker standing on a rock beside a lake, facing a Tatra Mountains slope.
+        caption: A stop to take in the scenery.
+    - src: media/journeys/tatra-poland/optimized/photos/tatra-poland-004.jpg
+      thumbnail: media/journeys/tatra-poland/optimized/thumbnails/tatra-poland-004.jpg
+      alt: Viajante agachado junto à água de um lago alpino, com uma trilha de pedras à esquerda.
+      caption: A trilha acompanha a margem do lago.
+      en:
+        alt: Hiker crouching by an alpine lake, with a stone trail on the left.
+        caption: The trail follows the lakeshore.
+    - src: media/journeys/tatra-poland/optimized/photos/tatra-poland-005.jpg
+      thumbnail: media/journeys/tatra-poland/optimized/thumbnails/tatra-poland-005.jpg
+      alt: Vista aérea de uma vila aos pés de uma longa cadeia de montanhas.
+      caption: Casas de Zakopane e as montanhas ao fundo.
+      en:
+        alt: Aerial view of a village at the foot of a long mountain range.
+        caption: Houses in Zakopane with the mountains in the background.
+    - src: media/journeys/tatra-poland/optimized/photos/tatra-poland-006.jpg
+      thumbnail: media/journeys/tatra-poland/optimized/thumbnails/tatra-poland-006.jpg
+      alt: Vista aérea de casas e campos verdes em uma vila cercada por montanhas.
+      caption: Paisagem da região de Zakopane.
+      en:
+        alt: Aerial view of houses and green fields in a village surrounded by mountains.
+        caption: Scenery in the Zakopane area.
+    - src: media/journeys/tatra-poland/optimized/photos/tatra-poland-007.jpg
+      thumbnail: media/journeys/tatra-poland/optimized/thumbnails/tatra-poland-007.jpg
+      alt: Panorama de lagos e encostas verdes entre montanhas dos Tatras.
+      caption: Lagos de montanha vistos de um ponto elevado.
+      en:
+        alt: Panorama of lakes and green slopes among the Tatra Mountains.
+        caption: Mountain lakes seen from above.
 provenance:
   - source_type: youtube_metadata
     verification_status: reviewed
@@ -47,3 +104,8 @@ provenance:
       - summary
       - geography
       - video_series
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-provided-images
+    fields:
+      - gallery.photos
