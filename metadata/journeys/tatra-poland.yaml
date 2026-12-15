@@ -45,6 +45,17 @@ geography:
       lng: 19.9489
     en:
       name: Zakopane, Poland
+trip_card:
+  overall_rating: 9
+  ratings:
+    nature: 10
+    experiences: 10
+    food: 10
+    prices: 8
+    infrastructure: 10
+    accessibility: 10
+    culture: 9
+    safety: 10
 gallery:
   title: Nossa viagem pelas montanhas Tatra em imagens
   collection_title: Montanhas Tatra
@@ -121,3 +132,16 @@ provenance:
     source_id: https://dateandtime.info/pl/citycoordinates.php?id=3080866
     fields:
       - geography.representative_point
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-provided-trip-ratings
+    fields:
+      - trip_card.overall_rating
+      - trip_card.ratings.nature
+      - trip_card.ratings.experiences
+      - trip_card.ratings.food
+      - trip_card.ratings.prices
+      - trip_card.ratings.infrastructure
+      - trip_card.ratings.accessibility
+      - trip_card.ratings.culture
+      - trip_card.ratings.safety
