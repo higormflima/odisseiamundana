@@ -56,27 +56,31 @@ export function formatJourneyDuration(days, lang = 'pt') {
  * @param {T[]} pages
  * @param {string} journeyId
  * @param {import('../i18n/config.ts').Lang} [lang]
+ * @param {boolean} [includeDrafts] Inclui páginas em rascunho na prévia local.
  * @returns {T | undefined}
  */
-export function findJourneySummaryPage(pages, journeyId, lang = 'pt') {
-  return pickByLanguage(pages.filter((entry) =>
+export function findJourneySummaryPage(pages, journeyId, lang = 'pt', includeDrafts = false) {
+  const isSummary = (entry) =>
     entry.data.journey_id.id === journeyId
-    && entry.data.episode_id === JOURNEY_SUMMARY_EPISODE_ID
-    && entry.data.status === 'published'), lang);
+    && entry.data.episode_id === JOURNEY_SUMMARY_EPISODE_ID;
+  const published = pickByLanguage(pages.filter((entry) => isSummary(entry) && entry.data.status === 'published'), lang);
+  if (published || !includeDrafts) return published;
+  return pickByLanguage(pages.filter((entry) => isSummary(entry) && entry.data.status !== 'published'), lang);
 }
 
 /**
- * Monta os marcadores do mapa a partir dos metadados e das páginas publicadas.
- * Viagens sem `geography.representative_point` ou sem página de resumo publicada ficam de fora.
+ * Monta os marcadores do mapa a partir dos metadados e das páginas de resumo.
+ * Por padrão, considera apenas páginas publicadas; `includeDrafts` habilita a prévia local.
  *
  * @param {object} input
  * @param {Array<{ id: string, data: any }>} input.journeys
  * @param {Array<{ data: { journey_id: { id: string }, episode_id: string, status: string, language?: string, youtube_video_id?: { id: string } } }>} input.pages
  * @param {Array<{ id: string, data: any }>} [input.videos]
+ * @param {boolean} [input.includeDrafts] Inclui páginas em rascunho na prévia local.
  * @param {string} input.base URL base do site, terminada em `/`.
  * @param {import('../i18n/config.ts').Lang} [input.lang]
  */
-export function buildJourneyMapEntries({ journeys, pages, videos = [], base, lang = 'pt' }) {
+export function buildJourneyMapEntries({ journeys, pages, videos = [], includeDrafts = false, base, lang = 'pt' }) {
   const videosById = new Map(videos.map((video) => [video.id, video.data]));
   const t = getDictionary(lang);
 
@@ -84,7 +88,7 @@ export function buildJourneyMapEntries({ journeys, pages, videos = [], base, lan
     const data = localize(source, lang);
     const geography = localize(source.geography, lang);
     const point = localize(geography?.representative_point, lang);
-    const page = findJourneySummaryPage(pages, id, lang);
+    const page = findJourneySummaryPage(pages, id, lang, includeDrafts);
     if (!point || !page) return [];
 
     const pageLang = page.data.language === lang ? lang : 'pt';

@@ -17,6 +17,7 @@ const publicMediaDirectories = [
   'journeys/finland-2026/thumbnails',
   'journeys/kenya/thumbnails',
   'journeys/kenya/optimized',
+  'journeys/istanbul-2023/optimized',
   'journeys/oman/thumbnails',
   'journeys/oman/optimized',
   'journeys/philippines-palawan/photos',

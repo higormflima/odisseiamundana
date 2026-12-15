@@ -38,6 +38,7 @@ const mapEntries = [
     journeys,
     pages,
     videos: await getCollection('videoMetadata'),
+    includeDrafts: import.meta.env.DEV,
     base,
     lang,
   }),
