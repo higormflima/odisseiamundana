@@ -1,0 +1,49 @@
+journey_id: tatra-poland
+title: Montanhas Tatra: trilhas e abrigos de montanha
+summary: |
+  Reunimos vídeos de duas visitas a Zakopane e ao Parque Nacional dos Tatra: trilhas, hospedagens em abrigos e dicas para explorar as montanhas do sul da Polônia.
+en:
+  title: Tatra Mountains: trails and mountain shelters
+  summary: |
+    We brought together videos from two visits to Zakopane and Tatra National Park: trails, mountain shelters, and tips for exploring southern Poland's mountains.
+geography:
+  continents:
+    - Europa
+  countries:
+    - Polônia
+  regions:
+    - Montanhas Tatra
+    - Zakopane
+  destinations:
+    - Zakopane
+    - Parque Nacional dos Tatra
+    - Nosal
+    - Hala Gąsienicowa
+    - Dolina Chochołowska
+    - Dolina Pięciu Stawów
+    - Morskie Oko
+  en:
+    continents:
+      - Europe
+    countries:
+      - Poland
+    regions:
+      - Tatra Mountains
+      - Zakopane
+    destinations:
+      - Zakopane
+      - Tatra National Park
+      - Nosal
+      - Hala Gąsienicowa
+      - Chochołowska Valley
+      - Five Lakes Valley
+      - Morskie Oko
+provenance:
+  - source_type: youtube_metadata
+    verification_status: reviewed
+    source_id: PLA8vGdq_0fiPozcOsSmYHKa2YCgPpOnDN
+    fields:
+      - title
+      - summary
+      - geography
+      - video_series
