@@ -38,6 +38,13 @@ geography:
       - Chochołowska Valley
       - Five Lakes Valley
       - Morskie Oko
+  representative_point:
+    name: Zakopane, Polônia
+    coordinates:
+      lat: 49.2990
+      lng: 19.9489
+    en:
+      name: Zakopane, Poland
 gallery:
   title: Nossa viagem pelas montanhas Tatra em imagens
   collection_title: Montanhas Tatra
@@ -109,3 +116,8 @@ provenance:
     source_id: owner-provided-images
     fields:
       - gallery.photos
+  - source_type: external_source
+    verification_status: reviewed
+    source_id: https://dateandtime.info/pl/citycoordinates.php?id=3080866
+    fields:
+      - geography.representative_point
