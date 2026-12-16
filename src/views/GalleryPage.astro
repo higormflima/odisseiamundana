@@ -81,7 +81,7 @@ const description = collection
         <section class="gallery-section">
           <h2>{g.collections}</h2>
           <p data-collection-empty hidden>{g.noFilteredCollections}</p>
-          {collections.length ? <GalleryCollectionCards collections={collections} lang={lang} /> : <p>{g.noCollections}</p>}
+          {collections.length ? <GalleryCollectionCards collections={collections} lang={lang} paginate /> : <p>{g.noCollections}</p>}
         </section>
         <section class="gallery-section">
           {photos.length ? <GalleryMasonry title={g.allPhotos} photos={photos} filterCollections lang={lang} /> : <h2>{g.allPhotos}</h2>}

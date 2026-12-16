@@ -18,18 +18,35 @@ Este comando consulta a YouTube Data API v3 para obter metadados públicos e lis
 
 O script não gera transcrições por reconhecimento de fala, não traduz faixas e não transforma a transcrição em conteúdo editorial. Faixas ausentes ou ambíguas exigem revisão ou obtenção manual pelo YouTube Studio. A revisão humana permanece necessária antes de usar fatos ou datas em metadados e conteúdo.
 
-Para obter somente os metadados dos vídeos de uma playlist:
+Configure uma única vez o caminho local do JSON OAuth. O arquivo deve permanecer fora do repositório:
 
 ```powershell
-pnpm youtube:metadata -- `
-  --client-secrets "<caminho-fora-do-repositório>" `
-  --journey-id finland-2026 `
-  --playlist-id PLA8vGdq_0fiP_0AZsVpPN7kTaztdiR70V `
-  --write-video-metadata `
-  --metadata-only
+[Environment]::SetEnvironmentVariable(
+  'YOUTUBE_OAUTH_CLIENT_SECRETS',
+  'C:\Users\user\AppData\Roaming\Google\youtube-desktop-client.json',
+  'User'
+)
+$env:YOUTUBE_OAUTH_CLIENT_SECRETS = 'C:\Users\user\AppData\Roaming\Google\youtube-desktop-client.json'
 ```
 
-Os arquivos são gravados em `metadata/videos/<journey-id>/`. O script preenche campos ausentes e preserva os valores que já existirem.
+Depois disso, uma única preparação recebe a URL ou o ID da playlist, grava os metadados dos vídeos e baixa as legendas disponíveis:
+
+```powershell
+pnpm youtube:prepare -- `
+  --journey-id finland-2026 `
+  --playlist-id "https://www.youtube.com/playlist?list=PLA8vGdq_0fiP_0AZsVpPN7kTaztdiR70V"
+```
+
+Também é possível indicar diretamente uma lista de URLs de vídeos:
+
+```powershell
+pnpm youtube:prepare -- `
+  --journey-id finland-2026 `
+  --video-id "https://youtu.be/<id-do-video-1>" `
+  --video-id "https://www.youtube.com/watch?v=<id-do-video-2>"
+```
+
+Os arquivos são gravados em `metadata/videos/<journey-id>/` e as fontes brutas em `transcripts/journeys/<journey-id>/`. O script preenche campos ausentes e preserva os valores e as transcrições que já existirem. Ao iniciar, ele abre o consentimento OAuth no navegador; essa autorização expira ao final da execução e não grava tokens.
 
 ## Configuração única do Google Cloud
 
@@ -49,8 +66,7 @@ Os vídeos 2 e 4 foram confirmados pelo proprietário como cenas com música e s
 Para consultar a playlist da Finlândia como primeiro teste, exclua os vídeos 2 e 4, que não têm narração. O vídeo 1 já possui fonte bruta local e será preservado sem nova consulta:
 
 ```powershell
-pnpm youtube:captions -- `
-  --client-secrets "C:\Users\user\AppData\Roaming\Google\youtube-desktop-client.json" `
+pnpm youtube:prepare -- `
   --journey-id finland-2026 `
   --playlist-id PLA8vGdq_0fiP_0AZsVpPN7kTaztdiR70V `
   --exclude-video-id ioZ2A5aPBIk `

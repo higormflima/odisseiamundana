@@ -31,6 +31,7 @@ export async function galleryPaths(lang: Lang) {
     pages: await getCollection('journeyPages'),
     base,
     lang,
+    includeDrafts: import.meta.env.DEV,
   });
   return [
     { params: { path: undefined }, props: { collections } },

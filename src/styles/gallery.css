@@ -16,6 +16,10 @@ body:has(.gallery-page) { min-width: 0; }
 .gallery-collection-summary { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .gallery-collection-link, .gallery-text-link, .gallery-breadcrumb a { color: var(--accent-dark); font-size: 13px; font-weight: 700; }
 .gallery-collection-card:hover .gallery-collection-link, .gallery-text-link:hover, .gallery-breadcrumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.gallery-collection-load-more { display: block; margin: 28px auto 0; padding: 12px 24px; border: 1px solid var(--accent-dark); background: transparent; color: var(--accent-dark); font: inherit; cursor: pointer; }
+.gallery-collection-load-more[hidden] { display: none; }
+.gallery-collection-load-more:hover { background: var(--surface); }
+.gallery-collection-load-more:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 3px; }
 .gallery-breadcrumb { margin-bottom: 32px; color: var(--muted); font-size: 13px; }
 .gallery-masonry-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; }
 .gallery-masonry-count { color: var(--muted); font-size: 13px; white-space: nowrap; }

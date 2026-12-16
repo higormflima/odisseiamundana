@@ -3,7 +3,7 @@
 - Playlist: [TATRA - Dicas sobre as montanhas do sul da Polônia](https://www.youtube.com/playlist?list=PLA8vGdq_0fiPozcOsSmYHKa2YCgPpOnDN)
 - Canal: Odisseia Mundana
 - Escopo: coleção temática com vídeos de duas visitas a Zakopane e ao Parque Nacional dos Tatra. Os títulos, IDs e ordem abaixo foram conferidos no inventário local da playlist; descrições locais fornecem contexto e datas parciais.
-- Estado: transcrições não localizadas; descrições ainda não revisadas integralmente. A página permanece em rascunho.
+- Estado: descrições revisadas e conteúdo editorial publicado. As transcrições não foram localizadas.
 - Galeria: sete fotos fornecidas pelo proprietário, com originais preservados nos diretórios de origem e versões JPEG otimizadas em `media/journeys/tatra-poland/optimized/`.
 
 ## Vídeos e fontes locais

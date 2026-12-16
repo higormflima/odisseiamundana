@@ -56,7 +56,7 @@ const pt = {
   },
   cookies: {
     title: 'Sua privacidade importa',
-    description: 'Usamos armazenamento necessário para guardar esta escolha. Com sua autorização, o Google Analytics nos ajuda a entender como o site é utilizado. Não usamos cookies de publicidade.',
+    description: 'Usamos armazenamento necessário para guardar esta escolha. O Cloudflare Web Analytics mede o uso de forma agregada e sem cookies. Com sua autorização, o Google Analytics fornece métricas adicionais. Não usamos cookies de publicidade.',
     accept: 'Aceitar todos',
     reject: 'Rejeitar opcionais',
     customize: 'Personalizar preferências',
@@ -513,7 +513,7 @@ const en: DeepPartial<Dictionary> = {
   },
   cookies: {
     title: 'Your privacy matters',
-    description: 'We use necessary storage to remember this choice. With your permission, Google Analytics helps us understand how the site is used. We do not use advertising cookies.',
+    description: 'We use necessary storage to remember this choice. Cloudflare Web Analytics measures usage in aggregate without cookies. With your permission, Google Analytics provides additional metrics. We do not use advertising cookies.',
     accept: 'Accept all',
     reject: 'Reject optional',
     customize: 'Customize preferences',

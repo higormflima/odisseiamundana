@@ -47,6 +47,24 @@ pnpm preview
 
 Os testes verificam casos válidos e inválidos dos contratos JSON Schema e referências entre páginas editoriais e viagens. O build valida os metadados YAML contra os contratos JSON Schema antes de gerar as páginas.
 
+## Analytics
+
+O Google Analytics continua controlado pelo consentimento de cookies. O Cloudflare
+Web Analytics usa um beacon sem cookies e é incluído apenas quando a variável
+`PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` estiver definida.
+
+Para testar localmente, informe o token no PowerShell antes de iniciar o Astro:
+
+```powershell
+$env:PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN = 'TOKEN-DO-CLOUDFLARE'
+pnpm dev
+```
+
+Na produção, cadastre uma variável de repositório no GitHub chamada
+`PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN`. O workflow de publicação a entrega ao
+Astro durante o build. Como o token precisa aparecer no código enviado ao
+navegador, ele é público e não deve ser cadastrado como secret.
+
 ## Organização do conteúdo
 
 - `metadata/`: dados estruturados em YAML, separados da apresentação.
@@ -104,6 +122,10 @@ A galeria e seu link no menu também são gerados no build de produção. A gale
 Somente nas fotos ampliadas, a galeria, as coleções, os destaques e os relatos mostram uma identificação discreta no canto inferior direito da área visível da imagem, acompanhando seu tamanho e o zoom. O texto usa `gallery.collection_title` (ou `title`) e o mês inicial/ano em `dates`, por exemplo `México · Fev 2024`. Esses dados descrevem o contexto da viagem, não a localização ou data exata da fotografia; em viagens que atravessam meses, mantém-se o mês inicial. Não são criados metadados por foto nem alteradas as imagens. Sem mês e ano conhecidos, o período é omitido; sem contexto disponível, a identificação fica oculta. As miniaturas permanecem sem sobreposição e as legendas descritivas dos relatos são preservadas.
 
 Na página inicial, a chamada para a galeria usa uma seleção editorial de até seis miniaturas de viagens publicadas, definida em `src/pages/pt/index.astro`. Imagens indisponíveis ou de viagens não publicadas são omitidas; a seleção pode ser atualizada sem alterar a galeria principal.
+
+A seção “Destaques fotográficos” da galeria também mantém exatamente seis fotos, no máximo. Incluir uma nova foto nessa seleção exige substituir uma das seis existentes; novas viagens não devem acrescentar um sétimo destaque automaticamente. As fotos continuam disponíveis na galeria da própria viagem e na galeria geral.
+
+Na página principal da galeria, a área “Coleções de viagens” mostra inicialmente oito coleções no desktop e seis no celular. O botão “Carregar mais” revela os grupos seguintes sem remover as coleções restantes.
 
 A página inicial usa animações discretas: entrada única do retrato com fade e expansão a partir do centro, órbita de 60 segundos do arco e dos pontos, respiração suave de uma circunferência, entrada única dos marcadores do mapa, halo suave repetido a cada cinco segundos em cada ponto e dois ciclos adicionais de destaque no marcador selecionado. O halo contínuo anima apenas escala e opacidade, mantendo o centro do marcador parado. No layout de uma coluna, o espaço antes do texto acomoda também a circunferência externa do retrato. Os efeitos usam CSS e JavaScript nativos, respeitam `prefers-reduced-motion` e ficam pausados fora da área visível ou com a aba oculta. O mapa não recebe zoom ou deslocamento automático adicional; essas animações são ativadas somente na página inicial.
 

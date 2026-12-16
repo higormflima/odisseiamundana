@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import SocialLinks from '../components/SocialLinks.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import CloudflareWebAnalytics from '../components/CloudflareWebAnalytics.astro';
 import SearchModal from '../components/SearchModal.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import { getCollection } from 'astro:content';
@@ -63,6 +64,7 @@ const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, siteUrl).href;
 const shareImageUrl = new URL(image ?? assetPath('media/branding/optimized/logo-primary.png'), siteUrl).href;
 const alternateLinks = Object.entries(alternates) as Array<[Lang, string]>;
 const hasAlternates = !noindex && alternateLinks.length > 1;
+const cloudflareAnalyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim();
 
 const visibleSystemPages = await getCollection('motorhomeSystemPages', (page) => isVisible(page.data.status));
 const systemPagesFor = (projectId: string) => pickVersionsByLanguage(
@@ -141,6 +143,7 @@ const navigationLinks: NavigationLink[] = [
         ad_personalization: 'denied'
       });
     </script>
+    {cloudflareAnalyticsToken && <CloudflareWebAnalytics token={cloudflareAnalyticsToken} />}
     <title>{pageTitle}</title>
     <slot name="head" />
   </head>

@@ -18,18 +18,35 @@ This command queries the YouTube Data API v3 to obtain public metadata and list 
 
 The script does not generate transcripts through speech recognition, translate tracks, or turn a transcript into editorial content. Missing or ambiguous tracks require review or manual retrieval through YouTube Studio. Human review remains necessary before using facts or dates in metadata and content.
 
-To retrieve only the metadata for a playlist's videos:
+Configure the local OAuth JSON path once. Keep the file outside the repository:
 
 ```powershell
-pnpm youtube:metadata -- `
-  --client-secrets "<caminho-fora-do-repositório>" `
-  --journey-id finland-2026 `
-  --playlist-id PLA8vGdq_0fiP_0AZsVpPN7kTaztdiR70V `
-  --write-video-metadata `
-  --metadata-only
+[Environment]::SetEnvironmentVariable(
+  'YOUTUBE_OAUTH_CLIENT_SECRETS',
+  'C:\Users\user\AppData\Roaming\Google\youtube-desktop-client.json',
+  'User'
+)
+$env:YOUTUBE_OAUTH_CLIENT_SECRETS = 'C:\Users\user\AppData\Roaming\Google\youtube-desktop-client.json'
 ```
 
-Files are written to `metadata/videos/<journey-id>/`. The script fills missing fields and preserves existing values.
+A single preparation command accepts the playlist URL or ID, writes video metadata, and downloads available captions:
+
+```powershell
+pnpm youtube:prepare -- `
+  --journey-id finland-2026 `
+  --playlist-id "https://www.youtube.com/playlist?list=PLA8vGdq_0fiP_0AZsVpPN7kTaztdiR70V"
+```
+
+Individual video URLs may also be supplied:
+
+```powershell
+pnpm youtube:prepare -- `
+  --journey-id finland-2026 `
+  --video-id "https://youtu.be/<video-id-1>" `
+  --video-id "https://www.youtube.com/watch?v=<video-id-2>"
+```
+
+Files are written to `metadata/videos/<journey-id>/`, and raw captions to `transcripts/journeys/<journey-id>/`. Existing metadata values and raw transcripts are preserved. The command requests browser OAuth authorization at startup; the token is not persisted and expires with the execution.
 
 ## One-time Google Cloud setup
 
@@ -49,8 +66,7 @@ Videos 2 and 4 were confirmed by the owner to be music-only scenes without narra
 To query the Finland playlist as the first test, exclude videos 2 and 4, which have no narration. Video 1 already has a local raw source and will be preserved without a new query:
 
 ```powershell
-pnpm youtube:captions -- `
-  --client-secrets "C:\Users\user\AppData\Roaming\Google\youtube-desktop-client.json" `
+pnpm youtube:prepare -- `
   --journey-id finland-2026 `
   --playlist-id PLA8vGdq_0fiP_0AZsVpPN7kTaztdiR70V `
   --exclude-video-id ioZ2A5aPBIk `

@@ -16,6 +16,7 @@
     "gallery:process": "node scripts/gallery-process.mjs",
     "gallery:validate": "node scripts/gallery-validate.mjs",
     "youtube:captions": "node scripts/youtube-captions.mjs",
+    "youtube:prepare": "node scripts/youtube-captions.mjs --prepare",
     "youtube:metadata": "node scripts/youtube-captions.mjs",
     "test": "node --experimental-strip-types --test"
   },

@@ -89,6 +89,33 @@ test('usa somente dados disponíveis no card', () => {
   assert.equal(bare.image, undefined);
 });
 
+test('usa a capa da galeria quando o resumo não tem vídeo principal', () => {
+  const [entry] = buildJourneyMapEntries({
+    journeys: [journey('gallery', {
+      geography: { representative_point: point },
+      gallery: {
+        photos: [
+          { thumbnail: 'media/journeys/gallery/first.jpg', alt: 'Primeira foto' },
+          {
+            thumbnail: 'media/journeys/gallery/cover.jpg',
+            alt: 'Capa da viagem',
+            cover: true,
+            en: { alt: 'Journey cover' },
+          },
+        ],
+      },
+    })],
+    pages: [summaryPage('gallery')],
+    base: '/site/',
+    lang: 'en',
+  });
+
+  assert.deepEqual(entry.image, {
+    src: '/site/media/journeys/gallery/cover.jpg',
+    alt: 'Journey cover',
+  });
+});
+
 test('leva ao card apenas a nota geral, mantendo os marcadores de viagens avaliadas e não avaliadas', () => {
   const entries = buildJourneyMapEntries({
     journeys: [

@@ -12,24 +12,63 @@ interface Collection {
   photos: unknown[];
   cover: { thumbnail: string; alt: string; thumbnailSize?: { width: number; height: number } | null; focalPoint?: { x: number; y: number } };
 }
-interface Props { collections: Collection[]; lang?: Lang }
-const { collections, lang = langFromUrl(Astro.url) } = Astro.props;
+interface Props { collections: Collection[]; lang?: Lang; paginate?: boolean }
+const { collections, lang = langFromUrl(Astro.url), paginate = false } = Astro.props;
 const t = getDictionary(lang);
 ---
 
-<div class="gallery-collection-grid">
-  {collections.map((collection) => (
-    <a class="gallery-collection-card" data-collection-id={collection.id} href={collection.href}>
-      <img src={collection.cover.thumbnail} alt="" width={collection.cover.thumbnailSize?.width} height={collection.cover.thumbnailSize?.height} style={collection.cover.focalPoint ? `object-position: ${collection.cover.focalPoint.x}% ${collection.cover.focalPoint.y}%` : undefined} loading="lazy" decoding="async" />
-      <div>
-        <p class="gallery-collection-meta">
-          {collection.period && <span>{collection.period} · </span>}
-          {t.common.photoCount(collection.photos.length)}
-        </p>
-        <h3>{collection.title}</h3>
-        {collection.summary && <p class="gallery-collection-summary">{collection.summary}</p>}
-        <span class="gallery-collection-link">{t.gallery.exploreCollection} <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-  ))}
+<div class="gallery-collection-list">
+  <div class="gallery-collection-grid" data-collection-pagination={paginate ? 'true' : undefined}>
+    {collections.map((collection) => (
+      <a class="gallery-collection-card" data-collection-id={collection.id} href={collection.href}>
+        <img src={collection.cover.thumbnail} alt="" width={collection.cover.thumbnailSize?.width} height={collection.cover.thumbnailSize?.height} style={collection.cover.focalPoint ? `object-position: ${collection.cover.focalPoint.x}% ${collection.cover.focalPoint.y}%` : undefined} loading="lazy" decoding="async" />
+        <div>
+          <p class="gallery-collection-meta">
+            {collection.period && <span>{collection.period} · </span>}
+            {t.common.photoCount(collection.photos.length)}
+          </p>
+          <h3>{collection.title}</h3>
+          {collection.summary && <p class="gallery-collection-summary">{collection.summary}</p>}
+          <span class="gallery-collection-link">{t.gallery.exploreCollection} <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    ))}
+  </div>
+  {paginate && collections.length > 6 && (
+    <button class="gallery-collection-load-more" type="button" data-collection-load-more hidden>
+      {t.masonry.loadMore} <span aria-hidden="true">↓</span>
+    </button>
+  )}
 </div>
+{paginate && (
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-collection-pagination="true"]').forEach((grid) => {
+      const cards = [...grid.querySelectorAll<HTMLAnchorElement>('.gallery-collection-card')];
+      const loadMore = grid.parentElement?.querySelector<HTMLButtonElement>('[data-collection-load-more]');
+      if (!loadMore) return;
+      const mobile = window.matchMedia('(max-width: 700px)');
+      let visibleCount = mobile.matches ? 6 : 8;
+      let expanded = false;
+
+      const apply = () => {
+        const eligible = cards.filter((card) => card.dataset.filteredOut !== 'true');
+        eligible.forEach((card, index) => { card.hidden = index >= visibleCount; });
+        cards.filter((card) => card.dataset.filteredOut === 'true').forEach((card) => { card.hidden = true; });
+        loadMore.hidden = eligible.length <= visibleCount;
+      };
+      const onBreakpoint = () => {
+        if (!expanded) visibleCount = mobile.matches ? 6 : 8;
+        apply();
+      };
+
+      apply();
+      grid.addEventListener('gallery:collections-filtered', apply);
+      mobile.addEventListener('change', onBreakpoint);
+      loadMore.addEventListener('click', () => {
+        expanded = true;
+        visibleCount += mobile.matches ? 6 : 8;
+        apply();
+      });
+    });
+  </script>
+)}

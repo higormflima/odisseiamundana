@@ -93,6 +93,13 @@ export function buildJourneyMapEntries({ journeys, pages, videos = [], includeDr
 
     const pageLang = page.data.language === lang ? lang : 'pt';
     const video = page.data.youtube_video_id ? videosById.get(page.data.youtube_video_id.id) : undefined;
+    const galleryPhotos = source.gallery?.photos ?? [];
+    const galleryPhoto = localize(
+      galleryPhotos.find((photo) => photo.cover)
+        ?? galleryPhotos.find((photo) => photo.featured)
+        ?? galleryPhotos[0],
+      lang,
+    );
     const regions = geography?.regions ?? [];
     const countries = geography?.countries ?? [];
 
@@ -109,7 +116,12 @@ export function buildJourneyMapEntries({ journeys, pages, videos = [], includeDr
       overallRating: data.trip_card?.overall_rating,
       image: video?.thumbnail_url
         ? { src: video.thumbnail_url, alt: t.journeyCard.videoThumbnail(video.title ?? data.title ?? id) }
-        : undefined,
+        : galleryPhoto
+          ? {
+              src: `${base}${encodeURI(galleryPhoto.thumbnail.replace(/^\/+/, ''))}`,
+              alt: galleryPhoto.alt,
+            }
+          : undefined,
       href: sectionPath(pageLang, 'journeys', [id, JOURNEY_SUMMARY_EPISODE_ID], base),
     }];
   });

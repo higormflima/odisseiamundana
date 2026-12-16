@@ -195,7 +195,15 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
       if (gallery.dataset.filterCollections === 'true') {
         const eligible = new Set(activeIndexes.map((index) => photos[index].collectionId));
         const cards = [...document.querySelectorAll<HTMLElement>('.gallery-collection-card[data-collection-id]')];
-        cards.forEach((card) => { card.hidden = !eligible.has(card.dataset.collectionId || ''); });
+        cards.forEach((card) => {
+          const filteredOut = !eligible.has(card.dataset.collectionId || '');
+          const paginatedGrid = card.closest<HTMLElement>('[data-collection-pagination="true"]');
+          if (paginatedGrid) card.dataset.filteredOut = String(filteredOut);
+          else card.hidden = filteredOut;
+        });
+        document.querySelectorAll<HTMLElement>('[data-collection-pagination="true"]').forEach((grid) => {
+          grid.dispatchEvent(new CustomEvent('gallery:collections-filtered'));
+        });
         const noCollections = document.querySelector<HTMLElement>('[data-collection-empty]');
         if (noCollections) noCollections.hidden = cards.some((card) => !card.hidden);
       }

@@ -1,9 +1,15 @@
 journey_id: istanbul-2023
-title: Istambul: quatro dias entre mesquitas, bazares e uma experiência pessoal
+title: 'Istambul: quatro dias entre mesquitas, bazares e uma experiência pessoal'
 summary: >
   Entre o fim de outubro e o início de novembro de 2023, passamos quatro dias
-  explorando Istambul antes de Higor fazer um transplante capilar. A série
-  reúne passeios pela cidade e o relato dessa experiência.
+  explorando Istambul antes de um de nós realizar um transplante capilar. A
+  série reúne passeios pela cidade e o relato dessa experiência.
+en:
+  title: 'Istanbul: four days among mosques, bazaars, and a personal experience'
+  summary: >
+    Between the end of October and the beginning of November 2023, we spent
+    four days exploring Istanbul before one of us had a hair transplant. The
+    series brings together the city tour and the story of that experience.
 dates:
   year: 2023
   month: 10
@@ -19,11 +25,23 @@ geography:
     - Istambul
   destinations:
     - Istambul
+  en:
+    continents:
+      - Europe
+      - Asia
+    countries:
+      - Turkey
+    regions:
+      - Istanbul
+    destinations:
+      - Istanbul
   representative_point:
     name: Istambul
     coordinates:
       lat: 41.0082
       lng: 28.9784
+    en:
+      name: Istanbul
 trip_card:
   overall_rating: 9
   ratings:
@@ -37,61 +55,102 @@ trip_card:
 gallery:
   title: Nossa viagem por Istambul
   collection_title: Istambul, Turquia
+  en:
+    title: Our journey through Istanbul in photos
+    collection_title: Istanbul, Turkey
   photos:
     - src: media/journeys/istanbul-2023/optimized/photos/istanbul-001.jpg
       thumbnail: media/journeys/istanbul-2023/optimized/thumbnails/istanbul-001.jpg
       alt: Mesquita de cúpula ampla e minaretes aparece acima dos telhados de Istambul.
       caption: Uma mesquita se destaca na paisagem urbana.
       cover: true
+      en:
+        alt: A large domed mosque and minarets rise above Istanbul's rooftops.
+        caption: A mosque stands out in the cityscape.
     - src: media/journeys/istanbul-2023/optimized/photos/istanbul-002.jpg
       thumbnail: media/journeys/istanbul-2023/optimized/thumbnails/istanbul-002.jpg
       alt: Maja posa junto a uma mesa em um salão decorado com luminárias e objetos tradicionais.
       caption: Uma pausa em um ambiente de decoração tradicional.
+      en:
+        alt: A traveler poses beside a table in a hall decorated with lamps and traditional objects.
+        caption: A pause in a traditionally decorated setting.
     - src: media/journeys/istanbul-2023/optimized/photos/istanbul-003.jpg
       thumbnail: media/journeys/istanbul-2023/optimized/thumbnails/istanbul-003.jpg
       alt: Luminárias coloridas pendem sobre uma passagem movimentada do bazar.
       caption: Luminárias coloridas em uma passagem do bazar.
+      en:
+        alt: Colorful lamps hang over a busy passage in the bazaar.
+        caption: Colorful lamps in a bazaar passage.
     - src: media/journeys/istanbul-2023/optimized/photos/istanbul-004.jpg
       thumbnail: media/journeys/istanbul-2023/optimized/thumbnails/istanbul-004.jpg
       alt: Retrato de Maja diante de luminárias coloridas em uma loja do bazar.
       caption: As cores das luminárias emolduram o retrato.
+      en:
+        alt: A traveler poses in front of colorful lamps in a bazaar shop.
+        caption: The colors of the lamps frame the portrait.
     - src: media/journeys/istanbul-2023/optimized/photos/istanbul-005.jpg
       thumbnail: media/journeys/istanbul-2023/optimized/thumbnails/istanbul-005.jpg
       alt: Torre de Gálata aparece ao fundo, acima dos prédios e sob bandeiras turcas.
       caption: A Torre de Gálata entre bandeiras turcas.
-      featured: true
+      en:
+        alt: Galata Tower rises in the background above buildings and Turkish flags.
+        caption: Galata Tower among Turkish flags.
     - src: media/journeys/istanbul-2023/optimized/photos/istanbul-006.jpg
       thumbnail: media/journeys/istanbul-2023/optimized/thumbnails/istanbul-006.jpg
       alt: Maja posa em uma rua movimentada, com a Torre de Gálata ao fundo.
       caption: A Torre de Gálata ao fundo de um passeio pela cidade.
+      en:
+        alt: A traveler poses on a busy street with Galata Tower in the background.
+        caption: Galata Tower during a walk through the city.
     - src: media/journeys/istanbul-2023/optimized/photos/istanbul-007.jpg
       thumbnail: media/journeys/istanbul-2023/optimized/thumbnails/istanbul-007.jpg
       alt: Detalhes ornamentais e caligrafia decoram o teto abobadado de uma mesquita.
       caption: Detalhes ornamentais no interior de uma mesquita.
+      en:
+        alt: Ornamental details and calligraphy decorate the vaulted ceiling of a mosque.
+        caption: Ornamental details inside a mosque.
     - src: media/journeys/istanbul-2023/optimized/photos/istanbul-008.jpg
       thumbnail: media/journeys/istanbul-2023/optimized/thumbnails/istanbul-008.jpg
       alt: Mesquita iluminada à noite junto à água, com luzes da cidade ao fundo.
       caption: A cidade e uma mesquita iluminadas depois do anoitecer.
+      en:
+        alt: An illuminated mosque stands beside the water at night, with city lights behind it.
+        caption: The city and a mosque illuminated after dark.
     - src: media/journeys/istanbul-2023/optimized/photos/istanbul-009.jpg
       thumbnail: media/journeys/istanbul-2023/optimized/thumbnails/istanbul-009.jpg
       alt: Maja posa diante de uma mesquita com cúpula e minaretes, junto a uma fonte.
       caption: Uma parada diante de uma mesquita e seus jardins.
+      en:
+        alt: A traveler poses in front of a domed mosque and minarets beside a fountain.
+        caption: A stop in front of a mosque and its gardens.
     - src: media/journeys/istanbul-2023/optimized/photos/istanbul-010.jpg
       thumbnail: media/journeys/istanbul-2023/optimized/thumbnails/istanbul-010.jpg
       alt: Interior de uma mesquita com cúpula decorada, lustres e janelas coloridas.
       caption: Cúpula, vitrais e lustres no interior de uma mesquita.
+      en:
+        alt: The interior of a mosque with a decorated dome, chandeliers, and colorful windows.
+        caption: Dome, stained glass, and chandeliers inside a mosque.
     - src: media/journeys/istanbul-2023/optimized/photos/istanbul-011.jpg
       thumbnail: media/journeys/istanbul-2023/optimized/thumbnails/istanbul-011.jpg
       alt: Visitantes observam a cúpula e os lustres de uma mesquita.
       caption: Visitantes sob a cúpula iluminada.
+      en:
+        alt: Visitors look up at the dome and chandeliers of a mosque.
+        caption: Visitors beneath the illuminated dome.
     - src: media/journeys/istanbul-2023/optimized/photos/istanbul-012.jpg
       thumbnail: media/journeys/istanbul-2023/optimized/thumbnails/istanbul-012.jpg
       alt: Rua movimentada à noite, com luzes decorativas, pedestres e táxis.
       caption: Movimento nas ruas de Istambul à noite.
+      en:
+        alt: A busy street at night with decorative lights, pedestrians, and taxis.
+        caption: Activity on Istanbul's streets at night.
     - src: media/journeys/istanbul-2023/optimized/photos/istanbul-013.jpg
       thumbnail: media/journeys/istanbul-2023/optimized/thumbnails/istanbul-013.jpg
       alt: Grande mesquita iluminada à noite, com cúpula central e minaretes.
       caption: Uma mesquita iluminada depois do anoitecer.
+      en:
+        alt: A large mosque illuminated at night, with a central dome and minarets.
+        caption: A mosque illuminated after dark.
 provenance:
   - source_type: youtube_metadata
     verification_status: unverified

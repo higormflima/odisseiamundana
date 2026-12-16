@@ -3,6 +3,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import YAML from 'yaml';
+import { normalizeYouTubePlaylistId, normalizeYouTubeVideoId } from './youtube-source-utils.mjs';
 
 const API_ROOT = 'https://www.googleapis.com/youtube/v3';
 const OAUTH_ROOT = 'https://accounts.google.com/o/oauth2/v2/auth';
@@ -14,16 +15,16 @@ function printHelp() {
   console.log(`Extração local de faixas de legenda do YouTube (somente leitura)
 
 Uso:
-  pnpm youtube:metadata -- --client-secrets <arquivo.json> --journey-id <id> --playlist-id <id> --write-video-metadata --metadata-only
-  pnpm youtube:captions -- --client-secrets <arquivo.json> --journey-id <id> --playlist-id <id> [--exclude-video-id <id> ...] [--offset <n>]
-  pnpm youtube:captions -- --client-secrets <arquivo.json> --journey-id <id> --video-id <id> [--video-id <id> ...]
+  pnpm youtube:prepare -- --journey-id <id> --playlist-id <url-ou-id>
+  pnpm youtube:captions -- --journey-id <id> --video-id <url-ou-id> [--video-id <url-ou-id> ...]
 
 Opções:
-  --client-secrets       JSON de cliente OAuth Desktop baixado do Google Cloud.
+  --client-secrets       JSON de cliente OAuth Desktop. Se omitido, usa YOUTUBE_OAUTH_CLIENT_SECRETS.
   --journey-id           Identificador usado em transcripts/journeys/<id>.
   --playlist-id          Playlist pública/privada acessível, como a playlist da viagem.
   --video-id             Vídeo específico; pode ser informado várias vezes.
   --exclude-video-id     Vídeo sem narração; evita consulta e gasto de cota.
+  --prepare              Grava metadados dos vídeos e baixa as legendas na mesma execução.
   --write-video-metadata Preenche metadados dos vídeos via YouTube Data API em metadata/videos/<journey-id>/.
   --metadata-only        Consulta somente metadados de vídeo; não consulta nem baixa legendas.
   --offset               Posição inicial da playlist depois das exclusões (padrão: 0).
@@ -33,23 +34,34 @@ O programa não envia nem altera vídeos, legendas ou metadados no YouTube.
 `);
 }
 
-function parseArgs(argv) {
+export function parseArgs(argv, env = process.env) {
   if (argv[0] === '--') argv = argv.slice(1);
-  const result = { videoIds: [], excludedIds: [], offset: 0, writeVideoMetadata: false, metadataOnly: false };
+  const result = {
+    videoIds: [],
+    excludedIds: [],
+    offset: 0,
+    writeVideoMetadata: false,
+    metadataOnly: false,
+    clientSecretsPath: env.YOUTUBE_OAUTH_CLIENT_SECRETS,
+  };
   for (let index = 0; index < argv.length; index += 1) {
     const flag = argv[index];
     if (flag === '--help' || flag === '-h') return { help: true };
     if (flag === '--write-video-metadata') { result.writeVideoMetadata = true; continue; }
     if (flag === '--metadata-only') { result.metadataOnly = true; continue; }
+    if (flag === '--prepare') {
+      result.writeVideoMetadata = true;
+      continue;
+    }
     if (!flag.startsWith('--')) throw new Error(`Opção inesperada: ${flag}`);
     const value = argv[index + 1];
     if (!value || value.startsWith('--')) throw new Error(`Informe um valor para ${flag}.`);
     index += 1;
     if (flag === '--client-secrets') result.clientSecretsPath = value;
     else if (flag === '--journey-id') result.journeyId = value;
-    else if (flag === '--playlist-id') result.playlistId = value;
-    else if (flag === '--video-id') result.videoIds.push(value);
-    else if (flag === '--exclude-video-id') result.excludedIds.push(value);
+    else     if (flag === '--playlist-id') result.playlistId = normalizeYouTubePlaylistId(value);
+    else if (flag === '--video-id') result.videoIds.push(normalizeYouTubeVideoId(value));
+    else if (flag === '--exclude-video-id') result.excludedIds.push(normalizeYouTubeVideoId(value));
     else if (flag === '--offset') {
       if (!/^\d+$/.test(value)) throw new Error('--offset deve ser um número inteiro maior ou igual a zero.');
       result.offset = Number(value);
@@ -60,7 +72,9 @@ function parseArgs(argv) {
 }
 
 function validateOptions(options) {
-  if (!options.clientSecretsPath) throw new Error('Informe --client-secrets.');
+  if (!options.clientSecretsPath) {
+    throw new Error('Informe --client-secrets ou configure YOUTUBE_OAUTH_CLIENT_SECRETS.');
+  }
   if (!options.journeyId || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(options.journeyId)) {
     throw new Error('--journey-id deve usar letras minúsculas, números e hífens.');
   }
@@ -411,7 +425,9 @@ async function main() {
   console.log('As transcrições baixadas continuam pendentes de inspeção humana; nenhum conteúdo editorial foi gerado.');
 }
 
-main().catch((error) => {
-  console.error(`Erro: ${error.message}`);
-  process.exitCode = 1;
-});
+if (import.meta.url === new URL(`file://${process.argv[1].replaceAll('\\', '/')}`).href) {
+  main().catch((error) => {
+    console.error(`Erro: ${error.message}`);
+    process.exitCode = 1;
+  });
+}

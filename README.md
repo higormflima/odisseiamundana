@@ -47,6 +47,24 @@ pnpm preview
 
 The tests check valid and invalid JSON Schema contract cases and references between editorial pages and journeys. The build validates the YAML metadata against the JSON Schema contracts before generating the pages.
 
+## Analytics
+
+Google Analytics remains controlled by cookie consent. Cloudflare Web Analytics
+uses a cookie-free beacon and is included only when
+`PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` is defined.
+
+To test locally, set the token in PowerShell before starting Astro:
+
+```powershell
+$env:PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN = 'CLOUDFLARE-TOKEN'
+pnpm dev
+```
+
+In production, add a GitHub repository variable named
+`PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN`. The publishing workflow passes it to
+Astro during the build. The token is sent to visitors' browsers, so it is public
+and should not be stored as a secret.
+
 ## Content organization
 
 - `metadata/`: structured YAML data, separated from the presentation.
@@ -104,6 +122,10 @@ The gallery and its menu link are also generated in the production build. The gl
 Only on enlarged photos, the gallery, collections, highlights, and stories display a discreet identification in the lower-right corner of the visible image area, following its size and zoom. The text uses `gallery.collection_title` (or `title`) and the starting month/year in `dates`, for example, `México · Fev 2024`. These details describe the journey's context, not the photograph's exact location or date; for journeys spanning multiple months, the starting month is retained. No per-photo metadata is created, and the images are not modified. If the month and year are unknown, the period is omitted; if no context is available, the identification is hidden. Thumbnails remain without overlays, and the stories' descriptive captions are preserved.
 
 On the homepage, the gallery feature uses an editorial selection of up to six thumbnails from published journeys, defined in `src/pages/pt/index.astro`. Unavailable images or images from unpublished journeys are omitted; the selection can be updated without changing the main gallery.
+
+The gallery's “Featured photographs” section also keeps a maximum of exactly six photos. Adding a new photo to that selection requires replacing one of the six existing images; new journeys must not automatically add a seventh highlight. Their photos remain available in the journey gallery and the main gallery.
+
+On the main gallery page, the “Journey collections” section initially shows eight collections on desktop and six on mobile. The “Load more” button reveals subsequent groups without removing the remaining collections.
 
 The homepage uses understated animations: a single-entry fade and center-out expansion of the portrait, a 60-second orbit of the arc and dots, the gentle breathing of a circle, a single-entry animation for map markers, a soft halo repeated every five seconds on each point, and two additional highlight cycles on the selected marker. The continuous halo animates only scale and opacity, keeping the center of the marker still. In the single-column layout, the space before the text also accommodates the portrait's outer circle. The effects use native CSS and JavaScript, respect `prefers-reduced-motion`, and pause when outside the visible area or when the tab is hidden. The map receives no additional automatic zoom or movement; these animations are enabled only on the homepage.
 

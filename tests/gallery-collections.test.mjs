@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
+import YAML from 'yaml';
 import { buildGalleryCollections, formatGalleryJourneyContext } from '../src/lib/galleryCollections.mjs';
 
 const photo = { src: 'media/journeys/finland-2026/photos/finland-001.jpg', thumbnail: 'media/journeys/finland-2026/thumbnails/finland-001.jpg', alt: 'Fotografia da viagem' };
@@ -23,6 +25,18 @@ test('inclui apenas coleções com resumo publicado e fotos, ordenadas por data'
   assert.ok(collections[0].cover.src.startsWith('/site/'));
   assert.ok(collections[0].cover.thumbnailSize.width > 0);
   assert.ok(collections[0].cover.thumbnailSize.width < collections[0].cover.width);
+});
+
+test('inclui coleções em revisão apenas quando a prévia solicita rascunhos', () => {
+  const journeys = [{ id: 'reviewed', data: { gallery: { photos: [photo] } } }];
+  const pages = [published('reviewed')];
+  pages[0].data.status = 'reviewed';
+
+  assert.deepEqual(buildGalleryCollections({ journeys, pages, base: '/' }), []);
+  assert.deepEqual(
+    buildGalleryCollections({ journeys, pages, base: '/', includeDrafts: true }).map((collection) => collection.id),
+    ['reviewed'],
+  );
 });
 
 test('identifica o contexto da viagem pelo título da coleção e mês inicial sem inventar dados por foto', () => {
@@ -61,4 +75,24 @@ test('codifica espaços nas URLs públicas sem alterar os caminhos de origem', (
   assert.equal(collection.cover.src, '/site/media/journeys/a%20trip/photos/beach%20photo.jpg');
   assert.equal(collection.cover.thumbnail, '/site/media/journeys/a%20trip/thumbnails/beach%20photo.jpg');
   assert.equal(source.src, '/media/journeys/a trip/photos/beach photo.jpg');
+});
+
+test('mantém no máximo seis destaques fotográficos e nenhuma substituição automática', async () => {
+  const directory = new URL('../metadata/journeys/', import.meta.url);
+  const files = (await readdir(directory)).filter((name) => name.endsWith('.yaml'));
+  const journeys = await Promise.all(files.map(async (name) => [
+    name,
+    YAML.parse(await readFile(new URL(name, directory), 'utf8')),
+  ]));
+  const featured = journeys.flatMap(([name, journey]) =>
+    (journey.gallery?.photos ?? [])
+      .filter((photo) => photo.featured)
+      .map((photo) => `${name}:${photo.src}`));
+
+  assert.equal(featured.length, 6, featured.join('\n'));
+  assert.equal(
+    featured.some((photo) => photo.startsWith('istanbul-2023.yaml:')),
+    false,
+    'Istambul mantém a galeria completa sem ocupar um dos seis destaques.',
+  );
 });

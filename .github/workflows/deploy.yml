@@ -36,6 +36,8 @@ jobs:
       - name: Executar testes automatizados
         run: pnpm test
       - name: Gerar website
+        env:
+          PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
         run: pnpm build
       - name: Preparar artefato do Pages
         uses: actions/upload-pages-artifact@v5.0.0

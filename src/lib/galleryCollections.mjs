@@ -16,12 +16,12 @@ export function formatGalleryJourneyContext(journey, lang = 'pt') {
 
 /**
  * Adapta as galerias editoriais existentes para a galeria.
- * @param {{journeys: Array<{id: string, data: any}>, pages: Array<{data: any}>, base: string, lang?: import('../i18n/config.ts').Lang}} input
+ * @param {{journeys: Array<{id: string, data: any}>, pages: Array<{data: any}>, base: string, lang?: import('../i18n/config.ts').Lang, includeDrafts?: boolean}} input
  */
-export function buildGalleryCollections({ journeys, pages, base, lang = 'pt' }) {
+export function buildGalleryCollections({ journeys, pages, base, lang = 'pt', includeDrafts = false }) {
   const path = (src) => `${base}${encodeURI(src.replace(/^\/+/, ''))}`;
   return journeys.flatMap(({ id, data: source }) => {
-    const page = findJourneySummaryPage(pages, id, lang);
+    const page = findJourneySummaryPage(pages, id, lang, includeDrafts);
     const sourcePhotos = source.gallery?.photos ?? [];
     if (!page || !sourcePhotos.length) return [];
     const data = localize(source, lang);

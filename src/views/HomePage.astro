@@ -27,12 +27,13 @@ const summaryPages = (status: (value: string) => boolean) => pickVersionsByLangu
   lang,
 );
 const publishedJourneyPages = summaryPages((status) => status === 'published');
-const draftPages = import.meta.env.DEV ? summaryPages((status) => status !== 'published') : [];
+const reviewPages = import.meta.env.DEV ? summaryPages((status) => status !== 'published') : [];
+const visibleJourneyPages = [...publishedJourneyPages, ...reviewPages];
 const journeyHref = (page: (typeof pages)[number]) =>
   pathTo(page.data.language ?? 'pt', 'journeys', page.data.journey_id.id, page.data.episode_id);
 const datesByJourney = new Map(journeys.map((journey) => [journey.id, journey.data.dates]));
 const journeyDate = (page: (typeof pages)[number]) => datesByJourney.get(page.data.journey_id.id);
-const orderedPages = [...publishedJourneyPages].sort((left, right) => compareJourneysByRecency(journeyDate(left), journeyDate(right)));
+const orderedPages = visibleJourneyPages.sort((left, right) => compareJourneysByRecency(journeyDate(left), journeyDate(right)));
 const mapEntries = [
   ...buildJourneyMapEntries({
     journeys,
@@ -49,7 +50,13 @@ const mapEntries = [
     lang,
   }),
 ];
-const galleryCollections = buildGalleryCollections({ journeys, pages, base, lang });
+const galleryCollections = buildGalleryCollections({
+  journeys,
+  pages,
+  base,
+  lang,
+  includeDrafts: import.meta.env.DEV,
+});
 const homeGalleryPhotoPaths = [
   'media/journeys/philippines-palawan/photos/philippines-005.jpg',
   'media/journeys/finland-2026/photos/finland-010.jpg',
@@ -102,7 +109,7 @@ const motorhomeIcon = '<path d="M2 18V5a2 2 0 0 1 2-2h15v6h5l5 5v4H2Z"></path><p
       <span class="section-count">{h.publishedCount(publishedJourneyPages.length)}</span>
     </div>
 
-    {publishedJourneyPages.length ? (
+    {visibleJourneyPages.length ? (
       <div class="journey-list" id="homepage-journey-list" data-journey-list>
         {orderedPages.map((page) => (
           <a class="journey-row" href={journeyHref(page)}>
@@ -120,16 +127,16 @@ const motorhomeIcon = '<path d="M2 18V5a2 2 0 0 1 2-2h15v6h5l5 5v4H2Z"></path><p
       </div>
     )}
 
-    {publishedJourneyPages.length > 5 && (
+    {visibleJourneyPages.length > 5 && (
       <button class="button-link journey-load-more" type="button" aria-controls="homepage-journey-list" data-journey-load-more hidden>
         {h.loadMore} <span aria-hidden="true">↓</span>
       </button>
     )}
 
-    {draftPages.length > 0 && (
+    {reviewPages.length > 0 && (
       <aside class="draft-note" aria-label={h.draftsLabel}>
         <p class="eyebrow">{t.common.draftPreview}</p>
-        {draftPages.map((page) => (
+        {reviewPages.map((page) => (
           <p><a href={journeyHref(page)}>{page.data.title}</a> {h.awaitingReview}</p>
         ))}
       </aside>
