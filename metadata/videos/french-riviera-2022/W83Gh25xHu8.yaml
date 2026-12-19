@@ -1,0 +1,22 @@
+video_id: W83Gh25xHu8
+journey_id: french-riviera-2022
+youtube_url: https://www.youtube.com/watch?v=W83Gh25xHu8
+title: Chegamos na Espanha e econtramos nossos amigos Nômades Digitais
+thumbnail_url: https://i.ytimg.com/vi/W83Gh25xHu8/maxresdefault.jpg
+duration_seconds: 685
+video_published_at: 2023-03-26
+narration_status: expected
+caption_status: not_checked
+provenance:
+  - source_type: youtube_metadata
+    verification_status: reviewed
+    source_id: W83Gh25xHu8
+    fields:
+      - video_id
+      - journey_id
+      - youtube_url
+      - title
+      - description
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at

@@ -1,0 +1,22 @@
+video_id: Y0ctGPrfrTo
+journey_id: french-riviera-2022
+youtube_url: https://www.youtube.com/watch?v=Y0ctGPrfrTo
+title: Conhecemos algumas celebridades no Festival de Cannes - França
+thumbnail_url: https://i.ytimg.com/vi/Y0ctGPrfrTo/maxresdefault.jpg
+duration_seconds: 512
+video_published_at: 2023-03-13
+narration_status: expected
+caption_status: not_checked
+provenance:
+  - source_type: youtube_metadata
+    verification_status: reviewed
+    source_id: Y0ctGPrfrTo
+    fields:
+      - video_id
+      - journey_id
+      - youtube_url
+      - title
+      - description
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at

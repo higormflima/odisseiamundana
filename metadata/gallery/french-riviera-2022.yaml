@@ -1,0 +1,254 @@
+collection_id: french-riviera-2022
+photos:
+  - id: french-riviera-2022-9ab67e8a-29db-4939-9f42-1dbce73bc5c9
+    source_hash: de3c77415597bb600c211f8bb955ee37634cc64d8b336dbd989d60d8b2572733
+    width: 1920
+    height: 1080
+    captured_at: 2022-08-14T11:20:33
+    variants:
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-9ab67e8a-29db-4939-9f42-1dbce73bc5c9/de3c77415597bb600c211f8bb955ee37634cc64d8b336dbd989d60d8b2572733-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 32904
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-9ab67e8a-29db-4939-9f42-1dbce73bc5c9/de3c77415597bb600c211f8bb955ee37634cc64d8b336dbd989d60d8b2572733-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 41221
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-9ab67e8a-29db-4939-9f42-1dbce73bc5c9/de3c77415597bb600c211f8bb955ee37634cc64d8b336dbd989d60d8b2572733-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 124366
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-9ab67e8a-29db-4939-9f42-1dbce73bc5c9/de3c77415597bb600c211f8bb955ee37634cc64d8b336dbd989d60d8b2572733-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 184312
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-9ab67e8a-29db-4939-9f42-1dbce73bc5c9/de3c77415597bb600c211f8bb955ee37634cc64d8b336dbd989d60d8b2572733-1920.webp
+        format: webp
+        width: 1920
+        height: 1080
+        bytes: 231332
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-9ab67e8a-29db-4939-9f42-1dbce73bc5c9/de3c77415597bb600c211f8bb955ee37634cc64d8b336dbd989d60d8b2572733-1920.jpg
+        format: jpeg
+        width: 1920
+        height: 1080
+        bytes: 390313
+  - id: french-riviera-2022-7e83b8b6-6902-4507-a365-8959b72c5e4d
+    source_hash: 7a6e3f0cb52297560528bf91c2ac47213ce2a29905ee2c45dfd6fb1f8485b36f
+    width: 1920
+    height: 1080
+    captured_at: 2022-08-17T15:59:22
+    variants:
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-7e83b8b6-6902-4507-a365-8959b72c5e4d/7a6e3f0cb52297560528bf91c2ac47213ce2a29905ee2c45dfd6fb1f8485b36f-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 24062
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-7e83b8b6-6902-4507-a365-8959b72c5e4d/7a6e3f0cb52297560528bf91c2ac47213ce2a29905ee2c45dfd6fb1f8485b36f-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 32243
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-7e83b8b6-6902-4507-a365-8959b72c5e4d/7a6e3f0cb52297560528bf91c2ac47213ce2a29905ee2c45dfd6fb1f8485b36f-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 135594
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-7e83b8b6-6902-4507-a365-8959b72c5e4d/7a6e3f0cb52297560528bf91c2ac47213ce2a29905ee2c45dfd6fb1f8485b36f-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 180559
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-7e83b8b6-6902-4507-a365-8959b72c5e4d/7a6e3f0cb52297560528bf91c2ac47213ce2a29905ee2c45dfd6fb1f8485b36f-1920.webp
+        format: webp
+        width: 1920
+        height: 1080
+        bytes: 291888
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-7e83b8b6-6902-4507-a365-8959b72c5e4d/7a6e3f0cb52297560528bf91c2ac47213ce2a29905ee2c45dfd6fb1f8485b36f-1920.jpg
+        format: jpeg
+        width: 1920
+        height: 1080
+        bytes: 418674
+  - id: french-riviera-2022-d16a808e-ad1b-4266-abf1-8e0f8463a315
+    source_hash: 5f1244b6124c5ddb6550628f1f3a202ecbba3b0b476df10865656eceeb3df021
+    width: 6000
+    height: 4000
+    captured_at: 2022-08-21T08:42:59
+    variants:
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-d16a808e-ad1b-4266-abf1-8e0f8463a315/5f1244b6124c5ddb6550628f1f3a202ecbba3b0b476df10865656eceeb3df021-480.webp
+        format: webp
+        width: 480
+        height: 320
+        bytes: 36682
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-d16a808e-ad1b-4266-abf1-8e0f8463a315/5f1244b6124c5ddb6550628f1f3a202ecbba3b0b476df10865656eceeb3df021-480.jpg
+        format: jpeg
+        width: 480
+        height: 320
+        bytes: 46177
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-d16a808e-ad1b-4266-abf1-8e0f8463a315/5f1244b6124c5ddb6550628f1f3a202ecbba3b0b476df10865656eceeb3df021-1200.webp
+        format: webp
+        width: 1200
+        height: 800
+        bytes: 187636
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-d16a808e-ad1b-4266-abf1-8e0f8463a315/5f1244b6124c5ddb6550628f1f3a202ecbba3b0b476df10865656eceeb3df021-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 800
+        bytes: 249510
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-d16a808e-ad1b-4266-abf1-8e0f8463a315/5f1244b6124c5ddb6550628f1f3a202ecbba3b0b476df10865656eceeb3df021-2400.webp
+        format: webp
+        width: 2400
+        height: 1600
+        bytes: 631890
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-d16a808e-ad1b-4266-abf1-8e0f8463a315/5f1244b6124c5ddb6550628f1f3a202ecbba3b0b476df10865656eceeb3df021-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1600
+        bytes: 895164
+  - id: french-riviera-2022-74b632b3-10d2-4fd6-bb23-2edc9ae4250c
+    source_hash: d2d9a692f925b4ab6e697d1c5ddba2b92d52471fbdc60cc1c5e4a1b7444a3866
+    width: 4056
+    height: 2280
+    captured_at: 2022-08-15T14:59:33
+    variants:
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-74b632b3-10d2-4fd6-bb23-2edc9ae4250c/d2d9a692f925b4ab6e697d1c5ddba2b92d52471fbdc60cc1c5e4a1b7444a3866-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 23852
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-74b632b3-10d2-4fd6-bb23-2edc9ae4250c/d2d9a692f925b4ab6e697d1c5ddba2b92d52471fbdc60cc1c5e4a1b7444a3866-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 31299
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-74b632b3-10d2-4fd6-bb23-2edc9ae4250c/d2d9a692f925b4ab6e697d1c5ddba2b92d52471fbdc60cc1c5e4a1b7444a3866-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 136606
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-74b632b3-10d2-4fd6-bb23-2edc9ae4250c/d2d9a692f925b4ab6e697d1c5ddba2b92d52471fbdc60cc1c5e4a1b7444a3866-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 185333
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-74b632b3-10d2-4fd6-bb23-2edc9ae4250c/d2d9a692f925b4ab6e697d1c5ddba2b92d52471fbdc60cc1c5e4a1b7444a3866-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 493110
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-74b632b3-10d2-4fd6-bb23-2edc9ae4250c/d2d9a692f925b4ab6e697d1c5ddba2b92d52471fbdc60cc1c5e4a1b7444a3866-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 718024
+  - id: french-riviera-2022-9aea28ee-0d4a-4b5e-8f5c-2b81882af6cd
+    source_hash: 9da2cc46089cdc092845c8bd2494b1d29695976877f0dbda0dc7697ea73c18c9
+    width: 4056
+    height: 2280
+    captured_at: 2022-08-15T15:06:46
+    variants:
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-9aea28ee-0d4a-4b5e-8f5c-2b81882af6cd/9da2cc46089cdc092845c8bd2494b1d29695976877f0dbda0dc7697ea73c18c9-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 48688
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-9aea28ee-0d4a-4b5e-8f5c-2b81882af6cd/9da2cc46089cdc092845c8bd2494b1d29695976877f0dbda0dc7697ea73c18c9-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 56792
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-9aea28ee-0d4a-4b5e-8f5c-2b81882af6cd/9da2cc46089cdc092845c8bd2494b1d29695976877f0dbda0dc7697ea73c18c9-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 249568
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-9aea28ee-0d4a-4b5e-8f5c-2b81882af6cd/9da2cc46089cdc092845c8bd2494b1d29695976877f0dbda0dc7697ea73c18c9-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 308584
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-9aea28ee-0d4a-4b5e-8f5c-2b81882af6cd/9da2cc46089cdc092845c8bd2494b1d29695976877f0dbda0dc7697ea73c18c9-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 783260
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-9aea28ee-0d4a-4b5e-8f5c-2b81882af6cd/9da2cc46089cdc092845c8bd2494b1d29695976877f0dbda0dc7697ea73c18c9-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 1020156
+  - id: french-riviera-2022-2c889d7d-9dea-4894-97f9-48061bb5e273
+    source_hash: 93fbbdcce5e2496a00d559dcdbedc2df3b40398c53942ae1de9cc9025e37a65c
+    width: 4056
+    height: 2280
+    captured_at: 2022-08-17T16:27:33
+    variants:
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-2c889d7d-9dea-4894-97f9-48061bb5e273/93fbbdcce5e2496a00d559dcdbedc2df3b40398c53942ae1de9cc9025e37a65c-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 21102
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-2c889d7d-9dea-4894-97f9-48061bb5e273/93fbbdcce5e2496a00d559dcdbedc2df3b40398c53942ae1de9cc9025e37a65c-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 29764
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-2c889d7d-9dea-4894-97f9-48061bb5e273/93fbbdcce5e2496a00d559dcdbedc2df3b40398c53942ae1de9cc9025e37a65c-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 138742
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-2c889d7d-9dea-4894-97f9-48061bb5e273/93fbbdcce5e2496a00d559dcdbedc2df3b40398c53942ae1de9cc9025e37a65c-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 189136
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-2c889d7d-9dea-4894-97f9-48061bb5e273/93fbbdcce5e2496a00d559dcdbedc2df3b40398c53942ae1de9cc9025e37a65c-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 545410
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-2c889d7d-9dea-4894-97f9-48061bb5e273/93fbbdcce5e2496a00d559dcdbedc2df3b40398c53942ae1de9cc9025e37a65c-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 756388
+  - id: french-riviera-2022-e64e761f-6bc4-4ca3-86ed-765ceb2c01a0
+    source_hash: 837ef33651687f86ff7d72c5cd1b1dbf46cfed1424b7eb8a31634a6bd5dfa55b
+    width: 4000
+    height: 2250
+    captured_at: 2022-08-21T08:05:53
+    variants:
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-e64e761f-6bc4-4ca3-86ed-765ceb2c01a0/837ef33651687f86ff7d72c5cd1b1dbf46cfed1424b7eb8a31634a6bd5dfa55b-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 26088
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-e64e761f-6bc4-4ca3-86ed-765ceb2c01a0/837ef33651687f86ff7d72c5cd1b1dbf46cfed1424b7eb8a31634a6bd5dfa55b-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 35521
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-e64e761f-6bc4-4ca3-86ed-765ceb2c01a0/837ef33651687f86ff7d72c5cd1b1dbf46cfed1424b7eb8a31634a6bd5dfa55b-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 147354
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-e64e761f-6bc4-4ca3-86ed-765ceb2c01a0/837ef33651687f86ff7d72c5cd1b1dbf46cfed1424b7eb8a31634a6bd5dfa55b-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 202037
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-e64e761f-6bc4-4ca3-86ed-765ceb2c01a0/837ef33651687f86ff7d72c5cd1b1dbf46cfed1424b7eb8a31634a6bd5dfa55b-2400.webp
+        format: webp
+        width: 2400
+        height: 1350
+        bytes: 576382
+      - src: media/gallery/french-riviera-2022/french-riviera-2022-e64e761f-6bc4-4ca3-86ed-765ceb2c01a0/837ef33651687f86ff7d72c5cd1b1dbf46cfed1424b7eb8a31634a6bd5dfa55b-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1350
+        bytes: 776353
