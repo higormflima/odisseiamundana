@@ -1,0 +1,13 @@
+video_id: xBRlW4DpRE4
+journey_id: portugal-2023
+youtube_url: https://www.youtube.com/watch?v=xBRlW4DpRE4
+title: 'Portugal: Nazaré, Cascais & Torre de Belém'
+video_published_at: '2023-07-23'
+caption_status: unavailable
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: xBRlW4DpRE4
+    fields:
+      - title
+      - video_published_at

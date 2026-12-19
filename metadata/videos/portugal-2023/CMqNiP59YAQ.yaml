@@ -1,0 +1,13 @@
+video_id: CMqNiP59YAQ
+journey_id: portugal-2023
+youtube_url: https://www.youtube.com/watch?v=CMqNiP59YAQ
+title: 'Sintra, Portugal — Castelo dos Mouros e Palácio da Pena'
+video_published_at: '2023-08-01'
+caption_status: unavailable
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: CMqNiP59YAQ
+    fields:
+      - title
+      - video_published_at

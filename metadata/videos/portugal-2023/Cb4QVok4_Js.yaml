@@ -1,0 +1,13 @@
+video_id: Cb4QVok4_Js
+journey_id: portugal-2023
+youtube_url: https://www.youtube.com/watch?v=Cb4QVok4_Js
+title: Norte de Portugal — Provando comida no Porto e Santuário de Fátima
+video_published_at: '2023-08-20'
+caption_status: unavailable
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: Cb4QVok4_Js
+    fields:
+      - title
+      - video_published_at
