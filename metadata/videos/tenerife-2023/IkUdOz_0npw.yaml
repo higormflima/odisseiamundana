@@ -1,0 +1,19 @@
+video_id: IkUdOz_0npw
+journey_id: tenerife-2023
+youtube_url: https://www.youtube.com/watch?v=IkUdOz_0npw
+title: Trip to TENERIFE - Costs & Tips (2023)
+caption_status: available
+transcript_files:
+  - transcripts/journeys/tenerife/IkUdOz_0npw.pt-BR.pt.vtt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: IkUdOz_0npw
+    fields:
+      - title
+  - source_type: transcript
+    verification_status: confirmed
+    source_id: IkUdOz_0npw
+    fields:
+      - caption_status
+      - transcript_files

@@ -1,0 +1,144 @@
+journey_id: tenerife-2023
+title: Tenerife — natureza vulcânica, trilhas e praias
+summary: |
+  Exploramos Tenerife durante cinco dias, entre paisagens vulcânicas, trilhas, praias e localidades espalhadas pela ilha.
+dates:
+  year: 2023
+  month: 1
+  start_date: '2023-01-26'
+  end_date: '2023-01-30'
+duration_days: 5
+geography:
+  continents:
+    - África
+  countries:
+    - Espanha
+  regions:
+    - Ilhas Canárias
+    - Tenerife
+  destinations:
+    - Santa Cruz de Tenerife
+    - Parque Rural de Anaga
+    - Praia de Las Teresitas
+    - Los Gigantes
+    - Vale de Masca
+    - Playa de las Américas
+  en:
+    continents:
+      - Africa
+    countries:
+      - Spain
+    regions:
+      - Canary Islands
+      - Tenerife
+    destinations:
+      - Santa Cruz de Tenerife
+      - Anaga Rural Park
+      - Las Teresitas Beach
+      - Los Gigantes
+      - Masca Valley
+      - Playa de las Américas
+provenance:
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: IkUdOz_0npw
+    fields:
+      - dates.year
+      - dates.month
+      - duration_days
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-confirmation-2026-12-19
+    fields:
+      - dates.start_date
+      - dates.end_date
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: ZUGEbkSXgRM
+    fields:
+      - geography.destinations
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: Vi-4PEISqK4
+    fields:
+      - geography.destinations
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: RlVO9cD3fvk
+    fields:
+      - geography.destinations
+gallery:
+  title: Nossa viagem por Tenerife em imagens
+  collection_title: Tenerife, janeiro de 2023
+  en:
+    title: Our trip through Tenerife in photos
+    collection_title: Tenerife, January 2023
+  photos:
+    - src: media/journeys/tenerife-2023/optimized/photos/tenerife-001.jpg
+      thumbnail: media/journeys/tenerife-2023/optimized/thumbnails/tenerife-001.jpg
+      alt: Nós juntos, com o Teide ao fundo.
+      caption: Paramos para admirar o Teide durante a viagem pela ilha.
+      cover: true
+      en:
+        alt: The two of us with Mount Teide in the background.
+        caption: We stopped to admire Mount Teide during our trip across the island.
+    - src: media/journeys/tenerife-2023/optimized/photos/tenerife-002.jpg
+      thumbnail: media/journeys/tenerife-2023/optimized/thumbnails/tenerife-002.jpg
+      alt: Fizemos uma pausa durante a caminhada em Masca, com as montanhas ao fundo.
+      caption: Caminhamos entre as encostas do vale de Masca.
+      en:
+        alt: We paused during our walk in Masca, with the mountains behind us.
+        caption: We walked among the slopes of Masca Valley.
+    - src: media/journeys/tenerife-2023/optimized/photos/tenerife-003.jpg
+      thumbnail: media/journeys/tenerife-2023/optimized/thumbnails/tenerife-003.jpg
+      alt: Nós dois diante da paisagem de Masca.
+      caption: Registramos juntos a passagem por Masca.
+      en:
+        alt: The two of us in front of the Masca landscape.
+        caption: We took a photo together during our visit to Masca.
+    - src: media/journeys/tenerife-2023/optimized/photos/tenerife-004.jpg
+      thumbnail: media/journeys/tenerife-2023/optimized/thumbnails/tenerife-004.jpg
+      alt: Casas e vegetação aparecem entre as encostas íngremes de Masca.
+      caption: Exploramos a paisagem montanhosa de Masca.
+      en:
+        alt: Houses and vegetation sit among Masca's steep slopes.
+        caption: We explored Masca's mountain landscape.
+    - src: media/journeys/tenerife-2023/optimized/photos/tenerife-005.jpg
+      thumbnail: media/journeys/tenerife-2023/optimized/thumbnails/tenerife-005.jpg
+      alt: Nós diante do mar e das formações rochosas da costa de Tenerife.
+      caption: Terminamos o dia junto ao mar, perto de Los Gigantes.
+      en:
+        alt: The two of us by the sea and Tenerife's rocky coast.
+        caption: We ended the day by the sea near Los Gigantes.
+    - src: media/journeys/tenerife-2023/optimized/photos/tenerife-006.jpg
+      thumbnail: media/journeys/tenerife-2023/optimized/thumbnails/tenerife-006.jpg
+      alt: O Teide se ergue acima de uma faixa de nuvens.
+      caption: Contemplamos o Teide acima das nuvens.
+      en:
+        alt: Mount Teide rises above a layer of clouds.
+        caption: We admired Mount Teide above the clouds.
+    - src: media/journeys/tenerife-2023/optimized/photos/tenerife-007.jpg
+      thumbnail: media/journeys/tenerife-2023/optimized/thumbnails/tenerife-007.jpg
+      alt: Paisagem vulcânica de Tenerife vista do alto.
+      caption: Observamos do alto o relevo vulcânico da ilha.
+      en:
+        alt: Tenerife's volcanic landscape seen from above.
+        caption: We looked down on the island's volcanic terrain.
+    - src: media/journeys/tenerife-2023/optimized/photos/tenerife-008.jpg
+      thumbnail: media/journeys/tenerife-2023/optimized/thumbnails/tenerife-008.jpg
+      alt: Barcos no mar azul vistos do alto.
+      caption: Avistamos barcos junto à costa durante o voo do drone.
+      en:
+        alt: Boats on the blue sea seen from above.
+        caption: We spotted boats near the coast during the drone flight.
+    - src: media/journeys/tenerife-2023/optimized/photos/tenerife-009.jpg
+      thumbnail: media/journeys/tenerife-2023/optimized/thumbnails/tenerife-009.jpg
+      alt: Nós diante dos paredões rochosos de Los Gigantes.
+      caption: Vimos de perto os paredões que dão nome a Los Gigantes.
+      en:
+        alt: The two of us in front of Los Gigantes' towering cliffs.
+        caption: We saw the cliffs that give Los Gigantes its name up close.
+en:
+  title: Tenerife — volcanic landscapes, trails, and beaches
+  summary: |
+    We explored Tenerife over five days, among volcanic landscapes, trails, beaches, and towns across the island.

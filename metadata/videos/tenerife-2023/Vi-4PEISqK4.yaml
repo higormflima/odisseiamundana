@@ -1,0 +1,19 @@
+video_id: Vi-4PEISqK4
+journey_id: tenerife-2023
+youtube_url: https://www.youtube.com/watch?v=Vi-4PEISqK4
+title: Trip toTenerife - Los Gigantes
+caption_status: available
+transcript_files:
+  - transcripts/journeys/tenerife/Vi-4PEISqK4.pt.pt.vtt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: Vi-4PEISqK4
+    fields:
+      - title
+  - source_type: transcript
+    verification_status: confirmed
+    source_id: Vi-4PEISqK4
+    fields:
+      - caption_status
+      - transcript_files
