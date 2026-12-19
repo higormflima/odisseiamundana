@@ -1,0 +1,139 @@
+journey_id: portugal-2023
+title: Portugal de norte a sul
+summary: >
+  Exploramos Portugal de norte a sul, de Nazaré e Lisboa ao Porto e Fátima, e
+  registramos também uma comparação de preços e poder de compra.
+dates:
+  year: 2023
+  month: 7
+  start_date: '2023-07-04'
+  end_date: '2023-07-11'
+geography:
+  continents:
+    - Europa
+  countries:
+    - Portugal
+  destinations:
+    - Nazaré
+    - Cascais
+    - Lisboa
+    - Praia da Ursa
+    - Cabo da Roca
+    - Sintra
+    - Porto
+    - Fátima
+  en:
+    continents:
+      - Europe
+    countries:
+      - Portugal
+    destinations:
+      - Nazaré
+      - Cascais
+      - Lisbon
+      - Ursa Beach
+      - Cape Roca
+      - Sintra
+      - Porto
+      - Fátima
+gallery:
+  title: Nossa viagem por Portugal
+  collection_title: Portugal, julho de 2023
+  en:
+    title: Our trip through Portugal
+    collection_title: Portugal, July 2023
+  photos:
+    - src: media/journeys/portugal-2023/optimized/photos/portugal-001.jpg
+      thumbnail: media/journeys/portugal-2023/optimized/thumbnails/portugal-001.jpg
+      alt: Nós diante do casario do Porto e do rio Douro, vistos de uma ponte.
+      caption: Vista sobre o casario do Porto e o rio Douro.
+      cover: true
+      en:
+        alt: Us in front of Porto's riverside buildings and the Douro River, seen from a bridge.
+        caption: View of Porto's riverside buildings and the Douro River.
+    - src: media/journeys/portugal-2023/optimized/photos/portugal-002.jpg
+      thumbnail: media/journeys/portugal-2023/optimized/thumbnails/portugal-002.jpg
+      alt: Nós em uma selfie com o Palácio da Pena ao fundo, em Sintra.
+      caption: O Palácio da Pena aparece no alto da serra de Sintra.
+      en:
+        alt: Us taking a selfie with Pena Palace in the background in Sintra.
+        caption: Pena Palace stands on the Sintra hills.
+    - src: media/journeys/portugal-2023/optimized/photos/portugal-003.jpg
+      thumbnail: media/journeys/portugal-2023/optimized/thumbnails/portugal-003.jpg
+      alt: Nós à beira-mar, diante de grandes formações rochosas na praia.
+      caption: Uma pausa à beira-mar entre paredões rochosos.
+      en:
+        alt: Us by the sea, in front of large rock formations on the beach.
+        caption: A seaside pause among the rocky cliffs.
+    - src: media/journeys/portugal-2023/optimized/photos/portugal-004.jpg
+      thumbnail: media/journeys/portugal-2023/optimized/thumbnails/portugal-004.jpg
+      alt: A Torre de Belém se eleva sobre as águas do Tejo, vista do alto.
+      caption: A Torre de Belém na margem do rio Tejo.
+      en:
+        alt: Belém Tower rises above the Tagus River, seen from above.
+        caption: Belém Tower on the banks of the Tagus River.
+    - src: media/journeys/portugal-2023/optimized/photos/portugal-005.jpg
+      thumbnail: media/journeys/portugal-2023/optimized/thumbnails/portugal-005.jpg
+      alt: Falésias do Cabo da Roca se encontram com o oceano Atlântico.
+      caption: A costa rochosa vista do alto.
+      en:
+        alt: The cliffs at Cape Roca meet the Atlantic Ocean.
+        caption: The rocky coastline seen from above.
+    - src: media/journeys/portugal-2023/optimized/photos/portugal-006.jpg
+      thumbnail: media/journeys/portugal-2023/optimized/thumbnails/portugal-006.jpg
+      alt: Um farol no alto de uma falésia sobre o oceano.
+      caption: O farol e as falésias do litoral português.
+      en:
+        alt: A lighthouse stands on a cliff above the ocean.
+        caption: The lighthouse and cliffs along the Portuguese coast.
+    - src: media/journeys/portugal-2023/optimized/photos/portugal-007.jpg
+      thumbnail: media/journeys/portugal-2023/optimized/thumbnails/portugal-007.jpg
+      alt: Praia de areia clara entre grandes falésias, vista de cima.
+      caption: Uma pequena praia cercada por paredões rochosos.
+      en:
+        alt: A light-sand beach between tall cliffs, seen from above.
+        caption: A small beach surrounded by rocky cliffs.
+    - src: media/journeys/portugal-2023/optimized/photos/portugal-008.jpg
+      thumbnail: media/journeys/portugal-2023/optimized/thumbnails/portugal-008.jpg
+      alt: O Palácio da Pena aparece entre a vegetação no alto da serra de Sintra.
+      caption: Vista aérea do Palácio da Pena.
+      en:
+        alt: Pena Palace rises above the trees on the Sintra hills.
+        caption: Aerial view of Pena Palace.
+    - src: media/journeys/portugal-2023/optimized/photos/portugal-009.jpg
+      thumbnail: media/journeys/portugal-2023/optimized/thumbnails/portugal-009.jpg
+      alt: Muralhas de pedra acompanham o topo de uma serra coberta de floresta, em Sintra.
+      caption: As muralhas do Castelo dos Mouros percorrem a serra de Sintra.
+      en:
+        alt: Stone walls follow the top of a forested ridge in Sintra.
+        caption: The walls of the Moorish Castle cross the Sintra hills.
+    - src: media/journeys/portugal-2023/optimized/photos/portugal-010.jpg
+      thumbnail: media/journeys/portugal-2023/optimized/thumbnails/portugal-010.jpg
+      alt: Uma muralha aparece em primeiro plano, com Lisboa, o Tejo e a Ponte 25 de Abril ao fundo.
+      caption: Vista sobre Lisboa e o rio Tejo.
+      en:
+        alt: A castle wall in the foreground, with Lisbon, the Tagus, and the 25 de Abril Bridge behind it.
+        caption: View across Lisbon and the Tagus River.
+provenance:
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-confirmation-2026-12-19
+    fields:
+      - dates.start_date
+      - dates.end_date
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: portugal-video-descriptions
+    fields:
+      - summary
+      - geography.destinations
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-provided-portugal-photos
+    fields:
+      - gallery
+en:
+  title: Portugal from north to south
+  summary: >
+    We explored Portugal from north to south, from Nazaré and Lisbon to Porto
+    and Fátima, and also recorded a comparison of prices and purchasing power.
