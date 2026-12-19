@@ -1,0 +1,19 @@
+video_id: RlVO9cD3fvk
+journey_id: tenerife-2023
+youtube_url: https://www.youtube.com/watch?v=RlVO9cD3fvk
+title: Trip to MASCA Valley, Tenerife (Canary Island - Spain)
+caption_status: available
+transcript_files:
+  - transcripts/journeys/tenerife/RlVO9cD3fvk.pt.pt.vtt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: RlVO9cD3fvk
+    fields:
+      - title
+  - source_type: transcript
+    verification_status: confirmed
+    source_id: RlVO9cD3fvk
+    fields:
+      - caption_status
+      - transcript_files

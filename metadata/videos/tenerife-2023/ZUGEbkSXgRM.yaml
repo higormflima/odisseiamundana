@@ -1,0 +1,19 @@
+video_id: ZUGEbkSXgRM
+journey_id: tenerife-2023
+youtube_url: https://www.youtube.com/watch?v=ZUGEbkSXgRM
+title: O outro lado de Tenerife - Parque Rural ANAGA e Las Teresitas
+caption_status: available
+transcript_files:
+  - transcripts/journeys/tenerife/ZUGEbkSXgRM.pt.pt.vtt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: ZUGEbkSXgRM
+    fields:
+      - title
+  - source_type: transcript
+    verification_status: confirmed
+    source_id: ZUGEbkSXgRM
+    fields:
+      - caption_status
+      - transcript_files

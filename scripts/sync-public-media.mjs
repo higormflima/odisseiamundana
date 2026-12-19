@@ -25,6 +25,7 @@ const publicMediaDirectories = [
   'journeys/tour-du-mont-blanc/thumbnails',
   'journeys/tour-du-mont-blanc/optimized',
   'journeys/tatra-poland/optimized',
+  'journeys/tenerife-2023/optimized',
   'collaborations',
 ];
 
