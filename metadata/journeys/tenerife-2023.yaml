@@ -1,7 +1,8 @@
 journey_id: tenerife-2023
-title: Tenerife — natureza vulcânica, trilhas e praias
+title: 'Tenerife: natureza vulcânica, trilhas e praias'
 summary: |
-  Exploramos Tenerife durante cinco dias, entre paisagens vulcânicas, trilhas, praias e localidades espalhadas pela ilha.
+  Passamos cinco dias cruzando Tenerife entre Los Gigantes, o vale de Masca,
+  o Parque Rural de Anaga, Las Teresitas e as paisagens vulcânicas do Teide.
 dates:
   year: 2023
   month: 1
@@ -23,6 +24,15 @@ geography:
     - Los Gigantes
     - Vale de Masca
     - Playa de las Américas
+    - Parque Nacional do Teide
+    - Buenavista del Norte
+  representative_point:
+    name: Parque Nacional do Teide, Tenerife
+    coordinates:
+      lat: 28.2687962
+      lng: -16.6374029
+    en:
+      name: Teide National Park, Tenerife
   en:
     continents:
       - Africa
@@ -38,7 +48,53 @@ geography:
       - Los Gigantes
       - Masca Valley
       - Playa de las Américas
+      - Teide National Park
+      - Buenavista del Norte
+trip_card:
+  overall_rating: 8
+  ratings:
+    nature: 9
+    experiences: 9
+    food: 7
+    prices: 7
+    infrastructure: 8
+    accessibility: 7
+    culture: 6
+    safety: 8
+transport:
+  car_rental:
+    cost_eur: 168
+    days: 5
+    fuel_eur_approx: 38.5
+    notes: Valores pagos pelo casal.
+accommodation:
+  - name: Pousada em Buenavista del Norte
+    type: other
+    cost_eur: 162
+    nights: 2
+    notes: Valor pago pelo casal.
+  - name: Apartamento no centro de Santa Cruz de Tenerife
+    type: apartment
+    cost_eur: 217
+    nights: 3
+    notes: Valor pago pelo casal.
+budget:
+  currency: EUR
+  grocery_eur: 67
+  party_size: 2
+  notes: >
+    O relato estima cerca de 90 euros por pessoa por dia sem as passagens
+    aéreas, para o mesmo estilo de viagem em janeiro de 2023.
 provenance:
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-confirmation-2026-12-19
+    fields:
+      - dates.start_date
+      - dates.end_date
+      - trip_card.overall_rating
+      - trip_card.ratings
+      - geography.representative_point.name
   - source_type: transcript
     verification_status: reviewed
     source_id: IkUdOz_0npw
@@ -46,12 +102,9 @@ provenance:
       - dates.year
       - dates.month
       - duration_days
-  - source_type: manual
-    verification_status: confirmed
-    source_id: owner-confirmation-2026-12-19
-    fields:
-      - dates.start_date
-      - dates.end_date
+      - transport.car_rental
+      - accommodation
+      - budget
   - source_type: transcript
     verification_status: reviewed
     source_id: ZUGEbkSXgRM
@@ -67,6 +120,16 @@ provenance:
     source_id: RlVO9cD3fvk
     fields:
       - geography.destinations
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: liFIcDdQXn8
+    fields:
+      - geography.destinations
+  - source_type: external_source
+    verification_status: reviewed
+    source_id: https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Parque%20Nacional%20del%20Teide%2C%20Spain
+    fields:
+      - geography.representative_point.coordinates
 gallery:
   title: Nossa viagem por Tenerife em imagens
   collection_title: Tenerife, janeiro de 2023
@@ -139,6 +202,7 @@ gallery:
         alt: The two of us in front of Los Gigantes' towering cliffs.
         caption: We saw the cliffs that give Los Gigantes its name up close.
 en:
-  title: Tenerife — volcanic landscapes, trails, and beaches
+  title: 'Tenerife: volcanic landscapes, trails, and beaches'
   summary: |
-    We explored Tenerife over five days, among volcanic landscapes, trails, beaches, and towns across the island.
+    We spent five days crossing Tenerife between Los Gigantes, Masca Valley,
+    Anaga Rural Park, Las Teresitas, and the volcanic landscapes of Teide.

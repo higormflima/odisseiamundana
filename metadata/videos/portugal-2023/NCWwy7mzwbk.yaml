@@ -1,9 +1,14 @@
 video_id: NCWwy7mzwbk
 journey_id: portugal-2023
 youtube_url: https://www.youtube.com/watch?v=NCWwy7mzwbk
-title: A praia mais bonita de Portugal — Praia da Ursa (+ Cabo da Roca)
+title: A praia mais bonita de Portugal - PRAIA DA URSA (+ Cabo da Roca)
+thumbnail_url: https://i.ytimg.com/vi_webp/NCWwy7mzwbk/maxresdefault.webp
+duration_seconds: 815
 video_published_at: '2023-07-27'
-caption_status: unavailable
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/portugal-2023/NCWwy7mzwbk.pt.pt-orig.vtt
 provenance:
   - source_type: youtube_metadata
     verification_status: confirmed
@@ -11,3 +16,12 @@ provenance:
     fields:
       - title
       - video_published_at
+      - thumbnail_url
+      - duration_seconds
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: NCWwy7mzwbk
+    fields:
+      - narration_status
+      - caption_status
+      - transcript_files

@@ -46,4 +46,5 @@
 
 - Os arquivos VTT originais permanecem byte a byte preservados. Esta revisão não os substitui nem altera os sidecars de origem.
 - As grafias sugeridas são candidatas editoriais. Para transformar qualquer uma em transcrição corrigida, é necessário conferir o áudio; preços, datas, alegações geográficas e históricas também exigem confirmação apropriada.
-- Nenhuma informação desta nota altera os metadados ou o conteúdo editorial da viagem.
+- As fontes sustentam julho de 2023 e a duração de sete dias, mas não as datas exatas de início e fim. O conteúdo editorial usa somente o mês, o ano e a duração.
+- Os seis vídeos foram preservados na série: cinco relatos da viagem e a comparação posterior de preços e salário mínimo.

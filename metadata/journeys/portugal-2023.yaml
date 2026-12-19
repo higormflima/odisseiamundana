@@ -1,13 +1,14 @@
 journey_id: portugal-2023
 title: Portugal de norte a sul
 summary: >
-  Exploramos Portugal de norte a sul, de Nazaré e Lisboa ao Porto e Fátima, e
-  registramos também uma comparação de preços e poder de compra.
+  Passamos sete dias em Portugal, entre praias, castelos, Lisboa, Porto e
+  Fátima, usando a casa de amigos como base durante a viagem.
 dates:
   year: 2023
   month: 7
   start_date: '2023-07-04'
   end_date: '2023-07-11'
+duration_days: 7
 geography:
   continents:
     - Europa
@@ -22,6 +23,13 @@ geography:
     - Sintra
     - Porto
     - Fátima
+  representative_point:
+    name: Fátima, Portugal
+    coordinates:
+      lat: 39.6255498
+      lng: -8.6659081
+    en:
+      name: Fátima, Portugal
   en:
     continents:
       - Europe
@@ -36,6 +44,17 @@ geography:
       - Sintra
       - Porto
       - Fátima
+trip_card:
+  overall_rating: 8
+  ratings:
+    nature: 8
+    experiences: 8
+    food: 7
+    prices: 6
+    infrastructure: 8
+    accessibility: 9
+    culture: 9
+    safety: 8
 gallery:
   title: Nossa viagem por Portugal
   collection_title: Portugal, julho de 2023
@@ -121,19 +140,35 @@ provenance:
     fields:
       - dates.start_date
       - dates.end_date
-  - source_type: youtube_metadata
-    verification_status: confirmed
-    source_id: portugal-video-descriptions
+      - trip_card.overall_rating
+      - trip_card.ratings
+      - geography.representative_point.name
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: xBRlW4DpRE4
     fields:
+      - dates.year
+      - dates.month
+      - duration_days
       - summary
+      - geography.destinations
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: Cb4QVok4_Js
+    fields:
       - geography.destinations
   - source_type: manual
     verification_status: confirmed
     source_id: owner-provided-portugal-photos
     fields:
       - gallery
+  - source_type: external_source
+    verification_status: reviewed
+    source_id: https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Fatima%2C%20Portugal
+    fields:
+      - geography.representative_point.coordinates
 en:
   title: Portugal from north to south
   summary: >
-    We explored Portugal from north to south, from Nazaré and Lisbon to Porto
-    and Fátima, and also recorded a comparison of prices and purchasing power.
+    We spent seven days in Portugal, exploring beaches, castles, Lisbon, Porto,
+    and Fátima while using friends' homes as a base during the trip.

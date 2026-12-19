@@ -22,6 +22,7 @@ const publicMediaDirectories = [
   'journeys/oman/optimized',
   'journeys/philippines-palawan/photos',
   'journeys/philippines-palawan/thumbnails',
+  'journeys/portugal-2023/optimized',
   'journeys/tour-du-mont-blanc/thumbnails',
   'journeys/tour-du-mont-blanc/optimized',
   'journeys/tatra-poland/optimized',
