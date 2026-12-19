@@ -14,7 +14,6 @@ Antes de executar tarefas, leia:
 
 - `AGENTS.md`;
 - `PROJECT_BRIEF.pt-BR.md`;
-- `docs/youtube-caption-extraction.pt-BR.md`;
 - `docs/i18n.pt-BR.md`;
 - `imports/photos/README.md`;
 - `schemas/journey.schema.json`;
@@ -57,8 +56,7 @@ artefatos, aplique apenas as etapas restantes e preserve tudo já aprovado.
   publicadas.
 - Mantenha YAML, MDX e apresentação Astro separados.
 - Não faça uma viagem virar `published` sem autorização explícita.
-- Nunca solicite ou registre credenciais, tokens ou conteúdo de arquivos OAuth
-  no chat ou no Git.
+- Nunca solicite ou registre cookies, credenciais ou tokens no chat ou no Git.
 - Não abra, analise, extraia EXIF ou processe fotos recebidas em
   `imports/photos/` sem autorização explícita para aquele lote.
 - Uma autorização de lote vale apenas para o caminho informado e para a tarefa
@@ -107,7 +105,7 @@ Use o plano base abaixo e adapte apenas o que for necessário:
 1. Sincronizar a branch com a `main` preservando alterações locais.
 2. Confirmar vídeos, ordem, exclusões e vídeos sem narração.
 3. Obter metadados dos vídeos e preservar fontes existentes.
-4. Extrair legendas/transcrições disponíveis com OAuth.
+4. Extrair legendas/transcrições disponíveis com `yt-dlp`.
 5. Revisar transcrições em arquivos separados e registrar incertezas.
 6. Extrair fatos, datas, geografia, atividades, custos e lacunas.
 7. Confirmar ou omitir fatos que continuem incertos.
@@ -149,16 +147,25 @@ Não repita todo o plano sem necessidade.
 - Aceite playlist, URL ou ID.
 - Preserve a ordem informada pelo proprietário ou pela playlist.
 - Crie registros em `metadata/videos/<journey-id>/`.
-- Use `pnpm youtube:prepare -- --journey-id <id> --playlist-id <url-ou-id>`
-  ou `--video-id` repetido.
-- Se `YOUTUBE_OAUTH_CLIENT_SECRETS` não estiver configurado:
-  - não peça o conteúdo do arquivo;
-  - informe a barreira;
-  - ofereça continuar com metadados/fotos ou pausar para configurar a variável.
-- Se o consentimento OAuth for necessário, abra/informe a interação e aguarde
-  a conclusão do proprietário.
-- Registre legendas ausentes, ambíguas, cota e vídeos sem narração no inventário
-  interno da viagem.
+- Verifique se `yt-dlp --version` está disponível. Se não estiver, informe a
+  dependência e peça autorização antes de instalá-la.
+- Extraia legendas e metadados públicos sem baixar o vídeo:
+  - playlist: `yt-dlp --skip-download --write-subs --write-auto-subs
+    --sub-langs "pt.*" --sub-format vtt --convert-subs vtt --write-info-json
+    -o "transcripts/journeys/<journey-id>/%(id)s.%(ext)s" "<playlist-url>"`;
+  - para vídeos avulsos, repita a URL ou execute uma chamada por vídeo;
+  - preserve a ordem da playlist informada pelo YouTube.
+- Prefira legenda manual em português; use legenda automática apenas quando a
+  manual não existir e marque-a para revisão.
+- Preserve os arquivos baixados com o ID do vídeo. Converta ou normalize em uma
+  cópia de revisão, nunca substituindo a fonte bruta.
+- Use os arquivos `.info.json` de `yt-dlp` para preencher os registros em
+  `metadata/videos/<journey-id>/`, preservando campos manuais existentes.
+- Não use cookies de navegador ou opções autenticadas por iniciativa própria.
+  Para vídeo privado, com restrição ou sem faixa acessível, informe o bloqueio
+  e peça uma fonte alternativa autorizada.
+- Registre legendas ausentes, automáticas, ambíguas, restritas e vídeos sem
+  narração no inventário interno da viagem.
 - Nunca trate a ausência de legenda como ausência de conteúdo; solicite outra
   fonte apenas quando for necessária para publicar um fato.
 
