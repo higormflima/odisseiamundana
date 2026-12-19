@@ -1,0 +1,13 @@
+video_id: mt5HJok_Mgk
+journey_id: portugal-2023
+youtube_url: https://www.youtube.com/watch?v=mt5HJok_Mgk
+title: Lisboa — Castelo de São Jorge e churrascaria brasileira
+video_published_at: '2023-08-27'
+caption_status: unavailable
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: mt5HJok_Mgk
+    fields:
+      - title
+      - video_published_at
