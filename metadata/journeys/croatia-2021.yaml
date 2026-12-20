@@ -1,0 +1,167 @@
+journey_id: croatia-2021
+title: 'Férias na Croácia: lagos, cidades históricas e ilhas'
+summary: >
+  De 5 a 17 de setembro de 2021, viajamos de carro por Zagreb, Plitvice,
+  Zadar, Pag e Krk, combinando centros históricos, parques naturais e praias
+  do Mar Adriático.
+dates:
+  year: 2021
+  month: 9
+  start_date: '2021-09-05'
+  end_date: '2021-09-17'
+duration_days: 13
+duration_nights: 12
+geography:
+  continents:
+    - Europa
+  countries:
+    - Polônia
+    - República Tcheca
+    - Áustria
+    - Croácia
+  regions:
+    - Zagreb
+    - Dalmácia
+    - Ilha de Pag
+    - Ilha de Krk
+  destinations:
+    - Viena
+    - Zagreb
+    - Parque Nacional dos Lagos de Plitvice
+    - Zadar
+    - Novalja
+    - Pag
+    - Praia Ručica
+    - Life on Mars
+    - Malinska
+    - Ilha de Krk
+  representative_point:
+    name: Ilha de Pag, Croácia
+    coordinates:
+      lat: 44.4966129
+      lng: 14.9461853
+    en:
+      name: Pag Island, Croatia
+  en:
+    continents:
+      - Europe
+    countries:
+      - Poland
+      - Czech Republic
+      - Austria
+      - Croatia
+    regions:
+      - Zagreb
+      - Dalmatia
+      - Pag Island
+      - Krk Island
+    destinations:
+      - Vienna
+      - Zagreb
+      - Plitvice Lakes National Park
+      - Zadar
+      - Novalja
+      - Pag
+      - Ručica Beach
+      - Life on Mars
+      - Malinska
+      - Krk Island
+accommodation:
+  - name: Apartamento em Zagreb
+    type: apartment
+    nights: 1
+  - name: Pousada próxima aos Lagos de Plitvice
+    type: other
+  - name: Quarto em Pag
+    type: other
+    cost_eur: 38
+    notes: Valor aproximado relatado por noite.
+  - name: Pousada com piscina em Malinska
+    type: other
+activities:
+  - activity_id: plitvice-route-h
+    name: Trilha H nos Lagos de Plitvice
+  - activity_id: zadar-old-town
+    name: Centro histórico de Zadar
+  - activity_id: pag-beaches
+    name: Praias e trilhas da Ilha de Pag
+  - activity_id: krk-exploration
+    name: Exploração da Ilha de Krk
+trip_card:
+  overall_rating: 8
+  ratings:
+    nature: 9
+    experiences: 8
+    food: 7
+    prices: 7
+    infrastructure: 8
+    accessibility: 8
+    culture: 8
+    safety: 8
+provenance:
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-confirmation-2026-12-20
+    fields:
+      - dates.start_date
+      - dates.end_date
+      - duration_days
+      - duration_nights
+      - geography.representative_point.name
+      - trip_card.overall_rating
+      - trip_card.ratings
+  - source_type: external_source
+    verification_status: reviewed
+    source_id: https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Pag%2C%20Croatia
+    fields:
+      - geography.representative_point.coordinates
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: pUsloQdvcik
+    fields:
+      - summary
+      - geography
+      - accommodation
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: zsX71349ROU
+    fields:
+      - geography
+      - accommodation
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: VUBQnALkhkw
+    fields:
+      - activities
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: 37p5B3zc-z0
+    fields:
+      - geography
+      - activities
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: p2lGIsI-Efo
+    fields:
+      - geography
+      - accommodation
+      - activities
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: trxo0uVPjDE
+    fields:
+      - geography
+      - activities
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: SG-ZAPTLKSk
+    fields:
+      - geography
+      - accommodation
+      - activities
+en:
+  title: 'Croatian holidays: lakes, historic cities, and islands'
+  summary: >
+    From September 5 to 17, 2021, we travelled by car through Zagreb,
+    Plitvice, Zadar, Pag, and Krk, combining historic city centers, natural
+    parks, and Adriatic beaches.

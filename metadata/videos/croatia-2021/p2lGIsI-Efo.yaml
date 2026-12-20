@@ -1,0 +1,22 @@
+video_id: p2lGIsI-Efo
+journey_id: croatia-2021
+youtube_url: https://www.youtube.com/watch?v=p2lGIsI-Efo
+playlist_id: PLA8vGdq_0fiM_36Y5nzzaF7pP2whbwlio
+playlist_position: 4
+title: "CROÁCIA: Tirando onda na Ilha de PAG (Novalja)"
+thumbnail_url: https://i.ytimg.com/vi_webp/p2lGIsI-Efo/maxresdefault.webp
+duration_seconds: 673
+video_published_at: '2022-10-09'
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/croatia-2021/p2lGIsI-Efo.pt-orig.vtt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: p2lGIsI-Efo
+    fields: [title, thumbnail_url, duration_seconds, video_published_at, playlist_id, playlist_position]
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: p2lGIsI-Efo
+    fields: [narration_status, caption_status, transcript_files]

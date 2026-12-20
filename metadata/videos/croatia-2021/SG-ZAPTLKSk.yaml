@@ -1,0 +1,22 @@
+video_id: SG-ZAPTLKSk
+journey_id: croatia-2021
+youtube_url: https://www.youtube.com/watch?v=SG-ZAPTLKSk
+playlist_id: PLA8vGdq_0fiM_36Y5nzzaF7pP2whbwlio
+playlist_position: 7
+title: "CROÁCIA: Ilha de KRK (Preços mercado e acomodação)"
+thumbnail_url: https://i.ytimg.com/vi_webp/SG-ZAPTLKSk/maxresdefault.webp
+duration_seconds: 596
+video_published_at: '2022-11-04'
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/croatia-2021/SG-ZAPTLKSk.pt-orig.vtt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: SG-ZAPTLKSk
+    fields: [title, thumbnail_url, duration_seconds, video_published_at, playlist_id, playlist_position]
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: SG-ZAPTLKSk
+    fields: [narration_status, caption_status, transcript_files]
