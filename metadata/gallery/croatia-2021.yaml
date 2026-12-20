@@ -455,3 +455,318 @@ photos:
         width: 2400
         height: 1349
         bytes: 1229778
+  - id: croatia-2021-2b36d01e-0a67-4a98-ab6f-9344af8c8a56
+    source_hash: 5ef07299313e2e9fdc3ab51f3bfc8b67f9f37637cf35025877849e7e9c928de9
+    width: 3119
+    height: 5543
+    variants:
+      - src: media/gallery/croatia-2021/croatia-2021-2b36d01e-0a67-4a98-ab6f-9344af8c8a56/5ef07299313e2e9fdc3ab51f3bfc8b67f9f37637cf35025877849e7e9c928de9-480.webp
+        format: webp
+        width: 480
+        height: 853
+        bytes: 166006
+      - src: media/gallery/croatia-2021/croatia-2021-2b36d01e-0a67-4a98-ab6f-9344af8c8a56/5ef07299313e2e9fdc3ab51f3bfc8b67f9f37637cf35025877849e7e9c928de9-480.jpg
+        format: jpeg
+        width: 480
+        height: 853
+        bytes: 186493
+      - src: media/gallery/croatia-2021/croatia-2021-2b36d01e-0a67-4a98-ab6f-9344af8c8a56/5ef07299313e2e9fdc3ab51f3bfc8b67f9f37637cf35025877849e7e9c928de9-1200.webp
+        format: webp
+        width: 1200
+        height: 2133
+        bytes: 1051484
+      - src: media/gallery/croatia-2021/croatia-2021-2b36d01e-0a67-4a98-ab6f-9344af8c8a56/5ef07299313e2e9fdc3ab51f3bfc8b67f9f37637cf35025877849e7e9c928de9-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 2133
+        bytes: 1167481
+      - src: media/gallery/croatia-2021/croatia-2021-2b36d01e-0a67-4a98-ab6f-9344af8c8a56/5ef07299313e2e9fdc3ab51f3bfc8b67f9f37637cf35025877849e7e9c928de9-2400.webp
+        format: webp
+        width: 2400
+        height: 4265
+        bytes: 3802300
+      - src: media/gallery/croatia-2021/croatia-2021-2b36d01e-0a67-4a98-ab6f-9344af8c8a56/5ef07299313e2e9fdc3ab51f3bfc8b67f9f37637cf35025877849e7e9c928de9-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 4265
+        bytes: 4146922
+  - id: croatia-2021-4e102d0e-0105-4ae0-9e44-ee5bbe5f686c
+    source_hash: 49fae8d3c121de0f307bdb0b9b3527621ac137abf001ed6c712823953ca037e4
+    width: 3376
+    height: 6000
+    variants:
+      - src: media/gallery/croatia-2021/croatia-2021-4e102d0e-0105-4ae0-9e44-ee5bbe5f686c/49fae8d3c121de0f307bdb0b9b3527621ac137abf001ed6c712823953ca037e4-480.webp
+        format: webp
+        width: 480
+        height: 853
+        bytes: 156226
+      - src: media/gallery/croatia-2021/croatia-2021-4e102d0e-0105-4ae0-9e44-ee5bbe5f686c/49fae8d3c121de0f307bdb0b9b3527621ac137abf001ed6c712823953ca037e4-480.jpg
+        format: jpeg
+        width: 480
+        height: 853
+        bytes: 174219
+      - src: media/gallery/croatia-2021/croatia-2021-4e102d0e-0105-4ae0-9e44-ee5bbe5f686c/49fae8d3c121de0f307bdb0b9b3527621ac137abf001ed6c712823953ca037e4-1200.webp
+        format: webp
+        width: 1200
+        height: 2133
+        bytes: 743076
+      - src: media/gallery/croatia-2021/croatia-2021-4e102d0e-0105-4ae0-9e44-ee5bbe5f686c/49fae8d3c121de0f307bdb0b9b3527621ac137abf001ed6c712823953ca037e4-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 2133
+        bytes: 879411
+      - src: media/gallery/croatia-2021/croatia-2021-4e102d0e-0105-4ae0-9e44-ee5bbe5f686c/49fae8d3c121de0f307bdb0b9b3527621ac137abf001ed6c712823953ca037e4-2400.webp
+        format: webp
+        width: 2400
+        height: 4265
+        bytes: 2254986
+      - src: media/gallery/croatia-2021/croatia-2021-4e102d0e-0105-4ae0-9e44-ee5bbe5f686c/49fae8d3c121de0f307bdb0b9b3527621ac137abf001ed6c712823953ca037e4-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 4265
+        bytes: 2840578
+  - id: croatia-2021-1546e249-f645-4768-94ce-d6131f740d38
+    source_hash: 9928ead410a650b4eff6870c639bea74aadc62e2a969d0fd45cc99dd8a719875
+    width: 3041
+    height: 3801
+    variants:
+      - src: media/gallery/croatia-2021/croatia-2021-1546e249-f645-4768-94ce-d6131f740d38/9928ead410a650b4eff6870c639bea74aadc62e2a969d0fd45cc99dd8a719875-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 89710
+      - src: media/gallery/croatia-2021/croatia-2021-1546e249-f645-4768-94ce-d6131f740d38/9928ead410a650b4eff6870c639bea74aadc62e2a969d0fd45cc99dd8a719875-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 105175
+      - src: media/gallery/croatia-2021/croatia-2021-1546e249-f645-4768-94ce-d6131f740d38/9928ead410a650b4eff6870c639bea74aadc62e2a969d0fd45cc99dd8a719875-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 474772
+      - src: media/gallery/croatia-2021/croatia-2021-1546e249-f645-4768-94ce-d6131f740d38/9928ead410a650b4eff6870c639bea74aadc62e2a969d0fd45cc99dd8a719875-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 576473
+      - src: media/gallery/croatia-2021/croatia-2021-1546e249-f645-4768-94ce-d6131f740d38/9928ead410a650b4eff6870c639bea74aadc62e2a969d0fd45cc99dd8a719875-2400.webp
+        format: webp
+        width: 2400
+        height: 3000
+        bytes: 1390800
+      - src: media/gallery/croatia-2021/croatia-2021-1546e249-f645-4768-94ce-d6131f740d38/9928ead410a650b4eff6870c639bea74aadc62e2a969d0fd45cc99dd8a719875-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3000
+        bytes: 1899215
+  - id: croatia-2021-d878de0c-f671-4f33-9d85-c11347c77cd6
+    source_hash: 506dce7571d0ce4ae2ad98881908d24b893c1045733b2fb0a7102fb9e9786d3f
+    width: 3954
+    height: 5931
+    variants:
+      - src: media/gallery/croatia-2021/croatia-2021-d878de0c-f671-4f33-9d85-c11347c77cd6/506dce7571d0ce4ae2ad98881908d24b893c1045733b2fb0a7102fb9e9786d3f-480.webp
+        format: webp
+        width: 480
+        height: 720
+        bytes: 127934
+      - src: media/gallery/croatia-2021/croatia-2021-d878de0c-f671-4f33-9d85-c11347c77cd6/506dce7571d0ce4ae2ad98881908d24b893c1045733b2fb0a7102fb9e9786d3f-480.jpg
+        format: jpeg
+        width: 480
+        height: 720
+        bytes: 143221
+      - src: media/gallery/croatia-2021/croatia-2021-d878de0c-f671-4f33-9d85-c11347c77cd6/506dce7571d0ce4ae2ad98881908d24b893c1045733b2fb0a7102fb9e9786d3f-1200.webp
+        format: webp
+        width: 1200
+        height: 1800
+        bytes: 698784
+      - src: media/gallery/croatia-2021/croatia-2021-d878de0c-f671-4f33-9d85-c11347c77cd6/506dce7571d0ce4ae2ad98881908d24b893c1045733b2fb0a7102fb9e9786d3f-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1800
+        bytes: 798787
+      - src: media/gallery/croatia-2021/croatia-2021-d878de0c-f671-4f33-9d85-c11347c77cd6/506dce7571d0ce4ae2ad98881908d24b893c1045733b2fb0a7102fb9e9786d3f-2400.webp
+        format: webp
+        width: 2400
+        height: 3600
+        bytes: 2183030
+      - src: media/gallery/croatia-2021/croatia-2021-d878de0c-f671-4f33-9d85-c11347c77cd6/506dce7571d0ce4ae2ad98881908d24b893c1045733b2fb0a7102fb9e9786d3f-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3600
+        bytes: 2642663
+  - id: croatia-2021-36bfa5a5-c68c-4ec9-bcf6-c99eed58e896
+    source_hash: 408ac9b71d872c93f77376044fad824264020051a6af4ef8ba3e18d82dda5292
+    width: 3376
+    height: 6000
+    variants:
+      - src: media/gallery/croatia-2021/croatia-2021-36bfa5a5-c68c-4ec9-bcf6-c99eed58e896/408ac9b71d872c93f77376044fad824264020051a6af4ef8ba3e18d82dda5292-480.webp
+        format: webp
+        width: 480
+        height: 853
+        bytes: 99236
+      - src: media/gallery/croatia-2021/croatia-2021-36bfa5a5-c68c-4ec9-bcf6-c99eed58e896/408ac9b71d872c93f77376044fad824264020051a6af4ef8ba3e18d82dda5292-480.jpg
+        format: jpeg
+        width: 480
+        height: 853
+        bytes: 121454
+      - src: media/gallery/croatia-2021/croatia-2021-36bfa5a5-c68c-4ec9-bcf6-c99eed58e896/408ac9b71d872c93f77376044fad824264020051a6af4ef8ba3e18d82dda5292-1200.webp
+        format: webp
+        width: 1200
+        height: 2133
+        bytes: 538008
+      - src: media/gallery/croatia-2021/croatia-2021-36bfa5a5-c68c-4ec9-bcf6-c99eed58e896/408ac9b71d872c93f77376044fad824264020051a6af4ef8ba3e18d82dda5292-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 2133
+        bytes: 691314
+      - src: media/gallery/croatia-2021/croatia-2021-36bfa5a5-c68c-4ec9-bcf6-c99eed58e896/408ac9b71d872c93f77376044fad824264020051a6af4ef8ba3e18d82dda5292-2400.webp
+        format: webp
+        width: 2400
+        height: 4265
+        bytes: 1660326
+      - src: media/gallery/croatia-2021/croatia-2021-36bfa5a5-c68c-4ec9-bcf6-c99eed58e896/408ac9b71d872c93f77376044fad824264020051a6af4ef8ba3e18d82dda5292-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 4265
+        bytes: 2346321
+  - id: croatia-2021-8b3bbc1e-8c84-40a6-b2fe-1cc5515f24d5
+    source_hash: 413330446422f49d013f2cd27f605a2081b36b38e3b4c0ad55b737ae58c38dab
+    width: 3376
+    height: 6000
+    variants:
+      - src: media/gallery/croatia-2021/croatia-2021-8b3bbc1e-8c84-40a6-b2fe-1cc5515f24d5/413330446422f49d013f2cd27f605a2081b36b38e3b4c0ad55b737ae58c38dab-480.webp
+        format: webp
+        width: 480
+        height: 853
+        bytes: 78730
+      - src: media/gallery/croatia-2021/croatia-2021-8b3bbc1e-8c84-40a6-b2fe-1cc5515f24d5/413330446422f49d013f2cd27f605a2081b36b38e3b4c0ad55b737ae58c38dab-480.jpg
+        format: jpeg
+        width: 480
+        height: 853
+        bytes: 103920
+      - src: media/gallery/croatia-2021/croatia-2021-8b3bbc1e-8c84-40a6-b2fe-1cc5515f24d5/413330446422f49d013f2cd27f605a2081b36b38e3b4c0ad55b737ae58c38dab-1200.webp
+        format: webp
+        width: 1200
+        height: 2133
+        bytes: 352380
+      - src: media/gallery/croatia-2021/croatia-2021-8b3bbc1e-8c84-40a6-b2fe-1cc5515f24d5/413330446422f49d013f2cd27f605a2081b36b38e3b4c0ad55b737ae58c38dab-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 2133
+        bytes: 523189
+      - src: media/gallery/croatia-2021/croatia-2021-8b3bbc1e-8c84-40a6-b2fe-1cc5515f24d5/413330446422f49d013f2cd27f605a2081b36b38e3b4c0ad55b737ae58c38dab-2400.webp
+        format: webp
+        width: 2400
+        height: 4265
+        bytes: 1139802
+      - src: media/gallery/croatia-2021/croatia-2021-8b3bbc1e-8c84-40a6-b2fe-1cc5515f24d5/413330446422f49d013f2cd27f605a2081b36b38e3b4c0ad55b737ae58c38dab-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 4265
+        bytes: 1927983
+  - id: croatia-2021-bfe664eb-8c3a-46b5-b1c2-ae650ec3ec42
+    source_hash: 796705bba9ff214fbd4657b1d3c9bc87f3049aa177969f5ceae58dac201c4af6
+    width: 3529
+    height: 5413
+    variants:
+      - src: media/gallery/croatia-2021/croatia-2021-bfe664eb-8c3a-46b5-b1c2-ae650ec3ec42/796705bba9ff214fbd4657b1d3c9bc87f3049aa177969f5ceae58dac201c4af6-480.webp
+        format: webp
+        width: 480
+        height: 736
+        bytes: 54496
+      - src: media/gallery/croatia-2021/croatia-2021-bfe664eb-8c3a-46b5-b1c2-ae650ec3ec42/796705bba9ff214fbd4657b1d3c9bc87f3049aa177969f5ceae58dac201c4af6-480.jpg
+        format: jpeg
+        width: 480
+        height: 736
+        bytes: 75788
+      - src: media/gallery/croatia-2021/croatia-2021-bfe664eb-8c3a-46b5-b1c2-ae650ec3ec42/796705bba9ff214fbd4657b1d3c9bc87f3049aa177969f5ceae58dac201c4af6-1200.webp
+        format: webp
+        width: 1200
+        height: 1841
+        bytes: 227750
+      - src: media/gallery/croatia-2021/croatia-2021-bfe664eb-8c3a-46b5-b1c2-ae650ec3ec42/796705bba9ff214fbd4657b1d3c9bc87f3049aa177969f5ceae58dac201c4af6-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1841
+        bytes: 356642
+      - src: media/gallery/croatia-2021/croatia-2021-bfe664eb-8c3a-46b5-b1c2-ae650ec3ec42/796705bba9ff214fbd4657b1d3c9bc87f3049aa177969f5ceae58dac201c4af6-2400.webp
+        format: webp
+        width: 2400
+        height: 3681
+        bytes: 616908
+      - src: media/gallery/croatia-2021/croatia-2021-bfe664eb-8c3a-46b5-b1c2-ae650ec3ec42/796705bba9ff214fbd4657b1d3c9bc87f3049aa177969f5ceae58dac201c4af6-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3681
+        bytes: 1150799
+  - id: croatia-2021-792cb5cd-48ac-499b-9c33-4baf9369e900
+    source_hash: 7bbc5d146efcc104e815d37c137a09ffad309c2d4681da19cd9e1b8818362179
+    width: 3920
+    height: 5794
+    variants:
+      - src: media/gallery/croatia-2021/croatia-2021-792cb5cd-48ac-499b-9c33-4baf9369e900/7bbc5d146efcc104e815d37c137a09ffad309c2d4681da19cd9e1b8818362179-480.webp
+        format: webp
+        width: 480
+        height: 709
+        bytes: 79312
+      - src: media/gallery/croatia-2021/croatia-2021-792cb5cd-48ac-499b-9c33-4baf9369e900/7bbc5d146efcc104e815d37c137a09ffad309c2d4681da19cd9e1b8818362179-480.jpg
+        format: jpeg
+        width: 480
+        height: 709
+        bytes: 102202
+      - src: media/gallery/croatia-2021/croatia-2021-792cb5cd-48ac-499b-9c33-4baf9369e900/7bbc5d146efcc104e815d37c137a09ffad309c2d4681da19cd9e1b8818362179-1200.webp
+        format: webp
+        width: 1200
+        height: 1774
+        bytes: 434316
+      - src: media/gallery/croatia-2021/croatia-2021-792cb5cd-48ac-499b-9c33-4baf9369e900/7bbc5d146efcc104e815d37c137a09ffad309c2d4681da19cd9e1b8818362179-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1774
+        bytes: 563677
+      - src: media/gallery/croatia-2021/croatia-2021-792cb5cd-48ac-499b-9c33-4baf9369e900/7bbc5d146efcc104e815d37c137a09ffad309c2d4681da19cd9e1b8818362179-2400.webp
+        format: webp
+        width: 2400
+        height: 3547
+        bytes: 1673386
+      - src: media/gallery/croatia-2021/croatia-2021-792cb5cd-48ac-499b-9c33-4baf9369e900/7bbc5d146efcc104e815d37c137a09ffad309c2d4681da19cd9e1b8818362179-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3547
+        bytes: 2180301
+  - id: croatia-2021-2cc5395c-93f9-4035-8891-fa0de497bf41
+    source_hash: 3703d5926bd724dcf53b0557cf7ef875aae11582137561b0e16cd623e61ed953
+    width: 3669
+    height: 5992
+    variants:
+      - src: media/gallery/croatia-2021/croatia-2021-2cc5395c-93f9-4035-8891-fa0de497bf41/3703d5926bd724dcf53b0557cf7ef875aae11582137561b0e16cd623e61ed953-480.webp
+        format: webp
+        width: 480
+        height: 784
+        bytes: 62262
+      - src: media/gallery/croatia-2021/croatia-2021-2cc5395c-93f9-4035-8891-fa0de497bf41/3703d5926bd724dcf53b0557cf7ef875aae11582137561b0e16cd623e61ed953-480.jpg
+        format: jpeg
+        width: 480
+        height: 784
+        bytes: 85954
+      - src: media/gallery/croatia-2021/croatia-2021-2cc5395c-93f9-4035-8891-fa0de497bf41/3703d5926bd724dcf53b0557cf7ef875aae11582137561b0e16cd623e61ed953-1200.webp
+        format: webp
+        width: 1200
+        height: 1960
+        bytes: 298050
+      - src: media/gallery/croatia-2021/croatia-2021-2cc5395c-93f9-4035-8891-fa0de497bf41/3703d5926bd724dcf53b0557cf7ef875aae11582137561b0e16cd623e61ed953-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1960
+        bytes: 442147
+      - src: media/gallery/croatia-2021/croatia-2021-2cc5395c-93f9-4035-8891-fa0de497bf41/3703d5926bd724dcf53b0557cf7ef875aae11582137561b0e16cd623e61ed953-2400.webp
+        format: webp
+        width: 2400
+        height: 3920
+        bytes: 1313802
+      - src: media/gallery/croatia-2021/croatia-2021-2cc5395c-93f9-4035-8891-fa0de497bf41/3703d5926bd724dcf53b0557cf7ef875aae11582137561b0e16cd623e61ed953-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3920
+        bytes: 1873639

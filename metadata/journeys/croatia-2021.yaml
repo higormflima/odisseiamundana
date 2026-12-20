@@ -1,14 +1,12 @@
 journey_id: croatia-2021
-title: 'Férias na Croácia: lagos, cidades históricas e ilhas'
-summary: >
-  De 5 a 17 de setembro de 2021, viajamos de carro por Zagreb, Plitvice,
-  Zadar, Pag e Krk, combinando centros históricos, parques naturais e praias
-  do Mar Adriático.
+title: "Férias na Croácia: lagos, cidades históricas e ilhas"
+summary: |
+  De 5 a 17 de setembro de 2021, viajamos de carro por Zagreb, Plitvice, Zadar, Pag e Krk, combinando centros históricos, parques naturais e praias do Mar Adriático.
 dates:
   year: 2021
   month: 9
-  start_date: '2021-09-05'
-  end_date: '2021-09-17'
+  start_date: 2021-09-05
+  end_date: 2021-09-17
 duration_days: 13
 duration_nights: 12
 geography:
@@ -160,12 +158,9 @@ provenance:
       - accommodation
       - activities
 en:
-  title: 'Croatian holidays: lakes, historic cities, and islands'
-  summary: >
-    From September 5 to 17, 2021, we travelled by car through Zagreb,
-    Plitvice, Zadar, Pag, and Krk, combining historic city centers, natural
-    parks, and Adriatic beaches.
-
+  title: "Croatian holidays: lakes, historic cities, and islands"
+  summary: |
+    From September 5 to 17, 2021, we travelled by car through Zagreb, Plitvice, Zadar, Pag, and Krk, combining historic city centers, natural parks, and Adriatic beaches.
 gallery:
   title: Nossa viagem pela Croácia
   collection_title: Croácia
@@ -266,3 +261,66 @@ gallery:
       en:
         alt: Aerial view of rooftops and a tower in Zadar’s old town.
         caption: Zadar’s old town and marina.
+    - src: media/gallery/croatia-2021/croatia-2021-2b36d01e-0a67-4a98-ab6f-9344af8c8a56/5ef07299313e2e9fdc3ab51f3bfc8b67f9f37637cf35025877849e7e9c928de9-2400.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-2b36d01e-0a67-4a98-ab6f-9344af8c8a56/5ef07299313e2e9fdc3ab51f3bfc8b67f9f37637cf35025877849e7e9c928de9-480.jpg
+      alt: Passarela de madeira acompanha uma cachoeira entre a vegetação de Plitvice.
+      caption: Caminhamos pelas passarelas junto aos lagos e cachoeiras.
+      en:
+        alt: A wooden boardwalk follows a waterfall through the Plitvice greenery.
+        caption: We walked the boardwalks beside the lakes and waterfalls.
+    - src: media/gallery/croatia-2021/croatia-2021-4e102d0e-0105-4ae0-9e44-ee5bbe5f686c/49fae8d3c121de0f307bdb0b9b3527621ac137abf001ed6c712823953ca037e4-2400.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-4e102d0e-0105-4ae0-9e44-ee5bbe5f686c/49fae8d3c121de0f307bdb0b9b3527621ac137abf001ed6c712823953ca037e4-480.jpg
+      alt: Cachoeira desce por uma parede rochosa coberta de verde.
+      caption: As quedas d’água aparecem entre a mata do parque.
+      en:
+        alt: A waterfall runs down a green-covered rock wall.
+        caption: Waterfalls emerge among the park’s forest.
+    - src: media/gallery/croatia-2021/croatia-2021-1546e249-f645-4768-94ce-d6131f740d38/9928ead410a650b4eff6870c639bea74aadc62e2a969d0fd45cc99dd8a719875-2400.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-1546e249-f645-4768-94ce-d6131f740d38/9928ead410a650b4eff6870c639bea74aadc62e2a969d0fd45cc99dd8a719875-480.jpg
+      alt: Lago azul-esverdeado e cachoeira vistos entre árvores.
+      caption: Uma das paisagens de água e floresta do parque.
+      en:
+        alt: A blue-green lake and waterfall seen through the trees.
+        caption: One of the park’s forest and water landscapes.
+    - src: media/gallery/croatia-2021/croatia-2021-d878de0c-f671-4f33-9d85-c11347c77cd6/506dce7571d0ce4ae2ad98881908d24b893c1045733b2fb0a7102fb9e9786d3f-2400.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-d878de0c-f671-4f33-9d85-c11347c77cd6/506dce7571d0ce4ae2ad98881908d24b893c1045733b2fb0a7102fb9e9786d3f-480.jpg
+      alt: Vista ampla de uma cachoeira cercada por paredões e vegetação.
+      caption: A trilha H atravessa cenários de lagos e quedas d’água.
+      en:
+        alt: A wide view of a waterfall surrounded by cliffs and greenery.
+        caption: Route H passes through lakes and waterfalls.
+    - src: media/gallery/croatia-2021/croatia-2021-36bfa5a5-c68c-4ec9-bcf6-c99eed58e896/408ac9b71d872c93f77376044fad824264020051a6af4ef8ba3e18d82dda5292-2400.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-36bfa5a5-c68c-4ec9-bcf6-c99eed58e896/408ac9b71d872c93f77376044fad824264020051a6af4ef8ba3e18d82dda5292-480.jpg
+      alt: Igreja de São Donato e torre sineira no centro histórico de Zadar.
+      caption: Exploramos a península histórica de Zadar.
+      en:
+        alt: St. Donatus Church and bell tower in Zadar’s old town.
+        caption: We explored Zadar’s historic peninsula.
+    - src: media/gallery/croatia-2021/croatia-2021-8b3bbc1e-8c84-40a6-b2fe-1cc5515f24d5/413330446422f49d013f2cd27f605a2081b36b38e3b4c0ad55b737ae58c38dab-2400.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-8b3bbc1e-8c84-40a6-b2fe-1cc5515f24d5/413330446422f49d013f2cd27f605a2081b36b38e3b4c0ad55b737ae58c38dab-480.jpg
+      alt: Órgão do Mar e pessoas reunidas na orla de Zadar.
+      caption: Paramos para ouvir o som das ondas no Órgão do Mar.
+      en:
+        alt: The Sea Organ and people along Zadar’s waterfront.
+        caption: We stopped to listen to the waves at the Sea Organ.
+    - src: media/gallery/croatia-2021/croatia-2021-bfe664eb-8c3a-46b5-b1c2-ae650ec3ec42/796705bba9ff214fbd4657b1d3c9bc87f3049aa177969f5ceae58dac201c4af6-2400.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-bfe664eb-8c3a-46b5-b1c2-ae650ec3ec42/796705bba9ff214fbd4657b1d3c9bc87f3049aa177969f5ceae58dac201c4af6-480.jpg
+      alt: Barcos e edifícios antigos ao longo do porto de Zadar.
+      caption: A vida cotidiana junto à água na cidade antiga.
+      en:
+        alt: Boats and historic buildings along Zadar’s harbour.
+        caption: Everyday life by the water in the old town.
+    - src: media/gallery/croatia-2021/croatia-2021-792cb5cd-48ac-499b-9c33-4baf9369e900/7bbc5d146efcc104e815d37c137a09ffad309c2d4681da19cd9e1b8818362179-2400.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-792cb5cd-48ac-499b-9c33-4baf9369e900/7bbc5d146efcc104e815d37c137a09ffad309c2d4681da19cd9e1b8818362179-480.jpg
+      alt: Ruas de pedra e edifícios históricos na península de Zadar.
+      caption: Caminhamos pelas ruas do centro histórico.
+      en:
+        alt: Stone streets and historic buildings on Zadar’s peninsula.
+        caption: We walked the streets of the old town.
+    - src: media/gallery/croatia-2021/croatia-2021-2cc5395c-93f9-4035-8891-fa0de497bf41/3703d5926bd724dcf53b0557cf7ef875aae11582137561b0e16cd623e61ed953-2400.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-2cc5395c-93f9-4035-8891-fa0de497bf41/3703d5926bd724dcf53b0557cf7ef875aae11582137561b0e16cd623e61ed953-480.jpg
+      alt: Torre sineira se destaca acima dos telhados de Zadar.
+      caption: A torre da igreja marca a paisagem do centro antigo.
+      en:
+        alt: A bell tower rises above Zadar’s rooftops.
+        caption: The church tower marks the old town skyline.
