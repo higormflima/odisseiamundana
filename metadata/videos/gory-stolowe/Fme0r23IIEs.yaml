@@ -1,0 +1,31 @@
+video_id: Fme0r23IIEs
+journey_id: gory-stolowe
+youtube_url: https://www.youtube.com/watch?v=Fme0r23IIEs
+playlist_id: PLA8vGdq_0fiMh_W1gAfO-bhoNB3jN9W3l
+playlist_position: 3
+title: Caçando Duendes em WROCŁAW - A cidade mais bonita da Polônia
+thumbnail_url: https://i.ytimg.com/vi_webp/Fme0r23IIEs/maxresdefault.webp
+duration_seconds: 711
+video_published_at: '2022-12-15'
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/gory-stolowe/Fme0r23IIEs.pt-orig.vtt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: Fme0r23IIEs
+    fields:
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - playlist_id
+      - playlist_position
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: Fme0r23IIEs
+    fields:
+      - narration_status
+      - caption_status
+      - transcript_files

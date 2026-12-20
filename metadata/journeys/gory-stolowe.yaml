@@ -1,0 +1,103 @@
+journey_id: gory-stolowe
+title: 'Góry Stołowe: trilhas, formações rochosas e abrigos de montanha'
+summary: >
+  Passamos uma semana explorando o Parque Nacional Góry Stołowe, entre
+  Wrocław, trilhas entre formações rochosas, o abrigo Pasterka e atrações
+  próximas na República Tcheca.
+dates:
+  year: 2022
+  month: 7
+geography:
+  continents:
+    - Europa
+  countries:
+    - Polônia
+    - República Tcheca
+  regions:
+    - Baixa Silésia
+    - Góry Stołowe
+  destinations:
+    - Wrocław
+    - Parque Nacional Góry Stołowe
+    - Pasterka
+    - Skalne Grzyby
+    - Skalna Czaszka
+    - Błędne Skały
+    - Szczeliniec Wielki
+    - Sky Bridge 721
+    - Adršpach
+  en:
+    continents:
+      - Europe
+    countries:
+      - Poland
+      - Czech Republic
+    regions:
+      - Lower Silesia
+      - Góry Stołowe
+    destinations:
+      - Wrocław
+      - Góry Stołowe National Park
+      - Pasterka
+      - Skalne Grzyby
+      - Skalna Czaszka
+      - Błędne Skały
+      - Szczeliniec Wielki
+      - Sky Bridge 721
+      - Adršpach
+duration_days: 7
+accommodation:
+  - name: Schronisko Pasterka
+    type: other
+    nights: 6
+    notes: Abrigo de montanha usado como base durante a semana no parque.
+activities:
+  - activity_id: skalne-grzyby
+    name: Trilha de Skalne Grzyby
+  - activity_id: skalna-czaszka
+    name: Trilha de Skalna Czaszka
+  - activity_id: bledne-skaly-szczeliniec
+    name: Błędne Skały e Szczeliniec Wielki
+provenance:
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: R7n2D2cThG0
+    fields:
+      - summary
+      - dates.year
+      - dates.month
+      - duration_days
+      - geography
+      - accommodation
+      - activities
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: Fme0r23IIEs
+    fields:
+      - geography.destinations
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: 4941TBWKSq4
+    fields:
+      - activities
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: 18ALSdh5gK8
+    fields:
+      - activities
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: CaTRtvZv_Jc
+    fields:
+      - geography.destinations
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: xIml9j-usaE
+    fields:
+      - geography.destinations
+en:
+  title: 'Góry Stołowe: trails, rock formations, and mountain shelters'
+  summary: >
+    We spent a week exploring Góry Stołowe National Park, including Wrocław,
+    trails among rock formations, the Pasterka shelter, and nearby attractions
+    in the Czech Republic.

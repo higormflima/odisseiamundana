@@ -1,0 +1,31 @@
+video_id: 4941TBWKSq4
+journey_id: gory-stolowe
+youtube_url: https://www.youtube.com/watch?v=4941TBWKSq4
+playlist_id: PLA8vGdq_0fiMh_W1gAfO-bhoNB3jN9W3l
+playlist_position: 2
+title: Skalna Czaszka (Pedra da Caveira) - Parque Nacional Góry Stołowe
+thumbnail_url: https://i.ytimg.com/vi_webp/4941TBWKSq4/maxresdefault.webp
+duration_seconds: 440
+video_published_at: '2023-01-11'
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/gory-stolowe/4941TBWKSq4.pt-orig.vtt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: 4941TBWKSq4
+    fields:
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - playlist_id
+      - playlist_position
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: 4941TBWKSq4
+    fields:
+      - narration_status
+      - caption_status
+      - transcript_files

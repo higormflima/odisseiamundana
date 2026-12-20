@@ -1,0 +1,31 @@
+video_id: xIml9j-usaE
+journey_id: gory-stolowe
+youtube_url: https://www.youtube.com/watch?v=xIml9j-usaE
+playlist_id: PLA8vGdq_0fiMh_W1gAfO-bhoNB3jN9W3l
+playlist_position: 7
+title: Entramos na cidade de pedra da República Tcheca - Adršpach
+thumbnail_url: https://i.ytimg.com/vi_webp/xIml9j-usaE/maxresdefault.webp
+duration_seconds: 595
+video_published_at: '2023-02-12'
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/gory-stolowe/xIml9j-usaE.pt-orig.vtt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: xIml9j-usaE
+    fields:
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - playlist_id
+      - playlist_position
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: xIml9j-usaE
+    fields:
+      - narration_status
+      - caption_status
+      - transcript_files

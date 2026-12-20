@@ -1,0 +1,31 @@
+video_id: CaTRtvZv_Jc
+journey_id: gory-stolowe
+youtube_url: https://www.youtube.com/watch?v=CaTRtvZv_Jc
+playlist_id: PLA8vGdq_0fiMh_W1gAfO-bhoNB3jN9W3l
+playlist_position: 6
+title: Cruzamos a maior ponte do mundo - Sky Bridge 721 na República Tcheca
+thumbnail_url: https://i.ytimg.com/vi_webp/CaTRtvZv_Jc/maxresdefault.webp
+duration_seconds: 580
+video_published_at: '2023-01-24'
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/gory-stolowe/CaTRtvZv_Jc.pt-orig.vtt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: CaTRtvZv_Jc
+    fields:
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - playlist_id
+      - playlist_position
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: CaTRtvZv_Jc
+    fields:
+      - narration_status
+      - caption_status
+      - transcript_files

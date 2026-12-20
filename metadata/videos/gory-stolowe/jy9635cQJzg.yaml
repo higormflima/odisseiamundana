@@ -1,0 +1,31 @@
+video_id: jy9635cQJzg
+journey_id: gory-stolowe
+youtube_url: https://www.youtube.com/watch?v=jy9635cQJzg
+playlist_id: PLA8vGdq_0fiMh_W1gAfO-bhoNB3jN9W3l
+playlist_position: 4
+title: Como é um ABRIGO DE MONTANHA na Polônia? | Schronisko PASTERKA
+thumbnail_url: https://i.ytimg.com/vi_webp/jy9635cQJzg/maxresdefault.webp
+duration_seconds: 977
+video_published_at: '2023-01-15'
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/gory-stolowe/jy9635cQJzg.pt-orig.vtt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: jy9635cQJzg
+    fields:
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - playlist_id
+      - playlist_position
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: jy9635cQJzg
+    fields:
+      - narration_status
+      - caption_status
+      - transcript_files
