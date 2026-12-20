@@ -2,11 +2,13 @@ video_id: Ry6uwqBDolg
 journey_id: french-riviera-2022
 youtube_url: https://www.youtube.com/watch?v=Ry6uwqBDolg
 title: De volta à VANLIFE - Viajando com amigos de Motorhome pela ITÁLIA
-thumbnail_url: https://i.ytimg.com/vi/Ry6uwqBDolg/maxresdefault.jpg
+thumbnail_url: https://i.ytimg.com/vi_webp/Ry6uwqBDolg/maxresdefault.webp
 duration_seconds: 522
 video_published_at: 2023-02-20
-narration_status: expected
-caption_status: not_checked
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/french-riviera-2022/Ry6uwqBDolg.pt-orig.vtt
 provenance:
   - source_type: youtube_metadata
     verification_status: reviewed
@@ -20,3 +22,10 @@ provenance:
       - thumbnail_url
       - duration_seconds
       - video_published_at
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: Ry6uwqBDolg
+    fields:
+      - narration_status
+      - caption_status
+      - transcript_files

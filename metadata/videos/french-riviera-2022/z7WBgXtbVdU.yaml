@@ -2,11 +2,13 @@ video_id: z7WBgXtbVdU
 journey_id: french-riviera-2022
 youtube_url: https://www.youtube.com/watch?v=z7WBgXtbVdU
 title: De Saint-Tropez à Saint-Chamas na França de Motorhome
-thumbnail_url: https://i.ytimg.com/vi/z7WBgXtbVdU/maxresdefault.jpg
+thumbnail_url: https://i.ytimg.com/vi_webp/z7WBgXtbVdU/maxresdefault.webp
 duration_seconds: 619
 video_published_at: 2023-03-21
-narration_status: expected
-caption_status: not_checked
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/french-riviera-2022/z7WBgXtbVdU.pt-orig.vtt
 provenance:
   - source_type: youtube_metadata
     verification_status: reviewed
@@ -20,3 +22,10 @@ provenance:
       - thumbnail_url
       - duration_seconds
       - video_published_at
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: z7WBgXtbVdU
+    fields:
+      - narration_status
+      - caption_status
+      - transcript_files

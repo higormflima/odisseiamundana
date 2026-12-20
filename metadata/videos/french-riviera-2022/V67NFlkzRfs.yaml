@@ -2,11 +2,13 @@ video_id: V67NFlkzRfs
 journey_id: french-riviera-2022
 youtube_url: https://www.youtube.com/watch?v=V67NFlkzRfs
 title: Tour Motorhome usado Fiat Ducato Rimor (Só 7500€ na Itália)
-thumbnail_url: https://i.ytimg.com/vi/V67NFlkzRfs/maxresdefault.jpg
+thumbnail_url: https://i.ytimg.com/vi_webp/V67NFlkzRfs/maxresdefault.webp
 duration_seconds: 809
 video_published_at: 2023-03-31
-narration_status: expected
-caption_status: not_checked
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/french-riviera-2022/V67NFlkzRfs.pt-orig.vtt
 provenance:
   - source_type: youtube_metadata
     verification_status: reviewed
@@ -21,3 +23,10 @@ provenance:
       - duration_seconds
       - video_published_at
       - narration_status
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: V67NFlkzRfs
+    fields:
+      - narration_status
+      - caption_status
+      - transcript_files

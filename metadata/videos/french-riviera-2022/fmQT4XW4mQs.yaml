@@ -2,11 +2,13 @@ video_id: fmQT4XW4mQs
 journey_id: french-riviera-2022
 youtube_url: https://www.youtube.com/watch?v=fmQT4XW4mQs
 title: Nossa rotina morando em 4 pessoas no Motorhome | Cruzamos da Itália para França
-thumbnail_url: https://i.ytimg.com/vi/fmQT4XW4mQs/maxresdefault.jpg
+thumbnail_url: https://i.ytimg.com/vi_webp/fmQT4XW4mQs/maxresdefault.webp
 duration_seconds: 483
 video_published_at: 2023-02-26
-narration_status: expected
-caption_status: not_checked
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/french-riviera-2022/fmQT4XW4mQs.pt-orig.vtt
 provenance:
   - source_type: youtube_metadata
     verification_status: reviewed
@@ -20,3 +22,10 @@ provenance:
       - thumbnail_url
       - duration_seconds
       - video_published_at
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: fmQT4XW4mQs
+    fields:
+      - narration_status
+      - caption_status
+      - transcript_files

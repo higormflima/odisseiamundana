@@ -2,11 +2,13 @@ video_id: b3NR2JXaHLg
 journey_id: french-riviera-2022
 youtube_url: https://www.youtube.com/watch?v=b3NR2JXaHLg
 title: "Visitamos Mônaco: o país dos milionários (e uma praia de Topless em Menton)"
-thumbnail_url: https://i.ytimg.com/vi/b3NR2JXaHLg/maxresdefault.jpg
+thumbnail_url: https://i.ytimg.com/vi_webp/b3NR2JXaHLg/maxresdefault.webp
 duration_seconds: 599
 video_published_at: 2023-03-05
-narration_status: expected
-caption_status: not_checked
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/french-riviera-2022/b3NR2JXaHLg.pt-orig.vtt
 provenance:
   - source_type: youtube_metadata
     verification_status: reviewed
@@ -20,3 +22,10 @@ provenance:
       - thumbnail_url
       - duration_seconds
       - video_published_at
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: b3NR2JXaHLg
+    fields:
+      - narration_status
+      - caption_status
+      - transcript_files
