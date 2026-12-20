@@ -1,0 +1,607 @@
+collection_id: gory-stolowe
+photos:
+  - id: gory-stolowe-ebb4adec-e32c-46a5-aa55-2d4ac2562735
+    source_hash: 903ac9408706dbe43a6d8471a8339b10f23c4b042550c30d7c1e512b3f4f39ce
+    width: 6000
+    height: 3376
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-ebb4adec-e32c-46a5-aa55-2d4ac2562735/903ac9408706dbe43a6d8471a8339b10f23c4b042550c30d7c1e512b3f4f39ce-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 42590
+      - src: media/gallery/gory-stolowe/gory-stolowe-ebb4adec-e32c-46a5-aa55-2d4ac2562735/903ac9408706dbe43a6d8471a8339b10f23c4b042550c30d7c1e512b3f4f39ce-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 50150
+      - src: media/gallery/gory-stolowe/gory-stolowe-ebb4adec-e32c-46a5-aa55-2d4ac2562735/903ac9408706dbe43a6d8471a8339b10f23c4b042550c30d7c1e512b3f4f39ce-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 234072
+      - src: media/gallery/gory-stolowe/gory-stolowe-ebb4adec-e32c-46a5-aa55-2d4ac2562735/903ac9408706dbe43a6d8471a8339b10f23c4b042550c30d7c1e512b3f4f39ce-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 278964
+      - src: media/gallery/gory-stolowe/gory-stolowe-ebb4adec-e32c-46a5-aa55-2d4ac2562735/903ac9408706dbe43a6d8471a8339b10f23c4b042550c30d7c1e512b3f4f39ce-2400.webp
+        format: webp
+        width: 2400
+        height: 1350
+        bytes: 805002
+      - src: media/gallery/gory-stolowe/gory-stolowe-ebb4adec-e32c-46a5-aa55-2d4ac2562735/903ac9408706dbe43a6d8471a8339b10f23c4b042550c30d7c1e512b3f4f39ce-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1350
+        bytes: 988688
+  - id: gory-stolowe-e2215683-b1c6-4fdf-86f3-d469301715f1
+    source_hash: 499464a58c69e203017aaa5d43fc980618ce429588004a1391843c8e1f7871bc
+    width: 4056
+    height: 2280
+    captured_at: 2022-07-11T14:13:56
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-e2215683-b1c6-4fdf-86f3-d469301715f1/499464a58c69e203017aaa5d43fc980618ce429588004a1391843c8e1f7871bc-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 50872
+      - src: media/gallery/gory-stolowe/gory-stolowe-e2215683-b1c6-4fdf-86f3-d469301715f1/499464a58c69e203017aaa5d43fc980618ce429588004a1391843c8e1f7871bc-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 57210
+      - src: media/gallery/gory-stolowe/gory-stolowe-e2215683-b1c6-4fdf-86f3-d469301715f1/499464a58c69e203017aaa5d43fc980618ce429588004a1391843c8e1f7871bc-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 304736
+      - src: media/gallery/gory-stolowe/gory-stolowe-e2215683-b1c6-4fdf-86f3-d469301715f1/499464a58c69e203017aaa5d43fc980618ce429588004a1391843c8e1f7871bc-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 350048
+      - src: media/gallery/gory-stolowe/gory-stolowe-e2215683-b1c6-4fdf-86f3-d469301715f1/499464a58c69e203017aaa5d43fc980618ce429588004a1391843c8e1f7871bc-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 1137396
+      - src: media/gallery/gory-stolowe/gory-stolowe-e2215683-b1c6-4fdf-86f3-d469301715f1/499464a58c69e203017aaa5d43fc980618ce429588004a1391843c8e1f7871bc-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 1324297
+  - id: gory-stolowe-d71a378c-3b50-4c5c-bc15-948549c6b80b
+    source_hash: 9297dd6b3f277c822fca531c91832d24a14d1d0d1edad6b47685d9e921004e72
+    width: 4056
+    height: 2280
+    captured_at: 2022-07-14T15:35:10
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-d71a378c-3b50-4c5c-bc15-948549c6b80b/9297dd6b3f277c822fca531c91832d24a14d1d0d1edad6b47685d9e921004e72-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 52246
+      - src: media/gallery/gory-stolowe/gory-stolowe-d71a378c-3b50-4c5c-bc15-948549c6b80b/9297dd6b3f277c822fca531c91832d24a14d1d0d1edad6b47685d9e921004e72-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 58088
+      - src: media/gallery/gory-stolowe/gory-stolowe-d71a378c-3b50-4c5c-bc15-948549c6b80b/9297dd6b3f277c822fca531c91832d24a14d1d0d1edad6b47685d9e921004e72-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 299560
+      - src: media/gallery/gory-stolowe/gory-stolowe-d71a378c-3b50-4c5c-bc15-948549c6b80b/9297dd6b3f277c822fca531c91832d24a14d1d0d1edad6b47685d9e921004e72-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 346748
+      - src: media/gallery/gory-stolowe/gory-stolowe-d71a378c-3b50-4c5c-bc15-948549c6b80b/9297dd6b3f277c822fca531c91832d24a14d1d0d1edad6b47685d9e921004e72-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 1061784
+      - src: media/gallery/gory-stolowe/gory-stolowe-d71a378c-3b50-4c5c-bc15-948549c6b80b/9297dd6b3f277c822fca531c91832d24a14d1d0d1edad6b47685d9e921004e72-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 1260640
+  - id: gory-stolowe-9e66a8b9-40c3-470b-9c59-8a3c97f42111
+    source_hash: 7481ad9fed8cfffc4be8e0f54d6adac5f088ed0b8a13d88ac429cc054356b77e
+    width: 4056
+    height: 2280
+    captured_at: 2022-07-14T15:36:28
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-9e66a8b9-40c3-470b-9c59-8a3c97f42111/7481ad9fed8cfffc4be8e0f54d6adac5f088ed0b8a13d88ac429cc054356b77e-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 33198
+      - src: media/gallery/gory-stolowe/gory-stolowe-9e66a8b9-40c3-470b-9c59-8a3c97f42111/7481ad9fed8cfffc4be8e0f54d6adac5f088ed0b8a13d88ac429cc054356b77e-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 40599
+      - src: media/gallery/gory-stolowe/gory-stolowe-9e66a8b9-40c3-470b-9c59-8a3c97f42111/7481ad9fed8cfffc4be8e0f54d6adac5f088ed0b8a13d88ac429cc054356b77e-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 201422
+      - src: media/gallery/gory-stolowe/gory-stolowe-9e66a8b9-40c3-470b-9c59-8a3c97f42111/7481ad9fed8cfffc4be8e0f54d6adac5f088ed0b8a13d88ac429cc054356b77e-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 247622
+      - src: media/gallery/gory-stolowe/gory-stolowe-9e66a8b9-40c3-470b-9c59-8a3c97f42111/7481ad9fed8cfffc4be8e0f54d6adac5f088ed0b8a13d88ac429cc054356b77e-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 735430
+      - src: media/gallery/gory-stolowe/gory-stolowe-9e66a8b9-40c3-470b-9c59-8a3c97f42111/7481ad9fed8cfffc4be8e0f54d6adac5f088ed0b8a13d88ac429cc054356b77e-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 931413
+  - id: gory-stolowe-0818fe72-d6d6-47da-a9a0-243bd01af68f
+    source_hash: 7bdd3e08be176d727cc61dcdc6278dbe88e3333e8346ec2c9cda959c8a2a75d5
+    width: 4056
+    height: 2280
+    captured_at: 2022-07-15T13:23:25
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-0818fe72-d6d6-47da-a9a0-243bd01af68f/7bdd3e08be176d727cc61dcdc6278dbe88e3333e8346ec2c9cda959c8a2a75d5-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 30942
+      - src: media/gallery/gory-stolowe/gory-stolowe-0818fe72-d6d6-47da-a9a0-243bd01af68f/7bdd3e08be176d727cc61dcdc6278dbe88e3333e8346ec2c9cda959c8a2a75d5-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 39062
+      - src: media/gallery/gory-stolowe/gory-stolowe-0818fe72-d6d6-47da-a9a0-243bd01af68f/7bdd3e08be176d727cc61dcdc6278dbe88e3333e8346ec2c9cda959c8a2a75d5-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 168012
+      - src: media/gallery/gory-stolowe/gory-stolowe-0818fe72-d6d6-47da-a9a0-243bd01af68f/7bdd3e08be176d727cc61dcdc6278dbe88e3333e8346ec2c9cda959c8a2a75d5-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 218034
+      - src: media/gallery/gory-stolowe/gory-stolowe-0818fe72-d6d6-47da-a9a0-243bd01af68f/7bdd3e08be176d727cc61dcdc6278dbe88e3333e8346ec2c9cda959c8a2a75d5-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 576116
+      - src: media/gallery/gory-stolowe/gory-stolowe-0818fe72-d6d6-47da-a9a0-243bd01af68f/7bdd3e08be176d727cc61dcdc6278dbe88e3333e8346ec2c9cda959c8a2a75d5-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 787741
+  - id: gory-stolowe-f02cd0e2-cdd3-43e2-8be5-81a811149388
+    source_hash: fff3327713771a73431d300d2cd8f28f9c14fc417d044d3019b48d55936d1bba
+    width: 4016
+    height: 6016
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-f02cd0e2-cdd3-43e2-8be5-81a811149388/fff3327713771a73431d300d2cd8f28f9c14fc417d044d3019b48d55936d1bba-480.webp
+        format: webp
+        width: 480
+        height: 719
+        bytes: 58286
+      - src: media/gallery/gory-stolowe/gory-stolowe-f02cd0e2-cdd3-43e2-8be5-81a811149388/fff3327713771a73431d300d2cd8f28f9c14fc417d044d3019b48d55936d1bba-480.jpg
+        format: jpeg
+        width: 480
+        height: 719
+        bytes: 83585
+      - src: media/gallery/gory-stolowe/gory-stolowe-f02cd0e2-cdd3-43e2-8be5-81a811149388/fff3327713771a73431d300d2cd8f28f9c14fc417d044d3019b48d55936d1bba-1200.webp
+        format: webp
+        width: 1200
+        height: 1798
+        bytes: 232536
+      - src: media/gallery/gory-stolowe/gory-stolowe-f02cd0e2-cdd3-43e2-8be5-81a811149388/fff3327713771a73431d300d2cd8f28f9c14fc417d044d3019b48d55936d1bba-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1798
+        bytes: 401236
+      - src: media/gallery/gory-stolowe/gory-stolowe-f02cd0e2-cdd3-43e2-8be5-81a811149388/fff3327713771a73431d300d2cd8f28f9c14fc417d044d3019b48d55936d1bba-2400.webp
+        format: webp
+        width: 2400
+        height: 3595
+        bytes: 734290
+      - src: media/gallery/gory-stolowe/gory-stolowe-f02cd0e2-cdd3-43e2-8be5-81a811149388/fff3327713771a73431d300d2cd8f28f9c14fc417d044d3019b48d55936d1bba-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3595
+        bytes: 1401827
+  - id: gory-stolowe-cd82ae2d-12d3-4e23-b1f3-17993324ce70
+    source_hash: 540112137c49db48cd8ee206bad6d66e020281d358f07008e2749bcaa64dd870
+    width: 4016
+    height: 6016
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-cd82ae2d-12d3-4e23-b1f3-17993324ce70/540112137c49db48cd8ee206bad6d66e020281d358f07008e2749bcaa64dd870-480.webp
+        format: webp
+        width: 480
+        height: 719
+        bytes: 74740
+      - src: media/gallery/gory-stolowe/gory-stolowe-cd82ae2d-12d3-4e23-b1f3-17993324ce70/540112137c49db48cd8ee206bad6d66e020281d358f07008e2749bcaa64dd870-480.jpg
+        format: jpeg
+        width: 480
+        height: 719
+        bytes: 94908
+      - src: media/gallery/gory-stolowe/gory-stolowe-cd82ae2d-12d3-4e23-b1f3-17993324ce70/540112137c49db48cd8ee206bad6d66e020281d358f07008e2749bcaa64dd870-1200.webp
+        format: webp
+        width: 1200
+        height: 1798
+        bytes: 324840
+      - src: media/gallery/gory-stolowe/gory-stolowe-cd82ae2d-12d3-4e23-b1f3-17993324ce70/540112137c49db48cd8ee206bad6d66e020281d358f07008e2749bcaa64dd870-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1798
+        bytes: 469143
+      - src: media/gallery/gory-stolowe/gory-stolowe-cd82ae2d-12d3-4e23-b1f3-17993324ce70/540112137c49db48cd8ee206bad6d66e020281d358f07008e2749bcaa64dd870-2400.webp
+        format: webp
+        width: 2400
+        height: 3595
+        bytes: 1041792
+      - src: media/gallery/gory-stolowe/gory-stolowe-cd82ae2d-12d3-4e23-b1f3-17993324ce70/540112137c49db48cd8ee206bad6d66e020281d358f07008e2749bcaa64dd870-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3595
+        bytes: 1635843
+  - id: gory-stolowe-8dc0f670-2502-4ebb-b89f-6ba6a3379e70
+    source_hash: bb35561ba6fb41974c594df3e67e69efc6245a94833295433048644c69732180
+    width: 6016
+    height: 4016
+    captured_at: 2022-07-12T12:05:13
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-8dc0f670-2502-4ebb-b89f-6ba6a3379e70/bb35561ba6fb41974c594df3e67e69efc6245a94833295433048644c69732180-480.webp
+        format: webp
+        width: 480
+        height: 320
+        bytes: 22300
+      - src: media/gallery/gory-stolowe/gory-stolowe-8dc0f670-2502-4ebb-b89f-6ba6a3379e70/bb35561ba6fb41974c594df3e67e69efc6245a94833295433048644c69732180-480.jpg
+        format: jpeg
+        width: 480
+        height: 320
+        bytes: 33599
+      - src: media/gallery/gory-stolowe/gory-stolowe-8dc0f670-2502-4ebb-b89f-6ba6a3379e70/bb35561ba6fb41974c594df3e67e69efc6245a94833295433048644c69732180-1200.webp
+        format: webp
+        width: 1200
+        height: 801
+        bytes: 108078
+      - src: media/gallery/gory-stolowe/gory-stolowe-8dc0f670-2502-4ebb-b89f-6ba6a3379e70/bb35561ba6fb41974c594df3e67e69efc6245a94833295433048644c69732180-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 801
+        bytes: 172034
+      - src: media/gallery/gory-stolowe/gory-stolowe-8dc0f670-2502-4ebb-b89f-6ba6a3379e70/bb35561ba6fb41974c594df3e67e69efc6245a94833295433048644c69732180-2400.webp
+        format: webp
+        width: 2400
+        height: 1602
+        bytes: 352712
+      - src: media/gallery/gory-stolowe/gory-stolowe-8dc0f670-2502-4ebb-b89f-6ba6a3379e70/bb35561ba6fb41974c594df3e67e69efc6245a94833295433048644c69732180-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1602
+        bytes: 609140
+  - id: gory-stolowe-5c89ae0b-db04-4fd8-a490-b36f5aa9ab07
+    source_hash: 6930ea067162f9284e0d4a7b119f1fe25023b2b3265ab6feea52abf09d56cdcd
+    width: 6016
+    height: 4016
+    captured_at: 2022-07-12T14:10:04
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-5c89ae0b-db04-4fd8-a490-b36f5aa9ab07/6930ea067162f9284e0d4a7b119f1fe25023b2b3265ab6feea52abf09d56cdcd-480.webp
+        format: webp
+        width: 480
+        height: 320
+        bytes: 21352
+      - src: media/gallery/gory-stolowe/gory-stolowe-5c89ae0b-db04-4fd8-a490-b36f5aa9ab07/6930ea067162f9284e0d4a7b119f1fe25023b2b3265ab6feea52abf09d56cdcd-480.jpg
+        format: jpeg
+        width: 480
+        height: 320
+        bytes: 31636
+      - src: media/gallery/gory-stolowe/gory-stolowe-5c89ae0b-db04-4fd8-a490-b36f5aa9ab07/6930ea067162f9284e0d4a7b119f1fe25023b2b3265ab6feea52abf09d56cdcd-1200.webp
+        format: webp
+        width: 1200
+        height: 801
+        bytes: 96720
+      - src: media/gallery/gory-stolowe/gory-stolowe-5c89ae0b-db04-4fd8-a490-b36f5aa9ab07/6930ea067162f9284e0d4a7b119f1fe25023b2b3265ab6feea52abf09d56cdcd-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 801
+        bytes: 167313
+      - src: media/gallery/gory-stolowe/gory-stolowe-5c89ae0b-db04-4fd8-a490-b36f5aa9ab07/6930ea067162f9284e0d4a7b119f1fe25023b2b3265ab6feea52abf09d56cdcd-2400.webp
+        format: webp
+        width: 2400
+        height: 1602
+        bytes: 321210
+      - src: media/gallery/gory-stolowe/gory-stolowe-5c89ae0b-db04-4fd8-a490-b36f5aa9ab07/6930ea067162f9284e0d4a7b119f1fe25023b2b3265ab6feea52abf09d56cdcd-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1602
+        bytes: 603556
+  - id: gory-stolowe-e789f370-7835-41b7-93a1-c420f17fe192
+    source_hash: ec3f6605eef11969722ff54d11af0db8ec7e68d7d4dbd7074b45b16b4a8607f6
+    width: 6016
+    height: 4016
+    captured_at: 2022-07-12T15:02:52
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-e789f370-7835-41b7-93a1-c420f17fe192/ec3f6605eef11969722ff54d11af0db8ec7e68d7d4dbd7074b45b16b4a8607f6-480.webp
+        format: webp
+        width: 480
+        height: 320
+        bytes: 13232
+      - src: media/gallery/gory-stolowe/gory-stolowe-e789f370-7835-41b7-93a1-c420f17fe192/ec3f6605eef11969722ff54d11af0db8ec7e68d7d4dbd7074b45b16b4a8607f6-480.jpg
+        format: jpeg
+        width: 480
+        height: 320
+        bytes: 23993
+      - src: media/gallery/gory-stolowe/gory-stolowe-e789f370-7835-41b7-93a1-c420f17fe192/ec3f6605eef11969722ff54d11af0db8ec7e68d7d4dbd7074b45b16b4a8607f6-1200.webp
+        format: webp
+        width: 1200
+        height: 801
+        bytes: 61794
+      - src: media/gallery/gory-stolowe/gory-stolowe-e789f370-7835-41b7-93a1-c420f17fe192/ec3f6605eef11969722ff54d11af0db8ec7e68d7d4dbd7074b45b16b4a8607f6-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 801
+        bytes: 123984
+      - src: media/gallery/gory-stolowe/gory-stolowe-e789f370-7835-41b7-93a1-c420f17fe192/ec3f6605eef11969722ff54d11af0db8ec7e68d7d4dbd7074b45b16b4a8607f6-2400.webp
+        format: webp
+        width: 2400
+        height: 1602
+        bytes: 205408
+      - src: media/gallery/gory-stolowe/gory-stolowe-e789f370-7835-41b7-93a1-c420f17fe192/ec3f6605eef11969722ff54d11af0db8ec7e68d7d4dbd7074b45b16b4a8607f6-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1602
+        bytes: 443715
+  - id: gory-stolowe-89f7c18d-bdbb-42f2-8b11-ba09a57c00d4
+    source_hash: cbe92d1a453e6ba99838f2e085dbf65bd0171b33168f4c01e09307fc2da75654
+    width: 6016
+    height: 4016
+    captured_at: 2022-07-12T15:06:30
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-89f7c18d-bdbb-42f2-8b11-ba09a57c00d4/cbe92d1a453e6ba99838f2e085dbf65bd0171b33168f4c01e09307fc2da75654-480.webp
+        format: webp
+        width: 480
+        height: 320
+        bytes: 43646
+      - src: media/gallery/gory-stolowe/gory-stolowe-89f7c18d-bdbb-42f2-8b11-ba09a57c00d4/cbe92d1a453e6ba99838f2e085dbf65bd0171b33168f4c01e09307fc2da75654-480.jpg
+        format: jpeg
+        width: 480
+        height: 320
+        bytes: 49186
+      - src: media/gallery/gory-stolowe/gory-stolowe-89f7c18d-bdbb-42f2-8b11-ba09a57c00d4/cbe92d1a453e6ba99838f2e085dbf65bd0171b33168f4c01e09307fc2da75654-1200.webp
+        format: webp
+        width: 1200
+        height: 801
+        bytes: 247092
+      - src: media/gallery/gory-stolowe/gory-stolowe-89f7c18d-bdbb-42f2-8b11-ba09a57c00d4/cbe92d1a453e6ba99838f2e085dbf65bd0171b33168f4c01e09307fc2da75654-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 801
+        bytes: 290492
+      - src: media/gallery/gory-stolowe/gory-stolowe-89f7c18d-bdbb-42f2-8b11-ba09a57c00d4/cbe92d1a453e6ba99838f2e085dbf65bd0171b33168f4c01e09307fc2da75654-2400.webp
+        format: webp
+        width: 2400
+        height: 1602
+        bytes: 851792
+      - src: media/gallery/gory-stolowe/gory-stolowe-89f7c18d-bdbb-42f2-8b11-ba09a57c00d4/cbe92d1a453e6ba99838f2e085dbf65bd0171b33168f4c01e09307fc2da75654-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1602
+        bytes: 1056135
+  - id: gory-stolowe-88e303cf-30ca-4916-9789-ae155df54afb
+    source_hash: 99e9f11ba96ca17d5af022e36e959c3980a189ebb065b0f092860c769f9975ab
+    width: 6016
+    height: 4016
+    captured_at: 2022-07-12T15:07:35
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-88e303cf-30ca-4916-9789-ae155df54afb/99e9f11ba96ca17d5af022e36e959c3980a189ebb065b0f092860c769f9975ab-480.webp
+        format: webp
+        width: 480
+        height: 320
+        bytes: 19958
+      - src: media/gallery/gory-stolowe/gory-stolowe-88e303cf-30ca-4916-9789-ae155df54afb/99e9f11ba96ca17d5af022e36e959c3980a189ebb065b0f092860c769f9975ab-480.jpg
+        format: jpeg
+        width: 480
+        height: 320
+        bytes: 30494
+      - src: media/gallery/gory-stolowe/gory-stolowe-88e303cf-30ca-4916-9789-ae155df54afb/99e9f11ba96ca17d5af022e36e959c3980a189ebb065b0f092860c769f9975ab-1200.webp
+        format: webp
+        width: 1200
+        height: 801
+        bytes: 76138
+      - src: media/gallery/gory-stolowe/gory-stolowe-88e303cf-30ca-4916-9789-ae155df54afb/99e9f11ba96ca17d5af022e36e959c3980a189ebb065b0f092860c769f9975ab-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 801
+        bytes: 141813
+      - src: media/gallery/gory-stolowe/gory-stolowe-88e303cf-30ca-4916-9789-ae155df54afb/99e9f11ba96ca17d5af022e36e959c3980a189ebb065b0f092860c769f9975ab-2400.webp
+        format: webp
+        width: 2400
+        height: 1602
+        bytes: 224276
+      - src: media/gallery/gory-stolowe/gory-stolowe-88e303cf-30ca-4916-9789-ae155df54afb/99e9f11ba96ca17d5af022e36e959c3980a189ebb065b0f092860c769f9975ab-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1602
+        bytes: 468728
+  - id: gory-stolowe-19d2098f-fcb1-430b-aa8c-ad6613924bc7
+    source_hash: dbed8e3c2d454c51de75383b5931703d803bfac6a3683f8eb9a0502b0417b6cf
+    width: 4016
+    height: 6016
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-19d2098f-fcb1-430b-aa8c-ad6613924bc7/dbed8e3c2d454c51de75383b5931703d803bfac6a3683f8eb9a0502b0417b6cf-480.webp
+        format: webp
+        width: 480
+        height: 719
+        bytes: 68246
+      - src: media/gallery/gory-stolowe/gory-stolowe-19d2098f-fcb1-430b-aa8c-ad6613924bc7/dbed8e3c2d454c51de75383b5931703d803bfac6a3683f8eb9a0502b0417b6cf-480.jpg
+        format: jpeg
+        width: 480
+        height: 719
+        bytes: 89512
+      - src: media/gallery/gory-stolowe/gory-stolowe-19d2098f-fcb1-430b-aa8c-ad6613924bc7/dbed8e3c2d454c51de75383b5931703d803bfac6a3683f8eb9a0502b0417b6cf-1200.webp
+        format: webp
+        width: 1200
+        height: 1798
+        bytes: 339510
+      - src: media/gallery/gory-stolowe/gory-stolowe-19d2098f-fcb1-430b-aa8c-ad6613924bc7/dbed8e3c2d454c51de75383b5931703d803bfac6a3683f8eb9a0502b0417b6cf-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1798
+        bytes: 477261
+      - src: media/gallery/gory-stolowe/gory-stolowe-19d2098f-fcb1-430b-aa8c-ad6613924bc7/dbed8e3c2d454c51de75383b5931703d803bfac6a3683f8eb9a0502b0417b6cf-2400.webp
+        format: webp
+        width: 2400
+        height: 3595
+        bytes: 979256
+      - src: media/gallery/gory-stolowe/gory-stolowe-19d2098f-fcb1-430b-aa8c-ad6613924bc7/dbed8e3c2d454c51de75383b5931703d803bfac6a3683f8eb9a0502b0417b6cf-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3595
+        bytes: 1567401
+  - id: gory-stolowe-4b85dc6c-817c-4a2a-a159-fa146cfc74f9
+    source_hash: 5c7629a7c1a59c5c3e0f28a5c33836b29a67fd5fd31ef154164d74cf09960150
+    width: 4016
+    height: 6016
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-4b85dc6c-817c-4a2a-a159-fa146cfc74f9/5c7629a7c1a59c5c3e0f28a5c33836b29a67fd5fd31ef154164d74cf09960150-480.webp
+        format: webp
+        width: 480
+        height: 719
+        bytes: 37350
+      - src: media/gallery/gory-stolowe/gory-stolowe-4b85dc6c-817c-4a2a-a159-fa146cfc74f9/5c7629a7c1a59c5c3e0f28a5c33836b29a67fd5fd31ef154164d74cf09960150-480.jpg
+        format: jpeg
+        width: 480
+        height: 719
+        bytes: 60593
+      - src: media/gallery/gory-stolowe/gory-stolowe-4b85dc6c-817c-4a2a-a159-fa146cfc74f9/5c7629a7c1a59c5c3e0f28a5c33836b29a67fd5fd31ef154164d74cf09960150-1200.webp
+        format: webp
+        width: 1200
+        height: 1798
+        bytes: 152948
+      - src: media/gallery/gory-stolowe/gory-stolowe-4b85dc6c-817c-4a2a-a159-fa146cfc74f9/5c7629a7c1a59c5c3e0f28a5c33836b29a67fd5fd31ef154164d74cf09960150-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1798
+        bytes: 286717
+      - src: media/gallery/gory-stolowe/gory-stolowe-4b85dc6c-817c-4a2a-a159-fa146cfc74f9/5c7629a7c1a59c5c3e0f28a5c33836b29a67fd5fd31ef154164d74cf09960150-2400.webp
+        format: webp
+        width: 2400
+        height: 3595
+        bytes: 443032
+      - src: media/gallery/gory-stolowe/gory-stolowe-4b85dc6c-817c-4a2a-a159-fa146cfc74f9/5c7629a7c1a59c5c3e0f28a5c33836b29a67fd5fd31ef154164d74cf09960150-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3595
+        bytes: 940979
+  - id: gory-stolowe-7f32e940-9f9e-4265-acba-cf5496b8fec5
+    source_hash: 357c4321c886ec7ac76a4359b3223d12e04840a0b90dade18ff7e69bde0b4c90
+    width: 4016
+    height: 6016
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-7f32e940-9f9e-4265-acba-cf5496b8fec5/357c4321c886ec7ac76a4359b3223d12e04840a0b90dade18ff7e69bde0b4c90-480.webp
+        format: webp
+        width: 480
+        height: 719
+        bytes: 45382
+      - src: media/gallery/gory-stolowe/gory-stolowe-7f32e940-9f9e-4265-acba-cf5496b8fec5/357c4321c886ec7ac76a4359b3223d12e04840a0b90dade18ff7e69bde0b4c90-480.jpg
+        format: jpeg
+        width: 480
+        height: 719
+        bytes: 68515
+      - src: media/gallery/gory-stolowe/gory-stolowe-7f32e940-9f9e-4265-acba-cf5496b8fec5/357c4321c886ec7ac76a4359b3223d12e04840a0b90dade18ff7e69bde0b4c90-1200.webp
+        format: webp
+        width: 1200
+        height: 1798
+        bytes: 170570
+      - src: media/gallery/gory-stolowe/gory-stolowe-7f32e940-9f9e-4265-acba-cf5496b8fec5/357c4321c886ec7ac76a4359b3223d12e04840a0b90dade18ff7e69bde0b4c90-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1798
+        bytes: 309794
+      - src: media/gallery/gory-stolowe/gory-stolowe-7f32e940-9f9e-4265-acba-cf5496b8fec5/357c4321c886ec7ac76a4359b3223d12e04840a0b90dade18ff7e69bde0b4c90-2400.webp
+        format: webp
+        width: 2400
+        height: 3595
+        bytes: 436050
+      - src: media/gallery/gory-stolowe/gory-stolowe-7f32e940-9f9e-4265-acba-cf5496b8fec5/357c4321c886ec7ac76a4359b3223d12e04840a0b90dade18ff7e69bde0b4c90-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3595
+        bytes: 958181
+  - id: gory-stolowe-b5cb05ab-825d-456c-a9db-e88346d4dd31
+    source_hash: f6b73a5854e9ed39fa8487e464ed6d32cf0dcce3cfa203bb536258cc8f002611
+    width: 4016
+    height: 6016
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-b5cb05ab-825d-456c-a9db-e88346d4dd31/f6b73a5854e9ed39fa8487e464ed6d32cf0dcce3cfa203bb536258cc8f002611-480.webp
+        format: webp
+        width: 480
+        height: 719
+        bytes: 26912
+      - src: media/gallery/gory-stolowe/gory-stolowe-b5cb05ab-825d-456c-a9db-e88346d4dd31/f6b73a5854e9ed39fa8487e464ed6d32cf0dcce3cfa203bb536258cc8f002611-480.jpg
+        format: jpeg
+        width: 480
+        height: 719
+        bytes: 49163
+      - src: media/gallery/gory-stolowe/gory-stolowe-b5cb05ab-825d-456c-a9db-e88346d4dd31/f6b73a5854e9ed39fa8487e464ed6d32cf0dcce3cfa203bb536258cc8f002611-1200.webp
+        format: webp
+        width: 1200
+        height: 1798
+        bytes: 97358
+      - src: media/gallery/gory-stolowe/gory-stolowe-b5cb05ab-825d-456c-a9db-e88346d4dd31/f6b73a5854e9ed39fa8487e464ed6d32cf0dcce3cfa203bb536258cc8f002611-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1798
+        bytes: 214778
+      - src: media/gallery/gory-stolowe/gory-stolowe-b5cb05ab-825d-456c-a9db-e88346d4dd31/f6b73a5854e9ed39fa8487e464ed6d32cf0dcce3cfa203bb536258cc8f002611-2400.webp
+        format: webp
+        width: 2400
+        height: 3595
+        bytes: 258528
+      - src: media/gallery/gory-stolowe/gory-stolowe-b5cb05ab-825d-456c-a9db-e88346d4dd31/f6b73a5854e9ed39fa8487e464ed6d32cf0dcce3cfa203bb536258cc8f002611-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3595
+        bytes: 680081
+  - id: gory-stolowe-5ff8e889-a9e2-4b73-b73a-c805e6937bc5
+    source_hash: 2bb1f0d81ca8f5237965d5934822bbcdc4235d8ee279697dbf2b7c52fcbf1d95
+    width: 5241
+    height: 3308
+    captured_at: 2022-07-12T18:31:59
+    variants:
+      - src: media/gallery/gory-stolowe/gory-stolowe-5ff8e889-a9e2-4b73-b73a-c805e6937bc5/2bb1f0d81ca8f5237965d5934822bbcdc4235d8ee279697dbf2b7c52fcbf1d95-480.webp
+        format: webp
+        width: 480
+        height: 303
+        bytes: 38430
+      - src: media/gallery/gory-stolowe/gory-stolowe-5ff8e889-a9e2-4b73-b73a-c805e6937bc5/2bb1f0d81ca8f5237965d5934822bbcdc4235d8ee279697dbf2b7c52fcbf1d95-480.jpg
+        format: jpeg
+        width: 480
+        height: 303
+        bytes: 45734
+      - src: media/gallery/gory-stolowe/gory-stolowe-5ff8e889-a9e2-4b73-b73a-c805e6937bc5/2bb1f0d81ca8f5237965d5934822bbcdc4235d8ee279697dbf2b7c52fcbf1d95-1200.webp
+        format: webp
+        width: 1200
+        height: 758
+        bytes: 218904
+      - src: media/gallery/gory-stolowe/gory-stolowe-5ff8e889-a9e2-4b73-b73a-c805e6937bc5/2bb1f0d81ca8f5237965d5934822bbcdc4235d8ee279697dbf2b7c52fcbf1d95-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 758
+        bytes: 266537
+      - src: media/gallery/gory-stolowe/gory-stolowe-5ff8e889-a9e2-4b73-b73a-c805e6937bc5/2bb1f0d81ca8f5237965d5934822bbcdc4235d8ee279697dbf2b7c52fcbf1d95-2400.webp
+        format: webp
+        width: 2400
+        height: 1515
+        bytes: 674092
+      - src: media/gallery/gory-stolowe/gory-stolowe-5ff8e889-a9e2-4b73-b73a-c805e6937bc5/2bb1f0d81ca8f5237965d5934822bbcdc4235d8ee279697dbf2b7c52fcbf1d95-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1515
+        bytes: 907090
