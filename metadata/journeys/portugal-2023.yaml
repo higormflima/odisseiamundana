@@ -57,10 +57,10 @@ trip_card:
     safety: 8
 gallery:
   title: Nossa viagem por Portugal
-  collection_title: Portugal, julho de 2023
+  collection_title: Portugal
   en:
     title: Our trip through Portugal
-    collection_title: Portugal, July 2023
+    collection_title: Portugal
   photos:
     - src: media/journeys/portugal-2023/optimized/photos/portugal-001.jpg
       thumbnail: media/journeys/portugal-2023/optimized/thumbnails/portugal-001.jpg

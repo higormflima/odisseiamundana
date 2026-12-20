@@ -45,6 +45,19 @@ test('identifica o contexto da viagem pelo título da coleção e mês inicial s
     gallery: { collection_title: 'Omã' },
     dates: { year: 2024, month: 4, start_date: '2024-04-28', end_date: '2024-05-07' },
   }), 'Omã · Abr 2024');
+  assert.equal(formatGalleryJourneyContext({
+    title: 'Portugal de norte a sul',
+    gallery: { collection_title: 'Portugal, julho de 2023' },
+    dates: { year: 2023, month: 7 },
+  }), 'Portugal, julho de 2023');
+  assert.equal(formatGalleryJourneyContext({
+    title: 'Portugal from north to south',
+    gallery: {
+      collection_title: 'Portugal, July 2023',
+      en: { collection_title: 'Portugal, July 2023' },
+    },
+    dates: { year: 2023, month: 7 },
+  }, 'en'), 'Portugal, July 2023');
   assert.equal(formatGalleryJourneyContext({ title: 'Viagem sem mês', dates: { year: 2024 } }), 'Viagem sem mês');
   assert.equal(formatGalleryJourneyContext({}), '');
 });

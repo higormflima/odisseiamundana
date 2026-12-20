@@ -10,7 +10,13 @@ import { sectionPath } from '../i18n/routes.ts';
 export function formatGalleryJourneyContext(journey, lang = 'pt') {
   const data = localize(journey, lang);
   const gallery = localize(journey.gallery, lang);
-  return [gallery?.collection_title ?? data.title, formatJourneyListDate(journey.dates, lang)]
+  const title = gallery?.collection_title ?? data.title;
+  const period = formatJourneyListDate(journey.dates, lang);
+  const fullPeriod = formatJourneyPeriod(journey.dates, lang);
+  const normalizedTitle = title?.toLocaleLowerCase();
+  const periodAlreadyInTitle = period && fullPeriod
+    && [period, fullPeriod].some((value) => normalizedTitle?.includes(value.toLocaleLowerCase()));
+  return [title, periodAlreadyInTitle ? undefined : period]
     .filter(Boolean).join(' · ');
 }
 

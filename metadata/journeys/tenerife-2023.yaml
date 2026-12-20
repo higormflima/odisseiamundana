@@ -132,10 +132,10 @@ provenance:
       - geography.representative_point.coordinates
 gallery:
   title: Nossa viagem por Tenerife em imagens
-  collection_title: Tenerife, janeiro de 2023
+  collection_title: Tenerife
   en:
     title: Our trip through Tenerife in photos
-    collection_title: Tenerife, January 2023
+    collection_title: Tenerife
   photos:
     - src: media/journeys/tenerife-2023/optimized/photos/tenerife-001.jpg
       thumbnail: media/journeys/tenerife-2023/optimized/thumbnails/tenerife-001.jpg
