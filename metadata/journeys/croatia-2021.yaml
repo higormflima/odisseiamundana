@@ -165,3 +165,104 @@ en:
     From September 5 to 17, 2021, we travelled by car through Zagreb,
     Plitvice, Zadar, Pag, and Krk, combining historic city centers, natural
     parks, and Adriatic beaches.
+
+gallery:
+  title: Nossa viagem pela Croácia
+  collection_title: Croácia
+  en:
+    title: Our trip through Croatia
+    collection_title: Croatia
+  photos:
+    - src: media/gallery/croatia-2021/croatia-2021-b7abab90-c9fe-4a49-a634-71a0f6220faf/abfaf560d4e8fe6a60852f40514c669fa63865b63c349f3e11e3c8bd87c2e5f9-1200.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-b7abab90-c9fe-4a49-a634-71a0f6220faf/abfaf560d4e8fe6a60852f40514c669fa63865b63c349f3e11e3c8bd87c2e5f9-480.jpg
+      alt: Vista aérea dos lagos azul-turquesa entre a floresta de Plitvice.
+      caption: Os lagos e as passarelas de Plitvice vistos do alto.
+      en:
+        alt: Aerial view of turquoise lakes among the Plitvice forest.
+        caption: The lakes and boardwalks of Plitvice from above.
+      featured: true
+    - src: media/gallery/croatia-2021/croatia-2021-e509adeb-51a5-4983-9938-5d0126d4e0ce/41be46ed27d39cf44069b5cfccef9889955cd7674f7820bb29853f9d5f91862e-1200.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-e509adeb-51a5-4983-9938-5d0126d4e0ce/41be46ed27d39cf44069b5cfccef9889955cd7674f7820bb29853f9d5f91862e-480.jpg
+      alt: Enseada de pedras sob um paredão claro na Ilha de Pag.
+      caption: A paisagem rochosa e o mar transparente de Pag.
+      en:
+        alt: A rocky cove beneath a pale cliff on Pag Island.
+        caption: Pag’s rocky landscape and clear sea.
+    - src: media/gallery/croatia-2021/croatia-2021-13dd0ff6-cdd0-4364-b434-36611a76439c/1eabce02c88b1c90651c0ee53cc1061fbf12b96595788d52a477d93c599874fe-1200.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-13dd0ff6-cdd0-4364-b434-36611a76439c/1eabce02c88b1c90651c0ee53cc1061fbf12b96595788d52a477d93c599874fe-480.jpg
+      alt: Vista vertical de uma enseada rochosa e água cristalina em Pag.
+      caption: A costa pedregosa da ilha vista do drone.
+      en:
+        alt: Top-down view of a rocky cove and clear water on Pag.
+        caption: The island’s rocky coast seen from the drone.
+    - src: media/gallery/croatia-2021/croatia-2021-fdcf54c7-3ca4-423a-a9e4-194c23a4fcf4/24acd7b21525a6032ac3e17211748e52bcb258d19598c0714e982f073d70e92c-1200.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-fdcf54c7-3ca4-423a-a9e4-194c23a4fcf4/24acd7b21525a6032ac3e17211748e52bcb258d19598c0714e982f073d70e92c-480.jpg
+      alt: Costa árida de Pag diante do mar Adriático e das montanhas.
+      caption: O relevo pedregoso da ilha visto do alto.
+      en:
+        alt: Pag’s arid coast above the Adriatic Sea and mountains.
+        caption: The island’s rocky terrain from above.
+    - src: media/gallery/croatia-2021/croatia-2021-1a372c88-afd0-406d-b785-3a8a0a5b5b39/59985745cc2de3600c5d0581535ab1a43017cad201edd82012cfae84c0f23ce7-1200.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-1a372c88-afd0-406d-b785-3a8a0a5b5b39/59985745cc2de3600c5d0581535ab1a43017cad201edd82012cfae84c0f23ce7-480.jpg
+      alt: Praia de pedras e mar verde vistos de cima.
+      caption: Uma praia tranquila na Ilha de Pag.
+      en:
+        alt: Pebble beach and green sea seen from above.
+        caption: A quiet beach on Pag Island.
+    - src: media/gallery/croatia-2021/croatia-2021-349f5b76-a37b-4814-8beb-0a0f9cc80c4d/2c11b47b3a978d55aebc1fcc425a485aa79195a5e343c65e71beb5f849d1a197-1200.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-349f5b76-a37b-4814-8beb-0a0f9cc80c4d/2c11b47b3a978d55aebc1fcc425a485aa79195a5e343c65e71beb5f849d1a197-480.jpg
+      alt: Mulher deitada em uma boia transparente sobre a água rasa.
+      caption: Um descanso nas águas claras de Pag.
+      en:
+        alt: A woman resting on a clear float in shallow water.
+        caption: A break in Pag’s clear waters.
+    - src: media/gallery/croatia-2021/croatia-2021-be609a59-01fe-4573-b044-6db5843ea9ed/8abb988bf46de571bd28a071f4cef67b2c9e8eea821d4cdad8131bb9b61be84a-1200.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-be609a59-01fe-4573-b044-6db5843ea9ed/8abb988bf46de571bd28a071f4cef67b2c9e8eea821d4cdad8131bb9b61be84a-480.jpg
+      alt: Mulher relaxa em uma boia na água, entre céu e fundo do mar.
+      caption: Um momento tranquilo no mar de Pag.
+      en:
+        alt: A woman relaxes on a float at the waterline.
+        caption: A quiet moment in the sea at Pag.
+    - src: media/gallery/croatia-2021/croatia-2021-b390cb04-561e-4365-84c4-27a8358a9f4d/d3fa723944fa7c74c11d389cf0776a640e327f0c1333d093044aa5f553d92280-1200.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-b390cb04-561e-4365-84c4-27a8358a9f4d/d3fa723944fa7c74c11d389cf0776a640e327f0c1333d093044aa5f553d92280-480.jpg
+      alt: Mergulhador posa submerso sobre o fundo rochoso.
+      caption: Um mergulho nas águas transparentes da ilha.
+      en:
+        alt: A swimmer poses underwater above the rocky seabed.
+        caption: A swim in the island’s clear waters.
+    - src: media/gallery/croatia-2021/croatia-2021-0cbbe0f3-e166-4a11-84d3-28c60a0a5178/37d413c2a33c125d4b00980abfe166ceeeeef088ad207a278c80fc05de4f4eb8-1200.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-0cbbe0f3-e166-4a11-84d3-28c60a0a5178/37d413c2a33c125d4b00980abfe166ceeeeef088ad207a278c80fc05de4f4eb8-480.jpg
+      alt: Mulher segura uma boia transparente na água rasa.
+      caption: Brincadeira na água em um dia ensolarado.
+      en:
+        alt: A woman holds a clear float in shallow water.
+        caption: Fun in the water on a sunny day.
+    - src: media/gallery/croatia-2021/croatia-2021-cc7a60ba-1dcf-4f5b-9c7f-7ed297cc31bf/834d4381c1fdd49b8d35f1bf50c4075cd771b67cc81ea07705874f3b6a9a23ad-1200.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-cc7a60ba-1dcf-4f5b-9c7f-7ed297cc31bf/834d4381c1fdd49b8d35f1bf50c4075cd771b67cc81ea07705874f3b6a9a23ad-480.jpg
+      alt: Casal e cachorro viajam juntos no carro.
+      caption: Seguimos viagem com nossa cachorra.
+      en:
+        alt: A couple and their dog travel together in the car.
+        caption: We travelled with our dog.
+    - src: media/gallery/croatia-2021/croatia-2021-49f878d9-0ec1-4f86-8d69-d9144e0191cb/b0b83d3ec9d78347dc119f4bafcbbc6495f54201157606621954c346e1bc1712-1200.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-49f878d9-0ec1-4f86-8d69-d9144e0191cb/b0b83d3ec9d78347dc119f4bafcbbc6495f54201157606621954c346e1bc1712-480.jpg
+      alt: Mergulhador usa máscara e snorkel sob a água.
+      caption: Exploramos o mar com snorkel.
+      en:
+        alt: A swimmer wears a mask and snorkel underwater.
+        caption: We explored the sea with snorkels.
+    - src: media/gallery/croatia-2021/croatia-2021-794d5363-12bd-4bb0-91c3-f51107d59e08/a82fef0af2d4ae8cd73c967d853db9d8e2f4744514034321b662a45f16b31f0e-2400.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-794d5363-12bd-4bb0-91c3-f51107d59e08/a82fef0af2d4ae8cd73c967d853db9d8e2f4744514034321b662a45f16b31f0e-480.jpg
+      alt: Vista aérea de Zadar e do centro histórico ao entardecer.
+      caption: Os telhados e a orla de Zadar vistos do drone.
+      en:
+        alt: Aerial view of Zadar and its old town at sunset.
+        caption: Zadar’s rooftops and waterfront from the drone.
+      featured: true
+    - src: media/gallery/croatia-2021/croatia-2021-1f5b875e-922f-4b31-8f7b-7d9955f34c68/5d4aa27dc8fa29d36c4abaf9115c5b66e64730b885907df8632042f07fdde2f2-2400.jpg
+      thumbnail: media/gallery/croatia-2021/croatia-2021-1f5b875e-922f-4b31-8f7b-7d9955f34c68/5d4aa27dc8fa29d36c4abaf9115c5b66e64730b885907df8632042f07fdde2f2-480.jpg
+      alt: Vista aérea dos telhados e da torre da cidade antiga de Zadar.
+      caption: O centro histórico e a marina de Zadar.
+      en:
+        alt: Aerial view of rooftops and a tower in Zadar’s old town.
+        caption: Zadar’s old town and marina.
