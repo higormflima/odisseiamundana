@@ -164,7 +164,6 @@ gallery:
       en:
         alt: A valley of fields and forests seen from a rocky viewpoint.
         caption: From the viewpoint, we looked across fields and forests to the horizon.
-      featured: true
     - src: media/gallery/gory-stolowe/gory-stolowe-19d2098f-fcb1-430b-aa8c-ad6613924bc7/dbed8e3c2d454c51de75383b5931703d803bfac6a3683f8eb9a0502b0417b6cf-1200.webp
       thumbnail: media/gallery/gory-stolowe/gory-stolowe-19d2098f-fcb1-430b-aa8c-ad6613924bc7/dbed8e3c2d454c51de75383b5931703d803bfac6a3683f8eb9a0502b0417b6cf-480.webp
       alt: Campos, floresta e montanhas ao longe vistos de um ponto alto.
@@ -200,7 +199,6 @@ gallery:
       en:
         alt: Two people and a dog in front of a rocky ridge.
         caption: We captured the landscape and a moment together in the field.
-      featured: true
     - src: media/gallery/gory-stolowe/gory-stolowe-e2215683-b1c6-4fdf-86f3-d469301715f1/499464a58c69e203017aaa5d43fc980618ce429588004a1391843c8e1f7871bc-1200.webp
       thumbnail: media/gallery/gory-stolowe/gory-stolowe-e2215683-b1c6-4fdf-86f3-d469301715f1/499464a58c69e203017aaa5d43fc980618ce429588004a1391843c8e1f7871bc-480.webp
       alt: Pessoa no alto de um bloco de pedra cercado por floresta.
@@ -231,4 +229,4 @@ gallery:
         alt: Rock walls on the mountaintop, with a mountain shelter and the horizon
           beyond.
         caption: We spotted the shelter among the rock formations on the mountaintop.
-      featured: true
+      cover: true

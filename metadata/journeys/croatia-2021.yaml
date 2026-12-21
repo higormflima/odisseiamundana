@@ -1,12 +1,14 @@
 journey_id: croatia-2021
-title: "Férias na Croácia: lagos, cidades históricas e ilhas"
-summary: |
-  De 5 a 17 de setembro de 2021, viajamos de carro por Zagreb, Plitvice, Zadar, Pag e Krk, combinando centros históricos, parques naturais e praias do Mar Adriático.
+title: 'Férias na Croácia: lagos, cidades históricas e ilhas'
+summary: >
+  De 5 a 17 de setembro de 2021, viajamos de carro por Zagreb, Plitvice,
+  Zadar, Pag e Krk, combinando centros históricos, parques naturais e praias
+  do Mar Adriático.
 dates:
   year: 2021
   month: 9
-  start_date: 2021-09-05
-  end_date: 2021-09-17
+  start_date: '2021-09-05'
+  end_date: '2021-09-17'
 duration_days: 13
 duration_nights: 12
 geography:
@@ -158,9 +160,11 @@ provenance:
       - accommodation
       - activities
 en:
-  title: "Croatian holidays: lakes, historic cities, and islands"
-  summary: |
-    From September 5 to 17, 2021, we travelled by car through Zagreb, Plitvice, Zadar, Pag, and Krk, combining historic city centers, natural parks, and Adriatic beaches.
+  title: 'Croatian holidays: lakes, historic cities, and islands'
+  summary: >
+    From September 5 to 17, 2021, we travelled by car through Zagreb,
+    Plitvice, Zadar, Pag, and Krk, combining historic city centers, natural
+    parks, and Adriatic beaches.
 gallery:
   title: Nossa viagem pela Croácia
   collection_title: Croácia
@@ -175,7 +179,6 @@ gallery:
       en:
         alt: Aerial view of turquoise lakes among the Plitvice forest.
         caption: The lakes and boardwalks of Plitvice from above.
-      featured: true
     - src: media/gallery/croatia-2021/croatia-2021-e509adeb-51a5-4983-9938-5d0126d4e0ce/41be46ed27d39cf44069b5cfccef9889955cd7674f7820bb29853f9d5f91862e-1200.jpg
       thumbnail: media/gallery/croatia-2021/croatia-2021-e509adeb-51a5-4983-9938-5d0126d4e0ce/41be46ed27d39cf44069b5cfccef9889955cd7674f7820bb29853f9d5f91862e-480.jpg
       alt: Enseada de pedras sob um paredão claro na Ilha de Pag.
@@ -253,7 +256,7 @@ gallery:
       en:
         alt: Aerial view of Zadar and its old town at sunset.
         caption: Zadar’s rooftops and waterfront from the drone.
-      featured: true
+      cover: true
     - src: media/gallery/croatia-2021/croatia-2021-1f5b875e-922f-4b31-8f7b-7d9955f34c68/5d4aa27dc8fa29d36c4abaf9115c5b66e64730b885907df8632042f07fdde2f2-2400.jpg
       thumbnail: media/gallery/croatia-2021/croatia-2021-1f5b875e-922f-4b31-8f7b-7d9955f34c68/5d4aa27dc8fa29d36c4abaf9115c5b66e64730b885907df8632042f07fdde2f2-480.jpg
       alt: Vista aérea dos telhados e da torre da cidade antiga de Zadar.
