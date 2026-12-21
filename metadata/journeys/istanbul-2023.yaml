@@ -15,6 +15,7 @@ dates:
   month: 10
   start_date: 2023-10-29
   end_date: 2023-11-03
+duration_days: 4
 geography:
   continents:
     - Europa
@@ -173,6 +174,7 @@ provenance:
       - dates.month
       - dates.start_date
       - dates.end_date
+      - duration_days
   - source_type: manual
     verification_status: confirmed
     source_id: owner-provided-trip-ratings

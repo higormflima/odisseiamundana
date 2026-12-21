@@ -1,0 +1,16 @@
+video_id: jizVxtlYBIY
+journey_id: tatra-poland
+youtube_url: https://www.youtube.com/watch?v=jizVxtlYBIY
+title: 'Trekking nas montanhas TATRA em ZAKOPANE, POLÔNIA | Nosal - TATRA NATIONAL PARK'
+thumbnail_url: https://i.ytimg.com/vi_webp/jizVxtlYBIY/maxresdefault.webp
+duration_seconds: 702
+video_published_at: '2022-04-05'
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: jizVxtlYBIY
+    fields:
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at

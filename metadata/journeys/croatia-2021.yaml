@@ -24,6 +24,11 @@ geography:
     - Dalmácia
     - Ilha de Pag
     - Ilha de Krk
+  card_locations:
+    - Zagreb
+    - Plitvice
+    - Pag
+    - Krk
   destinations:
     - Viena
     - Zagreb
@@ -55,6 +60,11 @@ geography:
       - Dalmatia
       - Pag Island
       - Krk Island
+    card_locations:
+      - Zagreb
+      - Plitvice
+      - Pag
+      - Krk
     destinations:
       - Vienna
       - Zagreb
@@ -108,6 +118,7 @@ provenance:
       - duration_days
       - duration_nights
       - geography.representative_point.name
+      - geography.card_locations
       - trip_card.overall_rating
       - trip_card.ratings
   - source_type: external_source

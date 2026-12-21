@@ -41,6 +41,11 @@
         "countries": { "type": "array", "items": { "type": "string" } },
         "regions": { "type": "array", "items": { "type": "string" } },
         "destinations": { "type": "array", "items": { "type": "string" } },
+        "card_locations": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Seleção opcional de locais a exibir no card de uma viagem, quando diferente da geografia completa."
+        },
         "representative_point": {
           "type": "object",
           "description": "Ponto de referência confirmado da viagem, usado no mapa da homepage. Omitir quando não houver localização precisa.",
@@ -69,7 +74,8 @@
             "continents": { "type": "array", "items": { "type": "string", "minLength": 1 } },
             "countries": { "type": "array", "items": { "type": "string" } },
             "regions": { "type": "array", "items": { "type": "string" } },
-            "destinations": { "type": "array", "items": { "type": "string" } }
+            "destinations": { "type": "array", "items": { "type": "string" } },
+            "card_locations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
           }
         }
       }

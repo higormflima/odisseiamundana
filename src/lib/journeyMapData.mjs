@@ -51,6 +51,35 @@ export function formatJourneyDuration(days, lang = 'pt') {
 }
 
 /**
+ * Calcula a duração inclusiva somente quando as duas datas completas existem.
+ * Datas inválidas ou ausentes não produzem uma duração presumida.
+ * @param {{ start_date?: string | Date, end_date?: string | Date } | undefined} dates
+ */
+export function journeyDurationFromDates(dates) {
+  if (!dates?.start_date || !dates.end_date) return undefined;
+  const parse = (value) => {
+    if (value instanceof Date && !Number.isNaN(value.valueOf())) {
+      return Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate());
+    }
+    const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return undefined;
+    const [, year, month, day] = match;
+    const timestamp = Date.UTC(Number(year), Number(month) - 1, Number(day));
+    const parsed = new Date(timestamp);
+    if (
+      parsed.getUTCFullYear() !== Number(year)
+      || parsed.getUTCMonth() !== Number(month) - 1
+      || parsed.getUTCDate() !== Number(day)
+    ) return undefined;
+    return timestamp;
+  };
+  const start = parse(dates.start_date);
+  const end = parse(dates.end_date);
+  if (start === undefined || end === undefined || end < start) return undefined;
+  return Math.round((end - start) / 86_400_000) + 1;
+}
+
+/**
  * Página de resumo publicada da viagem no idioma pedido; sem tradução, usa a versão em português.
  * @template {{ data: { journey_id: { id: string }, episode_id: string, status: string, language?: string } }} T
  * @param {T[]} pages
@@ -100,6 +129,7 @@ export function buildJourneyMapEntries({ journeys, pages, videos = [], includeDr
         ?? galleryPhotos[0],
       lang,
     );
+    const cardLocations = geography?.card_locations;
     const regions = geography?.regions ?? [];
     const countries = geography?.countries ?? [];
 
@@ -109,9 +139,9 @@ export function buildJourneyMapEntries({ journeys, pages, videos = [], includeDr
       pointName: point.name,
       lat: point.coordinates.lat,
       lng: point.coordinates.lng,
-      location: [...regions, ...countries].join(', ') || undefined,
+      location: (cardLocations ?? [...regions, ...countries]).join(', ') || undefined,
       period: formatJourneyPeriod(data.dates, lang),
-      duration: formatJourneyDuration(data.duration_days, lang),
+      duration: formatJourneyDuration(data.duration_days ?? journeyDurationFromDates(data.dates), lang),
       summary: data.summary?.trim(),
       overallRating: data.trip_card?.overall_rating,
       image: video?.thumbnail_url

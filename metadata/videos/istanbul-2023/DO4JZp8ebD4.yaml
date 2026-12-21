@@ -1,0 +1,16 @@
+video_id: DO4JZp8ebD4
+journey_id: istanbul-2023
+youtube_url: https://www.youtube.com/watch?v=DO4JZp8ebD4
+title: 'ISTANBUL - Lugares mais turísticos: Hagia Sophia, Mesquita Azul & Gran Bazar'
+thumbnail_url: https://i.ytimg.com/vi_webp/DO4JZp8ebD4/maxresdefault.webp
+duration_seconds: 865
+video_published_at: '2023-12-23'
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: DO4JZp8ebD4
+    fields:
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at

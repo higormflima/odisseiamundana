@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildJourneyMapEntries, compareJourneysByRecency, formatJourneyDuration, formatJourneyListDate, formatJourneyPeriod } from '../src/lib/journeyMapData.mjs';
+import { buildJourneyMapEntries, compareJourneysByRecency, formatJourneyDuration, formatJourneyListDate, formatJourneyPeriod, journeyDurationFromDates } from '../src/lib/journeyMapData.mjs';
 
 const point = { name: 'Base da viagem', coordinates: { lat: 60.1, lng: 24.9 } };
 
@@ -87,6 +87,65 @@ test('usa somente dados disponíveis no card', () => {
   assert.equal(bare.duration, undefined);
   assert.equal(bare.summary, undefined);
   assert.equal(bare.image, undefined);
+});
+
+test('calcula a duração inclusiva das viagens com datas completas', () => {
+  assert.equal(journeyDurationFromDates({ start_date: '2023-10-29', end_date: '2023-11-03' }), 6);
+  assert.equal(journeyDurationFromDates({ start_date: new Date('2023-10-29T00:00:00Z'), end_date: new Date('2023-11-03T00:00:00Z') }), 6);
+  assert.equal(journeyDurationFromDates({ start_date: '2025-11-30' }), undefined);
+  assert.equal(journeyDurationFromDates({ start_date: '2025-02-30', end_date: '2025-03-02' }), undefined);
+  assert.equal(journeyDurationFromDates({ start_date: '2025-03-03', end_date: '2025-03-01' }), undefined);
+
+  const [derived, explicit, incomplete] = buildJourneyMapEntries({
+    journeys: [
+      journey('derived', {
+        dates: { start_date: '2025-03-08', end_date: '2025-03-15' },
+        geography: { representative_point: point },
+      }),
+      journey('explicit', {
+        dates: { start_date: '2025-03-08', end_date: '2025-03-15' },
+        duration_days: 4,
+        geography: { representative_point: point },
+      }),
+      journey('incomplete', {
+        dates: { start_date: '2025-03-08' },
+        geography: { representative_point: point },
+      }),
+    ],
+    pages: [summaryPage('derived'), summaryPage('explicit'), summaryPage('incomplete')],
+    base: '/',
+  });
+
+  assert.equal(derived.duration, '8 dias');
+  assert.equal(explicit.duration, '4 dias');
+  assert.equal(incomplete.duration, undefined);
+});
+
+test('usa locais selecionados no card sem alterar a regra padrão das viagens', () => {
+  const [overridden, standard] = buildJourneyMapEntries({
+    journeys: [
+      journey('overridden', {
+        geography: {
+          countries: ['Polônia', 'Croácia'],
+          regions: ['Zagreb', 'Dalmácia', 'Pag', 'Krk'],
+          card_locations: ['Zagreb', 'Plitvice', 'Pag', 'Krk'],
+          representative_point: point,
+        },
+      }),
+      journey('standard', {
+        geography: {
+          countries: ['Finlândia'],
+          regions: ['Lapônia'],
+          representative_point: point,
+        },
+      }),
+    ],
+    pages: [summaryPage('overridden'), summaryPage('standard')],
+    base: '/',
+  });
+
+  assert.equal(overridden.location, 'Zagreb, Plitvice, Pag, Krk');
+  assert.equal(standard.location, 'Lapônia, Finlândia');
 });
 
 test('usa a capa da galeria quando o resumo não tem vídeo principal', () => {
