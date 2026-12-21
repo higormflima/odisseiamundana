@@ -1,10 +1,15 @@
-import { cp, mkdir, readFile, rm, stat } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
+const galleryDirectories = (await readdir(path.join(projectRoot, 'metadata', 'gallery'), { withFileTypes: true }))
+  .filter((entry) => entry.isFile() && entry.name.endsWith('.yaml'))
+  .map((entry) => `gallery/${entry.name.replace(/\.yaml$/i, '')}`)
+  .sort();
 const publicMediaDirectories = [
+  ...galleryDirectories,
   'journeys/20240208-mexico/optimized',
   'journeys/20240208-mexico/thumbnails',
   'journeys/about-us/photos',
