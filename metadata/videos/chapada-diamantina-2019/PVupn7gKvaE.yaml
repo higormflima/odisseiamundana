@@ -1,0 +1,36 @@
+video_id: PVupn7gKvaE
+journey_id: chapada-diamantina-2019
+youtube_url: https://www.youtube.com/watch?v=PVupn7gKvaE
+playlist_id: PLA8vGdq_0fiOJbi1QrU0UDzMpc171yQif
+playlist_position: 8
+title: "Subimos o Morro do Castelo no Vale do Pati - Viagem de Motorhome pelo
+  Brasil #27"
+thumbnail_url: https://i.ytimg.com/vi_webp/PVupn7gKvaE/maxresdefault.webp
+duration_seconds: 435
+video_published_at: 2021-05-08
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/chapada-diamantina-2019/PVupn7gKvaE.pt-orig.vtt
+  - transcripts/journeys/chapada-diamantina-2019/PVupn7gKvaE.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210508 - Subimos o Morro do Castelo no
+      Vale do Pati - Viagem de Motorhome pelo Brasil #27
+      [PVupn7gKvaE].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: PVupn7gKvaE
+    fields:
+      - transcript_files

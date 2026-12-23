@@ -1,0 +1,35 @@
+video_id: srJFvQLkFrg
+journey_id: chapada-diamantina-2019
+youtube_url: https://www.youtube.com/watch?v=srJFvQLkFrg
+playlist_id: PLA8vGdq_0fiOJbi1QrU0UDzMpc171yQif
+playlist_position: 2
+title: "Cachoeira do Sossego na Chapada Diamantina | Viagem de Motorhome pelo
+  Brasil #20"
+thumbnail_url: https://i.ytimg.com/vi_webp/srJFvQLkFrg/maxresdefault.webp
+duration_seconds: 299
+video_published_at: 2021-03-05
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/chapada-diamantina-2019/srJFvQLkFrg.pt-orig.vtt
+  - transcripts/journeys/chapada-diamantina-2019/srJFvQLkFrg.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210305 - Cachoeira do Sossego na Chapada
+      Diamantina ｜ Viagem de Motorhome pelo Brasil #20 [srJFvQLkFrg].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: srJFvQLkFrg
+    fields:
+      - transcript_files

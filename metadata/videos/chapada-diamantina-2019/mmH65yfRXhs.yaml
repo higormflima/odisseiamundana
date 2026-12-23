@@ -1,0 +1,35 @@
+video_id: mmH65yfRXhs
+journey_id: chapada-diamantina-2019
+youtube_url: https://www.youtube.com/watch?v=mmH65yfRXhs
+playlist_id: PLA8vGdq_0fiOJbi1QrU0UDzMpc171yQif
+playlist_position: 7
+title: "VALE DO PATI o lugar mais bonito da Chapada Diamantina | Viagem pelo
+  Brasil #26"
+thumbnail_url: https://i.ytimg.com/vi_webp/mmH65yfRXhs/maxresdefault.webp
+duration_seconds: 495
+video_published_at: 2021-04-24
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/chapada-diamantina-2019/mmH65yfRXhs.pt-orig.vtt
+  - transcripts/journeys/chapada-diamantina-2019/mmH65yfRXhs.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210424 - VALE DO PATI o lugar mais bonito
+      da Chapada Diamantina ｜ Viagem pelo Brasil #26 [mmH65yfRXhs].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: mmH65yfRXhs
+    fields:
+      - transcript_files

@@ -1,0 +1,35 @@
+video_id: yyfL112mVqo
+journey_id: chapada-diamantina-2019
+youtube_url: https://www.youtube.com/watch?v=yyfL112mVqo
+playlist_id: PLA8vGdq_0fiOJbi1QrU0UDzMpc171yQif
+playlist_position: 6
+title: "Trilha Águas Claras na Chapada Diamantina | Viagem de Motorhome pelo
+  Brasil #25"
+thumbnail_url: https://i.ytimg.com/vi_webp/yyfL112mVqo/maxresdefault.webp
+duration_seconds: 366
+video_published_at: 2021-04-16
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/chapada-diamantina-2019/yyfL112mVqo.pt-orig.vtt
+  - transcripts/journeys/chapada-diamantina-2019/yyfL112mVqo.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210416 - Trilha Águas Claras na Chapada
+      Diamantina ｜ Viagem de Motorhome pelo Brasil #25 [yyfL112mVqo].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: yyfL112mVqo
+    fields:
+      - transcript_files

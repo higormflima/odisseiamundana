@@ -1,0 +1,34 @@
+video_id: D9ZTnKR_hRE
+journey_id: chapada-diamantina-2019
+youtube_url: https://www.youtube.com/watch?v=D9ZTnKR_hRE
+playlist_id: PLA8vGdq_0fiOJbi1QrU0UDzMpc171yQif
+playlist_position: 9
+title: "Trilha do CACHOEIRÃO no VALE DO PATI  - Viagem de Motorhome pelo Brasil #28"
+thumbnail_url: https://i.ytimg.com/vi_webp/D9ZTnKR_hRE/maxresdefault.webp
+duration_seconds: 483
+video_published_at: 2021-05-15
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/chapada-diamantina-2019/D9ZTnKR_hRE.pt-orig.vtt
+  - transcripts/journeys/chapada-diamantina-2019/D9ZTnKR_hRE.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210515 - Trilha do CACHOEIRÃO no VALE DO
+      PATI  - Viagem de Motorhome pelo Brasil #28 [D9ZTnKR_hRE].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: D9ZTnKR_hRE
+    fields:
+      - transcript_files

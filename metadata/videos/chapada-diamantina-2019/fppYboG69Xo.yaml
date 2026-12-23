@@ -1,0 +1,36 @@
+video_id: fppYboG69Xo
+journey_id: chapada-diamantina-2019
+youtube_url: https://www.youtube.com/watch?v=fppYboG69Xo
+playlist_id: PLA8vGdq_0fiOJbi1QrU0UDzMpc171yQif
+playlist_position: 4
+title: "Gruta Torrinha, a Caverna mais completa da Chapada Diamantina - Viagem
+  pelo Brasil #23"
+thumbnail_url: https://i.ytimg.com/vi_webp/fppYboG69Xo/maxresdefault.webp
+duration_seconds: 481
+video_published_at: 2021-03-28
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/chapada-diamantina-2019/fppYboG69Xo.pt-orig.vtt
+  - transcripts/journeys/chapada-diamantina-2019/fppYboG69Xo.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210328 - Gruta Torrinha, a Caverna mais
+      completa da Chapada Diamantina - Viagem pelo Brasil #23
+      [fppYboG69Xo].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: fppYboG69Xo
+    fields:
+      - transcript_files

@@ -1,0 +1,217 @@
+journey_id: chapada-diamantina-2019
+title: "Chapada Diamantina: trilhas, cavernas e cachoeiras"
+summary: >
+  Nossa travessia de 19 dias pela Chapada Diamantina, entre trilhas, cavernas,
+  cachoeiras, o Vale do Pati e pequenas paradas de motorhome na Bahia.
+dates:
+  year: 2019
+  month: 9
+  start_date: 2019-09-08
+  end_date: 2019-09-26
+duration_days: 19
+duration_nights: 18
+geography:
+  continents:
+    - América do Sul
+  countries:
+    - Brasil
+  regions:
+    - Bahia
+    - Chapada Diamantina
+  card_locations:
+    - Lençóis
+    - Vale do Capão
+    - Vale do Pati
+    - Mucugê
+  destinations:
+    - Lençóis
+    - Cachoeira do Sossego
+    - Morro do Pai Inácio
+    - Seabra
+    - Gruta Torrinha
+    - Vale do Capão
+    - Cachoeira da Fumaça
+    - Cachoeira Águas Claras
+    - Vale do Pati
+    - Morro do Castelo
+    - Cachoeirão
+    - Mucugê
+    - Poço Azul
+  representative_point:
+    name: Lençóis, Bahia, Brasil
+    coordinates:
+      lat: -12.5615323
+      lng: -41.3895344
+    en:
+      name: Lençóis, Bahia, Brazil
+  en:
+    continents:
+      - South America
+    countries:
+      - Brazil
+    regions:
+      - Bahia
+      - Chapada Diamantina
+    card_locations:
+      - Lençóis
+      - Vale do Capão
+      - Pati Valley
+      - Mucugê
+    destinations:
+      - Lençóis
+      - Sossego Waterfall
+      - Pai Inácio Hill
+      - Seabra
+      - Torrinha Cave
+      - Capão Valley
+      - Fumaça Waterfall
+      - Águas Claras Waterfall
+      - Pati Valley
+      - Castelo Hill
+      - Cachoeirão Waterfall
+      - Mucugê
+      - Poço Azul
+activities:
+  - activity_id: lencois-trails
+    name: Trilhas a partir de Lençóis
+  - activity_id: sossego-waterfall
+    name: Trilha da Cachoeira do Sossego
+  - activity_id: pai-inacio-hill
+    name: Subida ao Morro do Pai Inácio
+  - activity_id: torrinha-cave
+    name: Visita à Gruta Torrinha
+  - activity_id: fumaca-waterfall
+    name: Trilha da Cachoeira da Fumaça
+  - activity_id: aguas-claras
+    name: Trilha da Cachoeira Águas Claras
+  - activity_id: pati-valley
+    name: Travessia pelo Vale do Pati
+  - activity_id: castelo-hill
+    name: Subida ao Morro do Castelo
+  - activity_id: cachoeirao-trail
+    name: Trilha do Cachoeirão
+  - activity_id: mucuge-stop
+    name: Parada no Camping Mucugê
+  - activity_id: poco-azul
+    name: Flutuação no Poço Azul
+gallery:
+  title: Chapada Diamantina em imagens
+  collection_title: Chapada Diamantina, Brasil
+  photos:
+    - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-89581e74-8948-48fa-8e3c-ad268087bd7a/2e40a8135cc7d72b7eeb44cfddbaafc8b0665612c338b5e061904b00005590b1-1200.jpg
+      thumbnail: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-89581e74-8948-48fa-8e3c-ad268087bd7a/2e40a8135cc7d72b7eeb44cfddbaafc8b0665612c338b5e061904b00005590b1-480.jpg
+      alt: Pessoa sentada na borda de uma rocha diante de um vale coberto por
+        vegeta??o.
+      en:
+        alt: Person sitting on a rock ledge overlooking a vegetation-covered valley.
+      cover: true
+      focal_point:
+        x: 75
+        y: 55
+    - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-8ad31249-33fd-452b-84e5-43e3dec1ae09/449d86d014c9c4fbee80c3aaad8eaa43bc8e63e32918b29008b952e9e08b4092-1200.jpg
+      thumbnail: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-8ad31249-33fd-452b-84e5-43e3dec1ae09/449d86d014c9c4fbee80c3aaad8eaa43bc8e63e32918b29008b952e9e08b4092-480.jpg
+      alt: Queda d'?gua desce entre pared?es rochosos cobertos por vegeta??o.
+      en:
+        alt: Waterfall descending between vegetation-covered rock walls.
+    - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-1ef9f8d8-0ce8-4994-8941-192a7b0c0213/6323be6fb602a7971361929a8e0e1228bf81fcd38af97a1a96a10bbf06c49594-1200.jpg
+      thumbnail: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-1ef9f8d8-0ce8-4994-8941-192a7b0c0213/6323be6fb602a7971361929a8e0e1228bf81fcd38af97a1a96a10bbf06c49594-480.jpg
+      alt: Duas pessoas sentadas diante de uma cachoeira entre pared?es cobertos por
+        vegeta??o.
+      en:
+        alt: Two people sitting in front of a waterfall between vegetation-covered rock
+          walls.
+    - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-eb70a326-48a5-42c2-b007-68fbf7c13455/f82c2f43f6a8848ed19192ca139a2287b2d8b81b2b84a5e9607d8c8dee26d2a9-1200.jpg
+      thumbnail: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-eb70a326-48a5-42c2-b007-68fbf7c13455/f82c2f43f6a8848ed19192ca139a2287b2d8b81b2b84a5e9607d8c8dee26d2a9-480.jpg
+      alt: Pessoa sentada na borda de uma rocha observa forma??es rochosas e vegeta??o
+        do vale.
+      en:
+        alt: Person sitting on a rock ledge overlooking rock formations and valley
+          vegetation.
+    - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-73c0d34e-bf24-4373-8b71-5f2e68380934/6f6edf559a5f7010d05648cd596852170af6e8d3f904649525af5e6d1821c484-1200.jpg
+      thumbnail: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-73c0d34e-bf24-4373-8b71-5f2e68380934/6f6edf559a5f7010d05648cd596852170af6e8d3f904649525af5e6d1821c484-480.jpg
+      alt: Duas pessoas ao lado de um motorhome diante de grandes forma??es rochosas.
+      en:
+        alt: Two people beside a motorhome in front of large rock formations.
+    - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-248eb0ef-8883-4f11-9a56-00ed4cae9d8e/22644d47b8e2a7f104d947efe7bef1d303a1901b8eb058a835213d1848c302c3-1200.jpg
+      thumbnail: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-248eb0ef-8883-4f11-9a56-00ed4cae9d8e/22644d47b8e2a7f104d947efe7bef1d303a1901b8eb058a835213d1848c302c3-480.jpg
+      alt: Forma??es claras de aragonita se destacam sobre o teto de uma caverna
+        iluminado de azul.
+      en:
+        alt: Pale aragonite formations stand out against a cave ceiling illuminated in
+          blue.
+    - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-626f1142-6b42-4d8d-954d-127367bc214f/6e4ab6cc230bad93d9360cd4f599ddefbfb166bd736b96d915cea20e0503424a-1200.jpg
+      thumbnail: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-626f1142-6b42-4d8d-954d-127367bc214f/6e4ab6cc230bad93d9360cd4f599ddefbfb166bd736b96d915cea20e0503424a-480.jpg
+      alt: Duas pessoas sentadas na borda de um mirante diante de uma alta queda
+        d??gua.
+      en:
+        alt: Two people sitting at a viewpoint in front of a tall waterfall.
+    - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-87a1b329-0edf-4a5e-964b-96544cb474d3/6463eb8ee7a12b9837e82ae8204c7fa59c238726dab9252b6160c1560c1bb5ee-1200.jpg
+      thumbnail: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-87a1b329-0edf-4a5e-964b-96544cb474d3/6463eb8ee7a12b9837e82ae8204c7fa59c238726dab9252b6160c1560c1bb5ee-480.jpg
+      alt: Pessoa com mochila e chap?u caminha por uma trilha de areia entre vegeta??o
+        e montanhas.
+      en:
+        alt: Person with a backpack and hat walking along a sandy trail among vegetation
+          and mountains.
+    - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-5ed52d8f-3342-473b-8265-d876417633ee/8e15e0ae1125f5fa8663622d80515047e2283d8d08e63bc72272673040c15cee-1200.jpg
+      thumbnail: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-5ed52d8f-3342-473b-8265-d876417633ee/8e15e0ae1125f5fa8663622d80515047e2283d8d08e63bc72272673040c15cee-480.jpg
+      alt: Flores vermelhas e lilases em primeiro plano diante de uma forma??o
+        rochosa.
+      en:
+        alt: Red and purple flowers in the foreground with a rock formation behind them.
+    - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-796f74c5-a06e-4054-bdc4-284a3300565b/18d647352a5dd35752a0ba36fe056050c6b82d372d1d2c9ed10505e0e1a7b46f-1200.jpg
+      thumbnail: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-796f74c5-a06e-4054-bdc4-284a3300565b/18d647352a5dd35752a0ba36fe056050c6b82d372d1d2c9ed10505e0e1a7b46f-480.jpg
+      alt: Pessoa sentada em uma rocha contempla um vale cercado por montanhas.
+      en:
+        alt: Person sitting on a rock overlooking a mountain-ringed valley.
+    - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-3d8d9dea-70c1-4d36-93f0-871aa2a066f8/641bb63c475c48ab773ffc94ced301dc5590c2ebe54744a0845958746d614151-1200.jpg
+      thumbnail: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-3d8d9dea-70c1-4d36-93f0-871aa2a066f8/641bb63c475c48ab773ffc94ced301dc5590c2ebe54744a0845958746d614151-480.jpg
+      alt: Pessoa se equilibra na borda de uma rocha diante de um vale coberto por
+        vegeta??o.
+      en:
+        alt: Person balancing on a rock edge overlooking a vegetation-covered valley.
+    - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-2d227bb3-9639-42b4-a87d-19e1379209de/6127dbb82a818a2ac035b285c06c37f144f5a19710334e4c1fce92b03f1f8eda-1200.jpg
+      thumbnail: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-2d227bb3-9639-42b4-a87d-19e1379209de/6127dbb82a818a2ac035b285c06c37f144f5a19710334e4c1fce92b03f1f8eda-480.jpg
+      alt: Duas pessoas boiam na ?gua transparente dentro de uma forma??o rochosa.
+      en:
+        alt: Two people floating in clear water inside a rock formation.
+  en:
+    title: Chapada Diamantina in pictures
+    collection_title: Chapada Diamantina, Brazil
+provenance:
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-chapada-diamantina-dates-2026-12-23
+    fields:
+      - dates
+      - duration_days
+      - duration_nights
+      - geography.representative_point.name
+  - source_type: external_source
+    verification_status: reviewed
+    source_id: https://nominatim.openstreetmap.org/search?format=jsonv2&limit=3&q=Len%C3%A7%C3%B3is%2C%20Bahia%2C%20Brasil
+    fields:
+      - geography.representative_point.coordinates
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: PLA8vGdq_0fiOJbi1QrU0UDzMpc171yQif
+    fields:
+      - title
+      - summary
+      - activities
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: chapada-diamantina-playlist-transcripts
+    fields:
+      - summary
+      - geography
+      - activities
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-chapada-photo-selection-2026-12-23
+    fields:
+      - gallery.photos
+en:
+  title: "Chapada Diamantina: trails, caves, and waterfalls"
+  summary: >
+    Our 19-day journey through Chapada Diamantina, combining trails, caves,
+    waterfalls, Pati Valley, and motorhome stops in Bahia.

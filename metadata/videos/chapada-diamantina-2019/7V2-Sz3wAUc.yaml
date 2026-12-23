@@ -1,0 +1,34 @@
+video_id: 7V2-Sz3wAUc
+journey_id: chapada-diamantina-2019
+youtube_url: https://www.youtube.com/watch?v=7V2-Sz3wAUc
+playlist_id: PLA8vGdq_0fiOJbi1QrU0UDzMpc171yQif
+playlist_position: 5
+title: "Cachoeira da FUMAÇA, Chapada Diamantina | Viagem de Motorhome pelo Brasil #24"
+thumbnail_url: https://i.ytimg.com/vi_webp/7V2-Sz3wAUc/maxresdefault.webp
+duration_seconds: 482
+video_published_at: 2021-03-31
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/chapada-diamantina-2019/7V2-Sz3wAUc.pt-orig.vtt
+  - transcripts/journeys/chapada-diamantina-2019/7V2-Sz3wAUc.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210331 - Cachoeira da FUMAÇA, Chapada
+      Diamantina ｜ Viagem de Motorhome pelo Brasil #24 [7V2-Sz3wAUc].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: 7V2-Sz3wAUc
+    fields:
+      - transcript_files

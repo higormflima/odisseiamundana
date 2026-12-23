@@ -1,0 +1,434 @@
+collection_id: chapada-diamantina-2019
+photos:
+  - id: chapada-diamantina-2019-89581e74-8948-48fa-8e3c-ad268087bd7a
+    source_hash: 2e40a8135cc7d72b7eeb44cfddbaafc8b0665612c338b5e061904b00005590b1
+    width: 4056
+    height: 2280
+    captured_at: 2019-09-09T15:40:47
+    variants:
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-89581e74-8948-48fa-8e3c-ad268087bd7a/2e40a8135cc7d72b7eeb44cfddbaafc8b0665612c338b5e061904b00005590b1-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 41876
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-89581e74-8948-48fa-8e3c-ad268087bd7a/2e40a8135cc7d72b7eeb44cfddbaafc8b0665612c338b5e061904b00005590b1-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 49696
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-89581e74-8948-48fa-8e3c-ad268087bd7a/2e40a8135cc7d72b7eeb44cfddbaafc8b0665612c338b5e061904b00005590b1-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 244086
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-89581e74-8948-48fa-8e3c-ad268087bd7a/2e40a8135cc7d72b7eeb44cfddbaafc8b0665612c338b5e061904b00005590b1-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 296768
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-89581e74-8948-48fa-8e3c-ad268087bd7a/2e40a8135cc7d72b7eeb44cfddbaafc8b0665612c338b5e061904b00005590b1-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 988074
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-89581e74-8948-48fa-8e3c-ad268087bd7a/2e40a8135cc7d72b7eeb44cfddbaafc8b0665612c338b5e061904b00005590b1-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 1176336
+  - id: chapada-diamantina-2019-8ad31249-33fd-452b-84e5-43e3dec1ae09
+    source_hash: 449d86d014c9c4fbee80c3aaad8eaa43bc8e63e32918b29008b952e9e08b4092
+    width: 4056
+    height: 2280
+    captured_at: 2019-09-16T14:53:39
+    variants:
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-8ad31249-33fd-452b-84e5-43e3dec1ae09/449d86d014c9c4fbee80c3aaad8eaa43bc8e63e32918b29008b952e9e08b4092-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 48502
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-8ad31249-33fd-452b-84e5-43e3dec1ae09/449d86d014c9c4fbee80c3aaad8eaa43bc8e63e32918b29008b952e9e08b4092-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 55703
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-8ad31249-33fd-452b-84e5-43e3dec1ae09/449d86d014c9c4fbee80c3aaad8eaa43bc8e63e32918b29008b952e9e08b4092-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 298940
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-8ad31249-33fd-452b-84e5-43e3dec1ae09/449d86d014c9c4fbee80c3aaad8eaa43bc8e63e32918b29008b952e9e08b4092-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 344945
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-8ad31249-33fd-452b-84e5-43e3dec1ae09/449d86d014c9c4fbee80c3aaad8eaa43bc8e63e32918b29008b952e9e08b4092-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 1266154
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-8ad31249-33fd-452b-84e5-43e3dec1ae09/449d86d014c9c4fbee80c3aaad8eaa43bc8e63e32918b29008b952e9e08b4092-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 1408451
+  - id: chapada-diamantina-2019-1ef9f8d8-0ce8-4994-8941-192a7b0c0213
+    source_hash: 6323be6fb602a7971361929a8e0e1228bf81fcd38af97a1a96a10bbf06c49594
+    width: 3024
+    height: 4032
+    captured_at: 2019-09-11T14:23:43
+    variants:
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-1ef9f8d8-0ce8-4994-8941-192a7b0c0213/6323be6fb602a7971361929a8e0e1228bf81fcd38af97a1a96a10bbf06c49594-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 106700
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-1ef9f8d8-0ce8-4994-8941-192a7b0c0213/6323be6fb602a7971361929a8e0e1228bf81fcd38af97a1a96a10bbf06c49594-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 123988
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-1ef9f8d8-0ce8-4994-8941-192a7b0c0213/6323be6fb602a7971361929a8e0e1228bf81fcd38af97a1a96a10bbf06c49594-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 647978
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-1ef9f8d8-0ce8-4994-8941-192a7b0c0213/6323be6fb602a7971361929a8e0e1228bf81fcd38af97a1a96a10bbf06c49594-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 756254
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-1ef9f8d8-0ce8-4994-8941-192a7b0c0213/6323be6fb602a7971361929a8e0e1228bf81fcd38af97a1a96a10bbf06c49594-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 2150494
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-1ef9f8d8-0ce8-4994-8941-192a7b0c0213/6323be6fb602a7971361929a8e0e1228bf81fcd38af97a1a96a10bbf06c49594-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 2599140
+  - id: chapada-diamantina-2019-eb70a326-48a5-42c2-b007-68fbf7c13455
+    source_hash: f82c2f43f6a8848ed19192ca139a2287b2d8b81b2b84a5e9607d8c8dee26d2a9
+    width: 3024
+    height: 4032
+    captured_at: 2019-09-12T15:53:45
+    variants:
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-eb70a326-48a5-42c2-b007-68fbf7c13455/f82c2f43f6a8848ed19192ca139a2287b2d8b81b2b84a5e9607d8c8dee26d2a9-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 56942
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-eb70a326-48a5-42c2-b007-68fbf7c13455/f82c2f43f6a8848ed19192ca139a2287b2d8b81b2b84a5e9607d8c8dee26d2a9-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 78175
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-eb70a326-48a5-42c2-b007-68fbf7c13455/f82c2f43f6a8848ed19192ca139a2287b2d8b81b2b84a5e9607d8c8dee26d2a9-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 358134
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-eb70a326-48a5-42c2-b007-68fbf7c13455/f82c2f43f6a8848ed19192ca139a2287b2d8b81b2b84a5e9607d8c8dee26d2a9-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 492230
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-eb70a326-48a5-42c2-b007-68fbf7c13455/f82c2f43f6a8848ed19192ca139a2287b2d8b81b2b84a5e9607d8c8dee26d2a9-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 1176450
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-eb70a326-48a5-42c2-b007-68fbf7c13455/f82c2f43f6a8848ed19192ca139a2287b2d8b81b2b84a5e9607d8c8dee26d2a9-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 1679310
+  - id: chapada-diamantina-2019-73c0d34e-bf24-4373-8b71-5f2e68380934
+    source_hash: 6f6edf559a5f7010d05648cd596852170af6e8d3f904649525af5e6d1821c484
+    width: 2686
+    height: 3664
+    captured_at: 2019-09-14T09:10:03
+    variants:
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-73c0d34e-bf24-4373-8b71-5f2e68380934/6f6edf559a5f7010d05648cd596852170af6e8d3f904649525af5e6d1821c484-480.webp
+        format: webp
+        width: 480
+        height: 655
+        bytes: 87786
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-73c0d34e-bf24-4373-8b71-5f2e68380934/6f6edf559a5f7010d05648cd596852170af6e8d3f904649525af5e6d1821c484-480.jpg
+        format: jpeg
+        width: 480
+        height: 655
+        bytes: 108310
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-73c0d34e-bf24-4373-8b71-5f2e68380934/6f6edf559a5f7010d05648cd596852170af6e8d3f904649525af5e6d1821c484-1200.webp
+        format: webp
+        width: 1200
+        height: 1637
+        bytes: 526846
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-73c0d34e-bf24-4373-8b71-5f2e68380934/6f6edf559a5f7010d05648cd596852170af6e8d3f904649525af5e6d1821c484-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1637
+        bytes: 662088
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-73c0d34e-bf24-4373-8b71-5f2e68380934/6f6edf559a5f7010d05648cd596852170af6e8d3f904649525af5e6d1821c484-2400.webp
+        format: webp
+        width: 2400
+        height: 3274
+        bytes: 1626414
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-73c0d34e-bf24-4373-8b71-5f2e68380934/6f6edf559a5f7010d05648cd596852170af6e8d3f904649525af5e6d1821c484-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3274
+        bytes: 2170390
+  - id: chapada-diamantina-2019-248eb0ef-8883-4f11-9a56-00ed4cae9d8e
+    source_hash: 22644d47b8e2a7f104d947efe7bef1d303a1901b8eb058a835213d1848c302c3
+    width: 3024
+    height: 4032
+    captured_at: 2019-09-14T12:34:02
+    variants:
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-248eb0ef-8883-4f11-9a56-00ed4cae9d8e/22644d47b8e2a7f104d947efe7bef1d303a1901b8eb058a835213d1848c302c3-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 36332
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-248eb0ef-8883-4f11-9a56-00ed4cae9d8e/22644d47b8e2a7f104d947efe7bef1d303a1901b8eb058a835213d1848c302c3-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 57612
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-248eb0ef-8883-4f11-9a56-00ed4cae9d8e/22644d47b8e2a7f104d947efe7bef1d303a1901b8eb058a835213d1848c302c3-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 130236
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-248eb0ef-8883-4f11-9a56-00ed4cae9d8e/22644d47b8e2a7f104d947efe7bef1d303a1901b8eb058a835213d1848c302c3-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 255263
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-248eb0ef-8883-4f11-9a56-00ed4cae9d8e/22644d47b8e2a7f104d947efe7bef1d303a1901b8eb058a835213d1848c302c3-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 373712
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-248eb0ef-8883-4f11-9a56-00ed4cae9d8e/22644d47b8e2a7f104d947efe7bef1d303a1901b8eb058a835213d1848c302c3-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 831906
+  - id: chapada-diamantina-2019-626f1142-6b42-4d8d-954d-127367bc214f
+    source_hash: 6e4ab6cc230bad93d9360cd4f599ddefbfb166bd736b96d915cea20e0503424a
+    width: 3024
+    height: 4032
+    captured_at: 2019-09-16T15:18:01
+    variants:
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-626f1142-6b42-4d8d-954d-127367bc214f/6e4ab6cc230bad93d9360cd4f599ddefbfb166bd736b96d915cea20e0503424a-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 92520
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-626f1142-6b42-4d8d-954d-127367bc214f/6e4ab6cc230bad93d9360cd4f599ddefbfb166bd736b96d915cea20e0503424a-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 111053
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-626f1142-6b42-4d8d-954d-127367bc214f/6e4ab6cc230bad93d9360cd4f599ddefbfb166bd736b96d915cea20e0503424a-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 578484
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-626f1142-6b42-4d8d-954d-127367bc214f/6e4ab6cc230bad93d9360cd4f599ddefbfb166bd736b96d915cea20e0503424a-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 681659
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-626f1142-6b42-4d8d-954d-127367bc214f/6e4ab6cc230bad93d9360cd4f599ddefbfb166bd736b96d915cea20e0503424a-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 1831356
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-626f1142-6b42-4d8d-954d-127367bc214f/6e4ab6cc230bad93d9360cd4f599ddefbfb166bd736b96d915cea20e0503424a-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 2320910
+  - id: chapada-diamantina-2019-87a1b329-0edf-4a5e-964b-96544cb474d3
+    source_hash: 6463eb8ee7a12b9837e82ae8204c7fa59c238726dab9252b6160c1560c1bb5ee
+    width: 4032
+    height: 3024
+    captured_at: 2019-09-17T12:16:47
+    variants:
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-87a1b329-0edf-4a5e-964b-96544cb474d3/6463eb8ee7a12b9837e82ae8204c7fa59c238726dab9252b6160c1560c1bb5ee-480.webp
+        format: webp
+        width: 480
+        height: 360
+        bytes: 55908
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-87a1b329-0edf-4a5e-964b-96544cb474d3/6463eb8ee7a12b9837e82ae8204c7fa59c238726dab9252b6160c1560c1bb5ee-480.jpg
+        format: jpeg
+        width: 480
+        height: 360
+        bytes: 66648
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-87a1b329-0edf-4a5e-964b-96544cb474d3/6463eb8ee7a12b9837e82ae8204c7fa59c238726dab9252b6160c1560c1bb5ee-1200.webp
+        format: webp
+        width: 1200
+        height: 900
+        bytes: 345968
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-87a1b329-0edf-4a5e-964b-96544cb474d3/6463eb8ee7a12b9837e82ae8204c7fa59c238726dab9252b6160c1560c1bb5ee-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 900
+        bytes: 410448
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-87a1b329-0edf-4a5e-964b-96544cb474d3/6463eb8ee7a12b9837e82ae8204c7fa59c238726dab9252b6160c1560c1bb5ee-2400.webp
+        format: webp
+        width: 2400
+        height: 1800
+        bytes: 1355604
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-87a1b329-0edf-4a5e-964b-96544cb474d3/6463eb8ee7a12b9837e82ae8204c7fa59c238726dab9252b6160c1560c1bb5ee-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1800
+        bytes: 1621349
+  - id: chapada-diamantina-2019-5ed52d8f-3342-473b-8265-d876417633ee
+    source_hash: 8e15e0ae1125f5fa8663622d80515047e2283d8d08e63bc72272673040c15cee
+    width: 2722
+    height: 3402
+    captured_at: 2019-09-17T13:04:24
+    variants:
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-5ed52d8f-3342-473b-8265-d876417633ee/8e15e0ae1125f5fa8663622d80515047e2283d8d08e63bc72272673040c15cee-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 62944
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-5ed52d8f-3342-473b-8265-d876417633ee/8e15e0ae1125f5fa8663622d80515047e2283d8d08e63bc72272673040c15cee-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 84598
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-5ed52d8f-3342-473b-8265-d876417633ee/8e15e0ae1125f5fa8663622d80515047e2283d8d08e63bc72272673040c15cee-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 244158
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-5ed52d8f-3342-473b-8265-d876417633ee/8e15e0ae1125f5fa8663622d80515047e2283d8d08e63bc72272673040c15cee-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 381434
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-5ed52d8f-3342-473b-8265-d876417633ee/8e15e0ae1125f5fa8663622d80515047e2283d8d08e63bc72272673040c15cee-2400.webp
+        format: webp
+        width: 2400
+        height: 3000
+        bytes: 652734
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-5ed52d8f-3342-473b-8265-d876417633ee/8e15e0ae1125f5fa8663622d80515047e2283d8d08e63bc72272673040c15cee-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3000
+        bytes: 1140058
+  - id: chapada-diamantina-2019-796f74c5-a06e-4054-bdc4-284a3300565b
+    source_hash: 18d647352a5dd35752a0ba36fe056050c6b82d372d1d2c9ed10505e0e1a7b46f
+    width: 4032
+    height: 3024
+    captured_at: 2019-09-20T13:18:02
+    variants:
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-796f74c5-a06e-4054-bdc4-284a3300565b/18d647352a5dd35752a0ba36fe056050c6b82d372d1d2c9ed10505e0e1a7b46f-480.webp
+        format: webp
+        width: 480
+        height: 360
+        bytes: 41444
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-796f74c5-a06e-4054-bdc4-284a3300565b/18d647352a5dd35752a0ba36fe056050c6b82d372d1d2c9ed10505e0e1a7b46f-480.jpg
+        format: jpeg
+        width: 480
+        height: 360
+        bytes: 52594
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-796f74c5-a06e-4054-bdc4-284a3300565b/18d647352a5dd35752a0ba36fe056050c6b82d372d1d2c9ed10505e0e1a7b46f-1200.webp
+        format: webp
+        width: 1200
+        height: 900
+        bytes: 248144
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-796f74c5-a06e-4054-bdc4-284a3300565b/18d647352a5dd35752a0ba36fe056050c6b82d372d1d2c9ed10505e0e1a7b46f-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 900
+        bytes: 324618
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-796f74c5-a06e-4054-bdc4-284a3300565b/18d647352a5dd35752a0ba36fe056050c6b82d372d1d2c9ed10505e0e1a7b46f-2400.webp
+        format: webp
+        width: 2400
+        height: 1800
+        bytes: 967538
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-796f74c5-a06e-4054-bdc4-284a3300565b/18d647352a5dd35752a0ba36fe056050c6b82d372d1d2c9ed10505e0e1a7b46f-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1800
+        bytes: 1247452
+  - id: chapada-diamantina-2019-3d8d9dea-70c1-4d36-93f0-871aa2a066f8
+    source_hash: 641bb63c475c48ab773ffc94ced301dc5590c2ebe54744a0845958746d614151
+    width: 3024
+    height: 4032
+    captured_at: 2019-09-22T13:43:41
+    variants:
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-3d8d9dea-70c1-4d36-93f0-871aa2a066f8/641bb63c475c48ab773ffc94ced301dc5590c2ebe54744a0845958746d614151-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 108632
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-3d8d9dea-70c1-4d36-93f0-871aa2a066f8/641bb63c475c48ab773ffc94ced301dc5590c2ebe54744a0845958746d614151-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 129986
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-3d8d9dea-70c1-4d36-93f0-871aa2a066f8/641bb63c475c48ab773ffc94ced301dc5590c2ebe54744a0845958746d614151-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 705726
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-3d8d9dea-70c1-4d36-93f0-871aa2a066f8/641bb63c475c48ab773ffc94ced301dc5590c2ebe54744a0845958746d614151-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 842387
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-3d8d9dea-70c1-4d36-93f0-871aa2a066f8/641bb63c475c48ab773ffc94ced301dc5590c2ebe54744a0845958746d614151-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 2464226
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-3d8d9dea-70c1-4d36-93f0-871aa2a066f8/641bb63c475c48ab773ffc94ced301dc5590c2ebe54744a0845958746d614151-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 2980802
+  - id: chapada-diamantina-2019-2d227bb3-9639-42b4-a87d-19e1379209de
+    source_hash: 6127dbb82a818a2ac035b285c06c37f144f5a19710334e4c1fce92b03f1f8eda
+    width: 3888
+    height: 2916
+    captured_at: 2019-09-26T14:11:38
+    variants:
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-2d227bb3-9639-42b4-a87d-19e1379209de/6127dbb82a818a2ac035b285c06c37f144f5a19710334e4c1fce92b03f1f8eda-480.webp
+        format: webp
+        width: 480
+        height: 360
+        bytes: 28118
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-2d227bb3-9639-42b4-a87d-19e1379209de/6127dbb82a818a2ac035b285c06c37f144f5a19710334e4c1fce92b03f1f8eda-480.jpg
+        format: jpeg
+        width: 480
+        height: 360
+        bytes: 41455
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-2d227bb3-9639-42b4-a87d-19e1379209de/6127dbb82a818a2ac035b285c06c37f144f5a19710334e4c1fce92b03f1f8eda-1200.webp
+        format: webp
+        width: 1200
+        height: 900
+        bytes: 132258
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-2d227bb3-9639-42b4-a87d-19e1379209de/6127dbb82a818a2ac035b285c06c37f144f5a19710334e4c1fce92b03f1f8eda-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 900
+        bytes: 215638
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-2d227bb3-9639-42b4-a87d-19e1379209de/6127dbb82a818a2ac035b285c06c37f144f5a19710334e4c1fce92b03f1f8eda-2400.webp
+        format: webp
+        width: 2400
+        height: 1800
+        bytes: 589782
+      - src: media/gallery/chapada-diamantina-2019/chapada-diamantina-2019-2d227bb3-9639-42b4-a87d-19e1379209de/6127dbb82a818a2ac035b285c06c37f144f5a19710334e4c1fce92b03f1f8eda-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1800
+        bytes: 893158

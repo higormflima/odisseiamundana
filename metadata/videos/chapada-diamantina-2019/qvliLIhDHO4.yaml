@@ -1,0 +1,36 @@
+video_id: qvliLIhDHO4
+journey_id: chapada-diamantina-2019
+youtube_url: https://www.youtube.com/watch?v=qvliLIhDHO4
+playlist_id: PLA8vGdq_0fiOJbi1QrU0UDzMpc171yQif
+playlist_position: 1
+title: "Como conhecer a CHAPADA DIAMANTINA sem precisar de Guia | Viagem de
+  Motorhome pelo Brasil #19"
+thumbnail_url: https://i.ytimg.com/vi_webp/qvliLIhDHO4/maxresdefault.webp
+duration_seconds: 828
+video_published_at: 2021-03-02
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/chapada-diamantina-2019/qvliLIhDHO4.pt-orig.vtt
+  - transcripts/journeys/chapada-diamantina-2019/qvliLIhDHO4.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210302 - Como conhecer a CHAPADA
+      DIAMANTINA sem precisar de Guia ｜ Viagem de Motorhome pelo Brasil #19
+      [qvliLIhDHO4].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: qvliLIhDHO4
+    fields:
+      - transcript_files

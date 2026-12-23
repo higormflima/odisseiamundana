@@ -1,0 +1,36 @@
+video_id: jkv1GYRSFSM
+journey_id: chapada-diamantina-2019
+youtube_url: https://www.youtube.com/watch?v=jkv1GYRSFSM
+playlist_id: PLA8vGdq_0fiOJbi1QrU0UDzMpc171yQif
+playlist_position: 11
+title: "Camping Mucugê no coração da Chapada Diamantina | Viagem de Motorhome
+  pelo Brasil #30"
+thumbnail_url: https://i.ytimg.com/vi_webp/jkv1GYRSFSM/maxresdefault.webp
+duration_seconds: 831
+video_published_at: 2021-06-11
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/chapada-diamantina-2019/jkv1GYRSFSM.pt-orig.vtt
+  - transcripts/journeys/chapada-diamantina-2019/jkv1GYRSFSM.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210611 - Camping Mucugê no coração da
+      Chapada Diamantina ｜ Viagem de Motorhome pelo Brasil #30
+      [jkv1GYRSFSM].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: jkv1GYRSFSM
+    fields:
+      - transcript_files

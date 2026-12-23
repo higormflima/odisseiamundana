@@ -1,0 +1,36 @@
+video_id: CuLx2H53270
+journey_id: chapada-diamantina-2019
+youtube_url: https://www.youtube.com/watch?v=CuLx2H53270
+playlist_id: PLA8vGdq_0fiOJbi1QrU0UDzMpc171yQif
+playlist_position: 10
+title: "Chapada Diamantina: VALE DO PATI - Relato completo com preços e dicas |
+  Viagem Brasil #29"
+thumbnail_url: https://i.ytimg.com/vi_webp/CuLx2H53270/maxresdefault.webp
+duration_seconds: 594
+video_published_at: 2021-05-20
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/chapada-diamantina-2019/CuLx2H53270.pt-orig.vtt
+  - transcripts/journeys/chapada-diamantina-2019/CuLx2H53270.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210520 - Chapada Diamantina： VALE DO PATI
+      - Relato completo com preços e dicas ｜ Viagem Brasil #29
+      [CuLx2H53270].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: CuLx2H53270
+    fields:
+      - transcript_files
