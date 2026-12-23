@@ -1,0 +1,35 @@
+video_id: AGfL8nTc_Ks
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=AGfL8nTc_Ks
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 57
+title: "Portal Chapada das Mesas e Aula sobre Açaí | Viagem de Motorhome pelo
+  Brasil #55"
+thumbnail_url: https://i.ytimg.com/vi_webp/AGfL8nTc_Ks/maxresdefault.webp
+duration_seconds: 410
+video_published_at: 2022-01-06
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20220106 - Portal Chapada das Mesas e Aula
+      sobre Açaí ｜ Viagem de Motorhome pelo Brasil #55 [AGfL8nTc_Ks].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: AGfL8nTc_Ks
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/AGfL8nTc_Ks.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/AGfL8nTc_Ks.review.txt

@@ -1,0 +1,34 @@
+video_id: cQKTJVCsq3c
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=cQKTJVCsq3c
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 17
+title: "Uma semana com MOTORHOME QUEBRADO na Rua | Viagem pelo Brasil #17"
+thumbnail_url: https://i.ytimg.com/vi_webp/cQKTJVCsq3c/maxresdefault.webp
+duration_seconds: 573
+video_published_at: 2021-01-27
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210127 - Uma semana com MOTORHOME QUEBRADO
+      na Rua ｜ Viagem pelo Brasil #17 [cQKTJVCsq3c].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: cQKTJVCsq3c
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/cQKTJVCsq3c.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/cQKTJVCsq3c.review.txt

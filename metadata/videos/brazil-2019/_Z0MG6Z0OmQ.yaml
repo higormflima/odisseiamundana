@@ -1,0 +1,36 @@
+video_id: _Z0MG6Z0OmQ
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=_Z0MG6Z0OmQ
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 68
+title: "Parque das Águas Quentes em Barra do Garcas, MT | Viagem de Motorhome
+  pelo Brasil #65"
+thumbnail_url: https://i.ytimg.com/vi_webp/_Z0MG6Z0OmQ/maxresdefault.webp
+duration_seconds: 352
+video_published_at: 2022-02-08
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20220208 - Parque das Águas Quentes em Barra
+      do Garcas, MT ｜ Viagem de Motorhome pelo Brasil #65
+      [_Z0MG6Z0OmQ].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: _Z0MG6Z0OmQ
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/_Z0MG6Z0OmQ.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/_Z0MG6Z0OmQ.review.txt

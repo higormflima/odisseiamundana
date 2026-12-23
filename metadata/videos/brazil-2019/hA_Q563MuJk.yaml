@@ -1,0 +1,36 @@
+video_id: hA_Q563MuJk
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=hA_Q563MuJk
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 10
+title: "Visitamos uma ALDEIA PATAXÓ em COROA VERMELHA | Viagem de Mororhome pelo
+  Brasil #10"
+thumbnail_url: https://i.ytimg.com/vi_webp/hA_Q563MuJk/maxresdefault.webp
+duration_seconds: 434
+video_published_at: 2020-12-06
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20201206 - Visitamos uma ALDEIA PATAXÓ em
+      COROA VERMELHA ｜ Viagem de Mororhome pelo Brasil #10
+      [hA_Q563MuJk].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: hA_Q563MuJk
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/hA_Q563MuJk.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/hA_Q563MuJk.review.txt

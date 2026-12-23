@@ -1,0 +1,36 @@
+video_id: AKBs1LZqVxI
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=AKBs1LZqVxI
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 56
+title: "Maranhão: piores estradas, pessoas receptivas e  muito calor  | Viagem
+  pelo Brasil #54"
+thumbnail_url: https://i.ytimg.com/vi_webp/AKBs1LZqVxI/maxresdefault.webp
+duration_seconds: 590
+video_published_at: 2021-12-16
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20211216 - Maranhão： piores estradas,
+      pessoas receptivas e  muito calor  ｜ Viagem pelo Brasil #54
+      [AKBs1LZqVxI].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: AKBs1LZqVxI
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/AKBs1LZqVxI.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/AKBs1LZqVxI.review.txt

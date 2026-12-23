@@ -1,0 +1,34 @@
+video_id: WirltLUtCAs
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=WirltLUtCAs
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 41
+title: Quanto custa viajar de Motorhome pelo Brasil ? Todos os gastos da nossa viagem!
+thumbnail_url: https://i.ytimg.com/vi/WirltLUtCAs/maxresdefault.jpg
+duration_seconds: 841
+video_published_at: 2021-08-20
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: imports/youtube/channel/20210820 - Quanto custa viajar de Motorhome
+      pelo Brasil ？ Todos os gastos da nossa viagem! [WirltLUtCAs].info.json
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: WirltLUtCAs
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/WirltLUtCAs.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/WirltLUtCAs.review.txt

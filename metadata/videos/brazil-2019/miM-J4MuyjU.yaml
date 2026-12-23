@@ -1,0 +1,34 @@
+video_id: miM-J4MuyjU
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=miM-J4MuyjU
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 13
+title: "Prainha de Itacaré | Viagem de Motorhome pelo Brasil #13"
+thumbnail_url: https://i.ytimg.com/vi_webp/miM-J4MuyjU/maxresdefault.webp
+duration_seconds: 487
+video_published_at: 2020-12-28
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20201228 - Prainha de Itacaré ｜ Viagem de
+      Motorhome pelo Brasil #13 [miM-J4MuyjU].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: miM-J4MuyjU
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/miM-J4MuyjU.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/miM-J4MuyjU.review.txt

@@ -1,0 +1,211 @@
+journey_id: brazil-2019
+title: "Brasil de motorhome: da partida ao Pantanal"
+summary: Nossa viagem de 176 dias pelo Brasil, de 18 de julho de 2019 a 9 de
+  janeiro de 2020, de Minas Gerais ao Nordeste, Cerrado e Pantanal.
+dates:
+  year: 2019
+  month: 7
+  start_date: 2019-07-18
+  end_date: 2020-01-09
+duration_days: 176
+duration_nights: 175
+geography:
+  continents:
+    - América do Sul
+  countries:
+    - Brasil
+  regions:
+    - Minas Gerais
+    - Espírito Santo
+    - Bahia
+    - Alagoas
+    - Pernambuco
+    - Paraíba
+    - Rio Grande do Norte
+    - Ceará
+    - Maranhão
+    - Tocantins
+    - Goiás
+    - Mato Grosso
+  card_locations:
+    - São José dos Campos
+    - Minas Gerais
+    - Bahia
+    - Nordeste
+    - Jalapão
+    - Chapada dos Veadeiros
+    - Pantanal
+  destinations:
+    - São José dos Campos
+    - Sul de Minas Gerais
+    - Pico da Bandeira
+    - Pedra Azul
+    - Itaúnas
+    - Trancoso
+    - Arraial d’Ajuda
+    - Porto Seguro
+    - Coroa Vermelha
+    - Santa Cruz Cabrália
+    - Itacaré
+    - Morro de São Paulo
+    - Chapada Diamantina
+    - Vale do Pati
+    - Praia do Patacho
+    - Maragogi
+    - Porto de Galinhas
+    - João Pessoa
+    - Barra do Cunhaú
+    - Praia da Pipa
+    - Natal
+    - Dunas do Rosado
+    - Canoa Quebrada
+    - Fortaleza
+    - Lagoinha
+    - Jericoacoara
+    - Lençóis Maranhenses
+    - Chapada das Mesas
+    - Palmas
+    - Jalapão
+    - Rio Azuis
+    - Chapada dos Veadeiros
+    - Barra do Garças
+    - Pantanal
+  representative_point:
+    name: Guaratinguetá, São Paulo, Brasil
+    coordinates:
+      lat: -22.8057839
+      lng: -45.1908926
+    en:
+      name: Guaratinguetá, São Paulo, Brazil
+  en:
+    continents:
+      - South America
+    countries:
+      - Brazil
+    regions:
+      - Minas Gerais
+      - Espírito Santo
+      - Bahia
+      - Alagoas
+      - Pernambuco
+      - Paraíba
+      - Rio Grande do Norte
+      - Ceará
+      - Maranhão
+      - Tocantins
+      - Goiás
+      - Mato Grosso
+    card_locations:
+      - São José dos Campos
+      - Minas Gerais
+      - Bahia
+      - Northeast
+      - Jalapão
+      - Chapada dos Veadeiros
+      - Pantanal
+    destinations:
+      - São José dos Campos
+      - Southern Minas Gerais
+      - Pico da Bandeira
+      - Pedra Azul
+      - Itaúnas
+      - Trancoso
+      - Arraial d’Ajuda
+      - Porto Seguro
+      - Coroa Vermelha
+      - Santa Cruz Cabrália
+      - Itacaré
+      - Morro de São Paulo
+      - Chapada Diamantina
+      - Pati Valley
+      - Patacho Beach
+      - Maragogi
+      - Porto de Galinhas
+      - João Pessoa
+      - Barra do Cunhaú
+      - Pipa Beach
+      - Natal
+      - Rosado Dunes
+      - Canoa Quebrada
+      - Fortaleza
+      - Lagoinha
+      - Jericoacoara
+      - Lençóis Maranhenses
+      - Chapada das Mesas
+      - Palmas
+      - Jalapão
+      - Azuis River
+      - Chapada dos Veadeiros
+      - Barra do Garças
+      - Pantanal
+activities:
+  - activity_id: motorhome-roadtrip
+    name: Viagem de motorhome pelo Brasil
+  - activity_id: mountain-trails
+    name: Trilhas e parques de montanha
+  - activity_id: bahia-coast
+    name: Exploração do litoral da Bahia
+  - activity_id: chapada-diamantina
+    name: Trilhas, cavernas e cachoeiras da Chapada Diamantina
+  - activity_id: northeast-coast
+    name: Praias e piscinas naturais do Nordeste
+  - activity_id: dunes-lagoons
+    name: Dunas e lagoas de Jericoacoara e dos Lençóis Maranhenses
+  - activity_id: jalapao
+    name: Roteiro independente pelo Jalapão
+  - activity_id: rio-azuis
+    name: Visita ao Rio Azuis
+  - activity_id: chapada-veadeiros
+    name: Cachoeiras e cânions da Chapada dos Veadeiros
+  - activity_id: pantanal-safari
+    name: Transpantaneira e safári no Pantanal
+trip_card:
+  ratings:
+    nature: 10
+    experiences: 10
+    food: 9
+    prices: 10
+    infrastructure: 8
+    accessibility: 8
+    culture: 10
+    safety: 8
+  overall_rating: 10
+provenance:
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-brazil-2019-dates-map-2026-12-23
+    fields:
+      - dates
+      - duration_days
+      - duration_nights
+      - geography.representative_point.name
+  - source_type: external_source
+    verification_status: reviewed
+    source_id: https://nominatim.openstreetmap.org/search?format=jsonv2&limit=3&q=Guaratinguet%C3%A1%2C%20S%C3%A3o%20Paulo%2C%20Brasil
+    fields:
+      - geography.representative_point.coordinates
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+    fields:
+      - title
+      - summary
+      - geography
+      - activities
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: brazil-2019-playlist-transcripts
+    fields:
+      - summary
+      - geography
+      - activities
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-brazil-2019-trip-card-2026-12-23
+    fields:
+      - trip_card
+en:
+  title: "Brazil by motorhome: from departure to the Pantanal"
+  summary: Our 176-day motorhome journey across Brazil, from July 18, 2019 to
+    January 9, 2020, from Minas Gerais through the Northeast, Cerrado, and
+    Pantanal.

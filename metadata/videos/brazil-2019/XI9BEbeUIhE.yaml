@@ -1,0 +1,34 @@
+video_id: XI9BEbeUIhE
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=XI9BEbeUIhE
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 32
+title: "Quebramos o coxim do motor 😫😲 | Viagem de Motorhome pelo Brasil #32"
+thumbnail_url: https://i.ytimg.com/vi_webp/XI9BEbeUIhE/maxresdefault.webp
+duration_seconds: 717
+video_published_at: 2021-06-18
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210618 - Quebramos o coxim do motor 😫😲 ｜
+      Viagem de Motorhome pelo Brasil #32 [XI9BEbeUIhE].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: XI9BEbeUIhE
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/XI9BEbeUIhE.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/XI9BEbeUIhE.review.txt

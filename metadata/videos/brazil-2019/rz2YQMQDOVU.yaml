@@ -1,0 +1,35 @@
+video_id: rz2YQMQDOVU
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=rz2YQMQDOVU
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 67
+title: "Chapada dos Veadeiros: Cachoeiras Saltos do Rio Preto | Viagem pelo
+  Brasil #64"
+thumbnail_url: https://i.ytimg.com/vi_webp/rz2YQMQDOVU/maxresdefault.webp
+duration_seconds: 442
+video_published_at: 2022-02-07
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20220207 - Chapada dos Veadeiros： Cachoeiras
+      Saltos do Rio Preto ｜ Viagem pelo Brasil #64 [rz2YQMQDOVU].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: rz2YQMQDOVU
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/rz2YQMQDOVU.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/rz2YQMQDOVU.review.txt

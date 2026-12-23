@@ -1,0 +1,35 @@
+video_id: rmMOrPCRSo4
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=rmMOrPCRSo4
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 58
+title: "Chegamos em Palmas para conhecer o Jalapão | Viagem pelo Brasil de
+  Motorhome #56"
+thumbnail_url: https://i.ytimg.com/vi_webp/rmMOrPCRSo4/maxresdefault.webp
+duration_seconds: 523
+video_published_at: 2022-01-08
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20220108 - Chegamos em Palmas para conhecer
+      o Jalapão ｜ Viagem pelo Brasil de Motorhome #56 [rmMOrPCRSo4].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: rmMOrPCRSo4
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/rmMOrPCRSo4.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/rmMOrPCRSo4.review.txt

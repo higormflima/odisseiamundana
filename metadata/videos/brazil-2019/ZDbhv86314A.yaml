@@ -1,0 +1,36 @@
+video_id: ZDbhv86314A
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=ZDbhv86314A
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 42
+title: "Santa Cruz do Capibaribe e Dicas de Manutenção | Viagem de Motorhome
+  pelo Brasil #41"
+thumbnail_url: https://i.ytimg.com/vi/ZDbhv86314A/maxresdefault.jpg
+duration_seconds: 731
+video_published_at: 2021-08-29
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210829 - Santa Cruz do Capibaribe e Dicas
+      de Manutenção ｜ Viagem de Motorhome pelo Brasil #41
+      [ZDbhv86314A].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: ZDbhv86314A
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/ZDbhv86314A.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/ZDbhv86314A.review.txt

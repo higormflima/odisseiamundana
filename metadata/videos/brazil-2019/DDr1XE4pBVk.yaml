@@ -1,0 +1,36 @@
+video_id: DDr1XE4pBVk
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=DDr1XE4pBVk
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 33
+title: "Conhecemos o CASAL DA LAVANDA na Praia do Francês | Viagem de Motorhome
+  pelo Brasil #33"
+thumbnail_url: https://i.ytimg.com/vi_webp/DDr1XE4pBVk/maxresdefault.webp
+duration_seconds: 490
+video_published_at: 2021-06-20
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210620 - Conhecemos o CASAL DA LAVANDA na
+      Praia do Francês ｜ Viagem de Motorhome pelo Brasil #33
+      [DDr1XE4pBVk].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: DDr1XE4pBVk
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/DDr1XE4pBVk.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/DDr1XE4pBVk.review.txt

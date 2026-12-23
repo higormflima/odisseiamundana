@@ -1,0 +1,35 @@
+video_id: SuokySC6sLg
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=SuokySC6sLg
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 66
+title: "Chapada dos Veadeiros: Cânions e Cachoeira das Cariocas | Viagem pelo
+  Brasil #63"
+thumbnail_url: https://i.ytimg.com/vi/SuokySC6sLg/maxresdefault.jpg
+duration_seconds: 487
+video_published_at: 2022-02-06
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20220206 - Chapada dos Veadeiros： Cânions e
+      Cachoeira das Cariocas ｜ Viagem pelo Brasil #63 [SuokySC6sLg].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: SuokySC6sLg
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/SuokySC6sLg.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/SuokySC6sLg.review.txt

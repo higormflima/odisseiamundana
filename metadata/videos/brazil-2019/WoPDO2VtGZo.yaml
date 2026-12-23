@@ -1,0 +1,35 @@
+video_id: WoPDO2VtGZo
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=WoPDO2VtGZo
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 69
+title: "Atravessamos a Transpantaneira e chegamos no PANTANAL | Viagem pelo
+  Brasil #66"
+thumbnail_url: https://i.ytimg.com/vi_webp/WoPDO2VtGZo/maxresdefault.webp
+duration_seconds: 505
+video_published_at: 2022-02-11
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20220211 - Atravessamos a Transpantaneira e
+      chegamos no PANTANAL ｜ Viagem pelo Brasil #66 [WoPDO2VtGZo].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: WoPDO2VtGZo
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/WoPDO2VtGZo.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/WoPDO2VtGZo.review.txt

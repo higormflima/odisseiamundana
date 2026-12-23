@@ -1,0 +1,34 @@
+video_id: V9reMbnFKFw
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=V9reMbnFKFw
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 3
+title: "Parque Estadual da PEDRA AZUL | Viagem de MOTORHOME pelo Brasil #3"
+thumbnail_url: https://i.ytimg.com/vi_webp/V9reMbnFKFw/maxresdefault.webp
+duration_seconds: 531
+video_published_at: 2020-08-07
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20200807 - Parque Estadual da PEDRA AZUL ｜
+      Viagem de MOTORHOME pelo Brasil #3 [V9reMbnFKFw].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: V9reMbnFKFw
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/V9reMbnFKFw.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/V9reMbnFKFw.review.txt

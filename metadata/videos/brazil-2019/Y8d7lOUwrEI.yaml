@@ -1,0 +1,35 @@
+video_id: Y8d7lOUwrEI
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=Y8d7lOUwrEI
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 15
+title: "Praia da TIRIRICA, a melhor vibe de ITACARÉ | Viagem de Motorhome pelo
+  Brasil #15"
+thumbnail_url: https://i.ytimg.com/vi_webp/Y8d7lOUwrEI/maxresdefault.webp
+duration_seconds: 397
+video_published_at: 2021-01-16
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210116 - Praia da TIRIRICA, a melhor vibe
+      de ITACARÉ ｜ Viagem de Motorhome pelo Brasil #15 [Y8d7lOUwrEI].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: Y8d7lOUwrEI
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/Y8d7lOUwrEI.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/Y8d7lOUwrEI.review.txt

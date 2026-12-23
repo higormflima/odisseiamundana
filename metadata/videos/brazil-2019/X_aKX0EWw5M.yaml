@@ -1,0 +1,26 @@
+video_id: X_aKX0EWw5M
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=X_aKX0EWw5M
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 70
+title: "Encontramos 2 ONÇAS no Safari pelo PANTANAL | Viagem pelo Brasil #67"
+thumbnail_url: https://i.ytimg.com/vi_webp/X_aKX0EWw5M/maxresdefault.webp
+duration_seconds: 513
+video_published_at: 2022-02-13
+narration_status: present
+caption_status: unavailable
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20220213 - Encontramos 2 ONÇAS no Safari
+      pelo PANTANAL ｜ Viagem pelo Brasil #67 [X_aKX0EWw5M].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status

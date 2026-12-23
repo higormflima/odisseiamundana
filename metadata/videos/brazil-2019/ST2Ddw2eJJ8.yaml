@@ -1,0 +1,34 @@
+video_id: ST2Ddw2eJJ8
+journey_id: brazil-2019
+youtube_url: https://www.youtube.com/watch?v=ST2Ddw2eJJ8
+playlist_id: PLA8vGdq_0fiO6JcBq8U1WyrG6dKWUUBuw
+playlist_position: 6
+title: "Chegamos à Costa Dourada, BAHIA | Viagem de MOTORHOME  pelo Brasil #06"
+thumbnail_url: https://i.ytimg.com/vi/ST2Ddw2eJJ8/maxresdefault.jpg
+duration_seconds: 514
+video_published_at: 2020-10-18
+narration_status: present
+caption_status: available
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20201018 - Chegamos à Costa Dourada, BAHIA ｜
+      Viagem de MOTORHOME  pelo Brasil #06 [ST2Ddw2eJJ8].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: ST2Ddw2eJJ8
+    fields:
+      - transcript_files
+transcript_files:
+  - transcripts/journeys/brazil-2019/ST2Ddw2eJJ8.pt-orig.vtt
+  - transcripts/journeys/brazil-2019/ST2Ddw2eJJ8.review.txt
