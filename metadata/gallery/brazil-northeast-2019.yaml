@@ -1,0 +1,1288 @@
+collection_id: brazil-northeast-2019
+photos:
+  - id: brazil-northeast-2019-5f481177-9e82-4085-91f2-830e2f7568fa
+    source_hash: 4c8fe1af59e9b0c6ec48e1a5c5a5208218dd93f90b1daf3313612caaa627ea77
+    width: 3701
+    height: 2081
+    captured_at: 2019-11-10T10:35:37
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f481177-9e82-4085-91f2-830e2f7568fa/4c8fe1af59e9b0c6ec48e1a5c5a5208218dd93f90b1daf3313612caaa627ea77-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 35442
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f481177-9e82-4085-91f2-830e2f7568fa/4c8fe1af59e9b0c6ec48e1a5c5a5208218dd93f90b1daf3313612caaa627ea77-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 43357
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f481177-9e82-4085-91f2-830e2f7568fa/4c8fe1af59e9b0c6ec48e1a5c5a5208218dd93f90b1daf3313612caaa627ea77-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 214658
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f481177-9e82-4085-91f2-830e2f7568fa/4c8fe1af59e9b0c6ec48e1a5c5a5208218dd93f90b1daf3313612caaa627ea77-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 262208
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f481177-9e82-4085-91f2-830e2f7568fa/4c8fe1af59e9b0c6ec48e1a5c5a5208218dd93f90b1daf3313612caaa627ea77-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 1019712
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f481177-9e82-4085-91f2-830e2f7568fa/4c8fe1af59e9b0c6ec48e1a5c5a5208218dd93f90b1daf3313612caaa627ea77-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 1120653
+  - id: brazil-northeast-2019-214a3ec3-c693-4267-8fbd-519d0c50aacb
+    source_hash: 540704dcb52095d6306c17ae1983bb9abd33d0dad5255353ed1c2f31514f037f
+    width: 2786
+    height: 3482
+    captured_at: 2019-11-10T16:59:13
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-214a3ec3-c693-4267-8fbd-519d0c50aacb/540704dcb52095d6306c17ae1983bb9abd33d0dad5255353ed1c2f31514f037f-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 34684
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-214a3ec3-c693-4267-8fbd-519d0c50aacb/540704dcb52095d6306c17ae1983bb9abd33d0dad5255353ed1c2f31514f037f-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 55538
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-214a3ec3-c693-4267-8fbd-519d0c50aacb/540704dcb52095d6306c17ae1983bb9abd33d0dad5255353ed1c2f31514f037f-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 185160
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-214a3ec3-c693-4267-8fbd-519d0c50aacb/540704dcb52095d6306c17ae1983bb9abd33d0dad5255353ed1c2f31514f037f-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 311798
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-214a3ec3-c693-4267-8fbd-519d0c50aacb/540704dcb52095d6306c17ae1983bb9abd33d0dad5255353ed1c2f31514f037f-2400.webp
+        format: webp
+        width: 2400
+        height: 3000
+        bytes: 548154
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-214a3ec3-c693-4267-8fbd-519d0c50aacb/540704dcb52095d6306c17ae1983bb9abd33d0dad5255353ed1c2f31514f037f-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3000
+        bytes: 1011324
+  - id: brazil-northeast-2019-072340d6-8776-406f-9036-45e1d93d591c
+    source_hash: a82eb3cf919f8ce053564f2a5d9c7cf6004d54d8a0462595d8806a78334efdca
+    width: 2659
+    height: 2127
+    captured_at: 2019-11-10T16:44:22
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-072340d6-8776-406f-9036-45e1d93d591c/a82eb3cf919f8ce053564f2a5d9c7cf6004d54d8a0462595d8806a78334efdca-480.webp
+        format: webp
+        width: 480
+        height: 384
+        bytes: 31340
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-072340d6-8776-406f-9036-45e1d93d591c/a82eb3cf919f8ce053564f2a5d9c7cf6004d54d8a0462595d8806a78334efdca-480.jpg
+        format: jpeg
+        width: 480
+        height: 384
+        bytes: 40696
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-072340d6-8776-406f-9036-45e1d93d591c/a82eb3cf919f8ce053564f2a5d9c7cf6004d54d8a0462595d8806a78334efdca-1200.webp
+        format: webp
+        width: 1200
+        height: 960
+        bytes: 249962
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-072340d6-8776-406f-9036-45e1d93d591c/a82eb3cf919f8ce053564f2a5d9c7cf6004d54d8a0462595d8806a78334efdca-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 960
+        bytes: 297308
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-072340d6-8776-406f-9036-45e1d93d591c/a82eb3cf919f8ce053564f2a5d9c7cf6004d54d8a0462595d8806a78334efdca-2400.webp
+        format: webp
+        width: 2400
+        height: 1920
+        bytes: 1079458
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-072340d6-8776-406f-9036-45e1d93d591c/a82eb3cf919f8ce053564f2a5d9c7cf6004d54d8a0462595d8806a78334efdca-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1920
+        bytes: 1324268
+  - id: brazil-northeast-2019-fd129b4e-62ee-4791-99fa-dc8ce0015fa8
+    source_hash: 812a50ddba8db9cf135d94b0dcb15670427a4728e8b6549d46c525efe5faf031
+    width: 3188
+    height: 2391
+    captured_at: 2019-11-13T12:59:03
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fd129b4e-62ee-4791-99fa-dc8ce0015fa8/812a50ddba8db9cf135d94b0dcb15670427a4728e8b6549d46c525efe5faf031-480.webp
+        format: webp
+        width: 480
+        height: 360
+        bytes: 32000
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fd129b4e-62ee-4791-99fa-dc8ce0015fa8/812a50ddba8db9cf135d94b0dcb15670427a4728e8b6549d46c525efe5faf031-480.jpg
+        format: jpeg
+        width: 480
+        height: 360
+        bytes: 44582
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fd129b4e-62ee-4791-99fa-dc8ce0015fa8/812a50ddba8db9cf135d94b0dcb15670427a4728e8b6549d46c525efe5faf031-1200.webp
+        format: webp
+        width: 1200
+        height: 900
+        bytes: 144264
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fd129b4e-62ee-4791-99fa-dc8ce0015fa8/812a50ddba8db9cf135d94b0dcb15670427a4728e8b6549d46c525efe5faf031-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 900
+        bytes: 226506
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fd129b4e-62ee-4791-99fa-dc8ce0015fa8/812a50ddba8db9cf135d94b0dcb15670427a4728e8b6549d46c525efe5faf031-2400.webp
+        format: webp
+        width: 2400
+        height: 1800
+        bytes: 406880
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fd129b4e-62ee-4791-99fa-dc8ce0015fa8/812a50ddba8db9cf135d94b0dcb15670427a4728e8b6549d46c525efe5faf031-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1800
+        bytes: 713787
+  - id: brazil-northeast-2019-cf96429e-3a14-4dab-9120-d313309a84da
+    source_hash: be299ae31fdd85b2729fd7d9f848e2f5b81590bce4001d7718ea93a7b6862168
+    width: 3729
+    height: 2096
+    captured_at: 2019-11-14T12:37:03
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cf96429e-3a14-4dab-9120-d313309a84da/be299ae31fdd85b2729fd7d9f848e2f5b81590bce4001d7718ea93a7b6862168-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 29438
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cf96429e-3a14-4dab-9120-d313309a84da/be299ae31fdd85b2729fd7d9f848e2f5b81590bce4001d7718ea93a7b6862168-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 39234
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cf96429e-3a14-4dab-9120-d313309a84da/be299ae31fdd85b2729fd7d9f848e2f5b81590bce4001d7718ea93a7b6862168-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 149354
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cf96429e-3a14-4dab-9120-d313309a84da/be299ae31fdd85b2729fd7d9f848e2f5b81590bce4001d7718ea93a7b6862168-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 207331
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cf96429e-3a14-4dab-9120-d313309a84da/be299ae31fdd85b2729fd7d9f848e2f5b81590bce4001d7718ea93a7b6862168-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 597118
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cf96429e-3a14-4dab-9120-d313309a84da/be299ae31fdd85b2729fd7d9f848e2f5b81590bce4001d7718ea93a7b6862168-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 806388
+  - id: brazil-northeast-2019-5014a236-7c9e-4e26-b427-025ae0175b46
+    source_hash: c4af2208b0bf51b192bbb8238b5a3ab646f473ee0838690a18e510f081ec1c5d
+    width: 3024
+    height: 4032
+    captured_at: 2019-11-18T12:47:18
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5014a236-7c9e-4e26-b427-025ae0175b46/c4af2208b0bf51b192bbb8238b5a3ab646f473ee0838690a18e510f081ec1c5d-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 34482
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5014a236-7c9e-4e26-b427-025ae0175b46/c4af2208b0bf51b192bbb8238b5a3ab646f473ee0838690a18e510f081ec1c5d-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 55719
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5014a236-7c9e-4e26-b427-025ae0175b46/c4af2208b0bf51b192bbb8238b5a3ab646f473ee0838690a18e510f081ec1c5d-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 172382
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5014a236-7c9e-4e26-b427-025ae0175b46/c4af2208b0bf51b192bbb8238b5a3ab646f473ee0838690a18e510f081ec1c5d-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 305746
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5014a236-7c9e-4e26-b427-025ae0175b46/c4af2208b0bf51b192bbb8238b5a3ab646f473ee0838690a18e510f081ec1c5d-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 571616
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5014a236-7c9e-4e26-b427-025ae0175b46/c4af2208b0bf51b192bbb8238b5a3ab646f473ee0838690a18e510f081ec1c5d-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 1093145
+  - id: brazil-northeast-2019-7a3b8aef-c747-4eaa-89b6-920949c2818a
+    source_hash: ff109bbe22f4206da9cccec620ade5a163e8fc4cae9d3914902331bbba7f5ea1
+    width: 3024
+    height: 4032
+    captured_at: 2019-11-18T12:41:58
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7a3b8aef-c747-4eaa-89b6-920949c2818a/ff109bbe22f4206da9cccec620ade5a163e8fc4cae9d3914902331bbba7f5ea1-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 39882
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7a3b8aef-c747-4eaa-89b6-920949c2818a/ff109bbe22f4206da9cccec620ade5a163e8fc4cae9d3914902331bbba7f5ea1-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 61715
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7a3b8aef-c747-4eaa-89b6-920949c2818a/ff109bbe22f4206da9cccec620ade5a163e8fc4cae9d3914902331bbba7f5ea1-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 219020
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7a3b8aef-c747-4eaa-89b6-920949c2818a/ff109bbe22f4206da9cccec620ade5a163e8fc4cae9d3914902331bbba7f5ea1-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 350337
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7a3b8aef-c747-4eaa-89b6-920949c2818a/ff109bbe22f4206da9cccec620ade5a163e8fc4cae9d3914902331bbba7f5ea1-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 699634
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7a3b8aef-c747-4eaa-89b6-920949c2818a/ff109bbe22f4206da9cccec620ade5a163e8fc4cae9d3914902331bbba7f5ea1-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 1201201
+  - id: brazil-northeast-2019-675215a5-eccf-45b4-ae5d-a8d07d152c56
+    source_hash: e3ae14ab34cd812eb80a99e93aa13886abe29fa6dea52472c542923d3599ddaa
+    width: 2595
+    height: 3460
+    captured_at: 2019-11-20T11:35:28
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-675215a5-eccf-45b4-ae5d-a8d07d152c56/e3ae14ab34cd812eb80a99e93aa13886abe29fa6dea52472c542923d3599ddaa-480.webp
+        format: webp
+        width: 480
+        height: 641
+        bytes: 52334
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-675215a5-eccf-45b4-ae5d-a8d07d152c56/e3ae14ab34cd812eb80a99e93aa13886abe29fa6dea52472c542923d3599ddaa-480.jpg
+        format: jpeg
+        width: 480
+        height: 641
+        bytes: 73058
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-675215a5-eccf-45b4-ae5d-a8d07d152c56/e3ae14ab34cd812eb80a99e93aa13886abe29fa6dea52472c542923d3599ddaa-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 273958
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-675215a5-eccf-45b4-ae5d-a8d07d152c56/e3ae14ab34cd812eb80a99e93aa13886abe29fa6dea52472c542923d3599ddaa-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 404360
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-675215a5-eccf-45b4-ae5d-a8d07d152c56/e3ae14ab34cd812eb80a99e93aa13886abe29fa6dea52472c542923d3599ddaa-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 764730
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-675215a5-eccf-45b4-ae5d-a8d07d152c56/e3ae14ab34cd812eb80a99e93aa13886abe29fa6dea52472c542923d3599ddaa-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 1365867
+  - id: brazil-northeast-2019-0858486c-88d1-4393-aad9-7dd14d449b3e
+    source_hash: c60961bed19b9e53660dab3b00c2b496669275d8b14f4332937772b35d89d58b
+    width: 2728
+    height: 3638
+    captured_at: 2019-11-20T12:06:36
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0858486c-88d1-4393-aad9-7dd14d449b3e/c60961bed19b9e53660dab3b00c2b496669275d8b14f4332937772b35d89d58b-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 44142
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0858486c-88d1-4393-aad9-7dd14d449b3e/c60961bed19b9e53660dab3b00c2b496669275d8b14f4332937772b35d89d58b-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 67790
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0858486c-88d1-4393-aad9-7dd14d449b3e/c60961bed19b9e53660dab3b00c2b496669275d8b14f4332937772b35d89d58b-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 212460
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0858486c-88d1-4393-aad9-7dd14d449b3e/c60961bed19b9e53660dab3b00c2b496669275d8b14f4332937772b35d89d58b-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 352186
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0858486c-88d1-4393-aad9-7dd14d449b3e/c60961bed19b9e53660dab3b00c2b496669275d8b14f4332937772b35d89d58b-2400.webp
+        format: webp
+        width: 2400
+        height: 3201
+        bytes: 613832
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0858486c-88d1-4393-aad9-7dd14d449b3e/c60961bed19b9e53660dab3b00c2b496669275d8b14f4332937772b35d89d58b-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3201
+        bytes: 1122207
+  - id: brazil-northeast-2019-e92e368b-5844-4869-81d9-32bd6b26f6fe
+    source_hash: e9dc65cf0ea3da09816a80bedf284a58ac0c09344165f23489392b232de3a5e7
+    width: 1919
+    height: 1919
+    captured_at: 2019-11-20T14:14:34
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e92e368b-5844-4869-81d9-32bd6b26f6fe/e9dc65cf0ea3da09816a80bedf284a58ac0c09344165f23489392b232de3a5e7-480.webp
+        format: webp
+        width: 480
+        height: 480
+        bytes: 38960
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e92e368b-5844-4869-81d9-32bd6b26f6fe/e9dc65cf0ea3da09816a80bedf284a58ac0c09344165f23489392b232de3a5e7-480.jpg
+        format: jpeg
+        width: 480
+        height: 480
+        bytes: 56252
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e92e368b-5844-4869-81d9-32bd6b26f6fe/e9dc65cf0ea3da09816a80bedf284a58ac0c09344165f23489392b232de3a5e7-1200.webp
+        format: webp
+        width: 1200
+        height: 1200
+        bytes: 150964
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e92e368b-5844-4869-81d9-32bd6b26f6fe/e9dc65cf0ea3da09816a80bedf284a58ac0c09344165f23489392b232de3a5e7-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1200
+        bytes: 264186
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e92e368b-5844-4869-81d9-32bd6b26f6fe/e9dc65cf0ea3da09816a80bedf284a58ac0c09344165f23489392b232de3a5e7-1919.webp
+        format: webp
+        width: 1919
+        height: 1919
+        bytes: 284010
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e92e368b-5844-4869-81d9-32bd6b26f6fe/e9dc65cf0ea3da09816a80bedf284a58ac0c09344165f23489392b232de3a5e7-1919.jpg
+        format: jpeg
+        width: 1919
+        height: 1919
+        bytes: 567635
+  - id: brazil-northeast-2019-9370c905-ea91-4e71-858a-6bf80423f17e
+    source_hash: 102620785ec9c40372e4bf95f2f273287440900dbc40decc5094dd379d480e76
+    width: 3024
+    height: 4032
+    captured_at: 2019-11-20T15:45:12
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9370c905-ea91-4e71-858a-6bf80423f17e/102620785ec9c40372e4bf95f2f273287440900dbc40decc5094dd379d480e76-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 62188
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9370c905-ea91-4e71-858a-6bf80423f17e/102620785ec9c40372e4bf95f2f273287440900dbc40decc5094dd379d480e76-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 82465
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9370c905-ea91-4e71-858a-6bf80423f17e/102620785ec9c40372e4bf95f2f273287440900dbc40decc5094dd379d480e76-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 374438
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9370c905-ea91-4e71-858a-6bf80423f17e/102620785ec9c40372e4bf95f2f273287440900dbc40decc5094dd379d480e76-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 488574
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9370c905-ea91-4e71-858a-6bf80423f17e/102620785ec9c40372e4bf95f2f273287440900dbc40decc5094dd379d480e76-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 1141856
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9370c905-ea91-4e71-858a-6bf80423f17e/102620785ec9c40372e4bf95f2f273287440900dbc40decc5094dd379d480e76-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 1646595
+  - id: brazil-northeast-2019-505570d8-0763-497e-8551-ee868e9781a1
+    source_hash: 57b21ead6562564cd4951dc5ed3a14546784e91fb9751a6f6289e257ee900335
+    width: 3008
+    height: 3760
+    captured_at: 2019-11-23T15:28:12
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-505570d8-0763-497e-8551-ee868e9781a1/57b21ead6562564cd4951dc5ed3a14546784e91fb9751a6f6289e257ee900335-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 24958
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-505570d8-0763-497e-8551-ee868e9781a1/57b21ead6562564cd4951dc5ed3a14546784e91fb9751a6f6289e257ee900335-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 41616
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-505570d8-0763-497e-8551-ee868e9781a1/57b21ead6562564cd4951dc5ed3a14546784e91fb9751a6f6289e257ee900335-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 130902
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-505570d8-0763-497e-8551-ee868e9781a1/57b21ead6562564cd4951dc5ed3a14546784e91fb9751a6f6289e257ee900335-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 230407
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-505570d8-0763-497e-8551-ee868e9781a1/57b21ead6562564cd4951dc5ed3a14546784e91fb9751a6f6289e257ee900335-2400.webp
+        format: webp
+        width: 2400
+        height: 3000
+        bytes: 408962
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-505570d8-0763-497e-8551-ee868e9781a1/57b21ead6562564cd4951dc5ed3a14546784e91fb9751a6f6289e257ee900335-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3000
+        bytes: 794795
+  - id: brazil-northeast-2019-bd79c1bb-293b-4c38-a97f-4a77e1226ce1
+    source_hash: fb8b31cac0e0903b984f916c0ad96597d330011cceaab0141b49f6a5491763d6
+    width: 3912
+    height: 2199
+    captured_at: 2019-11-23T16:01:20
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bd79c1bb-293b-4c38-a97f-4a77e1226ce1/fb8b31cac0e0903b984f916c0ad96597d330011cceaab0141b49f6a5491763d6-480.webp
+        format: webp
+        width: 480
+        height: 269
+        bytes: 25122
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bd79c1bb-293b-4c38-a97f-4a77e1226ce1/fb8b31cac0e0903b984f916c0ad96597d330011cceaab0141b49f6a5491763d6-480.jpg
+        format: jpeg
+        width: 480
+        height: 269
+        bytes: 35184
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bd79c1bb-293b-4c38-a97f-4a77e1226ce1/fb8b31cac0e0903b984f916c0ad96597d330011cceaab0141b49f6a5491763d6-1200.webp
+        format: webp
+        width: 1200
+        height: 674
+        bytes: 111190
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bd79c1bb-293b-4c38-a97f-4a77e1226ce1/fb8b31cac0e0903b984f916c0ad96597d330011cceaab0141b49f6a5491763d6-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 674
+        bytes: 169950
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bd79c1bb-293b-4c38-a97f-4a77e1226ce1/fb8b31cac0e0903b984f916c0ad96597d330011cceaab0141b49f6a5491763d6-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 500664
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bd79c1bb-293b-4c38-a97f-4a77e1226ce1/fb8b31cac0e0903b984f916c0ad96597d330011cceaab0141b49f6a5491763d6-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 704409
+  - id: brazil-northeast-2019-9585c9dd-cfbb-4523-a7fc-bc7d979a80b3
+    source_hash: 178f4b012569bf7ac9aeae31853e48ec99a85222a72f45bdcca0c20534300166
+    width: 2980
+    height: 3725
+    captured_at: 2019-11-23T16:27:58
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9585c9dd-cfbb-4523-a7fc-bc7d979a80b3/178f4b012569bf7ac9aeae31853e48ec99a85222a72f45bdcca0c20534300166-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 75430
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9585c9dd-cfbb-4523-a7fc-bc7d979a80b3/178f4b012569bf7ac9aeae31853e48ec99a85222a72f45bdcca0c20534300166-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 91238
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9585c9dd-cfbb-4523-a7fc-bc7d979a80b3/178f4b012569bf7ac9aeae31853e48ec99a85222a72f45bdcca0c20534300166-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 456812
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9585c9dd-cfbb-4523-a7fc-bc7d979a80b3/178f4b012569bf7ac9aeae31853e48ec99a85222a72f45bdcca0c20534300166-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 548635
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9585c9dd-cfbb-4523-a7fc-bc7d979a80b3/178f4b012569bf7ac9aeae31853e48ec99a85222a72f45bdcca0c20534300166-2400.webp
+        format: webp
+        width: 2400
+        height: 3000
+        bytes: 1385458
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9585c9dd-cfbb-4523-a7fc-bc7d979a80b3/178f4b012569bf7ac9aeae31853e48ec99a85222a72f45bdcca0c20534300166-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3000
+        bytes: 1853760
+  - id: brazil-northeast-2019-8ab62565-5e49-4b86-a114-31944d21a6b4
+    source_hash: 1dc26d641118ecadf2d728835e13ecfdda1aaff83e4a74e8af9918b1db0cd139
+    width: 2478
+    height: 3304
+    captured_at: 2019-11-25T10:30:29
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-8ab62565-5e49-4b86-a114-31944d21a6b4/1dc26d641118ecadf2d728835e13ecfdda1aaff83e4a74e8af9918b1db0cd139-480.webp
+        format: webp
+        width: 480
+        height: 641
+        bytes: 61078
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-8ab62565-5e49-4b86-a114-31944d21a6b4/1dc26d641118ecadf2d728835e13ecfdda1aaff83e4a74e8af9918b1db0cd139-480.jpg
+        format: jpeg
+        width: 480
+        height: 641
+        bytes: 84433
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-8ab62565-5e49-4b86-a114-31944d21a6b4/1dc26d641118ecadf2d728835e13ecfdda1aaff83e4a74e8af9918b1db0cd139-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 375320
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-8ab62565-5e49-4b86-a114-31944d21a6b4/1dc26d641118ecadf2d728835e13ecfdda1aaff83e4a74e8af9918b1db0cd139-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 508457
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-8ab62565-5e49-4b86-a114-31944d21a6b4/1dc26d641118ecadf2d728835e13ecfdda1aaff83e4a74e8af9918b1db0cd139-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 1217440
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-8ab62565-5e49-4b86-a114-31944d21a6b4/1dc26d641118ecadf2d728835e13ecfdda1aaff83e4a74e8af9918b1db0cd139-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 1723657
+  - id: brazil-northeast-2019-0245b233-0570-4eb5-8d88-70ac591bea33
+    source_hash: f2f00e27dd31ecf7a55a61b72a25418f1920c94ed22d6328875a26a13f22ef84
+    width: 2832
+    height: 3776
+    captured_at: 2019-11-25T11:49:47
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0245b233-0570-4eb5-8d88-70ac591bea33/f2f00e27dd31ecf7a55a61b72a25418f1920c94ed22d6328875a26a13f22ef84-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 63640
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0245b233-0570-4eb5-8d88-70ac591bea33/f2f00e27dd31ecf7a55a61b72a25418f1920c94ed22d6328875a26a13f22ef84-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 86410
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0245b233-0570-4eb5-8d88-70ac591bea33/f2f00e27dd31ecf7a55a61b72a25418f1920c94ed22d6328875a26a13f22ef84-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 299234
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0245b233-0570-4eb5-8d88-70ac591bea33/f2f00e27dd31ecf7a55a61b72a25418f1920c94ed22d6328875a26a13f22ef84-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 441303
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0245b233-0570-4eb5-8d88-70ac591bea33/f2f00e27dd31ecf7a55a61b72a25418f1920c94ed22d6328875a26a13f22ef84-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 907144
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0245b233-0570-4eb5-8d88-70ac591bea33/f2f00e27dd31ecf7a55a61b72a25418f1920c94ed22d6328875a26a13f22ef84-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 1426819
+  - id: brazil-northeast-2019-c8eca8e7-567f-43cf-988f-bcd3d6286abd
+    source_hash: 1a0958ec0745074a04ab6daf3290f08d0be52e6167a17587ac5ea02ca730ecd1
+    width: 3693
+    height: 2076
+    captured_at: 2019-10-13T09:56:29
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-c8eca8e7-567f-43cf-988f-bcd3d6286abd/1a0958ec0745074a04ab6daf3290f08d0be52e6167a17587ac5ea02ca730ecd1-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 39452
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-c8eca8e7-567f-43cf-988f-bcd3d6286abd/1a0958ec0745074a04ab6daf3290f08d0be52e6167a17587ac5ea02ca730ecd1-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 44950
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-c8eca8e7-567f-43cf-988f-bcd3d6286abd/1a0958ec0745074a04ab6daf3290f08d0be52e6167a17587ac5ea02ca730ecd1-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 229472
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-c8eca8e7-567f-43cf-988f-bcd3d6286abd/1a0958ec0745074a04ab6daf3290f08d0be52e6167a17587ac5ea02ca730ecd1-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 263866
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-c8eca8e7-567f-43cf-988f-bcd3d6286abd/1a0958ec0745074a04ab6daf3290f08d0be52e6167a17587ac5ea02ca730ecd1-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 958054
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-c8eca8e7-567f-43cf-988f-bcd3d6286abd/1a0958ec0745074a04ab6daf3290f08d0be52e6167a17587ac5ea02ca730ecd1-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 1073630
+  - id: brazil-northeast-2019-bad458c8-f8a1-4545-9fa5-8ef64310fc97
+    source_hash: 1e0defa2f0348a736dd137102059f71b04b47d877f6f8c70933144321c82b67c
+    width: 4056
+    height: 2280
+    captured_at: 2019-10-13T09:53:33
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bad458c8-f8a1-4545-9fa5-8ef64310fc97/1e0defa2f0348a736dd137102059f71b04b47d877f6f8c70933144321c82b67c-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 25116
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bad458c8-f8a1-4545-9fa5-8ef64310fc97/1e0defa2f0348a736dd137102059f71b04b47d877f6f8c70933144321c82b67c-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 33924
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bad458c8-f8a1-4545-9fa5-8ef64310fc97/1e0defa2f0348a736dd137102059f71b04b47d877f6f8c70933144321c82b67c-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 125992
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bad458c8-f8a1-4545-9fa5-8ef64310fc97/1e0defa2f0348a736dd137102059f71b04b47d877f6f8c70933144321c82b67c-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 180117
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bad458c8-f8a1-4545-9fa5-8ef64310fc97/1e0defa2f0348a736dd137102059f71b04b47d877f6f8c70933144321c82b67c-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 505830
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bad458c8-f8a1-4545-9fa5-8ef64310fc97/1e0defa2f0348a736dd137102059f71b04b47d877f6f8c70933144321c82b67c-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 723805
+  - id: brazil-northeast-2019-1e8b0048-0954-420e-83ff-8fcebdfefb21
+    source_hash: fb2dc00ee64a7d7cdefa28ed527e49468e6f0f526ac286c80de5e82eb24559d6
+    width: 6871
+    height: 3436
+    captured_at: 2019-10-13T10:05:16
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-1e8b0048-0954-420e-83ff-8fcebdfefb21/fb2dc00ee64a7d7cdefa28ed527e49468e6f0f526ac286c80de5e82eb24559d6-480.webp
+        format: webp
+        width: 480
+        height: 240
+        bytes: 22436
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-1e8b0048-0954-420e-83ff-8fcebdfefb21/fb2dc00ee64a7d7cdefa28ed527e49468e6f0f526ac286c80de5e82eb24559d6-480.jpg
+        format: jpeg
+        width: 480
+        height: 240
+        bytes: 29181
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-1e8b0048-0954-420e-83ff-8fcebdfefb21/fb2dc00ee64a7d7cdefa28ed527e49468e6f0f526ac286c80de5e82eb24559d6-1200.webp
+        format: webp
+        width: 1200
+        height: 600
+        bytes: 120744
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-1e8b0048-0954-420e-83ff-8fcebdfefb21/fb2dc00ee64a7d7cdefa28ed527e49468e6f0f526ac286c80de5e82eb24559d6-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 600
+        bytes: 162290
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-1e8b0048-0954-420e-83ff-8fcebdfefb21/fb2dc00ee64a7d7cdefa28ed527e49468e6f0f526ac286c80de5e82eb24559d6-2400.webp
+        format: webp
+        width: 2400
+        height: 1200
+        bytes: 500130
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-1e8b0048-0954-420e-83ff-8fcebdfefb21/fb2dc00ee64a7d7cdefa28ed527e49468e6f0f526ac286c80de5e82eb24559d6-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1200
+        bytes: 670712
+  - id: brazil-northeast-2019-e186a7d1-9db0-43bd-9570-ad149c79963a
+    source_hash: 432e91d3d8053ac2b957202086c7a47f46095d36b75117ab02147b66d25eff76
+    width: 3564
+    height: 2003
+    captured_at: 2019-10-16T12:28:05
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e186a7d1-9db0-43bd-9570-ad149c79963a/432e91d3d8053ac2b957202086c7a47f46095d36b75117ab02147b66d25eff76-480.webp
+        format: webp
+        width: 480
+        height: 269
+        bytes: 14320
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e186a7d1-9db0-43bd-9570-ad149c79963a/432e91d3d8053ac2b957202086c7a47f46095d36b75117ab02147b66d25eff76-480.jpg
+        format: jpeg
+        width: 480
+        height: 269
+        bytes: 23334
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e186a7d1-9db0-43bd-9570-ad149c79963a/432e91d3d8053ac2b957202086c7a47f46095d36b75117ab02147b66d25eff76-1200.webp
+        format: webp
+        width: 1200
+        height: 674
+        bytes: 72294
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e186a7d1-9db0-43bd-9570-ad149c79963a/432e91d3d8053ac2b957202086c7a47f46095d36b75117ab02147b66d25eff76-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 674
+        bytes: 130422
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e186a7d1-9db0-43bd-9570-ad149c79963a/432e91d3d8053ac2b957202086c7a47f46095d36b75117ab02147b66d25eff76-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 412976
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e186a7d1-9db0-43bd-9570-ad149c79963a/432e91d3d8053ac2b957202086c7a47f46095d36b75117ab02147b66d25eff76-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 612028
+  - id: brazil-northeast-2019-145240c8-b04e-41af-8bd5-412dd178edec
+    source_hash: e4d44b877834a01cb8c562925682b834265fe57d2f888db3baa1cc6c78d80605
+    width: 3024
+    height: 4032
+    captured_at: 2019-10-08T10:52:22
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-145240c8-b04e-41af-8bd5-412dd178edec/e4d44b877834a01cb8c562925682b834265fe57d2f888db3baa1cc6c78d80605-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 63240
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-145240c8-b04e-41af-8bd5-412dd178edec/e4d44b877834a01cb8c562925682b834265fe57d2f888db3baa1cc6c78d80605-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 85223
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-145240c8-b04e-41af-8bd5-412dd178edec/e4d44b877834a01cb8c562925682b834265fe57d2f888db3baa1cc6c78d80605-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 282604
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-145240c8-b04e-41af-8bd5-412dd178edec/e4d44b877834a01cb8c562925682b834265fe57d2f888db3baa1cc6c78d80605-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 430261
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-145240c8-b04e-41af-8bd5-412dd178edec/e4d44b877834a01cb8c562925682b834265fe57d2f888db3baa1cc6c78d80605-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 804130
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-145240c8-b04e-41af-8bd5-412dd178edec/e4d44b877834a01cb8c562925682b834265fe57d2f888db3baa1cc6c78d80605-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 1387594
+  - id: brazil-northeast-2019-96f5a52d-940e-4a0c-b83e-c0c3a79c7817
+    source_hash: 4e095492811cef3ca8baa83a460395d21f425a8f92bc3cce0c385cb6b5bd5e5b
+    width: 2850
+    height: 3562
+    captured_at: 2019-10-15T10:50:22
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-96f5a52d-940e-4a0c-b83e-c0c3a79c7817/4e095492811cef3ca8baa83a460395d21f425a8f92bc3cce0c385cb6b5bd5e5b-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 43484
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-96f5a52d-940e-4a0c-b83e-c0c3a79c7817/4e095492811cef3ca8baa83a460395d21f425a8f92bc3cce0c385cb6b5bd5e5b-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 61536
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-96f5a52d-940e-4a0c-b83e-c0c3a79c7817/4e095492811cef3ca8baa83a460395d21f425a8f92bc3cce0c385cb6b5bd5e5b-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 246894
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-96f5a52d-940e-4a0c-b83e-c0c3a79c7817/4e095492811cef3ca8baa83a460395d21f425a8f92bc3cce0c385cb6b5bd5e5b-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 375626
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-96f5a52d-940e-4a0c-b83e-c0c3a79c7817/4e095492811cef3ca8baa83a460395d21f425a8f92bc3cce0c385cb6b5bd5e5b-2400.webp
+        format: webp
+        width: 2400
+        height: 3000
+        bytes: 756310
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-96f5a52d-940e-4a0c-b83e-c0c3a79c7817/4e095492811cef3ca8baa83a460395d21f425a8f92bc3cce0c385cb6b5bd5e5b-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3000
+        bytes: 1274314
+  - id: brazil-northeast-2019-d284bd19-16c9-40c1-aaa3-2ece576fa6c0
+    source_hash: b7c28a4a8585eb94a3ebd9a5e34eab698f9316f5d4c43bd2bc8e4e7706f6838c
+    width: 1768
+    height: 2210
+    captured_at: 2019-10-15T08:45:06
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-d284bd19-16c9-40c1-aaa3-2ece576fa6c0/b7c28a4a8585eb94a3ebd9a5e34eab698f9316f5d4c43bd2bc8e4e7706f6838c-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 26574
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-d284bd19-16c9-40c1-aaa3-2ece576fa6c0/b7c28a4a8585eb94a3ebd9a5e34eab698f9316f5d4c43bd2bc8e4e7706f6838c-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 46174
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-d284bd19-16c9-40c1-aaa3-2ece576fa6c0/b7c28a4a8585eb94a3ebd9a5e34eab698f9316f5d4c43bd2bc8e4e7706f6838c-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 112752
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-d284bd19-16c9-40c1-aaa3-2ece576fa6c0/b7c28a4a8585eb94a3ebd9a5e34eab698f9316f5d4c43bd2bc8e4e7706f6838c-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 213878
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-d284bd19-16c9-40c1-aaa3-2ece576fa6c0/b7c28a4a8585eb94a3ebd9a5e34eab698f9316f5d4c43bd2bc8e4e7706f6838c-1768.webp
+        format: webp
+        width: 1768
+        height: 2210
+        bytes: 205324
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-d284bd19-16c9-40c1-aaa3-2ece576fa6c0/b7c28a4a8585eb94a3ebd9a5e34eab698f9316f5d4c43bd2bc8e4e7706f6838c-1768.jpg
+        format: jpeg
+        width: 1768
+        height: 2210
+        bytes: 393576
+  - id: brazil-northeast-2019-5f6c09af-1a1d-4166-b2c6-9942ad22f917
+    source_hash: ce79a5bc9a154c8611caeea45921b46239db2877dc8628c501f59685ab6d8227
+    width: 1756
+    height: 2195
+    captured_at: 2019-10-15T17:04:41
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f6c09af-1a1d-4166-b2c6-9942ad22f917/ce79a5bc9a154c8611caeea45921b46239db2877dc8628c501f59685ab6d8227-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 27646
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f6c09af-1a1d-4166-b2c6-9942ad22f917/ce79a5bc9a154c8611caeea45921b46239db2877dc8628c501f59685ab6d8227-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 48700
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f6c09af-1a1d-4166-b2c6-9942ad22f917/ce79a5bc9a154c8611caeea45921b46239db2877dc8628c501f59685ab6d8227-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 100434
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f6c09af-1a1d-4166-b2c6-9942ad22f917/ce79a5bc9a154c8611caeea45921b46239db2877dc8628c501f59685ab6d8227-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 208156
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f6c09af-1a1d-4166-b2c6-9942ad22f917/ce79a5bc9a154c8611caeea45921b46239db2877dc8628c501f59685ab6d8227-1756.webp
+        format: webp
+        width: 1756
+        height: 2195
+        bytes: 170308
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f6c09af-1a1d-4166-b2c6-9942ad22f917/ce79a5bc9a154c8611caeea45921b46239db2877dc8628c501f59685ab6d8227-1756.jpg
+        format: jpeg
+        width: 1756
+        height: 2195
+        bytes: 385210
+  - id: brazil-northeast-2019-2d10ca4e-6714-403a-85df-fcdb4f7dbbca
+    source_hash: f800bbaa802ba45aced56fa5cfd886ebbef01c6fba3eba81061ce0d32bf73a3a
+    width: 1856
+    height: 2320
+    captured_at: 2019-10-19T12:35:53
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-2d10ca4e-6714-403a-85df-fcdb4f7dbbca/f800bbaa802ba45aced56fa5cfd886ebbef01c6fba3eba81061ce0d32bf73a3a-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 43560
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-2d10ca4e-6714-403a-85df-fcdb4f7dbbca/f800bbaa802ba45aced56fa5cfd886ebbef01c6fba3eba81061ce0d32bf73a3a-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 68519
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-2d10ca4e-6714-403a-85df-fcdb4f7dbbca/f800bbaa802ba45aced56fa5cfd886ebbef01c6fba3eba81061ce0d32bf73a3a-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 153622
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-2d10ca4e-6714-403a-85df-fcdb4f7dbbca/f800bbaa802ba45aced56fa5cfd886ebbef01c6fba3eba81061ce0d32bf73a3a-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 291490
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-2d10ca4e-6714-403a-85df-fcdb4f7dbbca/f800bbaa802ba45aced56fa5cfd886ebbef01c6fba3eba81061ce0d32bf73a3a-1856.webp
+        format: webp
+        width: 1856
+        height: 2320
+        bytes: 258202
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-2d10ca4e-6714-403a-85df-fcdb4f7dbbca/f800bbaa802ba45aced56fa5cfd886ebbef01c6fba3eba81061ce0d32bf73a3a-1856.jpg
+        format: jpeg
+        width: 1856
+        height: 2320
+        bytes: 534393
+  - id: brazil-northeast-2019-77e85ed5-ac3f-4dff-b4af-cf052403d2ce
+    source_hash: 19897cf5471b93e4c98e6b72c44c89e74eac5a1c731b02350ef16aac473b544c
+    width: 3320
+    height: 1868
+    captured_at: 2019-10-19T12:52:12
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-77e85ed5-ac3f-4dff-b4af-cf052403d2ce/19897cf5471b93e4c98e6b72c44c89e74eac5a1c731b02350ef16aac473b544c-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 51496
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-77e85ed5-ac3f-4dff-b4af-cf052403d2ce/19897cf5471b93e4c98e6b72c44c89e74eac5a1c731b02350ef16aac473b544c-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 56653
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-77e85ed5-ac3f-4dff-b4af-cf052403d2ce/19897cf5471b93e4c98e6b72c44c89e74eac5a1c731b02350ef16aac473b544c-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 283170
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-77e85ed5-ac3f-4dff-b4af-cf052403d2ce/19897cf5471b93e4c98e6b72c44c89e74eac5a1c731b02350ef16aac473b544c-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 327906
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-77e85ed5-ac3f-4dff-b4af-cf052403d2ce/19897cf5471b93e4c98e6b72c44c89e74eac5a1c731b02350ef16aac473b544c-2400.webp
+        format: webp
+        width: 2400
+        height: 1350
+        bytes: 992900
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-77e85ed5-ac3f-4dff-b4af-cf052403d2ce/19897cf5471b93e4c98e6b72c44c89e74eac5a1c731b02350ef16aac473b544c-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1350
+        bytes: 1163898
+  - id: brazil-northeast-2019-fe95b7c4-0487-4307-89b9-f1040d418760
+    source_hash: 6bbda4c1e1d642c666bc654e6acfd820b2428fc6da7e727bfb6f3bbd11a9b85f
+    width: 1211
+    height: 908
+    captured_at: 2019-10-21T03:24:51
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fe95b7c4-0487-4307-89b9-f1040d418760/6bbda4c1e1d642c666bc654e6acfd820b2428fc6da7e727bfb6f3bbd11a9b85f-480.webp
+        format: webp
+        width: 480
+        height: 360
+        bytes: 60158
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fe95b7c4-0487-4307-89b9-f1040d418760/6bbda4c1e1d642c666bc654e6acfd820b2428fc6da7e727bfb6f3bbd11a9b85f-480.jpg
+        format: jpeg
+        width: 480
+        height: 360
+        bytes: 70174
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fe95b7c4-0487-4307-89b9-f1040d418760/6bbda4c1e1d642c666bc654e6acfd820b2428fc6da7e727bfb6f3bbd11a9b85f-1200.webp
+        format: webp
+        width: 1200
+        height: 900
+        bytes: 274972
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fe95b7c4-0487-4307-89b9-f1040d418760/6bbda4c1e1d642c666bc654e6acfd820b2428fc6da7e727bfb6f3bbd11a9b85f-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 900
+        bytes: 342416
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fe95b7c4-0487-4307-89b9-f1040d418760/6bbda4c1e1d642c666bc654e6acfd820b2428fc6da7e727bfb6f3bbd11a9b85f-1211.webp
+        format: webp
+        width: 1211
+        height: 908
+        bytes: 259378
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fe95b7c4-0487-4307-89b9-f1040d418760/6bbda4c1e1d642c666bc654e6acfd820b2428fc6da7e727bfb6f3bbd11a9b85f-1211.jpg
+        format: jpeg
+        width: 1211
+        height: 908
+        bytes: 258383
+  - id: brazil-northeast-2019-e2d8e5fa-4fea-40ca-bf01-d3a226281140
+    source_hash: 5853baa34984da624e9ce5cdc9094cea6504ef29a6a5d91188ffcd92f8374c01
+    width: 3024
+    height: 4032
+    captured_at: 2019-10-27T11:45:55
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e2d8e5fa-4fea-40ca-bf01-d3a226281140/5853baa34984da624e9ce5cdc9094cea6504ef29a6a5d91188ffcd92f8374c01-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 91102
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e2d8e5fa-4fea-40ca-bf01-d3a226281140/5853baa34984da624e9ce5cdc9094cea6504ef29a6a5d91188ffcd92f8374c01-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 111729
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e2d8e5fa-4fea-40ca-bf01-d3a226281140/5853baa34984da624e9ce5cdc9094cea6504ef29a6a5d91188ffcd92f8374c01-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 625574
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e2d8e5fa-4fea-40ca-bf01-d3a226281140/5853baa34984da624e9ce5cdc9094cea6504ef29a6a5d91188ffcd92f8374c01-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 752986
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e2d8e5fa-4fea-40ca-bf01-d3a226281140/5853baa34984da624e9ce5cdc9094cea6504ef29a6a5d91188ffcd92f8374c01-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 2297880
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e2d8e5fa-4fea-40ca-bf01-d3a226281140/5853baa34984da624e9ce5cdc9094cea6504ef29a6a5d91188ffcd92f8374c01-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 2794624
+  - id: brazil-northeast-2019-cb3574be-2e6b-4028-a83e-41cdcb3dc094
+    source_hash: b0f61c60074487e013e037a86cd8a29392b8280fce536fe29bcc63f59b18826c
+    width: 3024
+    height: 4032
+    captured_at: 2019-10-27T11:51:55
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cb3574be-2e6b-4028-a83e-41cdcb3dc094/b0f61c60074487e013e037a86cd8a29392b8280fce536fe29bcc63f59b18826c-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 102020
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cb3574be-2e6b-4028-a83e-41cdcb3dc094/b0f61c60074487e013e037a86cd8a29392b8280fce536fe29bcc63f59b18826c-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 123458
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cb3574be-2e6b-4028-a83e-41cdcb3dc094/b0f61c60074487e013e037a86cd8a29392b8280fce536fe29bcc63f59b18826c-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 699428
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cb3574be-2e6b-4028-a83e-41cdcb3dc094/b0f61c60074487e013e037a86cd8a29392b8280fce536fe29bcc63f59b18826c-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 846708
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cb3574be-2e6b-4028-a83e-41cdcb3dc094/b0f61c60074487e013e037a86cd8a29392b8280fce536fe29bcc63f59b18826c-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 2584430
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cb3574be-2e6b-4028-a83e-41cdcb3dc094/b0f61c60074487e013e037a86cd8a29392b8280fce536fe29bcc63f59b18826c-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 3146743
+  - id: brazil-northeast-2019-448655b4-333f-489f-8ea4-167e5307b957
+    source_hash: 84a5d56449c41bbabde3effe80d8a1958cc58843b406eae763f2119fa35dc867
+    width: 1131
+    height: 911
+    captured_at: 2019-11-01T13:55:54
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-448655b4-333f-489f-8ea4-167e5307b957/84a5d56449c41bbabde3effe80d8a1958cc58843b406eae763f2119fa35dc867-480.webp
+        format: webp
+        width: 480
+        height: 387
+        bytes: 51522
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-448655b4-333f-489f-8ea4-167e5307b957/84a5d56449c41bbabde3effe80d8a1958cc58843b406eae763f2119fa35dc867-480.jpg
+        format: jpeg
+        width: 480
+        height: 387
+        bytes: 66786
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-448655b4-333f-489f-8ea4-167e5307b957/84a5d56449c41bbabde3effe80d8a1958cc58843b406eae763f2119fa35dc867-1131.webp
+        format: webp
+        width: 1131
+        height: 911
+        bytes: 218716
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-448655b4-333f-489f-8ea4-167e5307b957/84a5d56449c41bbabde3effe80d8a1958cc58843b406eae763f2119fa35dc867-1131.jpg
+        format: jpeg
+        width: 1131
+        height: 911
+        bytes: 292681
+  - id: brazil-northeast-2019-7c8d0429-4f42-4408-a018-0e2558c25b73
+    source_hash: 836fb5ff0c39772805531fdc4d5580a590b9347562ae8a05d5f088308d3ae3f3
+    width: 2637
+    height: 2110
+    captured_at: 2019-11-01T10:48:28
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7c8d0429-4f42-4408-a018-0e2558c25b73/836fb5ff0c39772805531fdc4d5580a590b9347562ae8a05d5f088308d3ae3f3-480.webp
+        format: webp
+        width: 480
+        height: 384
+        bytes: 29634
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7c8d0429-4f42-4408-a018-0e2558c25b73/836fb5ff0c39772805531fdc4d5580a590b9347562ae8a05d5f088308d3ae3f3-480.jpg
+        format: jpeg
+        width: 480
+        height: 384
+        bytes: 42754
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7c8d0429-4f42-4408-a018-0e2558c25b73/836fb5ff0c39772805531fdc4d5580a590b9347562ae8a05d5f088308d3ae3f3-1200.webp
+        format: webp
+        width: 1200
+        height: 960
+        bytes: 219018
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7c8d0429-4f42-4408-a018-0e2558c25b73/836fb5ff0c39772805531fdc4d5580a590b9347562ae8a05d5f088308d3ae3f3-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 960
+        bytes: 287663
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7c8d0429-4f42-4408-a018-0e2558c25b73/836fb5ff0c39772805531fdc4d5580a590b9347562ae8a05d5f088308d3ae3f3-2400.webp
+        format: webp
+        width: 2400
+        height: 1920
+        bytes: 896570
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7c8d0429-4f42-4408-a018-0e2558c25b73/836fb5ff0c39772805531fdc4d5580a590b9347562ae8a05d5f088308d3ae3f3-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1920
+        bytes: 1178405
+  - id: brazil-northeast-2019-31a012ed-02c7-4f92-b3e1-1bd52ac3864f
+    source_hash: d548067b4f7c1646293f176a7cf55643729a84c47cdd08b581f78620cc24a85e
+    width: 3024
+    height: 4032
+    captured_at: 2019-11-01T12:34:15
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-31a012ed-02c7-4f92-b3e1-1bd52ac3864f/d548067b4f7c1646293f176a7cf55643729a84c47cdd08b581f78620cc24a85e-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 40542
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-31a012ed-02c7-4f92-b3e1-1bd52ac3864f/d548067b4f7c1646293f176a7cf55643729a84c47cdd08b581f78620cc24a85e-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 63851
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-31a012ed-02c7-4f92-b3e1-1bd52ac3864f/d548067b4f7c1646293f176a7cf55643729a84c47cdd08b581f78620cc24a85e-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 220796
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-31a012ed-02c7-4f92-b3e1-1bd52ac3864f/d548067b4f7c1646293f176a7cf55643729a84c47cdd08b581f78620cc24a85e-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 357741
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-31a012ed-02c7-4f92-b3e1-1bd52ac3864f/d548067b4f7c1646293f176a7cf55643729a84c47cdd08b581f78620cc24a85e-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 718340
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-31a012ed-02c7-4f92-b3e1-1bd52ac3864f/d548067b4f7c1646293f176a7cf55643729a84c47cdd08b581f78620cc24a85e-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 1240247
+  - id: brazil-northeast-2019-597a983a-a31b-4c57-a6d0-ce719fc48d48
+    source_hash: 2017c1c8af7cf5f2dc5b8ade7ecb0f6973ee20cc6d2b2ea2c01644ed5346a9a1
+    width: 2694
+    height: 3367
+    captured_at: 2019-11-01T11:42:30
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-597a983a-a31b-4c57-a6d0-ce719fc48d48/2017c1c8af7cf5f2dc5b8ade7ecb0f6973ee20cc6d2b2ea2c01644ed5346a9a1-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 54454
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-597a983a-a31b-4c57-a6d0-ce719fc48d48/2017c1c8af7cf5f2dc5b8ade7ecb0f6973ee20cc6d2b2ea2c01644ed5346a9a1-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 76260
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-597a983a-a31b-4c57-a6d0-ce719fc48d48/2017c1c8af7cf5f2dc5b8ade7ecb0f6973ee20cc6d2b2ea2c01644ed5346a9a1-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 296816
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-597a983a-a31b-4c57-a6d0-ce719fc48d48/2017c1c8af7cf5f2dc5b8ade7ecb0f6973ee20cc6d2b2ea2c01644ed5346a9a1-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 426094
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-597a983a-a31b-4c57-a6d0-ce719fc48d48/2017c1c8af7cf5f2dc5b8ade7ecb0f6973ee20cc6d2b2ea2c01644ed5346a9a1-2400.webp
+        format: webp
+        width: 2400
+        height: 3000
+        bytes: 816062
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-597a983a-a31b-4c57-a6d0-ce719fc48d48/2017c1c8af7cf5f2dc5b8ade7ecb0f6973ee20cc6d2b2ea2c01644ed5346a9a1-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3000
+        bytes: 1363100
+  - id: brazil-northeast-2019-b011f4f3-bd1b-49eb-a419-4fa94fadac5f
+    source_hash: b0f5cbec6e4b5cbc28d112d94416d59944a8ce727721395862bc098d1e8906fb
+    width: 2509
+    height: 3346
+    captured_at: 2019-11-03T16:18:19
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-b011f4f3-bd1b-49eb-a419-4fa94fadac5f/b0f5cbec6e4b5cbc28d112d94416d59944a8ce727721395862bc098d1e8906fb-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 66704
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-b011f4f3-bd1b-49eb-a419-4fa94fadac5f/b0f5cbec6e4b5cbc28d112d94416d59944a8ce727721395862bc098d1e8906fb-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 85720
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-b011f4f3-bd1b-49eb-a419-4fa94fadac5f/b0f5cbec6e4b5cbc28d112d94416d59944a8ce727721395862bc098d1e8906fb-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 374540
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-b011f4f3-bd1b-49eb-a419-4fa94fadac5f/b0f5cbec6e4b5cbc28d112d94416d59944a8ce727721395862bc098d1e8906fb-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 493497
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-b011f4f3-bd1b-49eb-a419-4fa94fadac5f/b0f5cbec6e4b5cbc28d112d94416d59944a8ce727721395862bc098d1e8906fb-2400.webp
+        format: webp
+        width: 2400
+        height: 3201
+        bytes: 1050278
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-b011f4f3-bd1b-49eb-a419-4fa94fadac5f/b0f5cbec6e4b5cbc28d112d94416d59944a8ce727721395862bc098d1e8906fb-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3201
+        bytes: 1543651
+  - id: brazil-northeast-2019-9f8f9758-8086-4a6b-a560-d6acc669d2cf
+    source_hash: d60ec74cee46ea7d98cad2cba3cebaab983035e54609f498713e11fc0e2d0f30
+    width: 2877
+    height: 3836
+    captured_at: 2019-11-04T13:25:01
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9f8f9758-8086-4a6b-a560-d6acc669d2cf/d60ec74cee46ea7d98cad2cba3cebaab983035e54609f498713e11fc0e2d0f30-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 51938
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9f8f9758-8086-4a6b-a560-d6acc669d2cf/d60ec74cee46ea7d98cad2cba3cebaab983035e54609f498713e11fc0e2d0f30-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 76229
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9f8f9758-8086-4a6b-a560-d6acc669d2cf/d60ec74cee46ea7d98cad2cba3cebaab983035e54609f498713e11fc0e2d0f30-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 271042
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9f8f9758-8086-4a6b-a560-d6acc669d2cf/d60ec74cee46ea7d98cad2cba3cebaab983035e54609f498713e11fc0e2d0f30-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 419793
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9f8f9758-8086-4a6b-a560-d6acc669d2cf/d60ec74cee46ea7d98cad2cba3cebaab983035e54609f498713e11fc0e2d0f30-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 821048
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9f8f9758-8086-4a6b-a560-d6acc669d2cf/d60ec74cee46ea7d98cad2cba3cebaab983035e54609f498713e11fc0e2d0f30-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 1399168
+  - id: brazil-northeast-2019-6c219903-14f5-46fc-bf0d-9a13007841da
+    source_hash: 41dcca898c80d73aa26ad33be0c9bf9dcc120a638a43e2eb222c341f78bb859e
+    width: 6089
+    height: 2121
+    captured_at: 2019-11-10T10:34:56
+    variants:
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-6c219903-14f5-46fc-bf0d-9a13007841da/41dcca898c80d73aa26ad33be0c9bf9dcc120a638a43e2eb222c341f78bb859e-480.webp
+        format: webp
+        width: 480
+        height: 167
+        bytes: 24278
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-6c219903-14f5-46fc-bf0d-9a13007841da/41dcca898c80d73aa26ad33be0c9bf9dcc120a638a43e2eb222c341f78bb859e-480.jpg
+        format: jpeg
+        width: 480
+        height: 167
+        bytes: 29259
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-6c219903-14f5-46fc-bf0d-9a13007841da/41dcca898c80d73aa26ad33be0c9bf9dcc120a638a43e2eb222c341f78bb859e-1200.webp
+        format: webp
+        width: 1200
+        height: 418
+        bytes: 123816
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-6c219903-14f5-46fc-bf0d-9a13007841da/41dcca898c80d73aa26ad33be0c9bf9dcc120a638a43e2eb222c341f78bb859e-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 418
+        bytes: 152707
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-6c219903-14f5-46fc-bf0d-9a13007841da/41dcca898c80d73aa26ad33be0c9bf9dcc120a638a43e2eb222c341f78bb859e-2400.webp
+        format: webp
+        width: 2400
+        height: 836
+        bytes: 523152
+      - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-6c219903-14f5-46fc-bf0d-9a13007841da/41dcca898c80d73aa26ad33be0c9bf9dcc120a638a43e2eb222c341f78bb859e-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 836
+        bytes: 636724

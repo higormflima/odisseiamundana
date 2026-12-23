@@ -1,0 +1,34 @@
+video_id: ROnJqKqmmjM
+journey_id: brazil-northeast-2019
+youtube_url: https://www.youtube.com/watch?v=ROnJqKqmmjM
+playlist_id: PLA8vGdq_0fiMbnRTUOytQqB8Xkvea-mGf
+playlist_position: 16
+title: "Tour completo pelos LENÇÓIS MARANHENSES | Viagem de Motorhome pelo Brasil #52"
+thumbnail_url: https://i.ytimg.com/vi_webp/ROnJqKqmmjM/maxresdefault.webp
+duration_seconds: 495
+video_published_at: 2021-11-27
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-northeast-2019/ROnJqKqmmjM.pt-orig.vtt
+  - transcripts/journeys/brazil-northeast-2019/ROnJqKqmmjM.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20211127 - Tour completo pelos LENÇÓIS
+      MARANHENSES ｜ Viagem de Motorhome pelo Brasil #52 [ROnJqKqmmjM].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: ROnJqKqmmjM
+    fields:
+      - transcript_files

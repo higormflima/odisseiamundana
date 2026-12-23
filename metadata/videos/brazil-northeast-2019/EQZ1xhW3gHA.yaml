@@ -1,0 +1,34 @@
+video_id: EQZ1xhW3gHA
+journey_id: brazil-northeast-2019
+youtube_url: https://www.youtube.com/watch?v=EQZ1xhW3gHA
+playlist_id: PLA8vGdq_0fiMbnRTUOytQqB8Xkvea-mGf
+playlist_position: 8
+title: "Fazendo aula de KITESURF em BARRA DO CUNHAÚ, RN | Viagem pelo Brasil #44"
+thumbnail_url: https://i.ytimg.com/vi_webp/EQZ1xhW3gHA/maxresdefault.webp
+duration_seconds: 697
+video_published_at: 2021-09-28
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-northeast-2019/EQZ1xhW3gHA.pt-orig.vtt
+  - transcripts/journeys/brazil-northeast-2019/EQZ1xhW3gHA.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210928 - Fazendo aula de KITESURF em BARRA
+      DO CUNHAÚ, RN ｜ Viagem pelo Brasil #44 [EQZ1xhW3gHA].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: EQZ1xhW3gHA
+    fields:
+      - transcript_files

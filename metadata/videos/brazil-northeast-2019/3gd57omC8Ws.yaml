@@ -1,0 +1,34 @@
+video_id: 3gd57omC8Ws
+journey_id: brazil-northeast-2019
+youtube_url: https://www.youtube.com/watch?v=3gd57omC8Ws
+playlist_id: PLA8vGdq_0fiMbnRTUOytQqB8Xkvea-mGf
+playlist_position: 1
+title: "Visitamos nossos seguidores em Maceió | Viagem de Motorhome pelo Brasil #34"
+thumbnail_url: https://i.ytimg.com/vi_webp/3gd57omC8Ws/maxresdefault.webp
+duration_seconds: 542
+video_published_at: 2021-06-28
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-northeast-2019/3gd57omC8Ws.pt-orig.vtt
+  - transcripts/journeys/brazil-northeast-2019/3gd57omC8Ws.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210628 - Visitamos nossos seguidores em
+      Maceió ｜ Viagem de Motorhome pelo Brasil #34 [3gd57omC8Ws].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: 3gd57omC8Ws
+    fields:
+      - transcript_files

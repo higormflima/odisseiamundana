@@ -1,0 +1,358 @@
+journey_id: brazil-northeast-2019
+title: "Nordeste brasileiro: de Macei? aos Len??is Maranhenses"
+summary: Nossa travessia de motorhome pelo Nordeste, de 4 de agosto a 27 de
+  novembro de 2019, entre praias de Alagoas, Pernambuco, Para?ba, Rio Grande do
+  Norte e Cear?, at? os Len??is Maranhenses.
+dates:
+  year: 2019
+  month: 8
+  start_date: 2019-08-04
+  end_date: 2019-11-27
+duration_days: 116
+duration_nights: 115
+geography:
+  continents:
+    - Am?rica do Sul
+  countries:
+    - Brasil
+  regions:
+    - Alagoas
+    - Pernambuco
+    - Para?ba
+    - Rio Grande do Norte
+    - Cear?
+    - Maranh?o
+  card_locations:
+    - Macei?
+    - Maragogi
+    - Porto de Galinhas
+    - Natal
+    - Jericoacoara
+    - Len??is Maranhenses
+  destinations:
+    - Macei?
+    - S?o Miguel dos Milagres
+    - Praia do Patacho
+    - Maragogi
+    - Caminho de Mois?s
+    - Porto de Galinhas
+    - Jo?o Pessoa
+    - Barra do Cunha?
+    - Praia da Pipa
+    - Natal
+    - Dunas do Rosado
+    - Canoa Quebrada
+    - Praia de Lagoinha
+    - Jijoca de Jericoacoara
+    - Jericoacoara
+    - Parque Nacional dos Len??is Maranhenses
+    - Pequenos Len??is Maranhenses
+  representative_point:
+    name: Parque Nacional dos Len??is Maranhenses, Maranh?o, Brasil
+    coordinates:
+      lat: -2.5387862
+      lng: -43.0168444
+    en:
+      name: Len??is Maranhenses National Park, Maranh?o, Brazil
+  en:
+    continents:
+      - South America
+    countries:
+      - Brazil
+    regions:
+      - Alagoas
+      - Pernambuco
+      - Para?ba
+      - Rio Grande do Norte
+      - Cear?
+      - Maranh?o
+    card_locations:
+      - Macei?
+      - Maragogi
+      - Porto de Galinhas
+      - Natal
+      - Jericoacoara
+      - Len??is Maranhenses
+    destinations:
+      - Macei?
+      - S?o Miguel dos Milagres
+      - Patacho Beach
+      - Maragogi
+      - Moses Path
+      - Porto de Galinhas
+      - Jo?o Pessoa
+      - Barra do Cunha?
+      - Pipa Beach
+      - Natal
+      - Rosado Dunes
+      - Canoa Quebrada
+      - Lagoinha Beach
+      - Jijoca de Jericoacoara
+      - Jericoacoara
+      - Len??is Maranhenses National Park
+      - Pequenos Len??is Maranhenses
+activities:
+  - activity_id: northeast-beaches
+    name: Praias entre Alagoas e Pernambuco
+  - activity_id: natural-pools
+    name: Piscinas naturais e passeios de jangada
+  - activity_id: kitesurf
+    name: Aula de kitesurf na Barra do Cunha?
+  - activity_id: pipa-dolphins
+    name: Observa??o de golfinhos na Praia da Pipa
+  - activity_id: rosado-dunes
+    name: Passeio pelas Dunas do Rosado
+  - activity_id: canoa-quebrada
+    name: Explora??o de Canoa Quebrada
+  - activity_id: jericoacoara-tour
+    name: Passeio 4x4 por Jericoacoara
+  - activity_id: lencois-tour
+    name: Passeio pelos Len??is Maranhenses
+  - activity_id: small-lencois-atv
+    name: Quadriciclo pelos Pequenos Len??is Maranhenses
+trip_card:
+  overall_rating: 10
+  ratings:
+    nature: 10
+    experiences: 10
+    food: 10
+    prices: 10
+    infrastructure: 7
+    accessibility: 8
+    culture: 10
+    safety: 9
+gallery:
+  title: Nordeste brasileiro em imagens
+  collection_title: Nordeste Brasileiro, Brasil
+  photos:
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f481177-9e82-4085-91f2-830e2f7568fa/4c8fe1af59e9b0c6ec48e1a5c5a5208218dd93f90b1daf3313612caaa627ea77-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f481177-9e82-4085-91f2-830e2f7568fa/4c8fe1af59e9b0c6ec48e1a5c5a5208218dd93f90b1daf3313612caaa627ea77-480.jpg
+      alt: Motorhome segue por uma estrada reta em paisagem seca.
+      en:
+        alt: Motorhome travelling along a straight road through a dry landscape.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-214a3ec3-c693-4267-8fbd-519d0c50aacb/540704dcb52095d6306c17ae1983bb9abd33d0dad5255353ed1c2f31514f037f-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-214a3ec3-c693-4267-8fbd-519d0c50aacb/540704dcb52095d6306c17ae1983bb9abd33d0dad5255353ed1c2f31514f037f-480.jpg
+      alt: Pessoa deita sobre uma duna de areia ao fim do dia.
+      en:
+        alt: Person lying on a sand dune at the end of the day.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-072340d6-8776-406f-9036-45e1d93d591c/a82eb3cf919f8ce053564f2a5d9c7cf6004d54d8a0462595d8806a78334efdca-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-072340d6-8776-406f-9036-45e1d93d591c/a82eb3cf919f8ce053564f2a5d9c7cf6004d54d8a0462595d8806a78334efdca-480.jpg
+      alt: Pessoa caminha em uma ampla duna de areia clara.
+      en:
+        alt: Person walking across a broad pale sand dune.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fd129b4e-62ee-4791-99fa-dc8ce0015fa8/812a50ddba8db9cf135d94b0dcb15670427a4728e8b6549d46c525efe5faf031-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fd129b4e-62ee-4791-99fa-dc8ce0015fa8/812a50ddba8db9cf135d94b0dcb15670427a4728e8b6549d46c525efe5faf031-480.jpg
+      alt: Motocicleta diante da forma??o natural chamada Pedra Furada.
+      en:
+        alt: Motorcycle in front of the natural rock arch called Pedra Furada.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cf96429e-3a14-4dab-9120-d313309a84da/be299ae31fdd85b2729fd7d9f848e2f5b81590bce4001d7718ea93a7b6862168-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cf96429e-3a14-4dab-9120-d313309a84da/be299ae31fdd85b2729fd7d9f848e2f5b81590bce4001d7718ea93a7b6862168-480.jpg
+      alt: Pessoa pratica kitesurf junto a uma faixa de areia e pedras.
+      en:
+        alt: Person kitesurfing beside a strip of sand and rocks.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5014a236-7c9e-4e26-b427-025ae0175b46/c4af2208b0bf51b192bbb8238b5a3ab646f473ee0838690a18e510f081ec1c5d-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5014a236-7c9e-4e26-b427-025ae0175b46/c4af2208b0bf51b192bbb8238b5a3ab646f473ee0838690a18e510f081ec1c5d-480.jpg
+      alt: Barco colorido repousa na faixa de areia diante do mar.
+      en:
+        alt: Colorful boat resting on the sand in front of the sea.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7a3b8aef-c747-4eaa-89b6-920949c2818a/ff109bbe22f4206da9cccec620ade5a163e8fc4cae9d3914902331bbba7f5ea1-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7a3b8aef-c747-4eaa-89b6-920949c2818a/ff109bbe22f4206da9cccec620ade5a163e8fc4cae9d3914902331bbba7f5ea1-480.jpg
+      alt: Pessoa faz alongamentos sentada sobre areia diante da ?gua.
+      en:
+        alt: Person stretching while seated on sand in front of the water.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-675215a5-eccf-45b4-ae5d-a8d07d152c56/e3ae14ab34cd812eb80a99e93aa13886abe29fa6dea52472c542923d3599ddaa-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-675215a5-eccf-45b4-ae5d-a8d07d152c56/e3ae14ab34cd812eb80a99e93aa13886abe29fa6dea52472c542923d3599ddaa-480.jpg
+      alt: Pessoa repousa em uma rede sobre ?gua de cor turquesa.
+      en:
+        alt: Person resting in a hammock above turquoise water.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0858486c-88d1-4393-aad9-7dd14d449b3e/c60961bed19b9e53660dab3b00c2b496669275d8b14f4332937772b35d89d58b-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0858486c-88d1-4393-aad9-7dd14d449b3e/c60961bed19b9e53660dab3b00c2b496669275d8b14f4332937772b35d89d58b-480.jpg
+      alt: Duas pessoas seguram a vela de uma pequena jangada diante de ?gua azul.
+      en:
+        alt: Two people holding a small sailboat sail in front of blue water.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e92e368b-5844-4869-81d9-32bd6b26f6fe/e9dc65cf0ea3da09816a80bedf284a58ac0c09344165f23489392b232de3a5e7-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e92e368b-5844-4869-81d9-32bd6b26f6fe/e9dc65cf0ea3da09816a80bedf284a58ac0c09344165f23489392b232de3a5e7-480.jpg
+      alt: Pessoa de chap?u tira uma selfie com praias e vegeta??o ao fundo.
+      en:
+        alt: Person wearing a hat takes a selfie with beaches and vegetation behind.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9370c905-ea91-4e71-858a-6bf80423f17e/102620785ec9c40372e4bf95f2f273287440900dbc40decc5094dd379d480e76-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9370c905-ea91-4e71-858a-6bf80423f17e/102620785ec9c40372e4bf95f2f273287440900dbc40decc5094dd379d480e76-480.jpg
+      alt: Pessoa fotografada dentro de uma abertura em uma forma??o rochosa.
+      en:
+        alt: Person photographed inside an opening in a rock formation.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-505570d8-0763-497e-8551-ee868e9781a1/57b21ead6562564cd4951dc5ed3a14546784e91fb9751a6f6289e257ee900335-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-505570d8-0763-497e-8551-ee868e9781a1/57b21ead6562564cd4951dc5ed3a14546784e91fb9751a6f6289e257ee900335-480.jpg
+      alt: Pessoa sentada no alto de uma duna observa dunas verdes e lagoas ao fundo.
+      en:
+        alt: Person sitting atop a dune overlooks green dunes and lagoons.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bd79c1bb-293b-4c38-a97f-4a77e1226ce1/fb8b31cac0e0903b984f916c0ad96597d330011cceaab0141b49f6a5491763d6-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bd79c1bb-293b-4c38-a97f-4a77e1226ce1/fb8b31cac0e0903b984f916c0ad96597d330011cceaab0141b49f6a5491763d6-480.jpg
+      alt: Vista a?rea de dunas e lagoas sob um c?u com nuvens.
+      en:
+        alt: Aerial view of dunes and lagoons beneath a cloudy sky.
+      cover: true
+      focal_point:
+        x: 50
+        y: 50
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9585c9dd-cfbb-4523-a7fc-bc7d979a80b3/178f4b012569bf7ac9aeae31853e48ec99a85222a72f45bdcca0c20534300166-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9585c9dd-cfbb-4523-a7fc-bc7d979a80b3/178f4b012569bf7ac9aeae31853e48ec99a85222a72f45bdcca0c20534300166-480.jpg
+      alt: Pessoa em ?gua clara segura o equipamento diante da vegeta??o.
+      en:
+        alt: Person in clear water holding gear with vegetation behind.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-8ab62565-5e49-4b86-a114-31944d21a6b4/1dc26d641118ecadf2d728835e13ecfdda1aaff83e4a74e8af9918b1db0cd139-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-8ab62565-5e49-4b86-a114-31944d21a6b4/1dc26d641118ecadf2d728835e13ecfdda1aaff83e4a74e8af9918b1db0cd139-480.jpg
+      alt: Duas pessoas em um quadriciclo sobre uma ?rea arenosa.
+      en:
+        alt: Two people riding an ATV over a sandy area.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0245b233-0570-4eb5-8d88-70ac591bea33/f2f00e27dd31ecf7a55a61b72a25418f1920c94ed22d6328875a26a13f22ef84-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-0245b233-0570-4eb5-8d88-70ac591bea33/f2f00e27dd31ecf7a55a61b72a25418f1920c94ed22d6328875a26a13f22ef84-480.jpg
+      alt: Garrafa e copo de cerveja sobre uma mesa de madeira diante da praia.
+      en:
+        alt: Beer bottle and glass on a wooden table in front of the beach.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-c8eca8e7-567f-43cf-988f-bcd3d6286abd/1a0958ec0745074a04ab6daf3290f08d0be52e6167a17587ac5ea02ca730ecd1-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-c8eca8e7-567f-43cf-988f-bcd3d6286abd/1a0958ec0745074a04ab6daf3290f08d0be52e6167a17587ac5ea02ca730ecd1-480.jpg
+      alt: Vista a?rea de faixas de areia, recifes e ?gua azul na costa.
+      en:
+        alt: Aerial view of sandbars, reefs, and blue coastal water.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bad458c8-f8a1-4545-9fa5-8ef64310fc97/1e0defa2f0348a736dd137102059f71b04b47d877f6f8c70933144321c82b67c-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-bad458c8-f8a1-4545-9fa5-8ef64310fc97/1e0defa2f0348a736dd137102059f71b04b47d877f6f8c70933144321c82b67c-480.jpg
+      alt: Vista a?rea de lagoas costeiras e faixas de areia claras.
+      en:
+        alt: Aerial view of coastal lagoons and pale sandbars.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-1e8b0048-0954-420e-83ff-8fcebdfefb21/fb2dc00ee64a7d7cdefa28ed527e49468e6f0f526ac286c80de5e82eb24559d6-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-1e8b0048-0954-420e-83ff-8fcebdfefb21/fb2dc00ee64a7d7cdefa28ed527e49468e6f0f526ac286c80de5e82eb24559d6-480.jpg
+      alt: Vista a?rea de um grande corpo de ?gua cercado por dunas e vegeta??o.
+      en:
+        alt: Aerial view of a large body of water surrounded by dunes and vegetation.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e186a7d1-9db0-43bd-9570-ad149c79963a/432e91d3d8053ac2b957202086c7a47f46095d36b75117ab02147b66d25eff76-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e186a7d1-9db0-43bd-9570-ad149c79963a/432e91d3d8053ac2b957202086c7a47f46095d36b75117ab02147b66d25eff76-480.jpg
+      alt: Pessoa em p? no meio de uma ampla faixa de areia cercada por ?gua.
+      en:
+        alt: Person standing on a broad strip of sand surrounded by water.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-145240c8-b04e-41af-8bd5-412dd178edec/e4d44b877834a01cb8c562925682b834265fe57d2f888db3baa1cc6c78d80605-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-145240c8-b04e-41af-8bd5-412dd178edec/e4d44b877834a01cb8c562925682b834265fe57d2f888db3baa1cc6c78d80605-480.jpg
+      alt: Embarca??o de madeira repousa pr?xima ? areia e ao mar.
+      en:
+        alt: Wooden boat resting near sand and sea.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-96f5a52d-940e-4a0c-b83e-c0c3a79c7817/4e095492811cef3ca8baa83a460395d21f425a8f92bc3cce0c385cb6b5bd5e5b-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-96f5a52d-940e-4a0c-b83e-c0c3a79c7817/4e095492811cef3ca8baa83a460395d21f425a8f92bc3cce0c385cb6b5bd5e5b-480.jpg
+      alt: Pessoa fica em p? na praia de bra?os abertos.
+      en:
+        alt: Person standing on the beach with arms open.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-d284bd19-16c9-40c1-aaa3-2ece576fa6c0/b7c28a4a8585eb94a3ebd9a5e34eab698f9316f5d4c43bd2bc8e4e7706f6838c-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-d284bd19-16c9-40c1-aaa3-2ece576fa6c0/b7c28a4a8585eb94a3ebd9a5e34eab698f9316f5d4c43bd2bc8e4e7706f6838c-480.jpg
+      alt: Pessoa repousa em uma rede sobre ?gua de cor turquesa.
+      en:
+        alt: Person resting in a hammock above turquoise water.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f6c09af-1a1d-4166-b2c6-9942ad22f917/ce79a5bc9a154c8611caeea45921b46239db2877dc8628c501f59685ab6d8227-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-5f6c09af-1a1d-4166-b2c6-9942ad22f917/ce79a5bc9a154c8611caeea45921b46239db2877dc8628c501f59685ab6d8227-480.jpg
+      alt: Pessoa ? vista atrav?s de uma abertura em formato de concha na praia.
+      en:
+        alt: Person seen through a shell-shaped opening on the beach.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-2d10ca4e-6714-403a-85df-fcdb4f7dbbca/f800bbaa802ba45aced56fa5cfd886ebbef01c6fba3eba81061ce0d32bf73a3a-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-2d10ca4e-6714-403a-85df-fcdb4f7dbbca/f800bbaa802ba45aced56fa5cfd886ebbef01c6fba3eba81061ce0d32bf73a3a-480.jpg
+      alt: Pessoa segura peixes diante do corpo dentro de uma embarca??o.
+      en:
+        alt: Person holding fish in front of their body inside a boat.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-77e85ed5-ac3f-4dff-b4af-cf052403d2ce/19897cf5471b93e4c98e6b72c44c89e74eac5a1c731b02350ef16aac473b544c-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-77e85ed5-ac3f-4dff-b4af-cf052403d2ce/19897cf5471b93e4c98e6b72c44c89e74eac5a1c731b02350ef16aac473b544c-480.jpg
+      alt: Vista a?rea mostra uma embarca??o vermelha sobre ?gua entre dunas.
+      en:
+        alt: Aerial view of a red boat over water between dunes.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fe95b7c4-0487-4307-89b9-f1040d418760/6bbda4c1e1d642c666bc654e6acfd820b2428fc6da7e727bfb6f3bbd11a9b85f-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-fe95b7c4-0487-4307-89b9-f1040d418760/6bbda4c1e1d642c666bc654e6acfd820b2428fc6da7e727bfb6f3bbd11a9b85f-480.jpg
+      alt: Pessoa nada debaixo d??gua junto a peixes.
+      en:
+        alt: Person swimming underwater beside fish.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e2d8e5fa-4fea-40ca-bf01-d3a226281140/5853baa34984da624e9ce5cdc9094cea6504ef29a6a5d91188ffcd92f8374c01-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-e2d8e5fa-4fea-40ca-bf01-d3a226281140/5853baa34984da624e9ce5cdc9094cea6504ef29a6a5d91188ffcd92f8374c01-480.jpg
+      alt: Cacto alto e vegeta??o de terreno seco diante de um c?u azul.
+      en:
+        alt: Tall cactus and dry-land vegetation beneath a blue sky.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cb3574be-2e6b-4028-a83e-41cdcb3dc094/b0f61c60074487e013e037a86cd8a29392b8280fce536fe29bcc63f59b18826c-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-cb3574be-2e6b-4028-a83e-41cdcb3dc094/b0f61c60074487e013e037a86cd8a29392b8280fce536fe29bcc63f59b18826c-480.jpg
+      alt: Flores de cacto surgem em uma paisagem de vegeta??o seca.
+      en:
+        alt: Cactus flowers standing in a dry vegetation landscape.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-448655b4-333f-489f-8ea4-167e5307b957/84a5d56449c41bbabde3effe80d8a1958cc58843b406eae763f2119fa35dc867-1131.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-448655b4-333f-489f-8ea4-167e5307b957/84a5d56449c41bbabde3effe80d8a1958cc58843b406eae763f2119fa35dc867-480.jpg
+      alt: Duas pessoas posam diante do motorhome em uma ?rea rural.
+      en:
+        alt: Two people posing in front of the motorhome in a rural area.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7c8d0429-4f42-4408-a018-0e2558c25b73/836fb5ff0c39772805531fdc4d5580a590b9347562ae8a05d5f088308d3ae3f3-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-7c8d0429-4f42-4408-a018-0e2558c25b73/836fb5ff0c39772805531fdc4d5580a590b9347562ae8a05d5f088308d3ae3f3-480.jpg
+      alt: Duas pipas de kitesurf sobrevoam a faixa de areia junto ao mar.
+      en:
+        alt: Two kitesurf kites fly above a sandy strip beside the sea.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-31a012ed-02c7-4f92-b3e1-1bd52ac3864f/d548067b4f7c1646293f176a7cf55643729a84c47cdd08b581f78620cc24a85e-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-31a012ed-02c7-4f92-b3e1-1bd52ac3864f/d548067b4f7c1646293f176a7cf55643729a84c47cdd08b581f78620cc24a85e-480.jpg
+      alt: Pessoa carrega uma prancha de kitesurf na areia diante do mar.
+      en:
+        alt: Person carrying a kitesurf board across the sand in front of the sea.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-597a983a-a31b-4c57-a6d0-ce719fc48d48/2017c1c8af7cf5f2dc5b8ade7ecb0f6973ee20cc6d2b2ea2c01644ed5346a9a1-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-597a983a-a31b-4c57-a6d0-ce719fc48d48/2017c1c8af7cf5f2dc5b8ade7ecb0f6973ee20cc6d2b2ea2c01644ed5346a9a1-480.jpg
+      alt: Pessoa caminha junto ao mar carregando uma prancha.
+      en:
+        alt: Person walking beside the sea carrying a board.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-b011f4f3-bd1b-49eb-a419-4fa94fadac5f/b0f5cbec6e4b5cbc28d112d94416d59944a8ce727721395862bc098d1e8906fb-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-b011f4f3-bd1b-49eb-a419-4fa94fadac5f/b0f5cbec6e4b5cbc28d112d94416d59944a8ce727721395862bc098d1e8906fb-480.jpg
+      alt: Pessoa com saia longa sobre uma forma??o rochosa diante do litoral.
+      en:
+        alt: Person wearing a long skirt on a rock formation by the coast.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9f8f9758-8086-4a6b-a560-d6acc669d2cf/d60ec74cee46ea7d98cad2cba3cebaab983035e54609f498713e11fc0e2d0f30-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-9f8f9758-8086-4a6b-a560-d6acc669d2cf/d60ec74cee46ea7d98cad2cba3cebaab983035e54609f498713e11fc0e2d0f30-480.jpg
+      alt: Pessoa segura uma placa diante de cactos e do litoral ao fundo.
+      en:
+        alt: Person holding a sign in front of cacti and the coast.
+    - src: media/gallery/brazil-northeast-2019/brazil-northeast-2019-6c219903-14f5-46fc-bf0d-9a13007841da/41dcca898c80d73aa26ad33be0c9bf9dcc120a638a43e2eb222c341f78bb859e-1200.jpg
+      thumbnail: media/gallery/brazil-northeast-2019/brazil-northeast-2019-6c219903-14f5-46fc-bf0d-9a13007841da/41dcca898c80d73aa26ad33be0c9bf9dcc120a638a43e2eb222c341f78bb859e-480.jpg
+      alt: Motorhome viaja por uma estrada reta em uma regi?o de vegeta??o seca.
+      en:
+        alt: Motorhome travelling along a straight road through dry vegetation.
+  en:
+    title: Brazilian Northeast in pictures
+    collection_title: Brazilian Northeast, Brazil
+provenance:
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-northeast-dates-map-2026-12-23
+    fields:
+      - dates
+      - duration_days
+      - duration_nights
+      - geography.representative_point.name
+  - source_type: external_source
+    verification_status: reviewed
+    source_id: https://nominatim.openstreetmap.org/search?format=jsonv2&limit=3&q=Len%C3%A7%C3%B3is%20Maranhenses%2C%20Maranh%C3%A3o%2C%20Brasil
+    fields:
+      - geography.representative_point.coordinates
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: PLA8vGdq_0fiMbnRTUOytQqB8Xkvea-mGf
+    fields:
+      - title
+      - summary
+      - geography
+      - activities
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: brazil-northeast-playlist-transcripts
+    fields:
+      - summary
+      - geography
+      - activities
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-northeast-photo-selection-2026-12-23
+    fields:
+      - gallery.photos
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-northeast-trip-card-2026-12-23
+    fields:
+      - trip_card
+en:
+  title: "Brazilian Northeast: from Macei? to Len??is Maranhenses"
+  summary: Our motorhome journey through Northeast Brazil, from August 4 to
+    November 27, 2019, across beaches in Alagoas, Pernambuco, Para?ba, Rio
+    Grande do Norte, and Cear?, all the way to Len??is Maranhenses.

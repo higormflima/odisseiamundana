@@ -1,0 +1,36 @@
+video_id: FZjPEyRsEu0
+journey_id: brazil-northeast-2019
+youtube_url: https://www.youtube.com/watch?v=FZjPEyRsEu0
+playlist_id: PLA8vGdq_0fiMbnRTUOytQqB8Xkvea-mGf
+playlist_position: 15
+title: "JERICOACOARA - Passeio de 4x4 por todos os Pontos Turísticos | Viagem de
+  Motorhome pelo Brasil #51"
+thumbnail_url: https://i.ytimg.com/vi_webp/FZjPEyRsEu0/maxresdefault.webp
+duration_seconds: 481
+video_published_at: 2021-11-23
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-northeast-2019/FZjPEyRsEu0.pt-orig.vtt
+  - transcripts/journeys/brazil-northeast-2019/FZjPEyRsEu0.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20211123 - JERICOACOARA - Passeio de 4x4 por
+      todos os Pontos Turísticos ｜ Viagem de Motorhome pelo Brasil #51
+      [FZjPEyRsEu0].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: FZjPEyRsEu0
+    fields:
+      - transcript_files

@@ -1,0 +1,34 @@
+video_id: 1gi8eepLA1o
+journey_id: brazil-northeast-2019
+youtube_url: https://www.youtube.com/watch?v=1gi8eepLA1o
+playlist_id: PLA8vGdq_0fiMbnRTUOytQqB8Xkvea-mGf
+playlist_position: 7
+title: "Chegamos à João Pessoa, Paraíba | Viagem de Motorhome pelo Brasil #43"
+thumbnail_url: https://i.ytimg.com/vi_webp/1gi8eepLA1o/maxresdefault.webp
+duration_seconds: 844
+video_published_at: 2021-09-25
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-northeast-2019/1gi8eepLA1o.pt-orig.vtt
+  - transcripts/journeys/brazil-northeast-2019/1gi8eepLA1o.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210925 - Chegamos à João Pessoa, Paraíba ｜
+      Viagem de Motorhome pelo Brasil #43 [1gi8eepLA1o].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: 1gi8eepLA1o
+    fields:
+      - transcript_files

@@ -1,0 +1,35 @@
+video_id: 5_9Eua6O23g
+journey_id: brazil-northeast-2019
+youtube_url: https://www.youtube.com/watch?v=5_9Eua6O23g
+playlist_id: PLA8vGdq_0fiMbnRTUOytQqB8Xkvea-mGf
+playlist_position: 12
+title: "Chegamos em Canoa Quebrada, CE e achamos um RATO no Motorhome | Viagem
+  Brasil #47"
+thumbnail_url: https://i.ytimg.com/vi_webp/5_9Eua6O23g/maxresdefault.webp
+duration_seconds: 1053
+video_published_at: 2021-10-30
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-northeast-2019/5_9Eua6O23g.pt-orig.vtt
+  - transcripts/journeys/brazil-northeast-2019/5_9Eua6O23g.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20211030 - Chegamos em Canoa Quebrada, CE e
+      achamos um RATO no Motorhome ｜ Viagem Brasil #47 [5_9Eua6O23g].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: 5_9Eua6O23g
+    fields:
+      - transcript_files

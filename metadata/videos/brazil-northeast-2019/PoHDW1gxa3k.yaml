@@ -1,0 +1,36 @@
+video_id: PoHDW1gxa3k
+journey_id: brazil-northeast-2019
+youtube_url: https://www.youtube.com/watch?v=PoHDW1gxa3k
+playlist_id: PLA8vGdq_0fiMbnRTUOytQqB8Xkvea-mGf
+playlist_position: 4
+title: "Chegamos em MARAGOGI o Caribe Brasileiro de Alagoas | Viagem de
+  Motorhome pelo Brasil #37"
+thumbnail_url: https://i.ytimg.com/vi_webp/PoHDW1gxa3k/maxresdefault.webp
+duration_seconds: 747
+video_published_at: 2021-07-16
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-northeast-2019/PoHDW1gxa3k.pt-orig.vtt
+  - transcripts/journeys/brazil-northeast-2019/PoHDW1gxa3k.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210716 - Chegamos em MARAGOGI o Caribe
+      Brasileiro de Alagoas ｜ Viagem de Motorhome pelo Brasil #37
+      [PoHDW1gxa3k].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: PoHDW1gxa3k
+    fields:
+      - transcript_files

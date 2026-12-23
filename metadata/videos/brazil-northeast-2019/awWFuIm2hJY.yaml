@@ -1,0 +1,36 @@
+video_id: awWFuIm2hJY
+journey_id: brazil-northeast-2019
+youtube_url: https://www.youtube.com/watch?v=awWFuIm2hJY
+playlist_id: PLA8vGdq_0fiMbnRTUOytQqB8Xkvea-mGf
+playlist_position: 14
+title: "Camping do Tião em Jijoca de JERICOACOARA | Viagem de Motorhome pelo
+  Brasil #50"
+thumbnail_url: https://i.ytimg.com/vi_webp/awWFuIm2hJY/maxresdefault.webp
+duration_seconds: 255
+video_published_at: 2021-11-20
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-northeast-2019/awWFuIm2hJY.pt-orig.vtt
+  - transcripts/journeys/brazil-northeast-2019/awWFuIm2hJY.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20211120 - Camping do Tião em Jijoca de
+      JERICOACOARA ｜ Viagem de Motorhome pelo Brasil #50
+      [awWFuIm2hJY].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: awWFuIm2hJY
+    fields:
+      - transcript_files

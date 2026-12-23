@@ -1,0 +1,34 @@
+video_id: Irmtc99W4L8
+journey_id: brazil-northeast-2019
+youtube_url: https://www.youtube.com/watch?v=Irmtc99W4L8
+playlist_id: PLA8vGdq_0fiMbnRTUOytQqB8Xkvea-mGf
+playlist_position: 10
+title: "Resolvendo mil pepinos do Motorhome em Natal, RN | Viagem pelo Brasil #46"
+thumbnail_url: https://i.ytimg.com/vi_webp/Irmtc99W4L8/maxresdefault.webp
+duration_seconds: 664
+video_published_at: 2021-10-13
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-northeast-2019/Irmtc99W4L8.pt-orig.vtt
+  - transcripts/journeys/brazil-northeast-2019/Irmtc99W4L8.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20211013 - Resolvendo mil pepinos do
+      Motorhome em Natal, RN ｜ Viagem pelo Brasil #46 [Irmtc99W4L8].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: Irmtc99W4L8
+    fields:
+      - transcript_files

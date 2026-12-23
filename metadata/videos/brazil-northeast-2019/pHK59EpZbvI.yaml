@@ -1,0 +1,36 @@
+video_id: pHK59EpZbvI
+journey_id: brazil-northeast-2019
+youtube_url: https://www.youtube.com/watch?v=pHK59EpZbvI
+playlist_id: PLA8vGdq_0fiMbnRTUOytQqB8Xkvea-mGf
+playlist_position: 13
+title: "Encontramos uma Piscina Natural em Lagoinha, CE | Viagem de Motorhome
+  pelo Brasil #49"
+thumbnail_url: https://i.ytimg.com/vi_webp/pHK59EpZbvI/maxresdefault.webp
+duration_seconds: 393
+video_published_at: 2021-11-14
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-northeast-2019/pHK59EpZbvI.pt-orig.vtt
+  - transcripts/journeys/brazil-northeast-2019/pHK59EpZbvI.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20211114 - Encontramos uma Piscina Natural
+      em Lagoinha, CE ｜ Viagem de Motorhome pelo Brasil #49
+      [pHK59EpZbvI].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: pHK59EpZbvI
+    fields:
+      - transcript_files

@@ -1,0 +1,34 @@
+video_id: pmWAnWBHm0I
+journey_id: brazil-northeast-2019
+youtube_url: https://www.youtube.com/watch?v=pmWAnWBHm0I
+playlist_id: PLA8vGdq_0fiMbnRTUOytQqB8Xkvea-mGf
+playlist_position: 6
+title: "Piscinas Naturais de PORTO DE GALINHAS | Viagem de Motorhome pelo Brasil #40"
+thumbnail_url: https://i.ytimg.com/vi_webp/pmWAnWBHm0I/maxresdefault.webp
+duration_seconds: 616
+video_published_at: 2021-08-11
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-northeast-2019/pmWAnWBHm0I.pt-orig.vtt
+  - transcripts/journeys/brazil-northeast-2019/pmWAnWBHm0I.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20210811 - Piscinas Naturais de PORTO DE
+      GALINHAS ｜ Viagem de Motorhome pelo Brasil #40 [pmWAnWBHm0I].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: pmWAnWBHm0I
+    fields:
+      - transcript_files
