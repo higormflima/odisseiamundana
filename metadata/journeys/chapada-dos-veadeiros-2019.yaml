@@ -1,0 +1,157 @@
+journey_id: chapada-dos-veadeiros-2019
+title: 'Chapada dos Veadeiros: cânions e cachoeiras'
+summary: >
+  Cinco dias entre Alto Paraíso de Goiás e o Parque Nacional da Chapada dos
+  Veadeiros, com trilhas pelos cânions, Cariocas e os Saltos do Rio Preto.
+dates:
+  year: 2019
+  month: 12
+  start_date: '2019-12-14'
+  end_date: '2019-12-18'
+duration_days: 5
+duration_nights: 4
+geography:
+  continents:
+    - América do Sul
+  countries:
+    - Brasil
+  regions:
+    - Goiás
+    - Chapada dos Veadeiros
+  card_locations:
+    - Alto Paraíso de Goiás
+    - São Jorge
+    - Saltos do Rio Preto
+  destinations:
+    - Alto Paraíso de Goiás
+    - São Jorge
+    - Parque Nacional da Chapada dos Veadeiros
+    - Cânions
+    - Cachoeira das Cariocas
+    - Saltos do Rio Preto
+    - Corredeiras
+    - Cachoeira do Carrossel
+  representative_point:
+    name: Alto Paraíso de Goiás, Goiás, Brasil
+    coordinates:
+      lat: -14.1304779
+      lng: -47.5100161
+    en:
+      name: Alto Paraíso de Goiás, Goiás, Brazil
+  en:
+    continents:
+      - South America
+    countries:
+      - Brazil
+    regions:
+      - Goiás
+      - Chapada dos Veadeiros
+    card_locations:
+      - Alto Paraíso de Goiás
+      - São Jorge
+      - Rio Preto Falls
+    destinations:
+      - Alto Paraíso de Goiás
+      - São Jorge
+      - Chapada dos Veadeiros National Park
+      - Canyons
+      - Cariocas Waterfall
+      - Rio Preto Falls
+      - Rapids
+      - Carrossel Waterfall
+activities:
+  - activity_id: canyons-trail
+    name: Trilha dos Cânions
+  - activity_id: cariocas-waterfall
+    name: Visita à Cachoeira das Cariocas
+  - activity_id: salto-siriema
+    name: Visita às cachoeiras do circuito
+  - activity_id: saltos-rio-preto
+    name: Trilha dos Saltos do Rio Preto
+trip_card:
+  overall_rating: 9
+  ratings:
+    nature: 10
+    experiences: 10
+    prices: 9
+    infrastructure: 9
+    accessibility: 9
+    culture: 10
+    safety: 9
+gallery:
+  title: Chapada dos Veadeiros em imagens
+  collection_title: Chapada dos Veadeiros, Brasil
+  photos:
+    - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-639581ad-12bd-4d75-a6d8-cecac23540cf/cf350383f6b57240c380e3006c467e3fb19e636cfbfa5db0a1c90ba069e31fa6-1200.jpg
+      thumbnail: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-639581ad-12bd-4d75-a6d8-cecac23540cf/cf350383f6b57240c380e3006c467e3fb19e636cfbfa5db0a1c90ba069e31fa6-480.jpg
+      alt: Pessoa sentada sobre a borda rochosa diante de um cânion estreito.
+      focal_point:
+        x: 55
+        y: 45
+      en:
+        alt: Person sitting on a rock edge overlooking a narrow canyon.
+    - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-ecad0b35-8ded-455c-a8a2-1bb9b8ae3180/c51d3a4ec98ee74a22bf4eaf3571c7ca6c06ceb59a968c82a18959c3891340ba-1200.jpg
+      thumbnail: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-ecad0b35-8ded-455c-a8a2-1bb9b8ae3180/c51d3a4ec98ee74a22bf4eaf3571c7ca6c06ceb59a968c82a18959c3891340ba-480.jpg
+      alt: Pessoa na borda de um cânion com rio, cachoeira e montanhas ao fundo.
+      cover: true
+      focal_point:
+        x: 55
+        y: 55
+      en:
+        alt: Person on a canyon ledge with a river, waterfall, and mountains behind.
+    - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-c91b12d8-0071-48ea-9dfd-19a54ef0f7f9/2fe8f97e4f358a0de488731a7bfd2444c39e237eef2272702f909630574580b4-1200.jpg
+      thumbnail: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-c91b12d8-0071-48ea-9dfd-19a54ef0f7f9/2fe8f97e4f358a0de488731a7bfd2444c39e237eef2272702f909630574580b4-480.jpg
+      alt: Vista aérea de grandes paredões e de uma cachoeira no Rio Preto.
+      en:
+        alt: Aerial view of tall rock walls and a waterfall on the Rio Preto.
+    - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-a1f17819-885b-44e3-838f-34b4731f81b3/bc5a74da3faf075e214440775dc75cc893ce1f338a6c8f9aacf8ae39ef08503a-1200.jpg
+      thumbnail: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-a1f17819-885b-44e3-838f-34b4731f81b3/bc5a74da3faf075e214440775dc75cc893ce1f338a6c8f9aacf8ae39ef08503a-480.jpg
+      alt: Panorâmica do vale verde dos Saltos do Rio Preto sob um céu azul.
+      en:
+        alt: Panoramic view of the green Rio Preto Falls valley beneath a blue sky.
+  en:
+    title: Chapada dos Veadeiros in pictures
+    collection_title: Chapada dos Veadeiros, Brazil
+provenance:
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-veadeiros-dates-map-2026-12-23
+    fields:
+      - dates
+      - duration_days
+      - duration_nights
+      - geography.representative_point.name
+  - source_type: external_source
+    verification_status: reviewed
+    source_id: https://nominatim.openstreetmap.org/search?format=jsonv2&limit=3&q=Alto%20Para%C3%ADso%20de%20Goi%C3%A1s%2C%20Goi%C3%A1s%2C%20Brasil
+    fields:
+      - geography.representative_point.coordinates
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: SuokySC6sLg;rz2YQMQDOVU
+    fields:
+      - title
+      - summary
+      - activities
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: chapada-dos-veadeiros-videos
+    fields:
+      - summary
+      - geography
+      - activities
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-veadeiros-photo-selection-2026-12-23
+    fields:
+      - gallery.photos
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-veadeiros-trip-card-2026-12-23
+    fields:
+      - trip_card
+en:
+  title: 'Chapada dos Veadeiros: canyons and waterfalls'
+  summary: >
+    Five days between Alto Paraíso de Goiás and Chapada dos Veadeiros
+    National Park, hiking through canyons, Cariocas, and the Rio Preto Falls.

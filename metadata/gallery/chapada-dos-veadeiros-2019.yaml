@@ -1,0 +1,146 @@
+collection_id: chapada-dos-veadeiros-2019
+photos:
+  - id: chapada-dos-veadeiros-2019-639581ad-12bd-4d75-a6d8-cecac23540cf
+    source_hash: cf350383f6b57240c380e3006c467e3fb19e636cfbfa5db0a1c90ba069e31fa6
+    width: 2794
+    height: 3493
+    captured_at: 2019-12-16T12:16:56
+    variants:
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-639581ad-12bd-4d75-a6d8-cecac23540cf/cf350383f6b57240c380e3006c467e3fb19e636cfbfa5db0a1c90ba069e31fa6-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 90970
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-639581ad-12bd-4d75-a6d8-cecac23540cf/cf350383f6b57240c380e3006c467e3fb19e636cfbfa5db0a1c90ba069e31fa6-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 110490
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-639581ad-12bd-4d75-a6d8-cecac23540cf/cf350383f6b57240c380e3006c467e3fb19e636cfbfa5db0a1c90ba069e31fa6-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 599582
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-639581ad-12bd-4d75-a6d8-cecac23540cf/cf350383f6b57240c380e3006c467e3fb19e636cfbfa5db0a1c90ba069e31fa6-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 720437
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-639581ad-12bd-4d75-a6d8-cecac23540cf/cf350383f6b57240c380e3006c467e3fb19e636cfbfa5db0a1c90ba069e31fa6-2400.webp
+        format: webp
+        width: 2400
+        height: 3000
+        bytes: 2105356
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-639581ad-12bd-4d75-a6d8-cecac23540cf/cf350383f6b57240c380e3006c467e3fb19e636cfbfa5db0a1c90ba069e31fa6-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3000
+        bytes: 2546642
+  - id: chapada-dos-veadeiros-2019-ecad0b35-8ded-455c-a8a2-1bb9b8ae3180
+    source_hash: c51d3a4ec98ee74a22bf4eaf3571c7ca6c06ceb59a968c82a18959c3891340ba
+    width: 4056
+    height: 2280
+    captured_at: 2019-12-16T13:34:56
+    variants:
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-ecad0b35-8ded-455c-a8a2-1bb9b8ae3180/c51d3a4ec98ee74a22bf4eaf3571c7ca6c06ceb59a968c82a18959c3891340ba-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 53702
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-ecad0b35-8ded-455c-a8a2-1bb9b8ae3180/c51d3a4ec98ee74a22bf4eaf3571c7ca6c06ceb59a968c82a18959c3891340ba-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 62148
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-ecad0b35-8ded-455c-a8a2-1bb9b8ae3180/c51d3a4ec98ee74a22bf4eaf3571c7ca6c06ceb59a968c82a18959c3891340ba-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 319400
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-ecad0b35-8ded-455c-a8a2-1bb9b8ae3180/c51d3a4ec98ee74a22bf4eaf3571c7ca6c06ceb59a968c82a18959c3891340ba-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 372898
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-ecad0b35-8ded-455c-a8a2-1bb9b8ae3180/c51d3a4ec98ee74a22bf4eaf3571c7ca6c06ceb59a968c82a18959c3891340ba-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 1253904
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-ecad0b35-8ded-455c-a8a2-1bb9b8ae3180/c51d3a4ec98ee74a22bf4eaf3571c7ca6c06ceb59a968c82a18959c3891340ba-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 1454815
+  - id: chapada-dos-veadeiros-2019-c91b12d8-0071-48ea-9dfd-19a54ef0f7f9
+    source_hash: 2fe8f97e4f358a0de488731a7bfd2444c39e237eef2272702f909630574580b4
+    width: 3133
+    height: 1762
+    captured_at: 2019-12-17T14:08:29
+    variants:
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-c91b12d8-0071-48ea-9dfd-19a54ef0f7f9/2fe8f97e4f358a0de488731a7bfd2444c39e237eef2272702f909630574580b4-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 58258
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-c91b12d8-0071-48ea-9dfd-19a54ef0f7f9/2fe8f97e4f358a0de488731a7bfd2444c39e237eef2272702f909630574580b4-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 64275
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-c91b12d8-0071-48ea-9dfd-19a54ef0f7f9/2fe8f97e4f358a0de488731a7bfd2444c39e237eef2272702f909630574580b4-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 353922
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-c91b12d8-0071-48ea-9dfd-19a54ef0f7f9/2fe8f97e4f358a0de488731a7bfd2444c39e237eef2272702f909630574580b4-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 398436
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-c91b12d8-0071-48ea-9dfd-19a54ef0f7f9/2fe8f97e4f358a0de488731a7bfd2444c39e237eef2272702f909630574580b4-2400.webp
+        format: webp
+        width: 2400
+        height: 1350
+        bytes: 1269766
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-c91b12d8-0071-48ea-9dfd-19a54ef0f7f9/2fe8f97e4f358a0de488731a7bfd2444c39e237eef2272702f909630574580b4-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1350
+        bytes: 1442008
+  - id: chapada-dos-veadeiros-2019-a1f17819-885b-44e3-838f-34b4731f81b3
+    source_hash: bc5a74da3faf075e214440775dc75cc893ce1f338a6c8f9aacf8ae39ef08503a
+    width: 6144
+    height: 2138
+    captured_at: 2019-12-17T14:13:35
+    variants:
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-a1f17819-885b-44e3-838f-34b4731f81b3/bc5a74da3faf075e214440775dc75cc893ce1f338a6c8f9aacf8ae39ef08503a-480.webp
+        format: webp
+        width: 480
+        height: 167
+        bytes: 26866
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-a1f17819-885b-44e3-838f-34b4731f81b3/bc5a74da3faf075e214440775dc75cc893ce1f338a6c8f9aacf8ae39ef08503a-480.jpg
+        format: jpeg
+        width: 480
+        height: 167
+        bytes: 30804
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-a1f17819-885b-44e3-838f-34b4731f81b3/bc5a74da3faf075e214440775dc75cc893ce1f338a6c8f9aacf8ae39ef08503a-1200.webp
+        format: webp
+        width: 1200
+        height: 417
+        bytes: 136754
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-a1f17819-885b-44e3-838f-34b4731f81b3/bc5a74da3faf075e214440775dc75cc893ce1f338a6c8f9aacf8ae39ef08503a-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 417
+        bytes: 164353
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-a1f17819-885b-44e3-838f-34b4731f81b3/bc5a74da3faf075e214440775dc75cc893ce1f338a6c8f9aacf8ae39ef08503a-2400.webp
+        format: webp
+        width: 2400
+        height: 835
+        bytes: 558886
+      - src: media/gallery/chapada-dos-veadeiros-2019/chapada-dos-veadeiros-2019-a1f17819-885b-44e3-838f-34b4731f81b3/bc5a74da3faf075e214440775dc75cc893ce1f338a6c8f9aacf8ae39ef08503a-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 835
+        bytes: 673630
