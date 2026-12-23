@@ -1,0 +1,434 @@
+collection_id: brazil-jalapao-2019
+photos:
+  - id: brazil-jalapao-2019-8e1f0c3a-80d4-424a-ae56-a74f296dd851
+    source_hash: 0f1ab43d7a122945f348ba10d1fb670d59eb13b3600d2bc1977e675374a2a6de
+    width: 4056
+    height: 2280
+    captured_at: 2019-12-03T15:17:13
+    variants:
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-8e1f0c3a-80d4-424a-ae56-a74f296dd851/0f1ab43d7a122945f348ba10d1fb670d59eb13b3600d2bc1977e675374a2a6de-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 30112
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-8e1f0c3a-80d4-424a-ae56-a74f296dd851/0f1ab43d7a122945f348ba10d1fb670d59eb13b3600d2bc1977e675374a2a6de-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 38403
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-8e1f0c3a-80d4-424a-ae56-a74f296dd851/0f1ab43d7a122945f348ba10d1fb670d59eb13b3600d2bc1977e675374a2a6de-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 177482
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-8e1f0c3a-80d4-424a-ae56-a74f296dd851/0f1ab43d7a122945f348ba10d1fb670d59eb13b3600d2bc1977e675374a2a6de-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 226167
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-8e1f0c3a-80d4-424a-ae56-a74f296dd851/0f1ab43d7a122945f348ba10d1fb670d59eb13b3600d2bc1977e675374a2a6de-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 749688
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-8e1f0c3a-80d4-424a-ae56-a74f296dd851/0f1ab43d7a122945f348ba10d1fb670d59eb13b3600d2bc1977e675374a2a6de-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 948443
+  - id: brazil-jalapao-2019-af252b89-9e92-4ed8-9f81-15abc4d21ab7
+    source_hash: e8b2faf0a2050dee68882d307088964ec07af74ee49422fbce4ba018de9b1af6
+    width: 3779
+    height: 2126
+    captured_at: 2019-12-04T12:54:36
+    variants:
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-af252b89-9e92-4ed8-9f81-15abc4d21ab7/e8b2faf0a2050dee68882d307088964ec07af74ee49422fbce4ba018de9b1af6-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 51062
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-af252b89-9e92-4ed8-9f81-15abc4d21ab7/e8b2faf0a2050dee68882d307088964ec07af74ee49422fbce4ba018de9b1af6-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 57746
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-af252b89-9e92-4ed8-9f81-15abc4d21ab7/e8b2faf0a2050dee68882d307088964ec07af74ee49422fbce4ba018de9b1af6-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 276874
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-af252b89-9e92-4ed8-9f81-15abc4d21ab7/e8b2faf0a2050dee68882d307088964ec07af74ee49422fbce4ba018de9b1af6-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 324103
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-af252b89-9e92-4ed8-9f81-15abc4d21ab7/e8b2faf0a2050dee68882d307088964ec07af74ee49422fbce4ba018de9b1af6-2400.webp
+        format: webp
+        width: 2400
+        height: 1350
+        bytes: 971346
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-af252b89-9e92-4ed8-9f81-15abc4d21ab7/e8b2faf0a2050dee68882d307088964ec07af74ee49422fbce4ba018de9b1af6-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1350
+        bytes: 1162236
+  - id: brazil-jalapao-2019-ed91eede-f1b2-4c1e-a9b2-9003258589b3
+    source_hash: 159e062d7ef775ce043e64873a44732b738f4bb469a8ee67e8b148d7150d79a2
+    width: 3304
+    height: 2478
+    captured_at: 2014-01-11T21:31:01
+    variants:
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ed91eede-f1b2-4c1e-a9b2-9003258589b3/159e062d7ef775ce043e64873a44732b738f4bb469a8ee67e8b148d7150d79a2-480.webp
+        format: webp
+        width: 480
+        height: 360
+        bytes: 45480
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ed91eede-f1b2-4c1e-a9b2-9003258589b3/159e062d7ef775ce043e64873a44732b738f4bb469a8ee67e8b148d7150d79a2-480.jpg
+        format: jpeg
+        width: 480
+        height: 360
+        bytes: 55397
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ed91eede-f1b2-4c1e-a9b2-9003258589b3/159e062d7ef775ce043e64873a44732b738f4bb469a8ee67e8b148d7150d79a2-1200.webp
+        format: webp
+        width: 1200
+        height: 900
+        bytes: 264124
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ed91eede-f1b2-4c1e-a9b2-9003258589b3/159e062d7ef775ce043e64873a44732b738f4bb469a8ee67e8b148d7150d79a2-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 900
+        bytes: 325233
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ed91eede-f1b2-4c1e-a9b2-9003258589b3/159e062d7ef775ce043e64873a44732b738f4bb469a8ee67e8b148d7150d79a2-2400.webp
+        format: webp
+        width: 2400
+        height: 1800
+        bytes: 728760
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ed91eede-f1b2-4c1e-a9b2-9003258589b3/159e062d7ef775ce043e64873a44732b738f4bb469a8ee67e8b148d7150d79a2-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1800
+        bytes: 1017813
+  - id: brazil-jalapao-2019-26fd56c3-bb06-4ca4-bd44-9fcf1d0542c9
+    source_hash: a7c45f1d3b2a14c67a0bd3c8b6495ed5bee4b9a76ea40c503cb853cf6825c259
+    width: 1969
+    height: 2531
+    captured_at: 2014-01-11T21:31:06
+    variants:
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-26fd56c3-bb06-4ca4-bd44-9fcf1d0542c9/a7c45f1d3b2a14c67a0bd3c8b6495ed5bee4b9a76ea40c503cb853cf6825c259-480.webp
+        format: webp
+        width: 480
+        height: 617
+        bytes: 83230
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-26fd56c3-bb06-4ca4-bd44-9fcf1d0542c9/a7c45f1d3b2a14c67a0bd3c8b6495ed5bee4b9a76ea40c503cb853cf6825c259-480.jpg
+        format: jpeg
+        width: 480
+        height: 617
+        bytes: 98228
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-26fd56c3-bb06-4ca4-bd44-9fcf1d0542c9/a7c45f1d3b2a14c67a0bd3c8b6495ed5bee4b9a76ea40c503cb853cf6825c259-1200.webp
+        format: webp
+        width: 1200
+        height: 1543
+        bytes: 417876
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-26fd56c3-bb06-4ca4-bd44-9fcf1d0542c9/a7c45f1d3b2a14c67a0bd3c8b6495ed5bee4b9a76ea40c503cb853cf6825c259-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1543
+        bytes: 520528
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-26fd56c3-bb06-4ca4-bd44-9fcf1d0542c9/a7c45f1d3b2a14c67a0bd3c8b6495ed5bee4b9a76ea40c503cb853cf6825c259-1969.webp
+        format: webp
+        width: 1969
+        height: 2531
+        bytes: 844380
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-26fd56c3-bb06-4ca4-bd44-9fcf1d0542c9/a7c45f1d3b2a14c67a0bd3c8b6495ed5bee4b9a76ea40c503cb853cf6825c259-1969.jpg
+        format: jpeg
+        width: 1969
+        height: 2531
+        bytes: 1260216
+  - id: brazil-jalapao-2019-3d205f69-3328-4fd9-ac50-c71585e17130
+    source_hash: d4491b644ba699913157d93c9a4d679373b65645d343e5cce728084c442ec5f2
+    width: 2581
+    height: 3226
+    captured_at: 2019-12-05T11:48:58
+    variants:
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-3d205f69-3328-4fd9-ac50-c71585e17130/d4491b644ba699913157d93c9a4d679373b65645d343e5cce728084c442ec5f2-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 89424
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-3d205f69-3328-4fd9-ac50-c71585e17130/d4491b644ba699913157d93c9a4d679373b65645d343e5cce728084c442ec5f2-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 111693
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-3d205f69-3328-4fd9-ac50-c71585e17130/d4491b644ba699913157d93c9a4d679373b65645d343e5cce728084c442ec5f2-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 501840
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-3d205f69-3328-4fd9-ac50-c71585e17130/d4491b644ba699913157d93c9a4d679373b65645d343e5cce728084c442ec5f2-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 632676
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-3d205f69-3328-4fd9-ac50-c71585e17130/d4491b644ba699913157d93c9a4d679373b65645d343e5cce728084c442ec5f2-2400.webp
+        format: webp
+        width: 2400
+        height: 3000
+        bytes: 1649838
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-3d205f69-3328-4fd9-ac50-c71585e17130/d4491b644ba699913157d93c9a4d679373b65645d343e5cce728084c442ec5f2-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3000
+        bytes: 2138885
+  - id: brazil-jalapao-2019-41cb6ad9-e69a-4850-aa07-b5341c80a7ed
+    source_hash: 7f468045699c3efa25b1d9ab05f3730c97f415f0b1bd859480410b0c34b81689
+    width: 2867
+    height: 3584
+    captured_at: 2019-12-05T12:33:41
+    variants:
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-41cb6ad9-e69a-4850-aa07-b5341c80a7ed/7f468045699c3efa25b1d9ab05f3730c97f415f0b1bd859480410b0c34b81689-480.webp
+        format: webp
+        width: 480
+        height: 601
+        bytes: 79066
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-41cb6ad9-e69a-4850-aa07-b5341c80a7ed/7f468045699c3efa25b1d9ab05f3730c97f415f0b1bd859480410b0c34b81689-480.jpg
+        format: jpeg
+        width: 480
+        height: 601
+        bytes: 101546
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-41cb6ad9-e69a-4850-aa07-b5341c80a7ed/7f468045699c3efa25b1d9ab05f3730c97f415f0b1bd859480410b0c34b81689-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 470824
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-41cb6ad9-e69a-4850-aa07-b5341c80a7ed/7f468045699c3efa25b1d9ab05f3730c97f415f0b1bd859480410b0c34b81689-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 594053
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-41cb6ad9-e69a-4850-aa07-b5341c80a7ed/7f468045699c3efa25b1d9ab05f3730c97f415f0b1bd859480410b0c34b81689-2400.webp
+        format: webp
+        width: 2400
+        height: 3000
+        bytes: 1609350
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-41cb6ad9-e69a-4850-aa07-b5341c80a7ed/7f468045699c3efa25b1d9ab05f3730c97f415f0b1bd859480410b0c34b81689-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3000
+        bytes: 2110152
+  - id: brazil-jalapao-2019-47462c03-9da3-4dcd-bd62-ab4689d89151
+    source_hash: e1c8c9e6d0fe4e13979e34d15faa694d8079f5ad5885c744b0d1b9aaa22486de
+    width: 2869
+    height: 3587
+    captured_at: 2019-12-05T16:51:10
+    variants:
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-47462c03-9da3-4dcd-bd62-ab4689d89151/e1c8c9e6d0fe4e13979e34d15faa694d8079f5ad5885c744b0d1b9aaa22486de-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 83270
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-47462c03-9da3-4dcd-bd62-ab4689d89151/e1c8c9e6d0fe4e13979e34d15faa694d8079f5ad5885c744b0d1b9aaa22486de-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 97848
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-47462c03-9da3-4dcd-bd62-ab4689d89151/e1c8c9e6d0fe4e13979e34d15faa694d8079f5ad5885c744b0d1b9aaa22486de-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 488658
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-47462c03-9da3-4dcd-bd62-ab4689d89151/e1c8c9e6d0fe4e13979e34d15faa694d8079f5ad5885c744b0d1b9aaa22486de-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 582055
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-47462c03-9da3-4dcd-bd62-ab4689d89151/e1c8c9e6d0fe4e13979e34d15faa694d8079f5ad5885c744b0d1b9aaa22486de-2400.webp
+        format: webp
+        width: 2400
+        height: 3001
+        bytes: 1472398
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-47462c03-9da3-4dcd-bd62-ab4689d89151/e1c8c9e6d0fe4e13979e34d15faa694d8079f5ad5885c744b0d1b9aaa22486de-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3001
+        bytes: 1941103
+  - id: brazil-jalapao-2019-9a9a13f3-6b63-4209-8991-6cfc82a4c13b
+    source_hash: e35cb3f68e6838788fb9109224000339efaefa8a7038bdc9b072ea7035758a53
+    width: 2409
+    height: 3213
+    captured_at: 2014-01-01T00:37:21
+    variants:
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-9a9a13f3-6b63-4209-8991-6cfc82a4c13b/e35cb3f68e6838788fb9109224000339efaefa8a7038bdc9b072ea7035758a53-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 93348
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-9a9a13f3-6b63-4209-8991-6cfc82a4c13b/e35cb3f68e6838788fb9109224000339efaefa8a7038bdc9b072ea7035758a53-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 108796
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-9a9a13f3-6b63-4209-8991-6cfc82a4c13b/e35cb3f68e6838788fb9109224000339efaefa8a7038bdc9b072ea7035758a53-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 566118
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-9a9a13f3-6b63-4209-8991-6cfc82a4c13b/e35cb3f68e6838788fb9109224000339efaefa8a7038bdc9b072ea7035758a53-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 643533
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-9a9a13f3-6b63-4209-8991-6cfc82a4c13b/e35cb3f68e6838788fb9109224000339efaefa8a7038bdc9b072ea7035758a53-2400.webp
+        format: webp
+        width: 2400
+        height: 3201
+        bytes: 1465268
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-9a9a13f3-6b63-4209-8991-6cfc82a4c13b/e35cb3f68e6838788fb9109224000339efaefa8a7038bdc9b072ea7035758a53-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3201
+        bytes: 1960644
+  - id: brazil-jalapao-2019-844ceec4-25a7-4e48-a4bb-873672c18c7d
+    source_hash: aeedab52b21d62562b091bba29f622c245c35813e5307095805b973240050f39
+    width: 3648
+    height: 2736
+    captured_at: 2014-01-01T00:06:57
+    variants:
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-844ceec4-25a7-4e48-a4bb-873672c18c7d/aeedab52b21d62562b091bba29f622c245c35813e5307095805b973240050f39-480.webp
+        format: webp
+        width: 480
+        height: 360
+        bytes: 25416
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-844ceec4-25a7-4e48-a4bb-873672c18c7d/aeedab52b21d62562b091bba29f622c245c35813e5307095805b973240050f39-480.jpg
+        format: jpeg
+        width: 480
+        height: 360
+        bytes: 38658
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-844ceec4-25a7-4e48-a4bb-873672c18c7d/aeedab52b21d62562b091bba29f622c245c35813e5307095805b973240050f39-1200.webp
+        format: webp
+        width: 1200
+        height: 900
+        bytes: 119206
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-844ceec4-25a7-4e48-a4bb-873672c18c7d/aeedab52b21d62562b091bba29f622c245c35813e5307095805b973240050f39-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 900
+        bytes: 197838
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-844ceec4-25a7-4e48-a4bb-873672c18c7d/aeedab52b21d62562b091bba29f622c245c35813e5307095805b973240050f39-2400.webp
+        format: webp
+        width: 2400
+        height: 1800
+        bytes: 370678
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-844ceec4-25a7-4e48-a4bb-873672c18c7d/aeedab52b21d62562b091bba29f622c245c35813e5307095805b973240050f39-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1800
+        bytes: 671807
+  - id: brazil-jalapao-2019-7bd5f477-1c5c-4760-8c22-df1b22404e71
+    source_hash: be5a32b0ee5a37833707b69732b44f996851400fc0a635d30d47d5cef1ffa188
+    width: 2987
+    height: 1680
+    captured_at: 2019-12-06T10:34:58
+    variants:
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-7bd5f477-1c5c-4760-8c22-df1b22404e71/be5a32b0ee5a37833707b69732b44f996851400fc0a635d30d47d5cef1ffa188-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 62042
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-7bd5f477-1c5c-4760-8c22-df1b22404e71/be5a32b0ee5a37833707b69732b44f996851400fc0a635d30d47d5cef1ffa188-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 69136
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-7bd5f477-1c5c-4760-8c22-df1b22404e71/be5a32b0ee5a37833707b69732b44f996851400fc0a635d30d47d5cef1ffa188-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 397850
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-7bd5f477-1c5c-4760-8c22-df1b22404e71/be5a32b0ee5a37833707b69732b44f996851400fc0a635d30d47d5cef1ffa188-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 442210
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-7bd5f477-1c5c-4760-8c22-df1b22404e71/be5a32b0ee5a37833707b69732b44f996851400fc0a635d30d47d5cef1ffa188-2400.webp
+        format: webp
+        width: 2400
+        height: 1350
+        bytes: 1398724
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-7bd5f477-1c5c-4760-8c22-df1b22404e71/be5a32b0ee5a37833707b69732b44f996851400fc0a635d30d47d5cef1ffa188-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1350
+        bytes: 1566250
+  - id: brazil-jalapao-2019-a4b7383b-07b9-451c-bbf5-66c5db7558fb
+    source_hash: 1a851d4d2bb668e1510b57fa09cad9d440da27d8df5b27a798987fb4aac9ef77
+    width: 4056
+    height: 2280
+    captured_at: 2019-12-06T10:34:08
+    variants:
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-a4b7383b-07b9-451c-bbf5-66c5db7558fb/1a851d4d2bb668e1510b57fa09cad9d440da27d8df5b27a798987fb4aac9ef77-480.webp
+        format: webp
+        width: 480
+        height: 270
+        bytes: 53762
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-a4b7383b-07b9-451c-bbf5-66c5db7558fb/1a851d4d2bb668e1510b57fa09cad9d440da27d8df5b27a798987fb4aac9ef77-480.jpg
+        format: jpeg
+        width: 480
+        height: 270
+        bytes: 62354
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-a4b7383b-07b9-451c-bbf5-66c5db7558fb/1a851d4d2bb668e1510b57fa09cad9d440da27d8df5b27a798987fb4aac9ef77-1200.webp
+        format: webp
+        width: 1200
+        height: 675
+        bytes: 280576
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-a4b7383b-07b9-451c-bbf5-66c5db7558fb/1a851d4d2bb668e1510b57fa09cad9d440da27d8df5b27a798987fb4aac9ef77-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 675
+        bytes: 339868
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-a4b7383b-07b9-451c-bbf5-66c5db7558fb/1a851d4d2bb668e1510b57fa09cad9d440da27d8df5b27a798987fb4aac9ef77-2400.webp
+        format: webp
+        width: 2400
+        height: 1349
+        bytes: 941898
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-a4b7383b-07b9-451c-bbf5-66c5db7558fb/1a851d4d2bb668e1510b57fa09cad9d440da27d8df5b27a798987fb4aac9ef77-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1349
+        bytes: 1182547
+  - id: brazil-jalapao-2019-ec9446ae-4a04-4f9d-a6e7-6b9741c8b4aa
+    source_hash: 515592de66252f1aff32dc7261cc2d159fcf22bc0ad24eb7ad8616688b5e345f
+    width: 2760
+    height: 3680
+    captured_at: 2019-12-06T10:47:10
+    variants:
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ec9446ae-4a04-4f9d-a6e7-6b9741c8b4aa/515592de66252f1aff32dc7261cc2d159fcf22bc0ad24eb7ad8616688b5e345f-480.webp
+        format: webp
+        width: 480
+        height: 640
+        bytes: 78888
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ec9446ae-4a04-4f9d-a6e7-6b9741c8b4aa/515592de66252f1aff32dc7261cc2d159fcf22bc0ad24eb7ad8616688b5e345f-480.jpg
+        format: jpeg
+        width: 480
+        height: 640
+        bytes: 98306
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ec9446ae-4a04-4f9d-a6e7-6b9741c8b4aa/515592de66252f1aff32dc7261cc2d159fcf22bc0ad24eb7ad8616688b5e345f-1200.webp
+        format: webp
+        width: 1200
+        height: 1600
+        bytes: 448734
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ec9446ae-4a04-4f9d-a6e7-6b9741c8b4aa/515592de66252f1aff32dc7261cc2d159fcf22bc0ad24eb7ad8616688b5e345f-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1600
+        bytes: 575360
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ec9446ae-4a04-4f9d-a6e7-6b9741c8b4aa/515592de66252f1aff32dc7261cc2d159fcf22bc0ad24eb7ad8616688b5e345f-2400.webp
+        format: webp
+        width: 2400
+        height: 3200
+        bytes: 1407358
+      - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ec9446ae-4a04-4f9d-a6e7-6b9741c8b4aa/515592de66252f1aff32dc7261cc2d159fcf22bc0ad24eb7ad8616688b5e345f-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3200
+        bytes: 2002390

@@ -1,0 +1,34 @@
+video_id: pZi2PTzOo3g
+journey_id: brazil-jalapao-2019
+youtube_url: https://www.youtube.com/watch?v=pZi2PTzOo3g
+playlist_id: PLA8vGdq_0fiPelZydHhdUKWHbArJeuNnV
+playlist_position: 1
+title: "Jalapão Barato: Cânion Sussuapara e Pedra Furada | Viagem pelo Brasil #57"
+thumbnail_url: https://i.ytimg.com/vi_webp/pZi2PTzOo3g/maxresdefault.webp
+duration_seconds: 532
+video_published_at: 2022-01-09
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-jalapao-2019/pZi2PTzOo3g.pt-orig.vtt
+  - transcripts/journeys/brazil-jalapao-2019/pZi2PTzOo3g.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20220109 - Jalapão Barato： Cânion Sussuapara
+      e Pedra Furada ｜ Viagem pelo Brasil #57 [pZi2PTzOo3g].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: pZi2PTzOo3g
+    fields:
+      - transcript_files

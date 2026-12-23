@@ -1,0 +1,36 @@
+video_id: 18gtvOL0l1I
+journey_id: brazil-jalapao-2019
+youtube_url: https://www.youtube.com/watch?v=18gtvOL0l1I
+playlist_id: PLA8vGdq_0fiPelZydHhdUKWHbArJeuNnV
+playlist_position: 4
+title: "JALAPÃO: Fervedouro do Ceiça, Mumbuca e Cachoeira do Formiga | Viagem
+  pelo Brasil #59"
+thumbnail_url: https://i.ytimg.com/vi/18gtvOL0l1I/maxresdefault.jpg
+duration_seconds: 547
+video_published_at: 2022-01-16
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-jalapao-2019/18gtvOL0l1I.pt-orig.vtt
+  - transcripts/journeys/brazil-jalapao-2019/18gtvOL0l1I.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20220116 - JALAPÃO： Fervedouro do Ceiça,
+      Mumbuca e Cachoeira do Formiga ｜ Viagem pelo Brasil #59
+      [18gtvOL0l1I].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: 18gtvOL0l1I
+    fields:
+      - transcript_files

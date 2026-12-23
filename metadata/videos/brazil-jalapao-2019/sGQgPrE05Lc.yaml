@@ -1,0 +1,36 @@
+video_id: sGQgPrE05Lc
+journey_id: brazil-jalapao-2019
+youtube_url: https://www.youtube.com/watch?v=sGQgPrE05Lc
+playlist_id: PLA8vGdq_0fiPelZydHhdUKWHbArJeuNnV
+playlist_position: 2
+title: "Jalapão Tocantins: LAGOA DO JAPONÊS com preços | Viagem pelo Brasil de
+  Motorhome #58"
+thumbnail_url: https://i.ytimg.com/vi_webp/sGQgPrE05Lc/maxresdefault.webp
+duration_seconds: 481
+video_published_at: 2022-01-13
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-jalapao-2019/sGQgPrE05Lc.pt-orig.vtt
+  - transcripts/journeys/brazil-jalapao-2019/sGQgPrE05Lc.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20220113 - Jalapão Tocantins： LAGOA DO
+      JAPONÊS com preços ｜ Viagem pelo Brasil de Motorhome #58
+      [sGQgPrE05Lc].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: sGQgPrE05Lc
+    fields:
+      - transcript_files

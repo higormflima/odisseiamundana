@@ -1,0 +1,213 @@
+journey_id: brazil-jalapao-2019
+title: 'Jalapão: cinco dias entre cânions, cachoeiras e fervedouros'
+summary: >
+  Nossa viagem independente de cinco dias pelo Jalapão, entre Ponte Alta,
+  o Cânion Sussuapara, a Pedra Furada, a Lagoa do Japonês, Mateiros,
+  Mumbuca, cachoeiras e fervedouros.
+dates:
+  year: 2019
+  month: 12
+  start_date: '2019-12-03'
+  end_date: '2019-12-07'
+duration_days: 5
+duration_nights: 4
+geography:
+  continents:
+    - América do Sul
+  countries:
+    - Brasil
+  regions:
+    - Tocantins
+    - Parque Estadual do Jalapão
+  card_locations:
+    - Ponte Alta
+    - Pedra Furada
+    - Lagoa do Japonês
+    - Mateiros
+    - Mumbuca
+  destinations:
+    - Palmas
+    - Ponte Alta do Tocantins
+    - Cânion Sussuapara
+    - Pedra Furada
+    - Lagoa do Japonês
+    - Rio Novo
+    - Fervedouro do Ceiça
+    - Mumbuca
+    - Cachoeira do Formiga
+    - Fervedouro Bela Vista
+    - Mateiros
+  representative_point:
+    name: Parque Estadual do Jalapão, Tocantins, Brasil
+    coordinates:
+      lat: -10.3817316
+      lng: -46.6592610
+    en:
+      name: Jalapão State Park, Tocantins, Brazil
+  en:
+    continents:
+      - South America
+    countries:
+      - Brazil
+    regions:
+      - Tocantins
+      - Jalapão State Park
+    card_locations:
+      - Ponte Alta
+      - Pedra Furada
+      - Japanese Lagoon
+      - Mateiros
+      - Mumbuca
+    destinations:
+      - Palmas
+      - Ponte Alta do Tocantins
+      - Sussuapara Canyon
+      - Pedra Furada
+      - Japanese Lagoon
+      - Rio Novo
+      - Ceiça Fervedouro
+      - Mumbuca
+      - Formiga Waterfall
+      - Bela Vista Fervedouro
+      - Mateiros
+activities:
+  - activity_id: sussuapara-canyon
+    name: Visita ao Cânion Sussuapara
+  - activity_id: pedra-furada
+    name: Visita à Pedra Furada
+  - activity_id: japanese-lagoon
+    name: Banho na Lagoa do Japonês
+  - activity_id: ceica-fervedouro
+    name: Flutuação no Fervedouro do Ceiça
+  - activity_id: mumbuca
+    name: Visita à comunidade de Mumbuca
+  - activity_id: formiga-waterfall
+    name: Banho na Cachoeira do Formiga
+  - activity_id: bela-vista-fervedouro
+    name: Flutuação no Fervedouro Bela Vista
+trip_card:
+  overall_rating: 9
+  ratings:
+    nature: 10
+    experiences: 10
+    prices: 9
+    infrastructure: 7
+    accessibility: 5
+    culture: 10
+    safety: 10
+gallery:
+  title: Jalapão em imagens
+  collection_title: Jalapão, Brasil
+  photos:
+    - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-8e1f0c3a-80d4-424a-ae56-a74f296dd851/0f1ab43d7a122945f348ba10d1fb670d59eb13b3600d2bc1977e675374a2a6de-1200.jpg
+      thumbnail: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-8e1f0c3a-80d4-424a-ae56-a74f296dd851/0f1ab43d7a122945f348ba10d1fb670d59eb13b3600d2bc1977e675374a2a6de-480.jpg
+      alt: Pessoa no centro de um cânion estreito com vegetação nas paredes.
+      en:
+        alt: Person standing in a narrow canyon with vegetation on the walls.
+    - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-af252b89-9e92-4ed8-9f81-15abc4d21ab7/e8b2faf0a2050dee68882d307088964ec07af74ee49422fbce4ba018de9b1af6-1200.jpg
+      thumbnail: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-af252b89-9e92-4ed8-9f81-15abc4d21ab7/e8b2faf0a2050dee68882d307088964ec07af74ee49422fbce4ba018de9b1af6-480.jpg
+      alt: Pessoa na escada de acesso a uma piscina de água transparente junto a uma gruta.
+      en:
+        alt: Person on the access stairs to a clear-water pool beside a grotto.
+    - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ed91eede-f1b2-4c1e-a9b2-9003258589b3/159e062d7ef775ce043e64873a44732b738f4bb469a8ee67e8b148d7150d79a2-1200.jpg
+      thumbnail: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ed91eede-f1b2-4c1e-a9b2-9003258589b3/159e062d7ef775ce043e64873a44732b738f4bb469a8ee67e8b148d7150d79a2-480.jpg
+      alt: Pessoa submersa em água azul entre rochas e vegetação.
+      en:
+        alt: Person underwater in blue water between rocks and vegetation.
+    - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-26fd56c3-bb06-4ca4-bd44-9fcf1d0542c9/a7c45f1d3b2a14c67a0bd3c8b6495ed5bee4b9a76ea40c503cb853cf6825c259-1200.jpg
+      thumbnail: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-26fd56c3-bb06-4ca4-bd44-9fcf1d0542c9/a7c45f1d3b2a14c67a0bd3c8b6495ed5bee4b9a76ea40c503cb853cf6825c259-480.jpg
+      alt: Pessoa sob a superfície em um fervedouro cercado por rochas.
+      en:
+        alt: Person below the surface in a spring pool surrounded by rocks.
+    - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-3d205f69-3328-4fd9-ac50-c71585e17130/d4491b644ba699913157d93c9a4d679373b65645d343e5cce728084c442ec5f2-1200.jpg
+      thumbnail: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-3d205f69-3328-4fd9-ac50-c71585e17130/d4491b644ba699913157d93c9a4d679373b65645d343e5cce728084c442ec5f2-480.jpg
+      alt: Água transparente reflete a vegetação de uma piscina natural.
+      en:
+        alt: Clear water reflecting the vegetation of a natural pool.
+    - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-41cb6ad9-e69a-4850-aa07-b5341c80a7ed/7f468045699c3efa25b1d9ab05f3730c97f415f0b1bd859480410b0c34b81689-1200.jpg
+      thumbnail: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-41cb6ad9-e69a-4850-aa07-b5341c80a7ed/7f468045699c3efa25b1d9ab05f3730c97f415f0b1bd859480410b0c34b81689-480.jpg
+      alt: Pessoa sobe em um banco de areia dentro de uma piscina cercada por vegetação.
+      en:
+        alt: Person walking onto a sandbank inside a vegetation-ringed pool.
+    - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-47462c03-9da3-4dcd-bd62-ab4689d89151/e1c8c9e6d0fe4e13979e34d15faa694d8079f5ad5885c744b0d1b9aaa22486de-1200.jpg
+      thumbnail: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-47462c03-9da3-4dcd-bd62-ab4689d89151/e1c8c9e6d0fe4e13979e34d15faa694d8079f5ad5885c744b0d1b9aaa22486de-480.jpg
+      alt: Pessoa sentada diante de uma cachoeira cercada por vegetação.
+      en:
+        alt: Person sitting in front of a vegetation-surrounded waterfall.
+    - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-9a9a13f3-6b63-4209-8991-6cfc82a4c13b/e35cb3f68e6838788fb9109224000339efaefa8a7038bdc9b072ea7035758a53-1200.jpg
+      thumbnail: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-9a9a13f3-6b63-4209-8991-6cfc82a4c13b/e35cb3f68e6838788fb9109224000339efaefa8a7038bdc9b072ea7035758a53-480.jpg
+      alt: Pessoa flutua de costas em uma piscina azul entre rochas e mata.
+      en:
+        alt: Person floating on their back in a blue pool between rocks and forest.
+    - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-844ceec4-25a7-4e48-a4bb-873672c18c7d/aeedab52b21d62562b091bba29f622c245c35813e5307095805b973240050f39-1200.jpg
+      thumbnail: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-844ceec4-25a7-4e48-a4bb-873672c18c7d/aeedab52b21d62562b091bba29f622c245c35813e5307095805b973240050f39-480.jpg
+      alt: Pessoa nada submersa em água azul transparente.
+      en:
+        alt: Person swimming underwater in clear blue water.
+    - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-7bd5f477-1c5c-4760-8c22-df1b22404e71/be5a32b0ee5a37833707b69732b44f996851400fc0a635d30d47d5cef1ffa188-1200.jpg
+      thumbnail: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-7bd5f477-1c5c-4760-8c22-df1b22404e71/be5a32b0ee5a37833707b69732b44f996851400fc0a635d30d47d5cef1ffa188-480.jpg
+      alt: Vista aérea de um fervedouro circular cercado por buritis e vegetação.
+      cover: true
+      focal_point:
+        x: 55
+        y: 50
+      en:
+        alt: Aerial view of a circular spring pool surrounded by buriti palms and vegetation.
+    - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-a4b7383b-07b9-451c-bbf5-66c5db7558fb/1a851d4d2bb668e1510b57fa09cad9d440da27d8df5b27a798987fb4aac9ef77-1200.jpg
+      thumbnail: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-a4b7383b-07b9-451c-bbf5-66c5db7558fb/1a851d4d2bb668e1510b57fa09cad9d440da27d8df5b27a798987fb4aac9ef77-480.jpg
+      alt: Vista aproximada de um fervedouro de água clara rodeado por vegetação.
+      en:
+        alt: Close view of a clear spring pool surrounded by vegetation.
+    - src: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ec9446ae-4a04-4f9d-a6e7-6b9741c8b4aa/515592de66252f1aff32dc7261cc2d159fcf22bc0ad24eb7ad8616688b5e345f-1200.jpg
+      thumbnail: media/gallery/brazil-jalapao-2019/brazil-jalapao-2019-ec9446ae-4a04-4f9d-a6e7-6b9741c8b4aa/515592de66252f1aff32dc7261cc2d159fcf22bc0ad24eb7ad8616688b5e345f-480.jpg
+      alt: Pessoa caminha por água clara em uma piscina natural cercada por mata.
+      en:
+        alt: Person walking through clear water in a forest-ringed natural pool.
+  en:
+    title: Jalapão in pictures
+    collection_title: Jalapão, Brazil
+provenance:
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-jalapao-dates-map-2026-12-23
+    fields:
+      - dates
+      - duration_days
+      - duration_nights
+      - geography.representative_point.name
+  - source_type: external_source
+    verification_status: reviewed
+    source_id: https://nominatim.openstreetmap.org/search?format=jsonv2&limit=3&q=Parque%20Estadual%20do%20Jalap%C3%A3o%2C%20Tocantins%2C%20Brasil
+    fields:
+      - geography.representative_point.coordinates
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: PLA8vGdq_0fiPelZydHhdUKWHbArJeuNnV
+    fields:
+      - title
+      - summary
+      - geography
+      - activities
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: brazil-jalapao-playlist-transcripts
+    fields:
+      - summary
+      - geography
+      - activities
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-jalapao-photo-selection-2026-12-23
+    fields:
+      - gallery.photos
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-jalapao-trip-card-2026-12-23
+    fields:
+      - trip_card
+en:
+  title: 'Jalapão: five days among canyons, waterfalls, and springs'
+  summary: >
+    Our independent five-day trip through Jalapão, with stops in Ponte Alta,
+    Sussuapara Canyon, Pedra Furada, Japanese Lagoon, Mateiros, Mumbuca,
+    waterfalls, and natural spring pools.

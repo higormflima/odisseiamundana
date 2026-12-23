@@ -1,0 +1,36 @@
+video_id: uiAQiJHsg7A
+journey_id: brazil-jalapao-2019
+youtube_url: https://www.youtube.com/watch?v=uiAQiJHsg7A
+playlist_id: PLA8vGdq_0fiPelZydHhdUKWHbArJeuNnV
+playlist_position: 5
+title: "Fervedouro Bela Vista e Custos da Viagem pelo Jalapão | Viagem de
+  Motorhome pelo Brasil #60"
+thumbnail_url: https://i.ytimg.com/vi_webp/uiAQiJHsg7A/maxresdefault.webp
+duration_seconds: 526
+video_published_at: 2022-01-23
+narration_status: present
+caption_status: available
+transcript_files:
+  - transcripts/journeys/brazil-jalapao-2019/uiAQiJHsg7A.pt-orig.vtt
+  - transcripts/journeys/brazil-jalapao-2019/uiAQiJHsg7A.review.txt
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: "imports/youtube/channel/20220123 - Fervedouro Bela Vista e Custos da
+      Viagem pelo Jalapão ｜ Viagem de Motorhome pelo Brasil #60
+      [uiAQiJHsg7A].info.json"
+    fields:
+      - video_id
+      - youtube_url
+      - playlist_id
+      - playlist_position
+      - title
+      - thumbnail_url
+      - duration_seconds
+      - video_published_at
+      - narration_status
+  - source_type: transcript
+    verification_status: unverified
+    source_id: uiAQiJHsg7A
+    fields:
+      - transcript_files
