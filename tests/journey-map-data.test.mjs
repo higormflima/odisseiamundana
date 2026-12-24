@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildJourneyMapEntries, compareJourneysByRecency, formatJourneyDuration, formatJourneyListDate, formatJourneyPeriod, journeyDurationFromDates } from '../src/lib/journeyMapData.mjs';
+import { buildJourneyCardEntries, buildJourneyMapEntries, compareJourneysByRecency, formatJourneyDuration, formatJourneyListDate, formatJourneyPeriod, journeyDurationFromDates } from '../src/lib/journeyMapData.mjs';
 
 const point = { name: 'Base da viagem', coordinates: { lat: 60.1, lng: 24.9 } };
 
@@ -33,6 +33,26 @@ test('cria marcador apenas para viagem com ponto representativo e resumo publica
   assert.deepEqual(entries.map((entry) => entry.journeyId), ['with-point']);
   assert.equal(entries[0].lat, 60.1);
   assert.equal(entries[0].lng, 24.9);
+});
+
+test('inclui no arquivo viagens publicadas que ainda não têm ponto no mapa', () => {
+  const input = {
+    journeys: [
+      journey('with-point', { geography: { representative_point: point } }),
+      journey('without-point'),
+    ],
+    pages: [summaryPage('with-point'), summaryPage('without-point')],
+    base: '/',
+  };
+
+  assert.deepEqual(
+    buildJourneyCardEntries(input).map((entry) => entry.journeyId),
+    ['with-point', 'without-point'],
+  );
+  assert.deepEqual(
+    buildJourneyMapEntries(input).map((entry) => entry.journeyId),
+    ['with-point'],
+  );
 });
 
 test('ignora páginas de episódio que não são o resumo da viagem', () => {

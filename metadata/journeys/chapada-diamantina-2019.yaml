@@ -94,6 +94,16 @@ activities:
     name: Parada no Camping Mucugê
   - activity_id: poco-azul
     name: Flutuação no Poço Azul
+trip_card:
+  overall_rating: 10
+  ratings:
+    nature: 10
+    experiences: 10
+    prices: 10
+    infrastructure: 8
+    accessibility: 8
+    culture: 10
+    safety: 10
 gallery:
   title: Chapada Diamantina em imagens
   collection_title: Chapada Diamantina, Brasil
@@ -210,6 +220,11 @@ provenance:
     source_id: owner-chapada-photo-selection-2026-12-23
     fields:
       - gallery.photos
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-chapada-diamantina-trip-card-2026-12-24
+    fields:
+      - trip_card
 en:
   title: "Chapada Diamantina: trails, caves, and waterfalls"
   summary: >

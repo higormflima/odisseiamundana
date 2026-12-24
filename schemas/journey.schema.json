@@ -37,7 +37,13 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "continents": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "continents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["África", "América do Norte", "América do Sul", "Antártida", "Ásia", "Europa", "Oceania"]
+          }
+        },
         "countries": { "type": "array", "items": { "type": "string" } },
         "regions": { "type": "array", "items": { "type": "string" } },
         "destinations": { "type": "array", "items": { "type": "string" } },
@@ -71,7 +77,13 @@
           "additionalProperties": false,
           "minProperties": 1,
           "properties": {
-            "continents": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "continents": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["Africa", "Asia", "Europe", "North America", "Oceania", "South America", "Antarctica"]
+              }
+            },
             "countries": { "type": "array", "items": { "type": "string" } },
             "regions": { "type": "array", "items": { "type": "string" } },
             "destinations": { "type": "array", "items": { "type": "string" } },
