@@ -64,6 +64,8 @@ test('escolhe a versão da página no idioma pedido, ou a portuguesa', () => {
 test('dicionário em inglês contém os textos de navegação traduzidos', () => {
   assert.equal(getDictionary('en').notFound.title, 'Page not found');
   assert.equal(getDictionary('en').layout.nav.home, 'Home');
+  assert.equal(getDictionary('pt').home.archiveCta, 'Ver todas as viagens');
+  assert.equal(getDictionary('en').home.archiveCta, 'See all journeys');
   assert.equal(getDictionary('pt').common.photoCount(1), '1 foto');
   assert.equal(getDictionary('en').common.photoCount(2), '2 photos');
 });

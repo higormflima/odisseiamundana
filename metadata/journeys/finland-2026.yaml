@@ -113,10 +113,9 @@ trip_card:
   ratings:
     nature: 10
     experiences: 10
-    food: 3
     prices: 2
-    infrastructure: 7
-    accessibility: 5
+    infrastructure: 8
+    accessibility: 8
     culture: 9
     safety: 9
 gallery:
@@ -229,6 +228,12 @@ provenance:
     source_id: owner-trip-card-2026-11-09
     fields:
       - trip_card
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-trip-card-correction-2026-12-24
+    fields:
+      - trip_card.ratings.infrastructure
+      - trip_card.ratings.accessibility
 en:
   title: Finland — 2026
   summary: A forest cabin as our base to explore Lapland in winter — from husky and reindeer sledding to Santa Claus Village at the Arctic Circle.

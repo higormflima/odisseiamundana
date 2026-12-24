@@ -4,13 +4,13 @@ import JourneyCard, { type JourneyCardData } from '../components/JourneyCard.ast
 import InteractiveWorldMap from '../components/InteractiveWorldMap.astro';
 import { getCollection } from 'astro:content';
 import type { Lang } from '../i18n/config.ts';
-import { localize, pickVersionsByLanguage } from '../i18n/content.ts';
+import { localize } from '../i18n/content.ts';
 import { alternatesFor, assetPath, base, pathTo } from '../i18n/site.ts';
 import { getDictionary } from '../i18n/ui.ts';
 import {
+  buildJourneyCardEntries,
   buildJourneyMapEntries,
   compareJourneysByRecency,
-  JOURNEY_SUMMARY_EPISODE_ID,
 } from '../lib/journeyMapData.mjs';
 import { buildGalleryCollections } from '../lib/galleryCollections.mjs';
 
@@ -39,12 +39,6 @@ const ducatoSidePhoto = localize(
   ducatoProject?.data.photos?.find((photo) => photo.photo_id === 'left-side'),
   lang,
 );
-const publishedPages = pickVersionsByLanguage(
-  pages.filter(({ data }) => data.status === 'published' && data.episode_id === JOURNEY_SUMMARY_EPISODE_ID),
-  (page) => page.data.journey_id.id,
-  lang,
-);
-const publishedIds = new Set(publishedPages.map(({ data }) => data.journey_id.id));
 const mapEntries = buildJourneyMapEntries({
   journeys,
   pages,
@@ -53,8 +47,13 @@ const mapEntries = buildJourneyMapEntries({
   lang,
 });
 const journeysById = new Map(journeys.map((journey) => [journey.id, journey.data]));
-const archiveEntries: JourneyArchiveItem[] = mapEntries
-  .filter((entry) => publishedIds.has(entry.journeyId))
+const archiveEntries: JourneyArchiveItem[] = buildJourneyCardEntries({
+  journeys,
+  pages,
+  videos,
+  base,
+  lang,
+})
   .map((entry) => {
     const source = journeysById.get(entry.journeyId);
     const journey = localize(source, lang);
@@ -274,23 +273,32 @@ const ctaGalleryPhotos = galleryPhotoPaths.flatMap((photoPath) => {
             </a>
           )}
         </div>
-        <div class="journeys-continue-links">
-          <a href={pathTo(lang, 'motorhomes')}>
-            <strong>{t.ctaMotorhomes}</strong>
-            <span>{t.ctaMotorhomesText}</span>
-            <b aria-hidden="true">→</b>
+        <div class="journeys-continue-copy">
+          <strong>{t.ctaMotorhomes}</strong>
+          <span>{t.ctaMotorhomesText}</span>
+        </div>
+        <div class="journeys-motorhome-grid">
+          <a class="journeys-motorhome-image" href={pathTo(lang, 'motorhomes', 'fiat-ducato-1997')}>
+            <img
+              src={assetPath(ducatoSidePhoto?.src ?? 'media/motorhome-projects/fiat-ducato-1997/optimized/left-side.webp')}
+              alt={ducatoSidePhoto?.alt ?? ''}
+              width="1200"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <a class="journeys-motorhome-image" href={pathTo(lang, 'motorhomes', 'iveco-daily-3510')}>
+            <img
+              src={assetPath('media/home/iveco-daily-journeys.webp')}
+              alt={t.ctaIvecoAlt}
+              width="1200"
+              height="750"
+              loading="lazy"
+              decoding="async"
+            />
           </a>
         </div>
-        <a class="journeys-motorhome-image" href={pathTo(lang, 'motorhomes', 'fiat-ducato-1997')}>
-          <img
-            src={assetPath(ducatoSidePhoto?.src ?? 'media/motorhome-projects/fiat-ducato-1997/optimized/left-side.webp')}
-            alt={ducatoSidePhoto?.alt ?? ''}
-            width="1200"
-            height="800"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
       </div>
     </section>
   </div>
@@ -389,11 +397,12 @@ const ctaGalleryPhotos = galleryPhotoPaths.flatMap((photoPath) => {
   .journeys-continue-content { display: grid; gap: var(--space-5); }
   .journeys-gallery-callout { display: grid; gap: var(--space-5); }
   .journeys-gallery-callout > a:first-child { position: relative; display: grid; gap: var(--space-2); max-width: 720px; padding: var(--space-4) 42px var(--space-4) 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
-  .journeys-gallery-callout > a:first-child strong, .journeys-continue-links strong { font: 400 27px/1.1 var(--font-display); }
-  .journeys-gallery-callout > a:first-child span, .journeys-continue-links span { max-width: 480px; color: var(--muted); font-size: 12px; line-height: 1.6; }
-  .journeys-gallery-callout > a:first-child b, .journeys-continue-links b { position: absolute; top: 28px; right: 6px; color: var(--nautical); font-size: 22px; font-weight: 400; transition: transform .2s; }
-  .journeys-gallery-callout > a:first-child:hover b, .journeys-continue-links a:hover b { transform: translateX(5px); }
-  .journeys-motorhome-image { display: block; max-width: 720px; overflow: hidden; }
+  .journeys-gallery-callout > a:first-child strong, .journeys-continue-copy strong { font: 400 27px/1.1 var(--font-display); }
+  .journeys-gallery-callout > a:first-child span, .journeys-continue-copy span { max-width: 480px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+  .journeys-gallery-callout > a:first-child b { position: absolute; top: 28px; right: 6px; color: var(--nautical); font-size: 22px; font-weight: 400; transition: transform .2s; }
+  .journeys-gallery-callout > a:first-child:hover b { transform: translateX(5px); }
+  .journeys-motorhome-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); max-width: 1040px; }
+  .journeys-motorhome-image { display: block; overflow: hidden; }
   .journeys-motorhome-image img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
   .journeys-motorhome-image:hover img { opacity: .92; }
   .journeys-gallery-mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -408,8 +417,7 @@ const ctaGalleryPhotos = galleryPhotoPaths.flatMap((photoPath) => {
   .journeys-gallery-mosaic--six .journeys-gallery-tile:nth-child(5) { grid-area: 1 / 4 / 3 / 5; }
   .journeys-gallery-mosaic--six .journeys-gallery-tile:nth-child(6) { grid-area: 3 / 3 / 4 / 5; }
   .journeys-continue-heading .eyebrow { margin-bottom: var(--space-2); }
-  .journeys-continue-links { max-width: 720px; border-top: 1px solid var(--ink); }
-  .journeys-continue-links a { position: relative; display: grid; gap: var(--space-2); padding: var(--space-4) 42px var(--space-4) 0; border-bottom: 1px solid var(--line); }
+  .journeys-continue-copy { display: grid; gap: var(--space-2); max-width: 720px; padding: var(--space-4) 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
 
   @media (max-width: 1080px) {
     .journeys-hero { grid-template-columns: 1fr 1fr; }
@@ -433,6 +441,7 @@ const ctaGalleryPhotos = galleryPhotoPaths.flatMap((photoPath) => {
     .journeys-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .journeys-sort select { width: 100%; }
     .journeys-card-grid { grid-template-columns: 1fr; }
+    .journeys-motorhome-grid { grid-template-columns: 1fr; }
     .journeys-map-section { padding: 64px 16px 0; }
   }
 </style>

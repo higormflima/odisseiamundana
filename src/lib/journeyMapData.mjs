@@ -98,7 +98,7 @@ export function findJourneySummaryPage(pages, journeyId, lang = 'pt', includeDra
 }
 
 /**
- * Monta os marcadores do mapa a partir dos metadados e das páginas de resumo.
+ * Monta os dados dos cards a partir dos metadados e das páginas de resumo.
  * Por padrão, considera apenas páginas publicadas; `includeDrafts` habilita a prévia local.
  *
  * @param {object} input
@@ -109,16 +109,15 @@ export function findJourneySummaryPage(pages, journeyId, lang = 'pt', includeDra
  * @param {string} input.base URL base do site, terminada em `/`.
  * @param {import('../i18n/config.ts').Lang} [input.lang]
  */
-export function buildJourneyMapEntries({ journeys, pages, videos = [], includeDrafts = false, base, lang = 'pt' }) {
+export function buildJourneyCardEntries({ journeys, pages, videos = [], includeDrafts = false, base, lang = 'pt' }) {
   const videosById = new Map(videos.map((video) => [video.id, video.data]));
   const t = getDictionary(lang);
 
   return journeys.flatMap(({ id, data: source }) => {
     const data = localize(source, lang);
     const geography = localize(source.geography, lang);
-    const point = localize(geography?.representative_point, lang);
     const page = findJourneySummaryPage(pages, id, lang, includeDrafts);
-    if (!point || !page) return [];
+    if (!page) return [];
 
     const pageLang = page.data.language === lang ? lang : 'pt';
     const video = page.data.youtube_video_id ? videosById.get(page.data.youtube_video_id.id) : undefined;
@@ -136,9 +135,6 @@ export function buildJourneyMapEntries({ journeys, pages, videos = [], includeDr
     return [{
       journeyId: id,
       title: data.title ?? id,
-      pointName: point.name,
-      lat: point.coordinates.lat,
-      lng: point.coordinates.lng,
       location: (cardLocations ?? [...regions, ...countries]).join(', ') || undefined,
       period: formatJourneyPeriod(data.dates, lang),
       duration: formatJourneyDuration(data.duration_days ?? journeyDurationFromDates(data.dates), lang),
@@ -153,6 +149,28 @@ export function buildJourneyMapEntries({ journeys, pages, videos = [], includeDr
             }
           : undefined,
       href: sectionPath(pageLang, 'journeys', [id, JOURNEY_SUMMARY_EPISODE_ID], base),
+    }];
+  });
+}
+
+/**
+ * Mantém no mapa apenas os cards que também possuem ponto geográfico representativo.
+ */
+export function buildJourneyMapEntries(input) {
+  const journeysById = new Map(input.journeys.map((journey) => [journey.id, journey.data]));
+  const lang = input.lang ?? 'pt';
+
+  return buildJourneyCardEntries(input).flatMap((entry) => {
+    const source = journeysById.get(entry.journeyId);
+    const geography = localize(source?.geography, lang);
+    const point = localize(geography?.representative_point, lang);
+    if (!point) return [];
+
+    return [{
+      ...entry,
+      pointName: point.name,
+      lat: point.coordinates.lat,
+      lng: point.coordinates.lng,
     }];
   });
 }
