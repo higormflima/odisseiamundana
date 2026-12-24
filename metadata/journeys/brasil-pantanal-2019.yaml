@@ -1,0 +1,159 @@
+journey_id: brasil-pantanal-2019
+title: 'Pantanal: Transpantaneira e safári de onças'
+summary: >
+  Cinco dias no Pantanal, com a travessia da Transpantaneira, passeios pela
+  região de Porto Jofre e avistamentos de onças durante o safári.
+dates:
+  year: 2019
+  month: 12
+  start_date: '2019-12-23'
+  end_date: '2019-12-27'
+duration_days: 5
+duration_nights: 4
+geography:
+  continents:
+    - América do Sul
+  countries:
+    - Brasil
+  regions:
+    - Mato Grosso
+    - Pantanal
+  card_locations:
+    - Transpantaneira
+    - Porto Jofre
+    - Pantanal
+  destinations:
+    - Poconé
+    - Transpantaneira
+    - Porto Jofre
+    - Pantanal Mato-Grossense
+  representative_point:
+    name: Porto Jofre, Poconé, Mato Grosso, Brasil
+    coordinates:
+      lat: -17.3644346
+      lng: -56.7734733
+    en:
+      name: Porto Jofre, Poconé, Mato Grosso, Brazil
+  en:
+    continents:
+      - South America
+    countries:
+      - Brazil
+    regions:
+      - Mato Grosso
+      - Pantanal
+    card_locations:
+      - Transpantaneira
+      - Porto Jofre
+      - Pantanal
+    destinations:
+      - Poconé
+      - Transpantaneira
+      - Porto Jofre
+      - Mato Grosso Pantanal
+activities:
+  - activity_id: transpantaneira-crossing
+    name: Travessia da Transpantaneira
+  - activity_id: pantanal-wildlife
+    name: Observação da fauna do Pantanal
+  - activity_id: jaguar-safari
+    name: Safári para observação de onças
+trip_card:
+  overall_rating: 9
+  ratings:
+    nature: 10
+    experiences: 10
+    prices: 7
+    infrastructure: 7
+    accessibility: 7
+    culture: 10
+    safety: 10
+gallery:
+  title: Pantanal em imagens
+  collection_title: Pantanal, Brasil
+  photos:
+    - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-fcd6ed9f-6e2a-451d-bdce-048846ba7044/36254bd91bc3456576d71beab6f676fddb27b1ce3d46d86ff5e3f83dd5f7acf4-1200.jpg
+      thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-fcd6ed9f-6e2a-451d-bdce-048846ba7044/36254bd91bc3456576d71beab6f676fddb27b1ce3d46d86ff5e3f83dd5f7acf4-480.jpg
+      alt: Pessoa segura uma sucuri em uma área aberta e verde.
+      en:
+        alt: Person holding an anaconda in an open green area.
+    - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-e8771951-c7e1-4d74-9795-d9341d2b5a7c/852dd7825097221b115b0055271f7036a9e18de027f17a33649b7f2f9bf99475-1200.jpg
+      thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-e8771951-c7e1-4d74-9795-d9341d2b5a7c/852dd7825097221b115b0055271f7036a9e18de027f17a33649b7f2f9bf99475-480.jpg
+      alt: Casal posa em um barco durante um passeio pelo rio.
+      en:
+        alt: Couple posing in a boat during a river trip.
+    - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-0a7c6146-6b54-4230-a630-8b045b5a727a/281199ad9fb169843b2f392c3a0593ac95cfd813d9794418a5f2f7f34667039d-1200.jpg
+      thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-0a7c6146-6b54-4230-a630-8b045b5a727a/281199ad9fb169843b2f392c3a0593ac95cfd813d9794418a5f2f7f34667039d-480.jpg
+      alt: Casal faz um registro diante da vegetação com um guia ao lado.
+      en:
+        alt: Couple posing by the vegetation beside a guide.
+    - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-4c45774e-8d4b-43d1-a357-9032c6e058ef/7a5f5dd2b89f87a594c297a5cd0b802ea630af12ede0d7e6e3c60fd70c578466-1200.jpg
+      thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-4c45774e-8d4b-43d1-a357-9032c6e058ef/7a5f5dd2b89f87a594c297a5cd0b802ea630af12ede0d7e6e3c60fd70c578466-480.jpg
+      alt: Onça bocejando sobre um banco de areia entre galhos secos.
+      en:
+        alt: Jaguar yawning on a sandbank among dry branches.
+    - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-dcd62684-4486-4fe1-8c53-5c355e26360b/d741d1ba8b1746b458cdd661e641d2f5a58c7da5e7bd544e19452152143de6ef-1200.jpg
+      thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-dcd62684-4486-4fe1-8c53-5c355e26360b/d741d1ba8b1746b458cdd661e641d2f5a58c7da5e7bd544e19452152143de6ef-480.jpg
+      alt: Onça deitada entre a vegetação baixa e troncos às margens de um rio.
+      cover: true
+      focal_point:
+        x: 55
+        y: 50
+      en:
+        alt: Jaguar lying among low vegetation and logs by a riverbank.
+    - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-34b59ec9-34c6-4e92-ad55-f06f1e0fb9f5/f9b1428da12f1d07265d13437da307f4206665bbdd23474e53346a470f886236-1200.jpg
+      thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-34b59ec9-34c6-4e92-ad55-f06f1e0fb9f5/f9b1428da12f1d07265d13437da307f4206665bbdd23474e53346a470f886236-480.jpg
+      alt: Pegada de onça marcada na areia de uma estrada do Pantanal.
+      en:
+        alt: Jaguar paw print pressed into a sandy road in the Pantanal.
+    - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-c5fdf4f8-574e-442b-a97e-1d0faf399fb0/76fe3488d0c07d6c8662fbacd264a0d9ac44be6e5798e2a9b3d8fe88a7cb41b9-1200.jpg
+      thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-c5fdf4f8-574e-442b-a97e-1d0faf399fb0/76fe3488d0c07d6c8662fbacd264a0d9ac44be6e5798e2a9b3d8fe88a7cb41b9-480.jpg
+      alt: Grupo de viajantes e guias reunido em um barco no Pantanal.
+      en:
+        alt: Group of travellers and guides gathered in a boat in the Pantanal.
+  en:
+    title: Pantanal in pictures
+    collection_title: Pantanal, Brazil
+provenance:
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-pantanal-dates-map-2026-12-24
+    fields:
+      - dates
+      - duration_days
+      - duration_nights
+      - geography.representative_point.name
+  - source_type: external_source
+    verification_status: reviewed
+    source_id: https://nominatim.openstreetmap.org/search?format=jsonv2&limit=3&q=Porto%20Jofre%2C%20Mato%20Grosso%2C%20Brasil
+    fields:
+      - geography.representative_point.coordinates
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: WoPDO2VtGZo;X_aKX0EWw5M
+    fields:
+      - title
+      - summary
+      - activities
+  - source_type: transcript
+    verification_status: reviewed
+    source_id: WoPDO2VtGZo
+    fields:
+      - summary
+      - geography
+      - activities
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-pantanal-photo-selection-2026-12-24
+    fields:
+      - gallery.photos
+  - source_type: manual
+    verification_status: confirmed
+    source_id: owner-pantanal-trip-card-2026-12-24
+    fields:
+      - trip_card
+en:
+  title: 'Pantanal: Transpantaneira and jaguar safari'
+  summary: >
+    Five days in the Pantanal, crossing the Transpantaneira, exploring around
+    Porto Jofre, and spotting jaguars during a safari.

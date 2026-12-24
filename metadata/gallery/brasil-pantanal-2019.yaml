@@ -1,0 +1,254 @@
+collection_id: brasil-pantanal-2019
+photos:
+  - id: brasil-pantanal-2019-fcd6ed9f-6e2a-451d-bdce-048846ba7044
+    source_hash: 36254bd91bc3456576d71beab6f676fddb27b1ce3d46d86ff5e3f83dd5f7acf4
+    width: 2773
+    height: 3465
+    captured_at: 2019-12-24T15:47:34
+    variants:
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-fcd6ed9f-6e2a-451d-bdce-048846ba7044/36254bd91bc3456576d71beab6f676fddb27b1ce3d46d86ff5e3f83dd5f7acf4-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 69418
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-fcd6ed9f-6e2a-451d-bdce-048846ba7044/36254bd91bc3456576d71beab6f676fddb27b1ce3d46d86ff5e3f83dd5f7acf4-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 89352
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-fcd6ed9f-6e2a-451d-bdce-048846ba7044/36254bd91bc3456576d71beab6f676fddb27b1ce3d46d86ff5e3f83dd5f7acf4-1200.webp
+        format: webp
+        width: 1200
+        height: 1499
+        bytes: 377816
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-fcd6ed9f-6e2a-451d-bdce-048846ba7044/36254bd91bc3456576d71beab6f676fddb27b1ce3d46d86ff5e3f83dd5f7acf4-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1499
+        bytes: 499761
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-fcd6ed9f-6e2a-451d-bdce-048846ba7044/36254bd91bc3456576d71beab6f676fddb27b1ce3d46d86ff5e3f83dd5f7acf4-2400.webp
+        format: webp
+        width: 2400
+        height: 2999
+        bytes: 1188702
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-fcd6ed9f-6e2a-451d-bdce-048846ba7044/36254bd91bc3456576d71beab6f676fddb27b1ce3d46d86ff5e3f83dd5f7acf4-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 2999
+        bytes: 1676136
+  - id: brasil-pantanal-2019-e8771951-c7e1-4d74-9795-d9341d2b5a7c
+    source_hash: 852dd7825097221b115b0055271f7036a9e18de027f17a33649b7f2f9bf99475
+    width: 2871
+    height: 4308
+    captured_at: 2019-12-25T13:39:45
+    variants:
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-e8771951-c7e1-4d74-9795-d9341d2b5a7c/852dd7825097221b115b0055271f7036a9e18de027f17a33649b7f2f9bf99475-480.webp
+        format: webp
+        width: 480
+        height: 721
+        bytes: 75450
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-e8771951-c7e1-4d74-9795-d9341d2b5a7c/852dd7825097221b115b0055271f7036a9e18de027f17a33649b7f2f9bf99475-480.jpg
+        format: jpeg
+        width: 480
+        height: 721
+        bytes: 101698
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-e8771951-c7e1-4d74-9795-d9341d2b5a7c/852dd7825097221b115b0055271f7036a9e18de027f17a33649b7f2f9bf99475-1200.webp
+        format: webp
+        width: 1200
+        height: 1801
+        bytes: 329362
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-e8771951-c7e1-4d74-9795-d9341d2b5a7c/852dd7825097221b115b0055271f7036a9e18de027f17a33649b7f2f9bf99475-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1801
+        bytes: 491739
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-e8771951-c7e1-4d74-9795-d9341d2b5a7c/852dd7825097221b115b0055271f7036a9e18de027f17a33649b7f2f9bf99475-2400.webp
+        format: webp
+        width: 2400
+        height: 3601
+        bytes: 889810
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-e8771951-c7e1-4d74-9795-d9341d2b5a7c/852dd7825097221b115b0055271f7036a9e18de027f17a33649b7f2f9bf99475-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3601
+        bytes: 1510228
+  - id: brasil-pantanal-2019-0a7c6146-6b54-4230-a630-8b045b5a727a
+    source_hash: 281199ad9fb169843b2f392c3a0593ac95cfd813d9794418a5f2f7f34667039d
+    width: 1932
+    height: 2415
+    captured_at: 2019-12-25T13:28:53
+    variants:
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-0a7c6146-6b54-4230-a630-8b045b5a727a/281199ad9fb169843b2f392c3a0593ac95cfd813d9794418a5f2f7f34667039d-480.webp
+        format: webp
+        width: 480
+        height: 600
+        bytes: 83378
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-0a7c6146-6b54-4230-a630-8b045b5a727a/281199ad9fb169843b2f392c3a0593ac95cfd813d9794418a5f2f7f34667039d-480.jpg
+        format: jpeg
+        width: 480
+        height: 600
+        bytes: 103365
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-0a7c6146-6b54-4230-a630-8b045b5a727a/281199ad9fb169843b2f392c3a0593ac95cfd813d9794418a5f2f7f34667039d-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 323852
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-0a7c6146-6b54-4230-a630-8b045b5a727a/281199ad9fb169843b2f392c3a0593ac95cfd813d9794418a5f2f7f34667039d-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 464901
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-0a7c6146-6b54-4230-a630-8b045b5a727a/281199ad9fb169843b2f392c3a0593ac95cfd813d9794418a5f2f7f34667039d-1932.webp
+        format: webp
+        width: 1932
+        height: 2415
+        bytes: 614026
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-0a7c6146-6b54-4230-a630-8b045b5a727a/281199ad9fb169843b2f392c3a0593ac95cfd813d9794418a5f2f7f34667039d-1932.jpg
+        format: jpeg
+        width: 1932
+        height: 2415
+        bytes: 1037163
+  - id: brasil-pantanal-2019-4c45774e-8d4b-43d1-a357-9032c6e058ef
+    source_hash: 7a5f5dd2b89f87a594c297a5cd0b802ea630af12ede0d7e6e3c60fd70c578466
+    width: 1708
+    height: 1708
+    captured_at: 2019-12-25T14:25:16
+    variants:
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-4c45774e-8d4b-43d1-a357-9032c6e058ef/7a5f5dd2b89f87a594c297a5cd0b802ea630af12ede0d7e6e3c60fd70c578466-480.webp
+        format: webp
+        width: 480
+        height: 480
+        bytes: 94110
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-4c45774e-8d4b-43d1-a357-9032c6e058ef/7a5f5dd2b89f87a594c297a5cd0b802ea630af12ede0d7e6e3c60fd70c578466-480.jpg
+        format: jpeg
+        width: 480
+        height: 480
+        bytes: 108192
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-4c45774e-8d4b-43d1-a357-9032c6e058ef/7a5f5dd2b89f87a594c297a5cd0b802ea630af12ede0d7e6e3c60fd70c578466-1200.webp
+        format: webp
+        width: 1200
+        height: 1200
+        bytes: 375510
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-4c45774e-8d4b-43d1-a357-9032c6e058ef/7a5f5dd2b89f87a594c297a5cd0b802ea630af12ede0d7e6e3c60fd70c578466-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1200
+        bytes: 483261
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-4c45774e-8d4b-43d1-a357-9032c6e058ef/7a5f5dd2b89f87a594c297a5cd0b802ea630af12ede0d7e6e3c60fd70c578466-1708.webp
+        format: webp
+        width: 1708
+        height: 1708
+        bytes: 649780
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-4c45774e-8d4b-43d1-a357-9032c6e058ef/7a5f5dd2b89f87a594c297a5cd0b802ea630af12ede0d7e6e3c60fd70c578466-1708.jpg
+        format: jpeg
+        width: 1708
+        height: 1708
+        bytes: 914724
+  - id: brasil-pantanal-2019-dcd62684-4486-4fe1-8c53-5c355e26360b
+    source_hash: d741d1ba8b1746b458cdd661e641d2f5a58c7da5e7bd544e19452152143de6ef
+    width: 4620
+    height: 3080
+    captured_at: 2019-12-25T14:52:58
+    variants:
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-dcd62684-4486-4fe1-8c53-5c355e26360b/d741d1ba8b1746b458cdd661e641d2f5a58c7da5e7bd544e19452152143de6ef-480.webp
+        format: webp
+        width: 480
+        height: 320
+        bytes: 57536
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-dcd62684-4486-4fe1-8c53-5c355e26360b/d741d1ba8b1746b458cdd661e641d2f5a58c7da5e7bd544e19452152143de6ef-480.jpg
+        format: jpeg
+        width: 480
+        height: 320
+        bytes: 67370
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-dcd62684-4486-4fe1-8c53-5c355e26360b/d741d1ba8b1746b458cdd661e641d2f5a58c7da5e7bd544e19452152143de6ef-1200.webp
+        format: webp
+        width: 1200
+        height: 800
+        bytes: 248424
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-dcd62684-4486-4fe1-8c53-5c355e26360b/d741d1ba8b1746b458cdd661e641d2f5a58c7da5e7bd544e19452152143de6ef-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 800
+        bytes: 317851
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-dcd62684-4486-4fe1-8c53-5c355e26360b/d741d1ba8b1746b458cdd661e641d2f5a58c7da5e7bd544e19452152143de6ef-2400.webp
+        format: webp
+        width: 2400
+        height: 1600
+        bytes: 667898
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-dcd62684-4486-4fe1-8c53-5c355e26360b/d741d1ba8b1746b458cdd661e641d2f5a58c7da5e7bd544e19452152143de6ef-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1600
+        bytes: 951180
+  - id: brasil-pantanal-2019-34b59ec9-34c6-4e92-ad55-f06f1e0fb9f5
+    source_hash: f9b1428da12f1d07265d13437da307f4206665bbdd23474e53346a470f886236
+    width: 2739
+    height: 3424
+    captured_at: 2019-12-26T10:14:13
+    variants:
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-34b59ec9-34c6-4e92-ad55-f06f1e0fb9f5/f9b1428da12f1d07265d13437da307f4206665bbdd23474e53346a470f886236-480.webp
+        format: webp
+        width: 480
+        height: 601
+        bytes: 121048
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-34b59ec9-34c6-4e92-ad55-f06f1e0fb9f5/f9b1428da12f1d07265d13437da307f4206665bbdd23474e53346a470f886236-480.jpg
+        format: jpeg
+        width: 480
+        height: 601
+        bytes: 133900
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-34b59ec9-34c6-4e92-ad55-f06f1e0fb9f5/f9b1428da12f1d07265d13437da307f4206665bbdd23474e53346a470f886236-1200.webp
+        format: webp
+        width: 1200
+        height: 1500
+        bytes: 779874
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-34b59ec9-34c6-4e92-ad55-f06f1e0fb9f5/f9b1428da12f1d07265d13437da307f4206665bbdd23474e53346a470f886236-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 1500
+        bytes: 856201
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-34b59ec9-34c6-4e92-ad55-f06f1e0fb9f5/f9b1428da12f1d07265d13437da307f4206665bbdd23474e53346a470f886236-2400.webp
+        format: webp
+        width: 2400
+        height: 3000
+        bytes: 2469658
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-34b59ec9-34c6-4e92-ad55-f06f1e0fb9f5/f9b1428da12f1d07265d13437da307f4206665bbdd23474e53346a470f886236-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 3000
+        bytes: 2785396
+  - id: brasil-pantanal-2019-c5fdf4f8-574e-442b-a97e-1d0faf399fb0
+    source_hash: 76fe3488d0c07d6c8662fbacd264a0d9ac44be6e5798e2a9b3d8fe88a7cb41b9
+    width: 2576
+    height: 1932
+    captured_at: 2019-12-24T16:42:24
+    variants:
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-c5fdf4f8-574e-442b-a97e-1d0faf399fb0/76fe3488d0c07d6c8662fbacd264a0d9ac44be6e5798e2a9b3d8fe88a7cb41b9-480.webp
+        format: webp
+        width: 480
+        height: 360
+        bytes: 34964
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-c5fdf4f8-574e-442b-a97e-1d0faf399fb0/76fe3488d0c07d6c8662fbacd264a0d9ac44be6e5798e2a9b3d8fe88a7cb41b9-480.jpg
+        format: jpeg
+        width: 480
+        height: 360
+        bytes: 50322
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-c5fdf4f8-574e-442b-a97e-1d0faf399fb0/76fe3488d0c07d6c8662fbacd264a0d9ac44be6e5798e2a9b3d8fe88a7cb41b9-1200.webp
+        format: webp
+        width: 1200
+        height: 900
+        bytes: 121060
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-c5fdf4f8-574e-442b-a97e-1d0faf399fb0/76fe3488d0c07d6c8662fbacd264a0d9ac44be6e5798e2a9b3d8fe88a7cb41b9-1200.jpg
+        format: jpeg
+        width: 1200
+        height: 900
+        bytes: 212215
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-c5fdf4f8-574e-442b-a97e-1d0faf399fb0/76fe3488d0c07d6c8662fbacd264a0d9ac44be6e5798e2a9b3d8fe88a7cb41b9-2400.webp
+        format: webp
+        width: 2400
+        height: 1800
+        bytes: 304520
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-c5fdf4f8-574e-442b-a97e-1d0faf399fb0/76fe3488d0c07d6c8662fbacd264a0d9ac44be6e5798e2a9b3d8fe88a7cb41b9-2400.jpg
+        format: jpeg
+        width: 2400
+        height: 1800
+        bytes: 604282
