@@ -158,7 +158,6 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
     let slideshowFinished = false;
     let slideshowIndexes: number[] = [];
     let slideshowTimer = 0;
-    let slideshowControlsTimer = 0;
     let fullscreenRequested = false;
     const preferencesKey = 'odisseia-slideshow-preferences';
     const slideDurations = new Set(['3', '5', '10', '15', '30']);
@@ -199,16 +198,6 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
     const clearSlideshowTimer = () => {
       if (slideshowTimer) window.clearTimeout(slideshowTimer);
       slideshowTimer = 0;
-    };
-    const hideSlideshowControls = () => {
-      if (!slideshowActive) return;
-      dialog.classList.remove('is-slideshow-controls-visible');
-    };
-    const revealSlideshowControls = () => {
-      if (!slideshowActive) return;
-      dialog.classList.add('is-slideshow-controls-visible');
-      if (slideshowControlsTimer) window.clearTimeout(slideshowControlsTimer);
-      slideshowControlsTimer = window.setTimeout(hideSlideshowControls, 2600);
     };
     const updateSlideshowPause = () => {
       if (!slidePause) return;
@@ -370,9 +359,6 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
       slideshowFinished = false;
       slideshowIndexes = [];
       clearSlideshowTimer();
-      if (slideshowControlsTimer) window.clearTimeout(slideshowControlsTimer);
-      slideshowControlsTimer = 0;
-      dialog.classList.remove('gallery-viewer--slideshow', 'is-slideshow-controls-visible');
       if (slidePause) slidePause.hidden = true;
       if (slideStatus) slideStatus.textContent = '';
       document.body.style.overflow = previousOverflow;
@@ -417,23 +403,18 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
         opener = slideStart;
         previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
-        dialog.classList.add('gallery-viewer--slideshow', 'is-slideshow-controls-visible');
         dialog.showModal();
         show(0);
-        dialog.tabIndex = -1;
-        dialog.focus();
-        revealSlideshowControls();
+        close.focus();
         if (document.documentElement.requestFullscreen) {
           document.documentElement.requestFullscreen().then(() => {
             fullscreenRequested = true;
           }).catch((error) => {
             console.warn('Não foi possível ativar a tela cheia do slideshow.', error);
             slideStatus.textContent = s.fullscreenUnavailable;
-            revealSlideshowControls();
           });
         } else {
           slideStatus.textContent = s.fullscreenUnavailable;
-          revealSlideshowControls();
         }
       };
       const toggleSlideshow = () => {
@@ -462,9 +443,6 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
           toggleSlideshow();
         }
       });
-      dialog.addEventListener('pointermove', revealSlideshowControls, { passive: true });
-      dialog.addEventListener('pointerdown', revealSlideshowControls, { passive: true });
-      dialog.addEventListener('focusin', revealSlideshowControls);
       document.addEventListener('visibilitychange', () => {
         if (!slideshowActive) return;
         if (document.hidden) clearSlideshowTimer();

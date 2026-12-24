@@ -58,16 +58,6 @@ activities:
     name: Trilha de Skalna Czaszka
   - activity_id: bledne-skaly-szczeliniec
     name: Błędne Skały e Szczeliniec Wielki
-trip_card:
-  overall_rating: 9
-  ratings:
-    nature: 10
-    experiences: 10
-    prices: 8
-    infrastructure: 10
-    accessibility: 8
-    culture: 8
-    safety: 10
 provenance:
   - source_type: transcript
     verification_status: reviewed
@@ -105,11 +95,6 @@ provenance:
     source_id: xIml9j-usaE
     fields:
       - geography.destinations
-  - source_type: manual
-    verification_status: confirmed
-    source_id: owner-gory-stolowe-trip-card-2026-12-24
-    fields:
-      - trip_card
 en:
   title: 'Góry Stołowe: trails, rock formations, and mountain shelters'
   summary: >

@@ -77,15 +77,15 @@ budget:
   notes: |
     Médias relatadas: hospedagem por volta de 3.000 pesos filipinos; refeições em torno de 500 pesos, com pratos de 400 a 600 e nenhum acima de 700. Os valores são aproximados e não representam preços atuais. A tarifa exata do Firefly Watching não pôde ser confirmada na transcrição. Não há total: as quantias misturam médias, diárias e preços avulsos.
 trip_card:
-  overall_rating: 7
+  overall_rating: 6
   ratings:
     nature: 10
     experiences: 8
     food: 7
-    prices: 8
+    prices: 7
     infrastructure: 6
-    accessibility: 5
-    culture: 6
+    accessibility: 4
+    culture: 5
     safety: 7
 gallery:
   title: Praias e paisagens de Palawan
@@ -340,9 +340,6 @@ provenance:
       - Coron_planned_cancelled
       - geography.representative_point
       - trip_card.overall_rating
-      - trip_card.ratings.accessibility
-      - trip_card.ratings.culture
-      - trip_card.ratings.prices
       - dates.start_date
       - dates.year
       - dates.month
