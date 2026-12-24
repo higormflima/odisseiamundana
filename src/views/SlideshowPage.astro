@@ -1,0 +1,39 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import GalleryMasonry from '../components/GalleryMasonry.astro';
+import { getDictionary } from '../i18n/ui.ts';
+import '../styles/gallery.css';
+
+interface Props { collections: any[] }
+
+const { collections } = Astro.props;
+const t = getDictionary('pt');
+const photos = collections.flatMap((collection) => collection.photos);
+---
+
+<SiteLayout
+  lang="pt"
+  title={t.slideshow.title}
+  description={t.slideshow.description}
+  noindex
+  nofollow
+>
+  <div class="gallery-page slideshow-page">
+    <header class="slideshow-header">
+      <p class="eyebrow">{t.slideshow.eyebrow}</p>
+      <h1>{t.slideshow.heading}</h1>
+      <p class="gallery-intro">{t.slideshow.intro}</p>
+    </header>
+    <section class="gallery-section">
+      {photos.length > 0
+        ? <GalleryMasonry title={t.slideshow.allPhotos} photos={photos} lang="pt" slideshow />
+        : <p>{t.slideshow.empty}</p>}
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  .slideshow-header { max-width: 760px; }
+  .slideshow-header h1 { margin: 0 0 24px; font: 400 clamp(42px, 6vw, 74px)/1.04 var(--font-display); letter-spacing: -.03em; }
+  .slideshow-page .gallery-section { margin-top: 48px; }
+</style>

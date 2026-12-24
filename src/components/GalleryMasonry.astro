@@ -24,12 +24,14 @@ interface Props {
   title: string;
   photos: Photo[];
   filterCollections?: boolean;
+  slideshow?: boolean;
   lang?: Lang;
 }
 
-const { title, photos, filterCollections = false, lang = langFromUrl(Astro.url) } = Astro.props;
+const { title, photos, filterCollections = false, slideshow = false, lang = langFromUrl(Astro.url) } = Astro.props;
 const t = getDictionary(lang);
 const m = t.masonry;
+const s = t.slideshow;
 const continents = [...new Set(photos.flatMap((photo) => photo.geography.continents))].sort((a, b) => compareText(lang, a, b));
 ---
 
@@ -50,6 +52,21 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
         </div>
       </details>
       <label>{m.sort}<select data-sort><option value="recent">{m.recent}</option><option value="oldest">{m.oldest}</option><option value="random">{m.random}</option></select></label>
+      {slideshow && (
+        <div class="gallery-slideshow-settings">
+          <label>{s.duration}<select data-slide-duration>
+            <option value="3">{s.seconds(3)}</option>
+            <option value="5" selected>{s.seconds(5)}</option>
+            <option value="10">{s.seconds(10)}</option>
+            <option value="15">{s.seconds(15)}</option>
+            <option value="30">{s.seconds(30)}</option>
+          </select></label>
+          <label class="gallery-slideshow-checkbox"><input type="checkbox" data-slide-random /> {s.random}</label>
+          <label class="gallery-slideshow-checkbox"><input type="checkbox" data-slide-repeat checked /> {s.repeat}</label>
+          <button class="gallery-slideshow-start" type="button" data-slide-start>{s.start}</button>
+          <p class="gallery-slideshow-status" data-slide-settings-status aria-live="polite"></p>
+        </div>
+      )}
     </div>
     <p class="gallery-empty" data-empty hidden>{m.empty}</p>
     <div class="gallery-masonry-grid">
@@ -64,10 +81,12 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
       <div class="gallery-viewer-toolbar">
         <p data-counter aria-live="polite"></p>
         <div class="gallery-viewer-actions">
+          {slideshow && <button type="button" data-slide-pause hidden>{s.pause}</button>}
           <button type="button" data-zoom aria-label={m.zoomInLabel} aria-pressed="false">{m.zoomIn}</button>
           <button type="button" data-close aria-label={t.photoViewer.close}>×</button>
         </div>
       </div>
+      {slideshow && <p class="gallery-slideshow-status gallery-slideshow-status--viewer" data-slide-status aria-live="polite"></p>}
       <div class="gallery-viewer-stage">
         <button type="button" class="gallery-viewer-nav" data-previous aria-label={t.photoViewer.previous}>‹</button>
         <PhotoViewerFrame>
@@ -85,11 +104,13 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
 <script>
   import { visiblePhotoCount, wrappedPhotoIndex } from '../lib/galleryPagination.mjs';
   import { availableCountries, selectGalleryPhotos } from '../lib/gallerySearch.mjs';
+  import { nextSlideshowPosition, shuffleSlideshowIndexes } from '../lib/gallerySlideshow.mjs';
   import { pageLang } from '../i18n/config.ts';
   import { getDictionary } from '../i18n/ui.ts';
 
   const lang = pageLang();
   const t = getDictionary(lang);
+  const s = t.slideshow;
 
   document.querySelectorAll<HTMLElement>('[data-gallery-masonry]').forEach((gallery) => {
     const items = [...gallery.querySelectorAll<HTMLButtonElement>('.gallery-masonry-item')];
@@ -112,6 +133,13 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
     const clear = gallery.querySelector<HTMLButtonElement>('[data-clear]');
     const empty = gallery.querySelector<HTMLElement>('[data-empty]');
     const filterPanel = gallery.querySelector<HTMLDetailsElement>('.gallery-filter-panel');
+    const slideStart = gallery.querySelector<HTMLButtonElement>('[data-slide-start]');
+    const slideDuration = gallery.querySelector<HTMLSelectElement>('[data-slide-duration]');
+    const slideRandom = gallery.querySelector<HTMLInputElement>('[data-slide-random]');
+    const slideRepeat = gallery.querySelector<HTMLInputElement>('[data-slide-repeat]');
+    const slidePause = gallery.querySelector<HTMLButtonElement>('[data-slide-pause]');
+    const slideStatus = gallery.querySelector<HTMLElement>('[data-slide-status]');
+    const slideSettingsStatus = gallery.querySelector<HTMLElement>('[data-slide-settings-status]');
     if (!grid || !loadMore || !count || !dialog || !image || !imageWrap || !counter || !context || !close || !zoom || !photoData || !controls || !search || !continent || !country || !sort || !clear || !empty || !filterPanel) {
       throw new Error('A galeria não possui todos os controles necessários.');
     }
@@ -125,6 +153,14 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
     let previousOverflow = '';
     let startX: number | null = null;
     let layoutFrame = 0;
+    let slideshowActive = false;
+    let slideshowPaused = false;
+    let slideshowFinished = false;
+    let slideshowIndexes: number[] = [];
+    let slideshowTimer = 0;
+    let fullscreenRequested = false;
+    const preferencesKey = 'odisseia-slideshow-preferences';
+    const slideDurations = new Set(['3', '5', '10', '15', '30']);
 
     const layout = () => {
       layoutFrame = 0;
@@ -158,15 +194,82 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
       imageWrap.scrollTop = 0;
       imageWrap.scrollLeft = 0;
     };
+    const playbackIndexes = () => slideshowActive ? slideshowIndexes : activeIndexes;
+    const clearSlideshowTimer = () => {
+      if (slideshowTimer) window.clearTimeout(slideshowTimer);
+      slideshowTimer = 0;
+    };
+    const updateSlideshowPause = () => {
+      if (!slidePause) return;
+      slidePause.textContent = slideshowPaused ? s.resume : s.pause;
+    };
+    const preloadNextPhoto = () => {
+      if (!slideshowActive || slideshowIndexes.length < 2) return;
+      const next = nextSlideshowPosition(currentIndex, slideshowIndexes.length, 1, true);
+      const nextIndex = next === null ? 0 : next;
+      const preload = new Image();
+      preload.src = photos[slideshowIndexes[nextIndex]].src;
+    };
+    const scheduleSlideshow = () => {
+      clearSlideshowTimer();
+      if (!slideshowActive || slideshowPaused || !slideDuration) return;
+      slideshowTimer = window.setTimeout(() => moveSlideshow(1), Number(slideDuration.value) * 1000);
+    };
     const show = (index: number) => {
-      currentIndex = wrappedPhotoIndex(index, activeIndexes.length);
-      const photo = photos[activeIndexes[currentIndex]];
+      const indexes = playbackIndexes();
+      currentIndex = wrappedPhotoIndex(index, indexes.length);
+      const photo = photos[indexes[currentIndex]];
       image.src = photo.src;
       image.alt = photo.alt;
       context.textContent = photo.journeyContext || '';
       context.hidden = !photo.journeyContext;
-      counter.textContent = `${currentIndex + 1} / ${activeIndexes.length}`;
+      counter.textContent = `${currentIndex + 1} / ${indexes.length}`;
       setZoom(false);
+      preloadNextPhoto();
+      scheduleSlideshow();
+    };
+    function moveSlideshow(direction: number) {
+      if (!slideshowActive || !slideRepeat) return;
+      const next = nextSlideshowPosition(currentIndex, slideshowIndexes.length, direction, slideRepeat.checked);
+      if (next === null) {
+        slideshowPaused = true;
+        slideshowFinished = true;
+        clearSlideshowTimer();
+        updateSlideshowPause();
+        if (slideStatus) slideStatus.textContent = s.finished;
+        return;
+      }
+      slideshowFinished = false;
+      if (slideStatus) slideStatus.textContent = '';
+      show(next);
+    }
+    const saveSlideshowPreferences = () => {
+      if (!slideDuration || !slideRandom || !slideRepeat) return;
+      try {
+        localStorage.setItem(preferencesKey, JSON.stringify({
+          duration: slideDuration.value,
+          random: slideRandom.checked,
+          repeat: slideRepeat.checked,
+        }));
+        if (slideSettingsStatus) slideSettingsStatus.textContent = '';
+      } catch (error) {
+        console.error('Não foi possível salvar as preferências do slideshow.', error);
+        if (slideSettingsStatus) slideSettingsStatus.textContent = s.preferencesError;
+      }
+    };
+    const loadSlideshowPreferences = () => {
+      if (!slideDuration || !slideRandom || !slideRepeat) return;
+      try {
+        const raw = localStorage.getItem(preferencesKey);
+        if (!raw) return;
+        const preferences = JSON.parse(raw);
+        if (slideDurations.has(preferences.duration)) slideDuration.value = preferences.duration;
+        if (typeof preferences.random === 'boolean') slideRandom.checked = preferences.random;
+        if (typeof preferences.repeat === 'boolean') slideRepeat.checked = preferences.repeat;
+      } catch (error) {
+        console.error('Não foi possível carregar as preferências do slideshow.', error);
+        if (slideSettingsStatus) slideSettingsStatus.textContent = s.preferencesError;
+      }
     };
     const showMore = () => {
       visible = visiblePhotoCount(activeIndexes.length, visible);
@@ -208,10 +311,15 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
         if (noCollections) noCollections.hidden = cards.some((card) => !card.hidden);
       }
       showMore();
+      if (slideStart) {
+        slideStart.disabled = activeIndexes.length === 0;
+        slideStart.title = activeIndexes.length === 0 ? s.startDisabled : '';
+      }
     };
     updateCountries();
     applyFilters();
     controls.hidden = false;
+    loadSlideshowPreferences();
     const desktop = window.matchMedia('(min-width: 701px)');
     filterPanel.open = desktop.matches;
     desktop.addEventListener('change', (event) => { filterPanel.open = event.matches; });
@@ -236,6 +344,7 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
     });
     items.forEach((item) => item.querySelector('img')?.addEventListener('load', requestLayout));
     items.forEach((item, index) => item.addEventListener('click', () => {
+      slideshowActive = false;
       opener = item;
       show(activeIndexes.indexOf(index));
       previousOverflow = document.body.style.overflow;
@@ -245,27 +354,109 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
     }));
     close.addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
+      slideshowActive = false;
+      slideshowPaused = false;
+      slideshowFinished = false;
+      slideshowIndexes = [];
+      clearSlideshowTimer();
+      if (slidePause) slidePause.hidden = true;
+      if (slideStatus) slideStatus.textContent = '';
       document.body.style.overflow = previousOverflow;
       setZoom(false);
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch((error) => {
+          console.error('Não foi possível sair da tela cheia.', error);
+        });
+      }
+      fullscreenRequested = false;
       opener?.focus({ preventScroll: true });
     });
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) dialog.close();
     });
-    gallery.querySelector<HTMLButtonElement>('[data-previous]')?.addEventListener('click', () => show(currentIndex - 1));
-    gallery.querySelector<HTMLButtonElement>('[data-next]')?.addEventListener('click', () => show(currentIndex + 1));
+    gallery.querySelector<HTMLButtonElement>('[data-previous]')?.addEventListener('click', () => {
+      if (slideshowActive) moveSlideshow(-1);
+      else show(currentIndex - 1);
+    });
+    gallery.querySelector<HTMLButtonElement>('[data-next]')?.addEventListener('click', () => {
+      if (slideshowActive) moveSlideshow(1);
+      else show(currentIndex + 1);
+    });
     zoom.addEventListener('click', () => {
       const active = zoom.getAttribute('aria-pressed') !== 'true';
       setZoom(active);
       if (active) imageWrap.focus({ preventScroll: true });
     });
+    if (slideStart && slideDuration && slideRandom && slideRepeat && slidePause && slideStatus) {
+      const openSlideshow = () => {
+        if (activeIndexes.length === 0) {
+          slideSettingsStatus && (slideSettingsStatus.textContent = s.startDisabled);
+          return;
+        }
+        slideshowIndexes = slideRandom.checked ? shuffleSlideshowIndexes(activeIndexes) : [...activeIndexes];
+        slideshowActive = true;
+        slideshowPaused = false;
+        slideshowFinished = false;
+        slidePause.hidden = false;
+        updateSlideshowPause();
+        slideStatus.textContent = '';
+        opener = slideStart;
+        previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        dialog.showModal();
+        show(0);
+        close.focus();
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().then(() => {
+            fullscreenRequested = true;
+          }).catch((error) => {
+            console.warn('Não foi possível ativar a tela cheia do slideshow.', error);
+            slideStatus.textContent = s.fullscreenUnavailable;
+          });
+        } else {
+          slideStatus.textContent = s.fullscreenUnavailable;
+        }
+      };
+      const toggleSlideshow = () => {
+        if (slideshowFinished) {
+          slideshowFinished = false;
+          slideshowPaused = false;
+          show(0);
+        } else {
+          slideshowPaused = !slideshowPaused;
+        }
+        slideStatus.textContent = '';
+        updateSlideshowPause();
+        scheduleSlideshow();
+      };
+      slideStart.addEventListener('click', openSlideshow);
+      slidePause.addEventListener('click', toggleSlideshow);
+      slideDuration.addEventListener('change', () => { saveSlideshowPreferences(); scheduleSlideshow(); });
+      slideRandom.addEventListener('change', saveSlideshowPreferences);
+      slideRepeat.addEventListener('change', saveSlideshowPreferences);
+      document.addEventListener('fullscreenchange', () => {
+        if (fullscreenRequested && !document.fullscreenElement && dialog.open) dialog.close();
+      });
+      dialog.addEventListener('keydown', (event) => {
+        if (slideshowActive && event.code === 'Space' && event.target !== imageWrap) {
+          event.preventDefault();
+          toggleSlideshow();
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!slideshowActive) return;
+        if (document.hidden) clearSlideshowTimer();
+        else scheduleSlideshow();
+      });
+    }
     dialog.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
         event.preventDefault();
         dialog.close();
       } else if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && event.target !== imageWrap) {
         event.preventDefault();
-        show(currentIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+        if (slideshowActive) moveSlideshow(event.key === 'ArrowLeft' ? -1 : 1);
+        else show(currentIndex + (event.key === 'ArrowLeft' ? -1 : 1));
       }
     });
     imageWrap.addEventListener('pointerdown', (event) => {
@@ -275,7 +466,10 @@ const continents = [...new Set(photos.flatMap((photo) => photo.geography.contine
       if (startX === null) return;
       const delta = event.clientX - startX;
       startX = null;
-      if (Math.abs(delta) >= 45) show(currentIndex + (delta < 0 ? 1 : -1));
+      if (Math.abs(delta) >= 45) {
+        if (slideshowActive) moveSlideshow(delta < 0 ? 1 : -1);
+        else show(currentIndex + (delta < 0 ? 1 : -1));
+      }
     });
     imageWrap.addEventListener('pointercancel', () => { startX = null; });
   });

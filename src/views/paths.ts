@@ -25,14 +25,18 @@ export async function journeyPaths(lang: Lang) {
   }));
 }
 
-export async function galleryPaths(lang: Lang) {
-  const collections = buildGalleryCollections({
+export async function loadGalleryCollections(lang: Lang) {
+  return buildGalleryCollections({
     journeys: await getCollection('journeyMetadata'),
     pages: await getCollection('journeyPages'),
     base,
     lang,
     includeDrafts: import.meta.env.DEV,
   });
+}
+
+export async function galleryPaths(lang: Lang) {
+  const collections = await loadGalleryCollections(lang);
   return [
     { params: { path: undefined }, props: { collections } },
     ...collections.map((collection) => ({

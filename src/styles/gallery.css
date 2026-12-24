@@ -28,6 +28,14 @@ body:has(.gallery-page) { min-width: 0; }
 .gallery-controls input, .gallery-controls select, .gallery-controls button, .gallery-filter-panel summary { min-height: 44px; padding: 8px 12px; border: 1px solid var(--muted); border-radius: 6px; background: transparent; color: inherit; font: inherit; }
 .gallery-controls input, .gallery-controls select { color: var(--ink); max-width: 100%; }
 .gallery-controls button, .gallery-filter-panel summary { cursor: pointer; }
+.gallery-slideshow-settings { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; flex-basis: 100%; padding-top: 12px; border-top: 1px solid var(--line); }
+.gallery-controls .gallery-slideshow-checkbox { display: flex; min-height: 44px; align-items: center; gap: 8px; color: var(--ink); cursor: pointer; }
+.gallery-controls .gallery-slideshow-checkbox input { width: 18px; min-height: auto; accent-color: var(--accent-dark); }
+.gallery-controls .gallery-slideshow-start { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--white); font-weight: 700; }
+.gallery-controls .gallery-slideshow-start:hover { background: var(--nautical); }
+.gallery-controls .gallery-slideshow-start:disabled { cursor: not-allowed; opacity: .55; }
+.gallery-slideshow-status { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 13px; }
+.gallery-slideshow-status--viewer { flex: 0 0 auto; min-height: 20px; margin: 0; color: rgb(255 255 255 / 75%); text-align: center; }
 .gallery-controls input:focus-visible, .gallery-controls select:focus-visible, .gallery-controls button:focus-visible, .gallery-filter-panel summary:focus-visible { outline: var(--focus-outline); outline-offset: 3px; }
 .gallery-filter-fields { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; }
 .gallery-empty { color: var(--muted); }

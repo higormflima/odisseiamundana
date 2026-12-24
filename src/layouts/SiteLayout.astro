@@ -27,6 +27,8 @@ interface Props {
   canonicalPath?: string;
   /** Impede a indexação, por exemplo em páginas de redirecionamento. */
   noindex?: boolean;
+  /** Impede que robôs de busca sigam os links desta página. */
+  nofollow?: boolean;
   /** Inclui a página na busca interna; por padrão, segue `noindex`. */
   searchable?: boolean;
   /** Endereços da mesma página em cada idioma; gera hreflang e o seletor de idioma. */
@@ -51,6 +53,7 @@ const {
   ogType = 'website',
   canonicalPath,
   noindex = false,
+  nofollow = false,
   searchable = !noindex,
   alternates = {},
   modifiedTime,
@@ -110,7 +113,7 @@ const navigationLinks: NavigationLink[] = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {(noindex || nofollow) && <meta name="robots" content={`${noindex ? 'noindex' : 'index'}, ${nofollow ? 'nofollow' : 'follow'}`} />}
     {hasAlternates && alternateLinks.map(([alternateLang, path]) => (
       <link rel="alternate" hreflang={localeSettings[alternateLang].htmlLang} href={new URL(path, siteUrl).href} />
     ))}
@@ -147,7 +150,7 @@ const navigationLinks: NavigationLink[] = [
     <title>{pageTitle}</title>
     <slot name="head" />
   </head>
-  <body>
+  <body data-pagefind-ignore={searchable ? undefined : ''}>
     <header class="site-header">
       <div class="header-brand">
         <a class="wordmark" href={pathTo(lang, 'home')} aria-label={t.layout.homeLink}>

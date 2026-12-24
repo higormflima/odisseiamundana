@@ -1,0 +1,8 @@
+---
+import SlideshowPage from '../views/SlideshowPage.astro';
+import { loadGalleryCollections } from '../views/paths.ts';
+
+const collections = await loadGalleryCollections('pt');
+---
+
+<SlideshowPage collections={collections} />
