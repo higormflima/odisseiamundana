@@ -10,6 +10,14 @@ interface Props {
 
 const { projects, lang = langFromUrl(Astro.url) } = Astro.props;
 const t = getDictionary(lang).collaborations;
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const cardTitle = (project: any) => {
+  const title = String(project.title);
+  const partner = project.partner?.name;
+  if (!partner) return title;
+  const connector = lang === 'pt' ? 'com(?: a)?' : 'with';
+  return title.replace(new RegExp(`\\s+${connector}\\s+(?:a\\s+)?${escapeRegExp(partner)}\\s*$`, 'i'), '').trim();
+};
 ---
 <div class="collaboration-cards">
   {projects.map((project) => (
@@ -19,14 +27,13 @@ const t = getDictionary(lang).collaborations;
       </a>
       <div class="collaboration-card-copy">
         <p class="eyebrow">{project.kind === 'example' ? t.examplePrefix : ''}{project.destination} · {project.country}</p>
-        <h3>{project.title}</h3>
+        <h3>{cardTitle(project)}</h3>
         {project.partner && (
           <div class="collaboration-card-partner">
             {project.partner.logo && <img src={assetPath(project.partner.logo.src)} alt={project.partner.logo.alt} loading="lazy" decoding="async" />}
-            <span>{t.withPartner(project.partner.name)}</span>
+            <span>{project.partner.name}</span>
           </div>
         )}
-        {project.type && <p class="collaboration-card-type">{t.types[project.type as keyof typeof t.types]}</p>}
         <p>{project.description}</p>
         <a class="text-link" href={pathTo(lang, 'collaborations', project.collaboration_id)}>{project.kind === 'example' ? t.seeExample : t.seeProject} <span aria-hidden="true">→</span></a>
       </div>

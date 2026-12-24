@@ -87,18 +87,9 @@ gallery:
       alt: Casal faz um registro diante da vegetação com um guia ao lado.
       en:
         alt: Couple posing by the vegetation beside a guide.
-    - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-4c45774e-8d4b-43d1-a357-9032c6e058ef/7a5f5dd2b89f87a594c297a5cd0b802ea630af12ede0d7e6e3c60fd70c578466-1200.jpg
-      thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-4c45774e-8d4b-43d1-a357-9032c6e058ef/7a5f5dd2b89f87a594c297a5cd0b802ea630af12ede0d7e6e3c60fd70c578466-480.jpg
-      alt: Onça bocejando sobre um banco de areia entre galhos secos.
-      en:
-        alt: Jaguar yawning on a sandbank among dry branches.
     - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-dcd62684-4486-4fe1-8c53-5c355e26360b/d741d1ba8b1746b458cdd661e641d2f5a58c7da5e7bd544e19452152143de6ef-1200.jpg
       thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-dcd62684-4486-4fe1-8c53-5c355e26360b/d741d1ba8b1746b458cdd661e641d2f5a58c7da5e7bd544e19452152143de6ef-480.jpg
       alt: Onça deitada entre a vegetação baixa e troncos às margens de um rio.
-      cover: true
-      focal_point:
-        x: 55
-        y: 50
       en:
         alt: Jaguar lying among low vegetation and logs by a riverbank.
     - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-34b59ec9-34c6-4e92-ad55-f06f1e0fb9f5/f9b1428da12f1d07265d13437da307f4206665bbdd23474e53346a470f886236-1200.jpg
@@ -111,6 +102,22 @@ gallery:
       alt: Grupo de viajantes e guias reunido em um barco no Pantanal.
       en:
         alt: Group of travellers and guides gathered in a boat in the Pantanal.
+    - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-52a33636-d038-4ae3-9c76-f26d14fc6bc9/354497ae26f2e6f13c10bdb837bddc278b00622c99bb817c3fab50f22c881753-1024.jpg
+      thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-52a33636-d038-4ae3-9c76-f26d14fc6bc9/354497ae26f2e6f13c10bdb837bddc278b00622c99bb817c3fab50f22c881753-480.jpg
+      alt: Caminhão verde de safári parado em uma estrada de terra da Transpantaneira.
+      en:
+        alt: Green safari truck parked on a dirt road along the Transpantaneira.
+    - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-cfb803ab-5374-485f-9162-54451724c3a8/3b12212d65ae0e158a6de453dd9ae904066176ce7c255c5a832ed4fc97280ac9-960.jpg
+      thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-cfb803ab-5374-485f-9162-54451724c3a8/3b12212d65ae0e158a6de453dd9ae904066176ce7c255c5a832ed4fc97280ac9-480.jpg
+      alt: Barco aberto navega por um rio cercado por vegetação no Pantanal.
+      en:
+        alt: Open boat navigating a river surrounded by vegetation in the Pantanal.
+    - src: media/collaborations/jaguar-ecological-reserve-yawning-cover.jpg
+      thumbnail: media/collaborations/jaguar-ecological-reserve-yawning-cover-480.jpg
+      alt: Onça bocejando sobre um banco de areia entre galhos secos.
+      cover: true
+      en:
+        alt: Jaguar yawning on a sandbank among dry branches.
   en:
     title: Pantanal in pictures
     collection_title: Pantanal, Brazil

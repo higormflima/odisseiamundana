@@ -109,7 +109,7 @@ const metadataPath = `metadata/collaborations/${project.collaboration_id}.yaml`;
         </div>
       </section>
     )}
-    {photos.length > 0 && <section class="collaboration-media"><PhotoGallery title={c.photos} photos={photos} variant="featured" lang={lang} /></section>}
+    {photos.length > 0 && <section class="collaboration-media"><PhotoGallery title={c.photos} photos={photos} variant="masonry" lang={lang} /></section>}
     {project.videos?.length > 0 && (
       <section class="collaboration-media" aria-labelledby="videos-title">
         <h2 id="videos-title">{c.videos}</h2>

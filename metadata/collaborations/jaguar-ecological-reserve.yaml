@@ -1,0 +1,123 @@
+collaboration_id: jaguar-ecological-reserve
+status: published
+kind: project
+title: Pantanal com a Jaguar Ecological Reserve
+description: >
+  Três noites no Pantanal para descobrir a fauna regional em safáris guiados
+  e conhecer a experiência de uma família pantaneira.
+destination: Pantanal Mato-Grossense
+country: Brasil
+en:
+  title: Pantanal with Jaguar Ecological Reserve
+  description: >
+    Three nights in the Pantanal discovering local wildlife on guided safaris
+    and experiencing the hospitality of a Pantaneiro family.
+  destination: Mato Grosso Pantanal
+  country: Brazil
+  received:
+    - A double room for three nights.
+    - Day and night safaris on foot, by car, and by boat.
+  delivered:
+    - YouTube videos.
+    - Photographs.
+    - Social media posts.
+date:
+  year: 2019
+  month: 12
+  day: 23
+cover:
+  src: media/collaborations/jaguar-ecological-reserve-yawning-cover.jpg
+  thumbnail: media/collaborations/jaguar-ecological-reserve-yawning-cover-480.jpg
+  alt: Onça bocejando sobre um banco de areia entre galhos secos.
+  width: 1117
+  height: 768
+  en:
+    alt: Jaguar yawning on a sandbank among dry branches.
+photos:
+  - src: media/collaborations/jaguar-ecological-reserve-yawning-cover.jpg
+    thumbnail: media/collaborations/jaguar-ecological-reserve-yawning-cover-480.jpg
+    alt: Onça bocejando sobre um banco de areia entre galhos secos.
+    width: 1117
+    height: 768
+    en:
+      alt: Jaguar yawning on a sandbank among dry branches.
+  - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-fcd6ed9f-6e2a-451d-bdce-048846ba7044/36254bd91bc3456576d71beab6f676fddb27b1ce3d46d86ff5e3f83dd5f7acf4-1200.jpg
+    thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-fcd6ed9f-6e2a-451d-bdce-048846ba7044/36254bd91bc3456576d71beab6f676fddb27b1ce3d46d86ff5e3f83dd5f7acf4-480.jpg
+    alt: Pessoa segura uma sucuri em uma área aberta e verde.
+    en:
+      alt: Person holding an anaconda in an open green area.
+  - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-e8771951-c7e1-4d74-9795-d9341d2b5a7c/852dd7825097221b115b0055271f7036a9e18de027f17a33649b7f2f9bf99475-1200.jpg
+    thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-e8771951-c7e1-4d74-9795-d9341d2b5a7c/852dd7825097221b115b0055271f7036a9e18de027f17a33649b7f2f9bf99475-480.jpg
+    alt: Casal posa em um barco durante um passeio pelo rio.
+    en:
+      alt: Couple posing in a boat during a river trip.
+  - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-0a7c6146-6b54-4230-a630-8b045b5a727a/281199ad9fb169843b2f392c3a0593ac95cfd813d9794418a5f2f7f34667039d-1200.jpg
+    thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-0a7c6146-6b54-4230-a630-8b045b5a727a/281199ad9fb169843b2f392c3a0593ac95cfd813d9794418a5f2f7f34667039d-480.jpg
+    alt: Casal faz um registro diante da vegetação com um guia ao lado.
+    en:
+      alt: Couple posing by the vegetation beside a guide.
+  - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-dcd62684-4486-4fe1-8c53-5c355e26360b/d741d1ba8b1746b458cdd661e641d2f5a58c7da5e7bd544e19452152143de6ef-1200.jpg
+    thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-dcd62684-4486-4fe1-8c53-5c355e26360b/d741d1ba8b1746b458cdd661e641d2f5a58c7da5e7bd544e19452152143de6ef-480.jpg
+    alt: Onça deitada entre a vegetação baixa e troncos às margens de um rio.
+    en:
+      alt: Jaguar lying among low vegetation and logs by a riverbank.
+  - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-c5fdf4f8-574e-442b-a97e-1d0faf399fb0/76fe3488d0c07d6c8662fbacd264a0d9ac44be6e5798e2a9b3d8fe88a7cb41b9-1200.jpg
+    thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-c5fdf4f8-574e-442b-a97e-1d0faf399fb0/76fe3488d0c07d6c8662fbacd264a0d9ac44be6e5798e2a9b3d8fe88a7cb41b9-480.jpg
+    alt: Grupo de viajantes e guias reunido em um barco no Pantanal.
+    en:
+      alt: Group of travellers and guides gathered in a boat in the Pantanal.
+  - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-34b59ec9-34c6-4e92-ad55-f06f1e0fb9f5/f9b1428da12f1d07265d13437da307f4206665bbdd23474e53346a470f886236-1200.jpg
+    thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-34b59ec9-34c6-4e92-ad55-f06f1e0fb9f5/f9b1428da12f1d07265d13437da307f4206665bbdd23474e53346a470f886236-480.jpg
+    alt: Pegada de onça marcada na areia de uma estrada do Pantanal.
+    en:
+      alt: Jaguar paw print pressed into a sandy road in the Pantanal.
+  - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-52a33636-d038-4ae3-9c76-f26d14fc6bc9/354497ae26f2e6f13c10bdb837bddc278b00622c99bb817c3fab50f22c881753-1024.jpg
+    thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-52a33636-d038-4ae3-9c76-f26d14fc6bc9/354497ae26f2e6f13c10bdb837bddc278b00622c99bb817c3fab50f22c881753-480.jpg
+    alt: Caminhão verde de safári parado em uma estrada de terra da Transpantaneira.
+    en:
+      alt: Green safari truck parked on a dirt road along the Transpantaneira.
+  - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-cfb803ab-5374-485f-9162-54451724c3a8/3b12212d65ae0e158a6de453dd9ae904066176ce7c255c5a832ed4fc97280ac9-960.jpg
+    thumbnail: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-cfb803ab-5374-485f-9162-54451724c3a8/3b12212d65ae0e158a6de453dd9ae904066176ce7c255c5a832ed4fc97280ac9-480.jpg
+    alt: Barco aberto navega por um rio cercado por vegetação no Pantanal.
+    en:
+      alt: Open boat navigating a river surrounded by vegetation in the Pantanal.
+partner:
+  name: Jaguar Ecological Reserve
+  description: >
+    Reserva ecológica e hospedagem familiar no Pantanal Norte, conduzida por
+    proprietários pantaneiros e guias locais com conhecimento da fauna, da
+    cultura e da história da região.
+  logo:
+    src: media/collaborations/jaguar-ecological-reserve-logo.png
+    alt: Logotipo da Jaguar Ecological Reserve, com uma onça pintada e o nome da reserva.
+    width: 281
+    height: 102
+    en:
+      alt: Jaguar Ecological Reserve logo, with a spotted jaguar and the reserve's name.
+  address: "Rodovia Transpantaneira, km 110, Poconé, Mato Grosso, Brasil."
+  website: https://jaguarreserve.com/
+  instagram: https://www.instagram.com/jaguarecologicalreserve/
+  whatsapp: "+55 65 9958-4306"
+  en:
+    description: >
+      An ecological reserve and family-run lodge in the northern Pantanal,
+      operated by Pantaneiro owners and local guides with deep knowledge of
+      the region's wildlife, culture, and history.
+    address: "Transpantaneira Highway, km 110, Poconé, Mato Grosso, Brazil."
+type: exchange
+received:
+  - Quarto de casal durante três noites.
+  - Safáris diurnos e noturnos, a pé, de carro e de barco.
+delivered:
+  - Vídeos no YouTube.
+  - Fotografias.
+  - Publicações em redes sociais.
+videos:
+  - id: WoPDO2VtGZo
+    title: Atravessamos a Transpantaneira e chegamos no Pantanal
+    en:
+      title: We crossed the Transpantaneira and reached the Pantanal
+  - id: X_aKX0EWw5M
+    title: Encontramos duas onças no safári pelo Pantanal
+    en:
+      title: We found two jaguars on our Pantanal safari

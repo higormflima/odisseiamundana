@@ -14,7 +14,6 @@
 .collaboration-card-copy > p:not(.eyebrow) { color: var(--muted); line-height: 1.7; }
 .collaboration-card-partner { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: var(--muted); font-size: 13px; font-weight: 700; }
 .collaboration-card-partner img { max-width: 90px; max-height: 48px; object-fit: contain; }
-.collaboration-card-type { font-size: 13px; font-weight: 700; }
 .collaboration-contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 90px); padding-top: 56px; border-top: 1px solid var(--line); }
 .collaboration-inline-link { color: var(--accent-dark); text-decoration: underline; overflow-wrap: anywhere; }
 .collaboration-form { display: grid; gap: 16px; }
@@ -30,7 +29,7 @@
 .collaboration-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 32px; }
 .collaboration-hero h1 { font-size: clamp(44px, 5vw, 72px); }
 .collaboration-hero-copy > p:last-child { margin: 22px 0 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
-.collaboration-hero img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.collaboration-hero img { display: block; width: 100%; height: auto; max-height: min(72vh, 700px); object-fit: contain; }
 .collaboration-example { margin: 28px 0 0; padding: 16px 20px; border-left: 3px solid var(--copper); background: var(--surface); line-height: 1.6; }
 .collaboration-reading, .collaboration-partner, .collaboration-media, .collaboration-detail-cta { margin-top: 76px; }
 .collaboration-reading { max-width: 820px; }
@@ -49,7 +48,7 @@
 @media (max-width: 700px) {
   .collaborations-page, .collaboration-detail { padding: 56px 24px 80px; }
   .collaboration-cards, .collaboration-contact, .collaboration-hero, .collaboration-exchange, .collaboration-videos { grid-template-columns: 1fr; }
-  .collaboration-hero img { order: -1; }
+  .collaboration-hero img { order: -1; max-height: none; }
   .collaboration-partner { flex-direction: column; padding: 24px; }
   .collaboration-partner img { align-self: start; }
   .collaboration-reading, .collaboration-partner, .collaboration-media, .collaboration-detail-cta { margin-top: 56px; }

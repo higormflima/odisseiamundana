@@ -252,3 +252,53 @@ photos:
         width: 2400
         height: 1800
         bytes: 604282
+  - id: brasil-pantanal-2019-52a33636-d038-4ae3-9c76-f26d14fc6bc9
+    source_hash: 354497ae26f2e6f13c10bdb837bddc278b00622c99bb817c3fab50f22c881753
+    width: 1024
+    height: 768
+    variants:
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-52a33636-d038-4ae3-9c76-f26d14fc6bc9/354497ae26f2e6f13c10bdb837bddc278b00622c99bb817c3fab50f22c881753-480.webp
+        format: webp
+        width: 480
+        height: 360
+        bytes: 51780
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-52a33636-d038-4ae3-9c76-f26d14fc6bc9/354497ae26f2e6f13c10bdb837bddc278b00622c99bb817c3fab50f22c881753-480.jpg
+        format: jpeg
+        width: 480
+        height: 360
+        bytes: 63741
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-52a33636-d038-4ae3-9c76-f26d14fc6bc9/354497ae26f2e6f13c10bdb837bddc278b00622c99bb817c3fab50f22c881753-1024.webp
+        format: webp
+        width: 1024
+        height: 768
+        bytes: 221866
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-52a33636-d038-4ae3-9c76-f26d14fc6bc9/354497ae26f2e6f13c10bdb837bddc278b00622c99bb817c3fab50f22c881753-1024.jpg
+        format: jpeg
+        width: 1024
+        height: 768
+        bytes: 289722
+  - id: brasil-pantanal-2019-cfb803ab-5374-485f-9162-54451724c3a8
+    source_hash: 3b12212d65ae0e158a6de453dd9ae904066176ce7c255c5a832ed4fc97280ac9
+    width: 960
+    height: 544
+    variants:
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-cfb803ab-5374-485f-9162-54451724c3a8/3b12212d65ae0e158a6de453dd9ae904066176ce7c255c5a832ed4fc97280ac9-480.webp
+        format: webp
+        width: 480
+        height: 272
+        bytes: 36772
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-cfb803ab-5374-485f-9162-54451724c3a8/3b12212d65ae0e158a6de453dd9ae904066176ce7c255c5a832ed4fc97280ac9-480.jpg
+        format: jpeg
+        width: 480
+        height: 272
+        bytes: 44150
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-cfb803ab-5374-485f-9162-54451724c3a8/3b12212d65ae0e158a6de453dd9ae904066176ce7c255c5a832ed4fc97280ac9-960.webp
+        format: webp
+        width: 960
+        height: 544
+        bytes: 164362
+      - src: media/gallery/brasil-pantanal-2019/brasil-pantanal-2019-cfb803ab-5374-485f-9162-54451724c3a8/3b12212d65ae0e158a6de453dd9ae904066176ce7c255c5a832ed4fc97280ac9-960.jpg
+        format: jpeg
+        width: 960
+        height: 544
+        bytes: 162378

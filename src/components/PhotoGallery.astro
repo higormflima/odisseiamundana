@@ -28,7 +28,7 @@ interface Props {
   title?: string;
   photos?: Photo[];
   images?: VideoImage[];
-  variant?: 'editorial' | 'featured' | 'compact';
+  variant?: 'editorial' | 'featured' | 'compact' | 'masonry';
   lang?: Lang;
 }
 
@@ -42,7 +42,7 @@ const photoCount = lightboxPhotos.length;
 
 {photoCount > 0 && (
   <section
-    class:list={['photo-gallery', 'photo-gallery--editorial', { 'photo-gallery--featured': variant === 'featured', 'photo-gallery--compact': variant === 'compact' }]}
+    class:list={['photo-gallery', 'photo-gallery--editorial', { 'photo-gallery--featured': variant === 'featured', 'photo-gallery--compact': variant === 'compact', 'photo-gallery--masonry': variant === 'masonry' }]}
     aria-label={title}
     data-photos={JSON.stringify(lightboxPhotos.map((photo) => ({ src: photo.src, alt: photo.alt, caption: photo.caption || '', journeyContext: photo.journeyContext || '' })))}
   >
@@ -205,7 +205,7 @@ const photoCount = lightboxPhotos.length;
 
     document.querySelectorAll('.photo-gallery--editorial').forEach((gallery) => {
       const mosaic = gallery.querySelector('.photo-mosaic');
-      if (mosaic && !gallery.classList.contains('photo-gallery--featured') && !gallery.classList.contains('photo-gallery--compact')) {
+      if (mosaic && !gallery.classList.contains('photo-gallery--featured') && !gallery.classList.contains('photo-gallery--compact') && !gallery.classList.contains('photo-gallery--masonry')) {
         const layout = () => layoutMosaic(mosaic);
         layout();
         if (typeof ResizeObserver !== 'undefined') new ResizeObserver(layout).observe(mosaic);
@@ -305,6 +305,12 @@ const photoCount = lightboxPhotos.length;
   .photo-gallery--compact .photo-mosaic::after { display: none; }
   .photo-gallery--compact .photo-mosaic-item { width: 100%; aspect-ratio: 4 / 3; }
   .photo-gallery--editorial.photo-gallery--compact .photo-mosaic-item img { object-fit: contain; }
+  .photo-gallery--masonry .photo-mosaic { display: block; columns: 3; column-gap: 8px; max-height: none; overflow: visible; }
+  .photo-gallery--masonry .photo-mosaic::after { display: none; }
+  .photo-gallery--masonry .photo-mosaic-item { display: inline-block; width: 100%; margin: 0 0 8px; aspect-ratio: auto; break-inside: avoid; }
+  .photo-gallery--masonry .photo-mosaic-item img { height: auto; object-fit: contain; }
+  @media (max-width: 760px) { .photo-gallery--masonry .photo-mosaic { columns: 2; } }
+  @media (max-width: 440px) { .photo-gallery--masonry .photo-mosaic { columns: 1; } }
   .photo-mosaic-more { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(24 23 22 / 56%); color: white; font: 700 16px/1.4 var(--font-body); text-align: center; }
   .photo-mosaic-more[hidden] { display: none; }
   .photo-lightbox:not([open]) { display: none; }
