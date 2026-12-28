@@ -67,8 +67,15 @@ export async function motorhomeSystemPaths(lang: Lang) {
   const pages = inLanguage(await getCollection('motorhomeSystemPages'), lang).filter((entry) => isVisible(entry.data.status));
   return Promise.all(pages.map(async (entry) => {
     const metadata = await projectMetadata(entry);
+    if (entry.data.view === 'layout-model') {
+      if (!metadata.data.layout_model) throw new Error(`Página de modelo 3D sem layout_model: ${metadata.id}`);
+      return {
+        params: { projectId: metadata.id, pageId: entry.data.page_id },
+        props: { entry, project: metadata.data, metadataPath: metadata.filePath },
+      };
+    }
     const playlist = await loadMotorhomePlaylist(metadata.data, resolve('imports', 'youtube', 'channel'));
-    const topic = buildMotorhomeSystemPage(metadata.data, entry.data.system_ids, playlist, entry.data.featured_video_id);
+    const topic = buildMotorhomeSystemPage(metadata.data, entry.data.system_ids ?? [], playlist, entry.data.featured_video_id);
     return {
       params: { projectId: metadata.id, pageId: entry.data.page_id },
       props: { entry, project: metadata.data, topic, metadataPath: metadata.filePath },

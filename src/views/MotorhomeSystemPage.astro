@@ -35,7 +35,7 @@ const topic = {
   ...sourceTopic,
   ...Object.fromEntries(groups.map(({ field }) => [field, [...new Set(localizedSystems.flatMap((system) => system[field] ?? []))]])),
 };
-const rows = buildSystemCostRows(project.cost_items ?? [], entry.data.system_ids, lang);
+const rows = buildSystemCostRows(project.cost_items ?? [], entry.data.system_ids ?? [], lang);
 const hasAttributes = groups.some(({ field }) => topic[field].length > 0);
 const versions = await getCollection('motorhomeSystemPages', (page) =>
   page.data.project_id.id === entry.data.project_id.id && page.data.page_id === entry.data.page_id && page.data.status === 'published');

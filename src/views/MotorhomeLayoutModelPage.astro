@@ -1,0 +1,53 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import MotorhomeLayoutModel from '../components/MotorhomeLayoutModel.astro';
+import MotorhomeStepNavigation from '../components/MotorhomeStepNavigation.astro';
+import type { Lang } from '../i18n/config.ts';
+import { mdxExcerpt } from '../i18n/seo.ts';
+import { alternatesFor, pathTo } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+import { lastModified } from '../lib/lastModified.ts';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'motorhomeSystemPages'>;
+  project: any;
+  metadataPath?: string;
+}
+
+const { lang, entry, project, metadataPath } = Astro.props;
+const t = getDictionary(lang);
+const { Content } = await render(entry);
+const isDraft = entry.data.status !== 'published';
+const versions = await getCollection('motorhomeSystemPages', (page) =>
+  page.data.project_id.id === entry.data.project_id.id && page.data.page_id === entry.data.page_id && page.data.status === 'published');
+const alternates = alternatesFor('motorhomes', [project.project_id, entry.data.page_id], {
+  en: versions.some((page) => page.data.language === 'en'),
+});
+---
+
+<SiteLayout
+  lang={lang}
+  title={entry.data.title}
+  description={mdxExcerpt(entry.body ?? '')}
+  alternates={alternates}
+  noindex={isDraft}
+  modifiedTime={lastModified([entry.filePath, metadataPath])}
+>  <article class="story-page layout-model-page">
+    <a class="back-link" href={pathTo(lang, 'motorhomes', project.project_id)}>← {t.motorhome.model.backToCamper}</a>
+    {isDraft && <p class="eyebrow draft-label">{t.common.draftPreview}</p>}
+    <header class="story-header"><h1>{entry.data.title}</h1></header>
+    <div class="story-body"><Content /></div>
+
+    <MotorhomeLayoutModel projectId={project.project_id} lang={lang} />
+
+    <MotorhomeStepNavigation projectId={project.project_id} pageId={entry.data.page_id} lang={lang} />
+  </article>
+</SiteLayout>
+
+<style>
+  .layout-model-page { padding-top: var(--space-5); }
+  .back-link { display: inline-block; margin-bottom: var(--space-5); }
+  .draft-label { margin-bottom: var(--space-4); }
+</style>

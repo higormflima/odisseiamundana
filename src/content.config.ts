@@ -72,15 +72,20 @@ const motorhomeSystemPages = defineCollection({
     project_id: reference('motorhomeProjectMetadata'),
     page_id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     featured_video_id: z.string().regex(/^[A-Za-z0-9_-]{11}$/).optional(),
+    // `systems` (padrão) reúne etapas do YAML; `layout-model` exibe o modelo 3D de `layout_model`.
+    view: z.enum(['systems', 'layout-model']).default('systems'),
     system_ids: z.array(z.string().min(1)).min(1).refine(
       (ids) => new Set(ids).size === ids.length,
       'As etapas de uma página não podem se repetir.',
-    ),
+    ).optional(),
     title: z.string(),
     language: z.enum(['pt', 'en']),
     status: z.enum(['draft', 'reviewed', 'published']),
     sort_order: z.number().int(),
-  }),
+  }).refine(
+    (page) => page.view === 'layout-model' || page.system_ids !== undefined,
+    'Páginas de sistemas exigem system_ids.',
+  ),
 });
 
 export const collections = {

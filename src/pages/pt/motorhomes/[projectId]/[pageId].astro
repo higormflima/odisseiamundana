@@ -1,8 +1,11 @@
 ---
 import MotorhomeSystemPage from '../../../../views/MotorhomeSystemPage.astro';
+import MotorhomeLayoutModelPage from '../../../../views/MotorhomeLayoutModelPage.astro';
 import { motorhomeSystemPaths } from '../../../../views/paths.ts';
 
 export const getStaticPaths = () => motorhomeSystemPaths('pt');
 ---
 
-<MotorhomeSystemPage lang="pt" {...Astro.props} />
+{Astro.props.entry.data.view === 'layout-model'
+  ? <MotorhomeLayoutModelPage lang="pt" {...Astro.props} />
+  : <MotorhomeSystemPage lang="pt" {...Astro.props} />}

@@ -5,7 +5,8 @@ en:
   title: FIAT Ducato Camper
   summary: Our 1997 Fiat Ducato camper, a new home on wheels for our adventures in Europe.
   notes: >-
-    Specification sheet received in 2026: length 6.0 m, height 3.10 m,
+    Specification sheet received in 2026: length 5.45 m (measured by the owner on
+    12/28/2026), height 3.06 m (measured by the owner, including the solar panel),
     maximum authorized mass 2,800 kg, five registered seats, and
     144,932 km on the date of the sheet. Technical inspection on 05/10/2026.
     Reported maintenance: timing belt at 101,000 km; oil change on
@@ -21,7 +22,8 @@ en:
 vehicle_model: Fiat Ducato 1997
 chassis: Motor 1.9 diesel e câmbio manual de cinco marchas.
 notes: >-
-  Ficha recebida em 2026: comprimento de 6,0 m, altura de 3,10 m,
+  Ficha recebida em 2026: comprimento de 5,45 m (medido pelo proprietário em
+  28/12/2026), altura de 3,06 m (medida pelo proprietário, com o painel solar),
   massa máxima autorizada de 2.800 kg, cinco lugares registrados e
   144.932 km na data da ficha. Inspeção técnica em 05/10/2026.
   Manutenção informada: correia dentada aos 101.000 km; troca de óleo em
@@ -42,6 +44,432 @@ photo_gallery:
       - left-side
       - rear
       - right-side
+      - three-quarter-left
+      - roof-solar-panel
+      - interior-forward
+      - interior-rear
+      - alcove-bed
+      - bathroom
+      - cab
+layout_model:
+  status: published
+  exterior:
+    length: 5.45
+    width: 2.16
+    height: 2.96
+    cab_length: 2.10
+    cell_length: 3.35
+    cab_width: 1.98
+    cab_height: 2.02
+    front_axle: 0.68
+    wheelbase: 2.92
+    wheel_radius: 0.33
+    skirt_bottom: 0.33
+    cell_bottom: 0.67
+    stripe:
+      bottom: 1.15
+      top: 1.28
+    alcove_bottom: 2.15
+    alcove_bottom_front: 0.53
+    alcove_front: 0.29
+    floor_height: 0.80
+    wall_thickness: 0.03
+    roof_thickness: 0.08
+    interior_height: 2.00
+    cab_floor: 0.55
+    dashboard: 1.15
+  openings:
+    - opening_id: alcove-window
+      kind: window
+      side: left
+      along: 0.99
+      bottom: 2.42
+      width: 0.80
+      height: 0.38
+    - opening_id: service-hatch
+      kind: hatch
+      side: left
+      along: 2.18
+      bottom: 0.70
+      width: 0.40
+      height: 0.68
+    - opening_id: kitchen-window
+      kind: window
+      side: left
+      along: 2.75
+      bottom: 1.68
+      width: 0.74
+      height: 0.58
+    - opening_id: fridge-vent-upper
+      kind: vent
+      side: left
+      along: 3.09
+      bottom: 1.56
+      width: 0.48
+      height: 0.18
+    - opening_id: fridge-vent-lower
+      kind: vent
+      side: left
+      along: 3.09
+      bottom: 0.88
+      width: 0.48
+      height: 0.18
+    - opening_id: rear-left-window
+      kind: window
+      side: left
+      along: 3.76
+      bottom: 1.63
+      width: 1.51
+      height: 0.64
+    - opening_id: storage-hatch
+      kind: hatch
+      side: left
+      along: 3.60
+      bottom: 0.70
+      width: 1.55
+      height: 0.32
+    - opening_id: dinette-window
+      kind: window
+      side: right
+      along: 2.15
+      bottom: 1.60
+      width: 1.35
+      height: 0.64
+    - opening_id: entry-door
+      kind: door
+      side: right
+      along: 4.06
+      bottom: 0.69
+      width: 0.57
+      height: 1.76
+    - opening_id: bathroom-window
+      kind: window
+      side: rear
+      along: 1.40
+      bottom: 1.71
+      width: 0.63
+      height: 0.64
+    - opening_id: rear-hatch
+      kind: hatch
+      side: rear
+      along: 1.78
+      bottom: 0.75
+      width: 0.35
+      height: 0.45
+  fixtures:
+    - fixture_id: solar-panel
+      kind: solar_panel
+      x: 4.20
+      y: 0.10
+      z: 2.96
+      length: 1.134
+      width: 1.762
+      height: 0.10
+    - fixture_id: roof-vent-middle
+      kind: roof_vent
+      x: 3.45
+      y: 0.70
+      z: 2.96
+      length: 0.45
+      width: 0.45
+      height: 0.08
+    - fixture_id: roof-vent-alcove
+      kind: roof_vent
+      x: 1.15
+      y: 0.88
+      z: 2.96
+      length: 0.40
+      width: 0.40
+      height: 0.06
+    - fixture_id: awning
+      kind: awning
+      x: 2.01
+      y: 2.16
+      z: 2.75
+      length: 3.23
+      width: 0.12
+      height: 0.17
+    - fixture_id: rear-ladder
+      kind: ladder
+      x: 5.45
+      y: 0.05
+      z: 1.30
+      length: 0.07
+      width: 0.25
+      height: 1.70
+  layouts:
+    - layout_id: current
+      title: Layout atual
+      description: Disposição original do camper, como o recebemos.
+      en:
+        title: Current layout
+        description: The camper's original layout, as we received it.
+      modules:
+        - module_id: alcove-bed
+          kind: bed
+          label: Cama sobre a cabine
+          x: -1.50
+          y: 0
+          z: 1.40
+          length: 1.50
+          width: 2.10
+          height: 0.15
+          en:
+            label: Over-cab bed
+        - module_id: wardrobe
+          kind: cabinet
+          label: Guarda-roupa
+          x: 0
+          y: 0
+          z: 0
+          length: 0.55
+          width: 0.40
+          height: 2.00
+          en:
+            label: Wardrobe
+        - module_id: heater
+          kind: appliance
+          label: Aquecedor a gás
+          x: 0.08
+          y: 0.40
+          z: 0
+          length: 0.40
+          width: 0.15
+          height: 0.60
+          en:
+            label: Gas heater
+        - module_id: kitchen
+          kind: kitchen
+          label: Pia e fogão sobre a geladeira
+          x: 0.55
+          y: 0
+          z: 0
+          length: 0.91
+          width: 0.52
+          height: 0.91
+          en:
+            label: Sink and hob above the fridge
+        - module_id: rear-sofa
+          kind: seat
+          label: Sofá traseiro
+          x: 1.50
+          y: 0
+          z: 0
+          length: 1.79
+          width: 0.64
+          height: 0.90
+          backrest: left
+          en:
+            label: Rear sofa
+        - module_id: rear-corner-seat
+          kind: seat
+          label: Assento de canto
+          x: 2.84
+          y: 0.64
+          z: 0
+          length: 0.45
+          width: 0.32
+          height: 0.45
+          en:
+            label: Corner seat
+        - module_id: bathroom
+          kind: bathroom
+          label: Banheiro
+          x: 2.56
+          y: 0.96
+          z: 0
+          length: 0.73
+          width: 1.14
+          height: 2.00
+          door:
+            side: front
+            offset: 0.03
+            width: 0.55
+          en:
+            label: Bathroom
+        - module_id: shower-tray
+          kind: shower_tray
+          label: Piso do chuveiro
+          x: 2.58
+          y: 0.98
+          z: 0
+          length: 0.69
+          width: 1.10
+          height: 0.06
+          en:
+            label: Shower tray
+        - module_id: toilet
+          kind: toilet
+          label: Vaso sanitário cassete
+          x: 2.58
+          y: 1.64
+          z: 0.06
+          length: 0.69
+          width: 0.44
+          height: 0.42
+          en:
+            label: Cassette toilet
+        - module_id: toilet-cabinet
+          kind: cabinet
+          label: Armário sobre o vaso
+          x: 2.58
+          y: 1.76
+          z: 1.55
+          length: 0.69
+          width: 0.32
+          height: 0.40
+          en:
+            label: Cabinet above the toilet
+        - module_id: washbasin
+          kind: washbasin
+          label: Pia de canto do banheiro
+          x: 2.84
+          y: 0.98
+          z: 0.06
+          length: 0.43
+          width: 0.44
+          height: 0.80
+          corner: rear-left
+          en:
+            label: Bathroom corner washbasin
+        - module_id: mirror-rear
+          kind: mirror
+          label: Espelho da parede do fundo
+          x: 3.28
+          y: 0.98
+          z: 0.95
+          length: 0.01
+          width: 0.44
+          height: 0.65
+          en:
+            label: Rear wall mirror
+        - module_id: mirror-side
+          kind: mirror
+          label: Espelho da parede lateral
+          x: 2.84
+          y: 0.98
+          z: 0.95
+          length: 0.43
+          width: 0.01
+          height: 0.65
+          en:
+            label: Side wall mirror
+        - module_id: driver-seat
+          kind: cab_seat
+          label: Banco do motorista
+          x: -0.75
+          y: 0.22
+          z: -0.25
+          length: 0.55
+          width: 0.52
+          height: 1.20
+          facing: front
+          en:
+            label: Driver's seat
+        - module_id: passenger-seat
+          kind: cab_seat
+          label: Banco do passageiro
+          x: -0.75
+          y: 1.36
+          z: -0.25
+          length: 0.55
+          width: 0.52
+          height: 1.20
+          facing: front
+          en:
+            label: Passenger seat
+        - module_id: dinette-bench-front
+          kind: seat
+          label: Banco da dinette (frente)
+          x: 0
+          y: 1.16
+          z: 0
+          length: 0.615
+          width: 0.94
+          height: 0.90
+          backrest: front
+          en:
+            label: Dinette bench (front)
+        - module_id: dinette-table
+          kind: table
+          label: Mesa da dinette
+          x: 0.615
+          y: 1.075
+          z: 0.70
+          length: 0.69
+          width: 1.025
+          height: 0.03
+          en:
+            label: Dinette table
+        - module_id: dinette-bench-rear
+          kind: seat
+          label: Banco da dinette (trás)
+          x: 1.305
+          y: 1.16
+          z: 0
+          length: 0.615
+          width: 0.94
+          height: 0.90
+          backrest: rear
+          en:
+            label: Dinette bench (rear)
+        - module_id: overhead-left
+          kind: cabinet
+          label: Armários superiores (esquerda)
+          x: 0.55
+          y: 0
+          z: 1.55
+          length: 2.74
+          width: 0.33
+          height: 0.40
+          en:
+            label: Overhead lockers (left)
+        - module_id: overhead-right
+          kind: cabinet
+          label: Armários superiores (direita)
+          x: 0
+          y: 1.77
+          z: 1.55
+          length: 1.92
+          width: 0.33
+          height: 0.40
+          en:
+            label: Overhead lockers (right)
+    - layout_id: beds
+      title: Camas montadas
+      description: À noite, a dinette vira uma cama de casal e o sofá traseiro, uma cama de solteiro.
+      based_on: current
+      remove:
+        - dinette-bench-front
+        - dinette-table
+        - dinette-bench-rear
+        - rear-sofa
+      modules:
+        - module_id: dinette-bed
+          kind: bed
+          label: Cama de casal da dinette
+          x: 0
+          y: 0.86
+          z: 0
+          length: 1.92
+          width: 1.24
+          height: 0.50
+          en:
+            label: Dinette double bed
+        - module_id: rear-sofa-bed
+          kind: bed
+          label: Cama de solteiro do sofá traseiro
+          x: 1.50
+          y: 0
+          z: 0
+          length: 1.79
+          width: 0.64
+          height: 0.45
+          en:
+            label: Rear sofa single bed
+      en:
+        title: Beds made up
+        description: At night, the dinette becomes a double bed and the rear sofa a single bed.
 photos:
   - photo_id: front
     src: media/motorhome-projects/fiat-ducato-1997/optimized/front.webp
@@ -75,6 +503,62 @@ photos:
     en:
       alt: Right-side view of the Fiat Ducato camper.
       detail: "IMG_0312.jpeg; SHA-256: f55294608853e3cedb88c303c140ea8a8f42c168d29f156c02d4f5cd37bb9443."
+  - photo_id: three-quarter-left
+    src: media/motorhome-projects/fiat-ducato-1997/optimized/three-quarter-left.webp
+    thumbnail: media/motorhome-projects/fiat-ducato-1997/thumbnails/three-quarter-left.webp
+    alt: Camper Fiat Ducato estacionado sobre a grama, visto pela frente e pelo lado esquerdo.
+    detail: "WhatsApp Image 2026-12-28 at 12.00.03.jpeg; SHA-256: f9780e537e02fa55c98b973dafe07409f0227694999f9cdd33681182d18fb200; placa borrada nos derivados."
+    en:
+      alt: The Fiat Ducato camper parked on grass, seen from the front and left side.
+      detail: "WhatsApp Image 2026-12-28 at 12.00.03.jpeg; SHA-256: f9780e537e02fa55c98b973dafe07409f0227694999f9cdd33681182d18fb200; license plate blurred in the derivatives."
+  - photo_id: roof-solar-panel
+    src: media/motorhome-projects/fiat-ducato-1997/optimized/roof-solar-panel.webp
+    thumbnail: media/motorhome-projects/fiat-ducato-1997/thumbnails/roof-solar-panel.webp
+    alt: Vista elevada do teto do camper, com o painel solar e as claraboias.
+    detail: "WhatsApp Image 2026-12-28 at 12.08.36.jpeg; SHA-256: 5fc4f1bb181abc4bc2e97fb027d6493c4c43cc74c7690f8fa12b6e78d2c329b5; placa borrada nos derivados."
+    en:
+      alt: Elevated view of the camper roof, with the solar panel and skylights.
+      detail: "WhatsApp Image 2026-12-28 at 12.08.36.jpeg; SHA-256: 5fc4f1bb181abc4bc2e97fb027d6493c4c43cc74c7690f8fa12b6e78d2c329b5; license plate blurred in the derivatives."
+  - photo_id: interior-forward
+    src: media/motorhome-projects/fiat-ducato-1997/optimized/interior-forward.webp
+    thumbnail: media/motorhome-projects/fiat-ducato-1997/thumbnails/interior-forward.webp
+    alt: Interior do camper visto em direção à cabine, com a cozinha à esquerda, a dinette à direita e a cama sobre a cabine ao fundo.
+    detail: "WhatsApp Image 2026-12-28 at 12.00.05 (2).jpeg; SHA-256: ef1aa70b562614fd973c28cfda081e3fb021a28a7ff544f62b0088952f5ad606."
+    en:
+      alt: The camper interior looking toward the cab, with the kitchen on the left, the dinette on the right and the over-cab bed in the background.
+      detail: "WhatsApp Image 2026-12-28 at 12.00.05 (2).jpeg; SHA-256: ef1aa70b562614fd973c28cfda081e3fb021a28a7ff544f62b0088952f5ad606."
+  - photo_id: interior-rear
+    src: media/motorhome-projects/fiat-ducato-1997/optimized/interior-rear.webp
+    thumbnail: media/motorhome-projects/fiat-ducato-1997/thumbnails/interior-rear.webp
+    alt: Interior do camper visto em direção à traseira, com a porta de entrada aberta, a porta do banheiro, o sofá traseiro e a cozinha.
+    detail: "WhatsApp Image 2026-12-28 at 12.00.04 (4).jpeg; SHA-256: 69e8951033644378bb630cbe7be40c9fa28273671ea5f129830a506c209a52f5."
+    en:
+      alt: The camper interior looking toward the rear, with the open entry door, the bathroom door, the rear sofa and the kitchen.
+      detail: "WhatsApp Image 2026-12-28 at 12.00.04 (4).jpeg; SHA-256: 69e8951033644378bb630cbe7be40c9fa28273671ea5f129830a506c209a52f5."
+  - photo_id: alcove-bed
+    src: media/motorhome-projects/fiat-ducato-1997/optimized/alcove-bed.webp
+    thumbnail: media/motorhome-projects/fiat-ducato-1997/thumbnails/alcove-bed.webp
+    alt: Cama de casal sobre a cabine, com cortinas floridas e claraboia.
+    detail: "WhatsApp Image 2026-12-28 at 12.00.04 (2).jpeg; SHA-256: cf705e5d4bb508d8f5cbc6f141b31f88111fc12da707855aed1784aae619d4e9."
+    en:
+      alt: The double bed over the cab, with floral curtains and a skylight.
+      detail: "WhatsApp Image 2026-12-28 at 12.00.04 (2).jpeg; SHA-256: cf705e5d4bb508d8f5cbc6f141b31f88111fc12da707855aed1784aae619d4e9."
+  - photo_id: bathroom
+    src: media/motorhome-projects/fiat-ducato-1997/optimized/bathroom.webp
+    thumbnail: media/motorhome-projects/fiat-ducato-1997/thumbnails/bathroom.webp
+    alt: Banheiro do camper, com vaso sanitário cassete, pia, janela e piso de chuveiro.
+    detail: "WhatsApp Image 2026-12-28 at 12.00.04.jpeg; SHA-256: 4f48e4cc7c409e765724cbf6fb00ed4a3f414eaa1e0f47145182132d0a7ac709."
+    en:
+      alt: The camper bathroom, with a cassette toilet, a washbasin, a window and a shower tray.
+      detail: "WhatsApp Image 2026-12-28 at 12.00.04.jpeg; SHA-256: 4f48e4cc7c409e765724cbf6fb00ed4a3f414eaa1e0f47145182132d0a7ac709."
+  - photo_id: cab
+    src: media/motorhome-projects/fiat-ducato-1997/optimized/cab.webp
+    thumbnail: media/motorhome-projects/fiat-ducato-1997/thumbnails/cab.webp
+    alt: Cabine do Ducato, com o banco do motorista, o volante e o painel.
+    detail: "WhatsApp Image 2026-12-28 at 12.00.03 (3).jpeg; SHA-256: 9540a1fb82abda92e0df1cbae714774dfc550d25eb403d792ebee8234704a7d5."
+    en:
+      alt: The Ducato cab, with the driver's seat, the steering wheel and the dashboard.
+      detail: "WhatsApp Image 2026-12-28 at 12.00.03 (3).jpeg; SHA-256: 9540a1fb82abda92e0df1cbae714774dfc550d25eb403d792ebee8234704a7d5."
 videos:
   - video_id: jUec9aofo50
     youtube_url: https://www.youtube.com/watch?v=jUec9aofo50
@@ -169,8 +653,44 @@ provenance:
     source_id: fotografias fornecidas pelo proprietário em 2026-11-23
     fields:
       - photos
+  - source_type: manual
+    verification_status: unverified
+    source_id: fotografias fornecidas pelo proprietário em 2026-12-28 (7 de 15 selecionadas; as demais eram parecidas)
+    fields:
+      - photos
+      - photo_gallery.pages.overview
   - source_type: youtube_metadata
     verification_status: confirmed
     source_id: imports/youtube/channel/jUec9aofo50.info.json
     fields:
       - videos
+  - source_type: manual
+    verification_status: confirmed
+    source_id: medidas e disposição do layout informadas pelo proprietário em 2026-12-28
+    fields:
+      - notes (comprimento de 5,45 m)
+      - notes (altura de 3,06 m)
+      - layout_model.exterior.length
+      - layout_model.exterior.width
+      - layout_model.exterior.height
+      - layout_model.exterior.cab_length
+      - layout_model.exterior.cell_length
+      - layout_model.fixtures.solar-panel.height
+      - layout_model.layouts.current (disposição dos módulos)
+      - layout_model.layouts.current.rear-corner-seat (existência)
+      - layout_model.layouts.beds (cama de casal da dinette com 1,92 × 1,24 m e sofá traseiro como cama de solteiro)
+      - layout_model.layouts.current.driver-seat e passenger-seat (voltados para a frente; giratórios são modificação futura)
+      - layout_model.layouts.current.alcove-bed (comprimento e largura)
+      - layout_model.layouts.current.bathroom (comprimento e largura)
+      - layout_model.layouts.current.rear-sofa (comprimento e largura)
+      - layout_model.layouts.current.dinette (área total de 1,92 × 0,94 m)
+      - layout_model.layouts.current.dinette-table (comprimento e largura)
+      - layout_model.layouts.current.kitchen (comprimento, largura e altura)
+  - source_type: ai_inference
+    verification_status: unverified
+    source_id: estimativas a partir das fotografias fornecidas pelo proprietário em 2026-11-23 e 2026-12-28
+    fields:
+      - layout_model.exterior (demais medidas)
+      - layout_model.openings
+      - layout_model.fixtures (posições e demais medidas)
+      - layout_model.layouts.current (posições e demais medidas)

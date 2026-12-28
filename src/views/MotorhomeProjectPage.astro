@@ -63,7 +63,7 @@ const systemPages = pickVersionsByLanguage(
   lang,
 );
 const pageBySystemId = new Map(systemPages.flatMap((page) =>
-  page.data.system_ids.map((systemId) => [systemId, page] as const)));
+  page.data.system_ids?.map((systemId) => [systemId, page] as const) ?? []));
 const systems = (project.systems ?? []).map((sourceSystem) => {
   const system = localize(sourceSystem, lang);
   const page = pageBySystemId.get(system.system_id);
@@ -115,7 +115,7 @@ const alternates = alternatesFor('motorhomes', [project.project_id], { en: versi
       projectId={project.project_id}
       title={project.playlist_id ? t.buildPhotos : t.camperPhotos}
       lang={lang}
-      variant={project.project_id === 'fiat-ducato-1997' ? 'compact' : 'editorial'}
+      variant={project.project_id === 'fiat-ducato-1997' ? 'masonry' : 'editorial'}
     />
 
     {systems.length > 0 && <section class="project-section" aria-labelledby="systems-title">

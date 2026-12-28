@@ -4,7 +4,7 @@
 
 The independent [motorhome-project.schema.json](../schemas/motorhome-project.schema.json)
 contract documents builds, conversions and improvements without treating the project as a journey.
-It is a 0.6 draft. Files are stored in
+It is a 0.7 draft. Files are stored in
 `metadata/motorhome-projects/<project_id>.yaml`, with English identifiers and
 Brazilian Portuguese values. Only `project_id` is required.
 
@@ -24,8 +24,12 @@ The **Camper FIAT Ducato** submenu appears after
 The systems and cost sections are displayed only when the corresponding data exists.
 The three differing values were confirmed by the owner; the other
 unconfirmed specification details are not displayed on the page.
-The four selected views use WebP derivatives, and a compact grid keeps
-the images fully visible in uniform frames. The photos are not included in the general gallery.
+The 11 selected photos (four exterior views from 2026-11-23 and seven photos from
+2026-12-28, choosing the best among similar shots) use quality-85 WebP derivatives
+without EXIF and with blurred license plates; the originals are not stored in the
+repository, only their name and SHA-256 in `detail`. The gallery uses the
+`masonry` variant, showing each photo whole in its original proportions, without
+side bands. The photos are not included in the general gallery.
 
 ## Page, navigation and map
 
@@ -184,6 +188,7 @@ before publication.
 | `cost_items` | Line entries from the spreadsheet: unique `source_row`, `description`, positive `quantity`, `amount` and `currency`; optional `category`, `detail`, `unit`, `unit_price`, `shipping`, `system_ids` and `allocation_uncertain`. Preserves negative values from the original; when there is a unit price, the total matches quantity × unit price + itemized shipping. |
 | `photos` | List with `photo_id`, `src`, `alt`; optional `thumbnail`, `caption`, `stage`, `detail`, `system_id`. Repository-relative paths for optimized images in `media/`. |
 | `photo_gallery` | Optional object with `status` (`draft` or `published`) and `pages`: ordered selections of `photo_id` by `page_id`; `overview` identifies the main page. A photo may appear in multiple selections without duplicating the file. Missing or repeated references in the same selection are rejected. |
+| `layout_model` | Optional 3D model object with `status`, `exterior`, `openings`, `fixtures` and `layouts`. See [3D layout model](#3d-layout-model). |
 | `videos` | List of references with the original `video_id` and canonical `youtube_url`, in the formats already used by the video contract. |
 | `playlist_id` | Original YouTube playlist identifier. |
 | `playlist_order` | List of IDs present in `videos`, without repetition, in playlist order; the first ID occupies position 1. |
@@ -403,6 +408,78 @@ attest facts, does not verify media files and does not confirm the current remot
 The build already runs `validate:metadata`; registering only a YAML file does not create a
 page. The marker also requires a published MDX file and representative point. Video reference validation is internal
 to the project at this stage, not a requirement to register in `metadata/videos/`.
+
+## 3D layout model
+
+Approved on 28/12/2026 for the FIAT Ducato Camper: a parametric model generated
+in code with [three.js](https://threejs.org/) (MIT license), with no
+photogrammetry, paid services or installation requiring administrator rights. The
+measurements live in `layout_model` in the project YAML. The model has its own
+**3D Model** page (`/en/motorhomes/fiat-ducato-1997/layout-model/`), separate from
+the overview: the MDX in `content/motorhome-systems/<project_id>/layout-model.mdx`
+uses `view: layout-model`, which does not require `system_ids` and makes the route
+use `MotorhomeLayoutModelPage.astro` with the `MotorhomeLayoutModel.astro`
+component and the full module list. Being part of the thematic page collection,
+the page joins the submenu and step navigation through `sort_order`. Publishing
+requires `status: published` in the MDX and in `layout_model.status` (`draft` or
+`published`); as a draft, it only appears with `pnpm dev`, with a preview notice.
+
+All measurements are in meters, in two coordinate systems:
+
+- **Exterior** (`exterior`, `openings`, `fixtures`): `x` from the front of the
+  vehicle, `y` from the left (driver) side and heights from the ground. In
+  `openings`, `along` is the distance from the front on the sides and from the
+  left side on the rear.
+- **Interior** (`layouts[].modules`): `x` from the cell's inner front wall
+  (negative values extend into the alcove or the cab), `y` from the inner left
+  wall and `z` from the inner floor (negative on the lower cab floor).
+
+Interior measurements are derived: length `cell_length − 2 × wall_thickness`,
+width `width − 2 × wall_thickness` and height `interior_height`. Each module is a
+box with a `kind` (`bed`, `seat`, `table`, `kitchen`, `cabinet`, `bathroom`,
+`appliance`, `toilet`, `washbasin`, `shower_tray`, `cab_seat`, `mirror`) and a
+translatable label. Optional: `backrest` for seats, `facing` (`front` or `rear`)
+for cab seats, to simulate swivel seats, `corner` (`front-left`, `front-right`,
+`rear-left`, `rear-right`), which draws the module as a triangle with the right
+angle in the given corner, like the bathroom corner washbasin, and `door` (`side`,
+`offset`, `width`) for rooms. `bathroom` is a room: the viewer draws thin walls on the faces that
+do not touch the cell, with the door opening, and its fixtures sit entirely
+inside it. Details such as cabinet doors, the fridge front, cushions, hob and
+basins are drawn in code from the kind.
+`src/lib/motorhomeLayout.mjs` validates, during the build and in
+`pnpm validate:metadata`:
+
+- cab plus cell equal to the overall length;
+- modules inside the cell, without overlaps (touching is allowed), except
+  fixtures entirely contained in a room;
+- modules with a negative `x` on the alcove floor, below its ceiling, or in the
+  cab space: behind `dashboard`, above `cab_floor`, below the ceiling and within
+  the cab width;
+- doors within the room face, openings within the walls and unique IDs.
+
+To try a modification, add an item to `layouts` with another `layout_id` and
+title. With `based_on`, the variant inherits the modules of an earlier layout:
+`remove` lists the IDs that no longer exist and `modules` replaces (same
+`module_id`) or adds modules. The **Beds made up** variant uses this mechanism to
+swap the dinette for the 1.92 × 1.24 m double bed and the rear sofa for the single
+bed. With more than one layout, a selector switches between them, and the module
+list follows the choice. The viewer loads three.js only when the section enters
+the viewport, with named imports in a separate chunk, and offers the
+**Exterior**, **Roof off** (horizontal cuts above the low furniture and the cab
+seats) and **See-through wall** (the wall facing the camera becomes translucent)
+modes. "Roof off" and "See-through wall" are on/off toggles that can be combined;
+"Exterior" turns both off. Clicking a piece of furniture, in the model or in the list, highlights it
+and shows its name and measurements; cut or translucent surfaces do not block
+selection.
+
+Provenance separates the measurements provided by the owner
+(`manual`/`confirmed`) from those estimated from photos
+(`ai_inference`/`unverified`). The reference photos are not published or copied
+into the repository because of the model.
+
+```powershell
+node --test tests\motorhome-layout.test.mjs
+```
 
 ## Next steps — dependent on confirmation
 

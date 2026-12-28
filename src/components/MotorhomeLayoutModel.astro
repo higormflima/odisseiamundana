@@ -1,0 +1,158 @@
+---
+import { getEntry } from 'astro:content';
+import type { Lang } from '../i18n/config.ts';
+import { localize } from '../i18n/content.ts';
+import { formatNumber } from '../i18n/format.ts';
+import { isVisible, langFromUrl } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+import { buildLayoutModel, MODULE_COLORS } from '../lib/motorhomeLayout.mjs';
+
+interface Props {
+  projectId: string;
+  lang?: Lang;
+}
+
+const { projectId, lang = langFromUrl(Astro.url) } = Astro.props;
+const t = getDictionary(lang).motorhome.model;
+const entry = await getEntry('motorhomeProjectMetadata', projectId);
+if (!entry) throw new Error(`Projeto de motorhome inexistente: ${projectId}`);
+const source = entry.data.layout_model;
+const visible = Boolean(source) && isVisible(source.status);
+const model = visible ? buildLayoutModel(source) : undefined;
+const meters = (value: number) => formatNumber(lang, value, { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+const layouts = (model?.layouts ?? []).map((layout) => {
+  const localized = localize(layout, lang);
+  return {
+    layoutId: layout.layout_id,
+    title: localized.title,
+    description: localized.description,
+    modules: layout.modules.map((module) => ({
+      moduleId: module.module_id,
+      label: localize(module, lang).label,
+      color: MODULE_COLORS[module.kind],
+      dimensions: `${meters(module.length)} × ${meters(module.width)} × ${meters(module.height)} m`,
+    })),
+  };
+});
+const modelJson = model && JSON.stringify({
+  ...model,
+  layouts: model.layouts.map(({ layout_id, modules }) => ({
+    layout_id,
+    modules: modules.map(({ label, en, ...geometry }) => geometry),
+  })),
+}).replace(/</g, '\\u003c');
+---
+
+{model && (
+  <section class="motorhome-model" aria-label={t.title} data-motorhome-model>
+    {source.status === 'draft' && <p class="eyebrow motorhome-model-draft">{t.draft}</p>}
+
+    <div class="motorhome-model-toolbar" data-model-controls hidden>
+      <div class="motorhome-model-views" role="group" aria-label={t.viewsLabel}>
+        {(['exterior', 'roof', 'wall'] as const).map((view) => (
+          <button type="button" data-model-view={view} aria-pressed={String(view === 'exterior')}>{t.views[view]}</button>
+        ))}
+      </div>
+      {layouts.length > 1 && (
+        <label class="motorhome-model-layout">
+          <span>{t.layout}</span>
+          <select data-model-layout>
+            {layouts.map((layout) => <option value={layout.layoutId}>{layout.title}</option>)}
+          </select>
+        </label>
+      )}
+      <button type="button" class="motorhome-model-reset" data-model-reset>{t.reset}</button>
+    </div>
+
+    <div class="motorhome-model-frame">
+      <div class="motorhome-model-canvas" data-model-canvas role="region" aria-label={t.canvasLabel} tabindex="0">
+        <p class="motorhome-model-loading" aria-hidden="true">{t.loading}</p>
+        <noscript><p class="motorhome-model-fallback">{t.noscript}</p></noscript>
+      </div>
+      <div class="motorhome-model-info" data-model-info role="status" hidden>
+        <div class="motorhome-model-info-body" data-model-info-body></div>
+        <button type="button" class="motorhome-model-info-close" data-model-info-close aria-label={t.closeInfo}>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <p class="motorhome-model-error">{t.error}</p>
+    </div>
+    <p class="motorhome-model-hint" data-model-controls hidden>{t.hint}</p>
+
+    {layouts.map((layout, index) => (
+      <div class="motorhome-model-legend" data-model-legend={layout.layoutId} hidden={index > 0}>
+        <h3>{layouts.length > 1 ? layout.title : t.legendTitle}</h3>
+        {layout.description && <p>{layout.description}</p>}
+        <p class="motorhome-model-dimensions">{t.dimensions}</p>
+        <ul role="list">
+          {layout.modules.map((module) => (
+            <li>
+              <button type="button" data-module-select={module.moduleId} data-layout={layout.layoutId} aria-pressed="false" disabled>
+                <span class="motorhome-model-swatch" style={{ background: module.color }} aria-hidden="true"></span>
+                <span class="motorhome-model-label" data-module-text>{module.label}</span>
+                <span class="motorhome-model-size" translate="no" data-module-text>{module.dimensions}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <script type="application/json" data-model-data set:html={modelJson} />
+  </section>
+)}
+
+<script>
+  import { initMotorhomeModels } from '../scripts/motorhomeModel';
+
+  initMotorhomeModels();
+</script>
+
+<style>
+  .motorhome-model { margin-top: var(--space-6); }
+  .motorhome-model-draft { color: var(--nautical); }
+  .motorhome-model-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+  .motorhome-model-toolbar[hidden], .motorhome-model-hint[hidden] { display: none; }
+  .motorhome-model-views { display: inline-flex; flex-wrap: wrap; border: var(--border-width) solid var(--line); border-radius: var(--radius-small); background: var(--paper); }
+  .motorhome-model-views button, .motorhome-model-reset { min-height: 40px; padding: 0 var(--space-3); border: 0; background: transparent; color: var(--muted); font: 700 var(--text-sm)/1 var(--font-body); cursor: pointer; }
+  .motorhome-model-views button + button { border-left: var(--border-width) solid var(--line); }
+  .motorhome-model-views button[aria-pressed='true'] { background: var(--accent-dark); color: var(--white); }
+  .motorhome-model-views button:hover:not([aria-pressed='true']), .motorhome-model-reset:hover { color: var(--accent-dark); }
+  .motorhome-model-reset { border: var(--border-width) solid var(--line); border-radius: var(--radius-small); background: var(--paper); }
+  .motorhome-model button:focus-visible, .motorhome-model select:focus-visible { outline: var(--focus-outline); outline-offset: 2px; }
+  .motorhome-model-layout { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--muted); font-size: var(--text-sm); font-weight: 700; }
+  .motorhome-model-layout select { min-height: 40px; padding: 0 var(--space-2); border: var(--border-width) solid var(--line); border-radius: var(--radius-small); background: var(--paper); color: var(--ink); font: 600 var(--text-sm)/1 var(--font-body); }
+  .motorhome-model-frame { position: relative; overflow: hidden; background: var(--surface); }
+  .motorhome-model-canvas { position: relative; height: min(560px, 70vh); min-height: 360px; }
+  .motorhome-model-canvas:focus-visible { outline: var(--focus-outline); outline-offset: -3px; }
+  .motorhome-model-canvas :global(canvas) { display: block; width: 100%; height: 100%; cursor: grab; }
+  .motorhome-model-canvas :global(canvas:active) { cursor: grabbing; }
+  .motorhome-model-loading, .motorhome-model-fallback, .motorhome-model-error { margin: 0; padding: var(--space-5); color: var(--muted); font-size: var(--text-base); }
+  .motorhome-model-loading { display: none; position: absolute; inset: 0; }
+  .motorhome-model.is-loading .motorhome-model-loading { display: block; }
+  .motorhome-model-error { display: none; position: absolute; inset: 0; background: var(--surface); }
+  .motorhome-model.is-unavailable .motorhome-model-error { display: block; }
+  .motorhome-model-hint { margin: var(--space-2) 0 0; color: var(--dim); font-size: var(--text-xs); letter-spacing: .04em; }
+  .motorhome-model-legend { max-width: var(--content-reading); margin-top: var(--space-5); }
+  .motorhome-model-legend h3 { margin: 0 0 var(--space-2); font: 400 24px/1.2 var(--font-display); }
+  .motorhome-model-legend p { margin: 0 0 var(--space-2); color: var(--muted); font-size: 15px; line-height: 1.7; }
+  .motorhome-model-legend .motorhome-model-dimensions { color: var(--dim); font-size: var(--text-sm); }
+  .motorhome-model-legend ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; font-size: var(--text-base); }
+  .motorhome-model-legend li { border-bottom: 1px solid var(--line); }
+  .motorhome-model-legend button { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); width: 100%; padding: var(--space-2) var(--space-1); border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .motorhome-model-legend button:disabled { cursor: default; }
+  .motorhome-model-legend button:hover:not(:disabled) { background: var(--surface); }
+  .motorhome-model-legend button[aria-pressed='true'] { background: var(--surface); box-shadow: inset 3px 0 0 var(--accent); }
+  .motorhome-model-info { position: absolute; top: var(--space-3); right: var(--space-3); display: flex; gap: var(--space-2); align-items: flex-start; max-width: min(320px, calc(100% - 32px)); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); background: var(--paper); box-shadow: var(--shadow-soft); font-size: var(--text-base); }
+  .motorhome-model-info[hidden] { display: none; }
+  .motorhome-model-info-body { display: grid; gap: 4px; }
+  .motorhome-model-info-body .motorhome-model-label { font-weight: 700; }
+  .motorhome-model-info-close { display: grid; place-items: center; width: 28px; height: 28px; margin: -4px -4px 0 0; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+  .motorhome-model-info-close:hover { color: var(--accent-dark); }
+  .motorhome-model-swatch { width: 12px; height: 12px; border: 1px solid rgb(40 40 41 / 20%); border-radius: var(--radius-small); }
+  .motorhome-model-size { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 700px) {
+    .motorhome-model-canvas { height: 62vh; min-height: 320px; }
+    .motorhome-model-legend button { grid-template-columns: 12px minmax(0, 1fr); }
+    .motorhome-model-size { grid-column: 2; white-space: normal; }
+  }
+</style>

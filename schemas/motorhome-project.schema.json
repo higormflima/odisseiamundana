@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://odisseiamundana.com/schemas/motorhome-project.schema.json",
-  "title": "Metadados de projeto de motorhome — rascunho 0.6",
-  "description": "Contrato independente para construção, conversão ou melhorias de motorhomes. A publicação das páginas é independente; photo_gallery.status controla a publicação das fotos.",
+  "title": "Metadados de projeto de motorhome — rascunho 0.7",
+  "description": "Contrato independente para construção, conversão ou melhorias de motorhomes. A publicação das páginas é independente; photo_gallery.status controla a publicação das fotos e layout_model.status, a do modelo 3D.",
   "type": "object",
   "required": ["project_id"],
   "additionalProperties": false,
@@ -153,6 +153,170 @@
             "minItems": 1,
             "uniqueItems": true,
             "items": { "$ref": "#/$defs/id" }
+          }
+        }
+      }
+    },
+    "layout_model": {
+      "type": "object",
+      "description": "Modelo 3D simplificado do veículo e dos layouts internos, em metros. status controla a publicação do modelo, independente da página.",
+      "required": ["status", "exterior", "layouts"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["draft", "published"] },
+        "exterior": {
+          "type": "object",
+          "description": "Medidas externas. Eixo x a partir da frente do veículo; alturas a partir do solo.",
+          "required": [
+            "length", "width", "height", "cab_length", "cell_length", "cab_width", "cab_height",
+            "front_axle", "wheelbase", "wheel_radius", "skirt_bottom", "cell_bottom",
+            "alcove_bottom", "alcove_bottom_front", "alcove_front", "floor_height",
+            "wall_thickness", "roof_thickness", "interior_height", "cab_floor", "dashboard"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "length": { "$ref": "#/$defs/meters" },
+            "width": { "$ref": "#/$defs/meters" },
+            "height": { "$ref": "#/$defs/meters" },
+            "cab_length": { "$ref": "#/$defs/meters" },
+            "cell_length": { "$ref": "#/$defs/meters" },
+            "cab_width": { "$ref": "#/$defs/meters" },
+            "cab_height": { "$ref": "#/$defs/meters" },
+            "front_axle": { "$ref": "#/$defs/meters" },
+            "wheelbase": { "$ref": "#/$defs/meters" },
+            "wheel_radius": { "$ref": "#/$defs/meters" },
+            "skirt_bottom": { "$ref": "#/$defs/meters" },
+            "cell_bottom": { "$ref": "#/$defs/meters" },
+            "stripe": {
+              "type": "object",
+              "required": ["bottom", "top"],
+              "additionalProperties": false,
+              "properties": { "bottom": { "$ref": "#/$defs/meters" }, "top": { "$ref": "#/$defs/meters" } }
+            },
+            "alcove_bottom": { "$ref": "#/$defs/meters" },
+            "alcove_bottom_front": { "$ref": "#/$defs/meters" },
+            "alcove_front": { "$ref": "#/$defs/meters" },
+            "floor_height": { "$ref": "#/$defs/meters" },
+            "wall_thickness": { "$ref": "#/$defs/meters" },
+            "roof_thickness": { "$ref": "#/$defs/meters" },
+            "interior_height": { "$ref": "#/$defs/meters" },
+            "cab_floor": { "$ref": "#/$defs/meters" },
+            "dashboard": { "$ref": "#/$defs/meters" }
+          }
+        },
+        "openings": {
+          "type": "array",
+          "description": "Janelas, portas e portinholas. along: nas laterais, distância a partir da frente do veículo; na traseira, a partir do lado esquerdo. bottom: altura a partir do solo.",
+          "items": {
+            "type": "object",
+            "required": ["opening_id", "kind", "side", "along", "bottom", "width", "height"],
+            "additionalProperties": false,
+            "properties": {
+              "opening_id": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["window", "door", "hatch", "vent"] },
+              "side": { "enum": ["left", "right", "rear"] },
+              "along": { "$ref": "#/$defs/coordinate" },
+              "bottom": { "$ref": "#/$defs/coordinate" },
+              "width": { "$ref": "#/$defs/meters" },
+              "height": { "$ref": "#/$defs/meters" }
+            }
+          }
+        },
+        "fixtures": {
+          "type": "array",
+          "description": "Itens externos em caixa: x a partir da frente, y a partir do lado esquerdo, z a partir do solo.",
+          "items": {
+            "type": "object",
+            "required": ["fixture_id", "kind", "x", "y", "z", "length", "width", "height"],
+            "additionalProperties": false,
+            "properties": {
+              "fixture_id": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["solar_panel", "roof_vent", "awning", "ladder"] },
+              "x": { "$ref": "#/$defs/coordinate" },
+              "y": { "$ref": "#/$defs/coordinate" },
+              "z": { "$ref": "#/$defs/coordinate" },
+              "length": { "$ref": "#/$defs/meters" },
+              "width": { "$ref": "#/$defs/meters" },
+              "height": { "$ref": "#/$defs/meters" }
+            }
+          }
+        },
+        "layouts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["layout_id", "title"],
+            "additionalProperties": false,
+            "properties": {
+              "layout_id": { "$ref": "#/$defs/id" },
+              "title": { "$ref": "#/$defs/text" },
+              "description": { "$ref": "#/$defs/text" },
+              "based_on": {
+                "$ref": "#/$defs/id",
+                "description": "Layout anterior usado como base; modules substitui (mesmo module_id) ou acrescenta módulos."
+              },
+              "remove": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "description": "IDs de módulos do layout de base que não existem nesta variante.",
+                "items": { "$ref": "#/$defs/id" }
+              },
+              "modules": {
+                "type": "array",
+                "minItems": 1,
+                "description": "Módulos internos: x a partir da parede frontal interna da célula (negativo na alcova e na cabine), y a partir da parede esquerda interna, z a partir do piso interno.",
+                "items": {
+                  "type": "object",
+                  "required": ["module_id", "kind", "label", "x", "y", "z", "length", "width", "height"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "module_id": { "$ref": "#/$defs/id" },
+                    "kind": { "enum": ["bed", "seat", "table", "kitchen", "cabinet", "bathroom", "appliance", "toilet", "washbasin", "shower_tray", "cab_seat", "mirror"] },
+                    "label": { "$ref": "#/$defs/text" },
+                    "x": { "$ref": "#/$defs/coordinate" },
+                    "y": { "$ref": "#/$defs/coordinate" },
+                    "z": { "$ref": "#/$defs/coordinate" },
+                    "length": { "$ref": "#/$defs/meters" },
+                    "width": { "$ref": "#/$defs/meters" },
+                    "height": { "$ref": "#/$defs/meters" },
+                    "backrest": { "enum": ["front", "rear", "left", "right"] },
+                    "facing": { "enum": ["front", "rear"], "description": "Para bancos da cabine: frente da estrada ou girado para o interior." },
+                    "corner": {
+                      "enum": ["front-left", "front-right", "rear-left", "rear-right"],
+                      "description": "Desenha o módulo como triângulo de canto, com o ângulo reto no canto indicado da caixa."
+                    },
+                    "door": {
+                      "type": "object",
+                      "description": "Porta de um cômodo: face, distância a partir do início da face (y nas faces frontal/traseira, x nas laterais) e largura.",
+                      "required": ["side", "offset", "width"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "side": { "enum": ["front", "rear", "left", "right"] },
+                        "offset": { "type": "number", "minimum": 0, "maximum": 20 },
+                        "width": { "$ref": "#/$defs/meters" }
+                      }
+                    },
+                    "en": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "properties": { "label": { "$ref": "#/$defs/text" } }
+                    }
+                  }
+                }
+              },
+              "en": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {
+                  "title": { "$ref": "#/$defs/text" },
+                  "description": { "$ref": "#/$defs/text" }
+                }
+              }
+            }
           }
         }
       }
@@ -366,6 +530,8 @@
   },
   "$defs": {
     "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "meters": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
+    "coordinate": { "type": "number", "minimum": -20, "maximum": 20 },
     "text": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "textList": {
       "type": "array",

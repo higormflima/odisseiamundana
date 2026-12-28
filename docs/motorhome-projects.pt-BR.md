@@ -4,7 +4,7 @@
 
 O contrato independente [motorhome-project.schema.json](../schemas/motorhome-project.schema.json)
 documenta construções, conversões e melhorias, sem tratar o projeto como viagem.
-É um rascunho 0.6. Os arquivos ficam em
+É um rascunho 0.7. Os arquivos ficam em
 `metadata/motorhome-projects/<project_id>.yaml`, com identificadores em inglês e
 valores em português brasileiro. Apenas `project_id` é obrigatório.
 
@@ -24,8 +24,12 @@ registrada separadamente. O submenu **Camper FIAT Ducato** aparece após
 As seções de sistemas e custos só são exibidas quando houver dados respectivos.
 Os três valores divergentes foram confirmados pelo proprietário; os demais
 detalhes não confirmados da ficha não são exibidos na página.
-As quatro vistas selecionadas usam derivados WebP e uma grade compacta mantém
-as imagens inteiras em quadros uniformes. As fotos não integram a galeria geral.
+As 11 fotos selecionadas (quatro vistas externas de 2026-11-23 e sete fotos de
+2026-12-28, escolhendo a melhor entre as parecidas) usam derivados WebP com
+qualidade 85, sem EXIF e com placas borradas; os originais não são guardados no
+repositório, apenas o nome e o SHA-256 em `detail`. A galeria usa a variante
+`masonry`, com cada foto inteira na proporção original, sem faixas laterais.
+As fotos não integram a galeria geral.
 
 ## Página, navegação e mapa
 
@@ -184,6 +188,7 @@ antes da publicação.
 | `cost_items` | Lançamentos por linha da planilha: `source_row` único, `description`, `quantity` positiva, `amount` e `currency`; opcionais `category`, `detail`, `unit`, `unit_price`, `shipping`, `system_ids` e `allocation_uncertain`. Preserva valores negativos do original; quando há unitário, o total confere com quantidade × unitário + frete discriminado. |
 | `photos` | Lista com `photo_id`, `src`, `alt`; opcionais `thumbnail`, `caption`, `stage`, `detail`, `system_id`. Caminhos relativos ao repositório, para imagens otimizadas em `media/`. |
 | `photo_gallery` | Objeto opcional com `status` (`draft` ou `published`) e `pages`: seleções ordenadas de `photo_id` por `page_id`; `overview` identifica a página principal. Uma foto pode aparecer em várias seleções sem duplicar o arquivo. Referências ausentes ou repetidas na mesma seleção são rejeitadas. |
+| `layout_model` | Objeto opcional do modelo 3D, com `status`, `exterior`, `openings`, `fixtures` e `layouts`. Ver [Modelo 3D do layout](#modelo-3d-do-layout). |
 | `videos` | Lista de referências com `video_id` original e `youtube_url` canônica, nos formatos já usados pelo contrato de vídeos. |
 | `playlist_id` | Identificador original da playlist do YouTube. |
 | `playlist_order` | Lista de IDs presentes em `videos`, sem repetição, na ordem da playlist; o primeiro ID ocupa a posição 1. |
@@ -403,6 +408,80 @@ atesta fatos, não verifica arquivos de mídia e não confirma a ordem atual rem
 O build já executa `validate:metadata`; cadastrar somente um YAML não cria uma
 página. O marcador exige também MDX publicado e ponto representativo. A validação das referências de vídeos é interna
 ao projeto nesta etapa, não uma exigência de registro em `metadata/videos/`.
+
+## Modelo 3D do layout
+
+Aprovado em 28/12/2026 para o Camper FIAT Ducato: um modelo paramétrico gerado
+por código com [three.js](https://threejs.org/) (licença MIT), sem fotogrametria,
+serviços pagos ou instalação com direitos de administrador. As medidas ficam em
+`layout_model` no YAML do projeto. O modelo tem página própria, **Modelo 3D**
+(`/pt/motorhomes/fiat-ducato-1997/layout-model/`), separada da apresentação: o
+MDX em `content/motorhome-systems/<project_id>/layout-model.mdx` usa
+`view: layout-model`, que dispensa `system_ids` e faz a rota usar
+`MotorhomeLayoutModelPage.astro` com o componente `MotorhomeLayoutModel.astro`
+e a lista completa de módulos. Por estar na coleção das páginas temáticas, a
+página entra no submenu e na navegação entre etapas pela `sort_order`. A
+publicação exige `status: published` no MDX e em `layout_model.status`
+(`draft` ou `published`); em rascunho, só aparece com `pnpm dev`, com aviso de
+prévia.
+
+Todas as medidas estão em metros, em dois sistemas de coordenadas:
+
+- **Externo** (`exterior`, `openings`, `fixtures`): `x` a partir da frente do
+  veículo, `y` a partir do lado esquerdo (lado do motorista) e alturas a partir
+  do solo. Em `openings`, `along` é a distância a partir da frente nas laterais e
+  a partir do lado esquerdo na traseira.
+- **Interno** (`layouts[].modules`): `x` a partir da parede frontal interna da
+  célula (valores negativos avançam sobre a alcova ou a cabine), `y` a partir da
+  parede esquerda interna e `z` a partir do piso interno (negativo no piso
+  rebaixado da cabine).
+
+As medidas internas são derivadas: comprimento `cell_length − 2 × wall_thickness`,
+largura `width − 2 × wall_thickness` e altura `interior_height`. Cada módulo é uma
+caixa com `kind` (`bed`, `seat`, `table`, `kitchen`, `cabinet`, `bathroom`,
+`appliance`, `toilet`, `washbasin`, `shower_tray`, `cab_seat`, `mirror`) e rótulo
+traduzível. Opcionais: `backrest` nos assentos, `facing` (`front` ou `rear`) nos
+bancos da cabine, para simular bancos giratórios, `corner` (`front-left`,
+`front-right`, `rear-left`, `rear-right`), que desenha o módulo como triângulo
+com o ângulo reto no canto indicado, como a pia de canto do banheiro, e `door`
+(`side`, `offset`, `width`) nos cômodos. `bathroom` é um cômodo: o visualizador desenha paredes
+finas nas faces que não encostam na célula, com o vão da porta, e as peças
+ficam inteiramente dentro dele. Detalhes como portas de armários, frente da
+geladeira, almofadas, fogão e pias são desenhados pelo código a partir do tipo.
+`src/lib/motorhomeLayout.mjs` valida, no build e em `pnpm validate:metadata`:
+
+- cabine mais célula igual ao comprimento total;
+- módulos dentro da célula, sem sobreposição (encostar é permitido), exceto
+  peças inteiramente contidas em um cômodo;
+- módulos com `x` negativo no piso da alcova, abaixo do teto dela, ou no espaço
+  da cabine: atrás de `dashboard`, acima de `cab_floor`, abaixo do teto e dentro
+  da largura da cabine;
+- portas dentro da face do cômodo, aberturas dentro das paredes e IDs únicos.
+
+Para testar uma modificação, acrescente um item em `layouts` com outro
+`layout_id` e título. Com `based_on`, a variante herda os módulos de um layout
+anterior: `remove` lista os IDs que deixam de existir e `modules` substitui
+(mesmo `module_id`) ou acrescenta módulos. A variante **Camas montadas** usa esse
+mecanismo para trocar a dinette pela cama de casal de 1,92 × 1,24 m e o sofá
+traseiro pela cama de solteiro. Com mais de um layout, um seletor permite
+alternar entre eles, e a lista de módulos acompanha a escolha. O visualizador
+carrega o three.js somente quando a seção entra na tela, com importações
+nomeadas em um chunk separado, e oferece os modos **Exterior**, **Sem teto**
+(cortes horizontais acima dos móveis baixos e dos bancos da cabine) e **Parede
+transparente** (a parede voltada para a câmera fica translúcida). "Sem teto" e
+"Parede transparente" funcionam como botões liga/desliga e podem ficar ativos
+juntos; "Exterior" desliga os dois. Clicar em um
+móvel, no modelo ou na lista, destaca-o e mostra nome e medidas; superfícies
+cortadas ou translúcidas não bloqueiam a seleção.
+
+A proveniência separa as medidas informadas pelo proprietário
+(`manual`/`confirmed`) das estimadas a partir das fotos
+(`ai_inference`/`unverified`). As fotos usadas como referência não são publicadas
+nem copiadas para o repositório por causa do modelo.
+
+```powershell
+node --test tests\motorhome-layout.test.mjs
+```
 
 ## Etapas posteriores — dependem de confirmação
 
