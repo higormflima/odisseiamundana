@@ -268,7 +268,7 @@ class ModelBuilder {
     const { exterior } = data;
     // Cortes horizontais: na célula, pouco abaixo dos armários superiores; na cabine, acima dos bancos.
     this.cuts = {
-      cell: new Plane(new Vector3(0, -1, 0), exterior.floor_height + 1.5),
+      cell: new Plane(new Vector3(0, -1, 0), exterior.floor_height + cellCutHeight(data)),
       cab: new Plane(new Vector3(0, -1, 0), exterior.cab_height - 0.2),
     };
     this.clipped.cell.push(this.edgeMaterial);
@@ -904,4 +904,15 @@ class ModelBuilder {
 function isShown(object: Object3D | null): boolean {
   for (let current = object; current; current = current.parent) if (!current.visible) return false;
   return true;
+}
+
+/**
+ * Altura do corte "Sem teto" acima do piso: 3 cm abaixo do móvel suspenso mais baixo da célula,
+ * para nunca coincidir com a face inferior dos armários aéreos (evita o pontilhado de z-fighting).
+ */
+function cellCutHeight(data: ModelData) {
+  const hanging = data.layouts.flatMap((layout) => layout.modules)
+    .filter((module) => module.x >= 0 && module.z >= 1.2)
+    .map((module) => module.z);
+  return hanging.length > 0 ? Math.min(...hanging) - 0.03 : 1.5;
 }
