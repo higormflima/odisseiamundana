@@ -1,0 +1,558 @@
+project_id: dac-iveco-daily-55t
+title: "Estudo: Iveco Daily 5,5 t (DAC)"
+summary: Estudo de referência de um camper com célula removível da DAC sobre um Iveco Daily 4x4 de cabine dupla e 5,5 t, modelado em 3D para inspirar um futuro projeto nosso.
+vehicle_model: Iveco Daily 4x4 DMC 5,5 t, cabine dupla
+unlisted: true
+notes: >-
+  Estudo interno, publicado sem links. Referências visuais da galeria pública da
+  DAC (projeto #8); a página não informa medidas. As dimensões foram estimadas a
+  partir das fotos laterais, usando como escala o entre-eixos de 3,40 m do Iveco
+  Daily 4x4 de cabine dupla. A disposição interna foi deduzida das fotos do
+  interior, sem planta publicada. As imagens da DAC não são copiadas para o
+  repositório; são exibidas a partir do site de origem, com autorização
+  informada pelo proprietário em 28/12/2026.
+en:
+  title: "Study: Iveco Daily 5.5 t (DAC)"
+  summary: Reference study of a camper with a removable DAC body on a crew-cab 5.5 t Iveco Daily 4x4, modelled in 3D to inspire a future project of ours.
+reference_gallery:
+  source_url: https://dac.pl/camper-ciezkie/?gallery=8-iveco-daily-dmc-55-t
+  credit: "Imagens: D.A.C. (dac.pl)"
+  publication_authorized: true
+  images:
+    - src: https://dac.pl/wp-content/uploads/2024/07/1.jpeg
+      width: 1200
+      height: 900
+      alt: O Iveco ao lado da célula, apoiada nos pés de apoio.
+      en:
+        alt: The Iveco next to the body, standing on its support legs.
+    - src: https://dac.pl/wp-content/uploads/2024/07/2.jpeg
+      width: 1200
+      height: 899
+      alt: O Iveco se posicionando para encaixar a célula.
+      en:
+        alt: The Iveco positioning itself to load the body.
+    - src: https://dac.pl/wp-content/uploads/2024/07/4.jpeg
+      width: 1200
+      height: 900
+      alt: Célula montada, ainda com os pés de apoio estendidos, vista pela traseira.
+      en:
+        alt: The loaded body, with the support legs still extended, seen from the rear.
+    - src: https://dac.pl/wp-content/uploads/2024/07/a.jpeg
+      width: 1200
+      height: 899
+      alt: Camper visto pela frente e pela lateral esquerda.
+      en:
+        alt: The camper seen from the front and left side.
+    - src: https://dac.pl/wp-content/uploads/2024/07/5.jpeg
+      width: 1200
+      height: 900
+      alt: Lateral esquerda do camper com os pés de apoio.
+      en:
+        alt: Left side of the camper with the support legs.
+    - src: https://dac.pl/wp-content/uploads/2024/07/6.jpeg
+      width: 1200
+      height: 900
+      alt: Traseira e lateral do camper, com a escada.
+      en:
+        alt: Rear and side of the camper, with the ladder.
+    - src: https://dac.pl/wp-content/uploads/2024/07/8.jpg
+      width: 1200
+      height: 900
+      alt: O Iveco sem a célula, com a caçamba basculante levantada.
+      en:
+        alt: The Iveco without the body, with the tipper bed raised.
+    - src: https://dac.pl/wp-content/uploads/2024/07/7.jpg
+      width: 1200
+      height: 899
+      alt: O Iveco sem a célula, com a caçamba aberta.
+      en:
+        alt: The Iveco without the body, with the open bed.
+    - src: https://dac.pl/wp-content/uploads/2024/07/czarne.png
+      width: 1100
+      height: 824
+      alt: Célula inclinada sobre a caçamba basculante.
+      en:
+        alt: The body tilted on the tipper bed.
+    - src: https://dac.pl/wp-content/uploads/2024/07/10.jpeg
+      width: 1200
+      height: 900
+      alt: Camper visto pela frente e pela lateral direita.
+      en:
+        alt: The camper seen from the front and right side.
+    - src: https://dac.pl/wp-content/uploads/2024/07/11.jpeg
+      width: 1200
+      height: 899
+      alt: Lateral direita, com a porta de entrada, a janela e o toldo recolhido.
+      en:
+        alt: Right side, with the entry door, the window and the retracted awning.
+    - src: https://dac.pl/wp-content/uploads/2024/07/b.jpeg
+      width: 1200
+      height: 900
+      alt: Traseira e lateral esquerda, com a escada.
+      en:
+        alt: Rear and left side, with the ladder.
+    - src: https://dac.pl/wp-content/uploads/2024/07/13.jpeg
+      width: 1200
+      height: 900
+      alt: Traseira do camper, com a escada.
+      en:
+        alt: Rear of the camper, with the ladder.
+    - src: https://dac.pl/wp-content/uploads/2024/07/14.jpeg
+      width: 1200
+      height: 900
+      alt: Camper visto pela traseira e pela lateral direita.
+      en:
+        alt: The camper seen from the rear and right side.
+    - src: https://dac.pl/wp-content/uploads/2024/07/15.jpeg
+      width: 1200
+      height: 900
+      alt: Lateral esquerda do camper.
+      en:
+        alt: Left side of the camper.
+    - src: https://dac.pl/wp-content/uploads/2024/07/16.jpeg
+      width: 1200
+      height: 900
+      alt: Camper visto pela frente.
+      en:
+        alt: The camper seen from the front.
+    - src: https://dac.pl/wp-content/uploads/2024/07/17.jpeg
+      width: 1200
+      height: 900
+      alt: Camper com a porta aberta, o toldo estendido e a escada de entrada.
+      en:
+        alt: The camper with the door open, the awning extended and the entry ladder.
+    - src: https://dac.pl/wp-content/uploads/2024/07/IMG_20201103_111231.jpg
+      width: 1200
+      height: 899
+      alt: Camper visto pela traseira.
+      en:
+        alt: The camper seen from the rear.
+    - src: https://dac.pl/wp-content/uploads/2024/07/19.jpeg
+      width: 1200
+      height: 899
+      alt: Camper ao entardecer, com a iluminação externa acesa.
+      en:
+        alt: The camper at dusk, with the outside lights on.
+    - src: https://dac.pl/wp-content/uploads/2024/07/20.jpeg
+      width: 1200
+      height: 899
+      alt: Lateral direita ao entardecer, com a iluminação externa.
+      en:
+        alt: Right side at dusk, with the outside lighting.
+    - src: https://dac.pl/wp-content/uploads/2024/07/21.jpeg
+      width: 1200
+      height: 899
+      alt: Traseira ao entardecer, com a iluminação externa.
+      en:
+        alt: Rear at dusk, with the outside lighting.
+    - src: https://dac.pl/wp-content/uploads/2024/07/22.jpg
+      width: 1200
+      height: 900
+      alt: Camper à noite, visto pela frente.
+      en:
+        alt: The camper at night, seen from the front.
+    - src: https://dac.pl/wp-content/uploads/2024/07/23.jpg
+      width: 1200
+      height: 900
+      alt: Porta de entrada aberta à noite, com a escada.
+      en:
+        alt: The entry door open at night, with the ladder.
+    - src: https://dac.pl/wp-content/uploads/2024/07/24.jpg
+      width: 1200
+      height: 899
+      alt: Lateral e traseira à noite, com a iluminação externa.
+      en:
+        alt: Side and rear at night, with the outside lighting.
+    - src: https://dac.pl/wp-content/uploads/2024/07/26.jpeg
+      width: 1200
+      height: 900
+      alt: Dinette em L com mesa, janelas e armários superiores.
+      en:
+        alt: L-shaped dinette with a table, windows and overhead lockers.
+    - src: https://dac.pl/wp-content/uploads/2024/07/27.jpeg
+      width: 1920
+      height: 1080
+      alt: Bancos da dinette e tampa da pia da cozinha.
+      en:
+        alt: Dinette benches and the kitchen sink cover.
+    - src: https://dac.pl/wp-content/uploads/2024/07/2-1.jpeg
+      width: 1200
+      height: 900
+      alt: Bancada da cozinha com tampa da pia, gavetas e armários.
+      en:
+        alt: Kitchen counter with the sink cover, drawers and cupboards.
+    - src: https://dac.pl/wp-content/uploads/2024/07/28.jpeg
+      width: 1200
+      height: 900
+      alt: Pia e fogão embutidos, com a tampa aberta.
+      en:
+        alt: Built-in sink and hob, with the lid open.
+    - src: https://dac.pl/wp-content/uploads/2024/07/29.jpeg
+      width: 1200
+      height: 900
+      alt: Acesso à cama sobre a cabine, com degrau listrado.
+      en:
+        alt: Access to the over-cab bed, with a striped step.
+    - src: https://dac.pl/wp-content/uploads/2024/07/30.jpeg
+      width: 1200
+      height: 900
+      alt: Cama sobre a cabine.
+      en:
+        alt: The over-cab bed.
+    - src: https://dac.pl/wp-content/uploads/2024/07/32.jpeg
+      width: 1200
+      height: 900
+      alt: Degraus de acesso à cama, com faixas antiderrapantes.
+      en:
+        alt: Steps up to the bed, with anti-slip stripes.
+    - src: https://dac.pl/wp-content/uploads/2024/07/7-1.jpeg
+      width: 1200
+      height: 899
+      alt: Banheiro com vaso sanitário cassete.
+      en:
+        alt: Bathroom with a cassette toilet.
+    - src: https://dac.pl/wp-content/uploads/2024/07/33.jpeg
+      width: 1200
+      height: 900
+      alt: Chuveiro do banheiro.
+      en:
+        alt: The bathroom shower.
+    - src: https://dac.pl/wp-content/uploads/2024/07/34.jpeg
+      width: 1200
+      height: 899
+      alt: Piso do chuveiro e degraus vistos da porta do banheiro.
+      en:
+        alt: Shower tray and steps seen from the bathroom door.
+layout_model:
+  status: published
+  exterior:
+    length: 6.10
+    width: 2.20
+    height: 3.27
+    cab_length: 3.05
+    cell_length: 3.05
+    cab_width: 2.00
+    cab_height: 2.46
+    front_axle: 0.78
+    wheelbase: 3.40
+    wheel_radius: 0.45
+    skirt_bottom: 0.72
+    cell_bottom: 1.18
+    alcove_bottom: 2.48
+    alcove_bottom_front: 1.60
+    alcove_front: 1.42
+    alcove_style: raked
+    floor_height: 1.25
+    wall_thickness: 0.04
+    roof_thickness: 0.08
+    interior_height: 1.94
+    cab_floor: 0.98
+    dashboard: 1.40
+    colors:
+      cab: "#2f55a8"
+      cell: "#4a86c8"
+      trim: "#2b2f33"
+    cab_profile:
+      body_bottom: 0.72
+      nose:
+        - [0.06, 0.72]
+        - [0.04, 1.15]
+        - [0.10, 1.38]
+        - [0.25, 1.45]
+      shield_base: [0.52, 1.51]
+      shield_top: [1.40, 2.38]
+      windows:
+        - [[1.44, 1.66], [2.24, 1.66], [2.24, 2.34], [1.44, 2.34]]
+        - [[2.36, 1.74], [2.98, 1.74], [2.98, 2.34], [2.36, 2.34]]
+      door_lines: [1.40, 2.30, 3.04]
+      bumper:
+        bottom: 0.62
+        top: 1.12
+      lights: 1.28
+      handle_height: 1.55
+      step_height: 0.55
+  openings:
+    - opening_id: dinette-window-left
+      kind: window
+      side: left
+      along: 4.85
+      bottom: 2.15
+      width: 0.70
+      height: 0.45
+    - opening_id: service-hatch-left
+      kind: hatch
+      side: left
+      along: 3.40
+      bottom: 1.35
+      width: 0.45
+      height: 0.45
+    - opening_id: entry-door
+      kind: door
+      side: right
+      along: 4.34
+      bottom: 1.30
+      width: 0.60
+      height: 1.75
+    - opening_id: dinette-window-right
+      kind: window
+      side: right
+      along: 5.00
+      bottom: 2.20
+      width: 0.55
+      height: 0.45
+    - opening_id: rear-window
+      kind: window
+      side: rear
+      along: 0.40
+      bottom: 2.15
+      width: 0.75
+      height: 0.45
+  fixtures:
+    - fixture_id: roof-vent-front
+      kind: roof_vent
+      x: 2.30
+      y: 0.90
+      z: 3.27
+      length: 0.40
+      width: 0.40
+      height: 0.06
+    - fixture_id: roof-vent-rear
+      kind: roof_vent
+      x: 4.90
+      y: 0.90
+      z: 3.27
+      length: 0.40
+      width: 0.40
+      height: 0.06
+    - fixture_id: awning
+      kind: awning
+      x: 3.20
+      y: 2.20
+      z: 2.95
+      length: 2.75
+      width: 0.12
+      height: 0.15
+    - fixture_id: rear-ladder
+      kind: ladder
+      x: 6.10
+      y: 1.65
+      z: 1.30
+      length: 0.07
+      width: 0.35
+      height: 1.95
+  layouts:
+    - layout_id: dac-layout
+      title: Layout da DAC
+      description: Disposição deduzida das fotos do interior; a DAC não publicou a planta deste projeto.
+      en:
+        title: DAC layout
+        description: Layout deduced from the interior photos; DAC did not publish a floor plan for this project.
+      modules:
+        - module_id: alcove-bed
+          kind: bed
+          label: Cama sobre a cabine
+          x: -1.45
+          y: 0
+          z: 1.27
+          length: 1.45
+          width: 2.12
+          height: 0.15
+          en:
+            label: Over-cab bed
+        - module_id: bathroom
+          kind: bathroom
+          label: Banheiro com chuveiro
+          x: 0
+          y: 0
+          z: 0
+          length: 0.85
+          width: 0.90
+          height: 1.94
+          door:
+            side: right
+            offset: 0.15
+            width: 0.55
+          en:
+            label: Bathroom with shower
+        - module_id: shower-tray
+          kind: shower_tray
+          label: Piso do chuveiro
+          x: 0.02
+          y: 0.02
+          z: 0
+          length: 0.81
+          width: 0.86
+          height: 0.06
+          en:
+            label: Shower tray
+        - module_id: toilet
+          kind: toilet
+          label: Vaso sanitário cassete
+          x: 0.42
+          y: 0.02
+          z: 0.06
+          length: 0.40
+          width: 0.45
+          height: 0.42
+          en:
+            label: Cassette toilet
+        - module_id: step-low
+          kind: cabinet
+          label: Degrau baixo de acesso à cama
+          x: 0
+          y: 1.12
+          z: 0
+          length: 0.45
+          width: 0.50
+          height: 0.45
+          en:
+            label: Low step to the bed
+        - module_id: step-high
+          kind: cabinet
+          label: Degrau alto de acesso à cama
+          x: 0
+          y: 1.62
+          z: 0
+          length: 0.45
+          width: 0.50
+          height: 0.85
+          en:
+            label: High step to the bed
+        - module_id: wardrobe
+          kind: cabinet
+          label: Armário alto
+          x: 0.45
+          y: 1.62
+          z: 0
+          length: 0.75
+          width: 0.50
+          height: 1.94
+          en:
+            label: Tall cabinet
+        - module_id: kitchen
+          kind: kitchen
+          label: Cozinha com pia e fogão embutidos e geladeira
+          x: 0.85
+          y: 0
+          z: 0
+          length: 1.00
+          width: 0.55
+          height: 0.90
+          en:
+            label: Kitchen with built-in sink, hob and fridge
+        - module_id: dinette-side-bench
+          kind: seat
+          label: Banco lateral da dinette
+          x: 1.85
+          y: 0
+          z: 0
+          length: 0.60
+          width: 0.50
+          height: 0.90
+          backrest: left
+          en:
+            label: Dinette side bench
+        - module_id: dinette-rear-bench
+          kind: seat
+          label: Banco traseiro da dinette
+          x: 2.45
+          y: 0
+          z: 0
+          length: 0.52
+          width: 2.12
+          height: 0.90
+          backrest: rear
+          en:
+            label: Dinette rear bench
+        - module_id: dinette-table
+          kind: table
+          label: Mesa da dinette
+          x: 2.00
+          y: 0.65
+          z: 0.70
+          length: 0.42
+          width: 0.80
+          height: 0.03
+          en:
+            label: Dinette table
+        - module_id: overhead-left
+          kind: cabinet
+          label: Armários superiores (esquerda)
+          x: 0.85
+          y: 0
+          z: 1.50
+          length: 2.12
+          width: 0.32
+          height: 0.40
+          en:
+            label: Overhead lockers (left)
+        - module_id: overhead-right
+          kind: cabinet
+          label: Armários superiores (direita)
+          x: 1.90
+          y: 1.80
+          z: 1.50
+          length: 1.07
+          width: 0.32
+          height: 0.40
+          en:
+            label: Overhead lockers (right)
+        - module_id: driver-seat
+          kind: cab_seat
+          label: Banco do motorista
+          x: -1.65
+          y: 0.25
+          z: -0.25
+          length: 0.55
+          width: 0.52
+          height: 1.20
+          facing: front
+          en:
+            label: Driver's seat
+        - module_id: passenger-seat
+          kind: cab_seat
+          label: Banco do passageiro
+          x: -1.65
+          y: 1.35
+          z: -0.25
+          length: 0.55
+          width: 0.52
+          height: 1.20
+          facing: front
+          en:
+            label: Passenger seat
+        - module_id: crew-bench
+          kind: cab_seat
+          label: Banco traseiro da cabine dupla
+          x: -0.65
+          y: 0.20
+          z: -0.25
+          length: 0.55
+          width: 1.72
+          height: 1.15
+          facing: front
+          en:
+            label: Crew-cab rear bench
+provenance:
+  - source_type: external_source
+    verification_status: unverified
+    source_id: https://dac.pl/camper-ciezkie/?gallery=8-iveco-daily-dmc-55-t (consultado em 2026-12-28)
+    fields:
+      - vehicle_model
+      - reference_gallery
+      - layout_model.exterior.colors
+      - layout_model.openings (posição)
+      - layout_model.layouts.dac-layout (disposição dos módulos)
+  - source_type: ai_inference
+    verification_status: unverified
+    source_id: estimativas a partir das fotos da DAC, com escala pelo entre-eixos de 3,40 m do Iveco Daily 4x4 cabine dupla
+    fields:
+      - layout_model.exterior
+      - layout_model.openings (medidas)
+      - layout_model.fixtures
+      - layout_model.layouts.dac-layout (medidas e disposição)
+  - source_type: manual
+    verification_status: confirmed
+    source_id: autorização da DAC para uso das imagens informada pelo proprietário em 2026-12-28
+    fields:
+      - reference_gallery.publication_authorized
