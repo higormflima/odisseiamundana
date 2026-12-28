@@ -23,7 +23,7 @@ export function buildMotorhomeMapEntries({ projects, pages, base, lang = 'pt' })
     const published = pages.filter((entry) => entry.data.project_id.id === id && entry.data.status === 'published');
     const page = published.find((entry) => (entry.data.language ?? 'pt') === lang)
       ?? published.find((entry) => (entry.data.language ?? 'pt') === 'pt');
-    if (!point || !page) return [];
+    if (!point || !page || source.unlisted) return [];
     const pageLang = (page.data.language ?? 'pt') === lang ? lang : 'pt';
     const mapImage = localize(source.map_image, lang);
 

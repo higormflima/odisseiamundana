@@ -20,6 +20,20 @@ interface Exterior {
   alcove_bottom: number; alcove_bottom_front: number; alcove_front: number;
   floor_height: number; wall_thickness: number; roof_thickness: number; interior_height: number;
   cab_floor: number; dashboard: number;
+  alcove_style?: 'rounded' | 'raked';
+  colors?: { cab?: string; cell?: string; trim?: string };
+  cab_profile?: {
+    body_bottom?: number;
+    nose?: [number, number][];
+    shield_base?: [number, number];
+    shield_top?: [number, number];
+    windows?: [number, number][][];
+    door_lines?: number[];
+    bumper?: { bottom: number; top: number };
+    lights?: number;
+    handle_height?: number;
+    step_height?: number;
+  };
 }
 interface Interior { length: number; width: number; height: number; originX: number; alcoveFloor: number }
 interface Opening { kind: 'window' | 'door' | 'hatch' | 'vent'; side: Side | 'rear'; along: number; bottom: number; width: number; height: number }
@@ -407,103 +421,147 @@ class ModelBuilder {
     this.root.add(ground);
   }
 
+  /** Perfil da cabine: valores do YAML (`cab_profile`) com o Ducato 1994–2002 como padrão. */
+  private cabProfile() {
+    const e = this.data.exterior;
+    const p = e.cab_profile ?? {};
+    const shieldBase = p.shield_base ?? [0.64, 1.36];
+    const shieldTop = p.shield_top ?? [1.19, 1.96];
+    const shieldAt = (x: number) => shieldBase[1] + (x - shieldBase[0]) * (shieldTop[1] - shieldBase[1]) / (shieldTop[0] - shieldBase[0]);
+    const dashTop = shieldAt(shieldBase[0] + 0.16);
+    const dash = e.dashboard;
+    const bodyBottom = p.body_bottom ?? e.wheel_radius;
+    return {
+      bodyBottom,
+      nose: p.nose ?? [[0.03, bodyBottom], [0, 0.76], [0.03, 1.08], [0.14, 1.21]],
+      shieldBase,
+      shieldTop,
+      shieldAt,
+      dashTop,
+      windows: p.windows ?? [
+        [[0.82, dashTop + 0.01], [dash, dashTop + 0.01], [dash, shieldAt(dash) - 0.02]],
+        [[1.22, 1.38], [1.78, 1.34], [1.78, 1.9], [1.24, 1.9]],
+      ],
+      doorLines: p.door_lines ?? [1.19, 1.8],
+      bumper: p.bumper ?? { bottom: 0.22, top: 0.72 },
+      lights: p.lights ?? 0.79,
+      handleHeight: p.handle_height ?? 1.12,
+      stepHeight: p.step_height ?? bodyBottom,
+    };
+  }
+
+  /** Arco de roda cortando uma linha horizontal na altura `bottom` (centro na altura do eixo). */
+  private wheelArch(shape: Shape | Path, axle: number, bottom: number, radius: number, towardRear: boolean) {
+    const centerY = this.data.exterior.wheel_radius;
+    const offset = Math.min(Math.max((bottom - centerY) / radius, -1), 1);
+    if (offset >= 1) return;
+    const start = Math.asin(offset);
+    // Da frente para trás, percorre o arco por cima no sentido horário; de trás para a frente, anti-horário.
+    if (towardRear) shape.absarc(axle, centerY, radius, Math.PI - start, start, true);
+    else shape.absarc(axle, centerY, radius, start, Math.PI - start, false);
+  }
+
   private buildCab() {
     const e = this.data.exterior;
-    const r = e.wheel_radius;
-    const arch = r + 0.09;
+    const p = this.cabProfile();
+    const archRadius = e.wheel_radius + 0.09;
     const cabRear = e.cab_length - 0.01;
     const left = (e.width - e.cab_width) / 2;
     const right = left + e.cab_width;
     const dash = e.dashboard;
-    // Para-brisa: da base (0,64; 1,36) ao topo (1,19; 1,96), como na foto lateral.
-    const shieldBase: [number, number] = [0.64, 1.36];
-    const shieldTop: [number, number] = [1.19, 1.96];
-    const shieldAt = (x: number) => shieldBase[1] + (x - shieldBase[0]) * (shieldTop[1] - shieldBase[1]) / (shieldTop[0] - shieldBase[0]);
-    const dashTop = shieldAt(0.8);
+    const bottom = p.bodyBottom;
+    const cabColor = e.colors?.cab ?? COLORS.cab;
 
-    const body = this.material(COLORS.cab, { clip: 'cab' });
+    const body = this.material(cabColor, { clip: 'cab' });
     const front = new Shape();
-    front.moveTo(0.03, r);
-    front.lineTo(0, 0.76);
-    front.lineTo(0.03, 1.08);
-    front.quadraticCurveTo(0.05, 1.19, 0.14, 1.21);
-    front.lineTo(...shieldBase);
-    front.lineTo(0.8, dashTop);
-    front.lineTo(dash, dashTop);
-    front.lineTo(dash, r);
-    front.lineTo(e.front_axle + arch, r);
-    front.absarc(e.front_axle, r, arch, 0, Math.PI, false);
-    front.lineTo(0.03, r);
+    front.moveTo(p.nose[0][0], bottom);
+    for (const point of p.nose) front.lineTo(point[0], point[1]);
+    front.lineTo(...p.shieldBase);
+    front.lineTo(p.shieldBase[0] + 0.16, p.dashTop);
+    front.lineTo(dash, p.dashTop);
+    front.lineTo(dash, bottom);
+    const archOffset = Math.sqrt(Math.max(archRadius ** 2 - (bottom - e.wheel_radius) ** 2, 0));
+    front.lineTo(e.front_axle + archOffset, bottom);
+    this.wheelArch(front, e.front_axle, bottom, archRadius, false);
+    front.lineTo(p.nose[0][0], bottom);
     this.extrude(front, e.cab_width, body, 0.03);
 
+    const roofStart = p.shieldTop[0] + 0.11;
     const sideShape = new Shape();
-    sideShape.moveTo(dash, r);
-    sideShape.lineTo(cabRear, r);
+    sideShape.moveTo(dash, bottom);
+    sideShape.lineTo(cabRear, bottom);
     sideShape.lineTo(cabRear, e.cab_height);
-    sideShape.lineTo(1.3, e.cab_height);
-    sideShape.quadraticCurveTo(1.22, e.cab_height, shieldTop[0], shieldTop[1]);
-    sideShape.lineTo(dash, shieldAt(dash));
-    sideShape.lineTo(dash, r);
-    sideShape.holes.push(new Path([
-      new Vector2(1.22, 1.38), new Vector2(1.78, 1.34), new Vector2(1.78, 1.9), new Vector2(1.24, 1.9),
-    ]));
-    const quarter = new Shape([new Vector2(0.82, dashTop + 0.01), new Vector2(dash, dashTop + 0.01), new Vector2(dash, shieldAt(dash) - 0.02)]);
-    const doorGlass = new Shape([new Vector2(1.22, 1.38), new Vector2(1.78, 1.34), new Vector2(1.78, 1.9), new Vector2(1.24, 1.9)]);
+    sideShape.lineTo(roofStart, e.cab_height);
+    sideShape.quadraticCurveTo(p.shieldTop[0] + 0.03, e.cab_height, p.shieldTop[0], p.shieldTop[1]);
+    sideShape.lineTo(dash, p.shieldAt(dash));
+    sideShape.lineTo(dash, bottom);
+    // Janelas atrás do painel viram furos na lateral; a janela à frente dele fica sobre o bloco frontal.
+    const panes = p.windows.map((points) => points.map(([x, h]) => new Vector2(x, h)));
+    for (const pane of panes) if (pane.every((point) => point.x >= dash - 1e-3)) sideShape.holes.push(new Path(pane));
     for (const side of ['left', 'right'] as const) {
       const z = side === 'left' ? e.cab_width / 2 : -e.cab_width / 2;
-      const panel = this.addMesh(this.root, new ShapeGeometry(sideShape, 12), this.material(COLORS.cab, { clip: 'cab', side, double: true }));
+      const panel = this.addMesh(this.root, new ShapeGeometry(sideShape, 12), this.material(cabColor, { clip: 'cab', side, double: true }));
       panel.position.set(-e.length / 2, 0, z);
       const glass = this.material(COLORS.glass, { clip: 'cab', side, double: true, opacity: 0.4 });
-      for (const shape of [quarter, doorGlass]) {
-        const pane = this.addMesh(this.root, new ShapeGeometry(shape), glass, { edges: false });
-        pane.position.set(-e.length / 2, 0, z + Math.sign(z) * 0.004);
+      for (const pane of panes) {
+        const mesh = this.addMesh(this.root, new ShapeGeometry(new Shape(pane)), glass, { edges: false });
+        mesh.position.set(-e.length / 2, 0, z + Math.sign(z) * 0.004);
       }
     }
 
     const shield = this.material(COLORS.glass, { clip: 'cab', opacity: 0.4 });
-    this.slab(shield, shieldBase, shieldTop, e.width / 2, e.cab_width - 0.12, 0.012, { edges: false });
-    for (const y of [left + 0.03, right - 0.03]) this.slab(body, shieldBase, shieldTop, y, 0.06, 0.03);
+    this.slab(shield, p.shieldBase, p.shieldTop, e.width / 2, e.cab_width - 0.12, 0.012, { edges: false });
+    for (const y of [left + 0.03, right - 0.03]) this.slab(body, p.shieldBase, p.shieldTop, y, 0.06, 0.03);
     // Teto da cabine preenchido até a base da alcova, sem vão entre as duas.
-    this.box(this.root, body, 1.2, left, e.cab_height - 0.04, cabRear - 1.2, e.cab_width, e.alcove_bottom - e.cab_height + 0.04);
+    this.box(this.root, body, p.shieldTop[0], left, e.cab_height - 0.04, cabRear - p.shieldTop[0], e.cab_width, e.alcove_bottom - e.cab_height + 0.04);
     this.box(this.root, this.material(COLORS.cabFloor, { clip: 'cab' }), dash, left + 0.02, e.cab_floor - 0.04, cabRear - dash, e.cab_width - 0.04, 0.04, { edges: false });
 
     const dark = this.material(COLORS.dashboard, { clip: 'cab' });
-    this.box(this.root, dark, 0.82, left + 0.03, 1.0, dash + 0.06 - 0.82, e.cab_width - 0.06, dashTop + 0.012 - 1.0);
+    const dashBottom = p.dashTop - 0.53;
+    this.box(this.root, dark, p.shieldBase[0] + 0.18, left + 0.03, dashBottom, dash + 0.06 - p.shieldBase[0] - 0.18, e.cab_width - 0.06, p.dashTop + 0.012 - dashBottom);
     const driverY = left + 0.42;
     const wheel = new Group();
     const ring = this.addMesh(wheel, new TorusGeometry(0.19, 0.018, 8, 32), dark, { edges: false });
     ring.rotation.y = Math.PI / 2;
     this.addMesh(wheel, new CylinderGeometry(0.04, 0.04, 0.05, 12), dark, { edges: false }).rotation.z = Math.PI / 2;
-    wheel.position.copy(this.point(dash + 0.14, 1.36, driverY));
+    wheel.position.copy(this.point(dash + 0.14, p.dashTop - 0.17, driverY));
     wheel.rotation.z = 0.55;
     this.root.add(wheel);
-    this.box(this.root, dark, dash + 0.02, e.width / 2 - 0.08, 1.0, 0.03, 0.03, 0.22, { edges: false });
+    this.box(this.root, dark, dash + 0.02, e.width / 2 - 0.08, dashBottom, 0.03, 0.03, 0.22, { edges: false });
 
     const trim = this.material(COLORS.bumper, { clip: false });
-    this.box(this.root, trim, -0.02, left - 0.02, 0.42, 0.26, e.cab_width + 0.04, 0.3);
-    this.box(this.root, this.material(COLORS.bumperLow, { clip: false }), 0, left + 0.05, 0.22, 0.22, e.cab_width - 0.1, 0.2);
+    const { bumper } = p;
+    const split = bumper.bottom + (bumper.top - bumper.bottom) * 0.4;
+    this.box(this.root, trim, -0.02, left - 0.02, split, 0.26, e.cab_width + 0.04, bumper.top - split);
+    this.box(this.root, this.material(COLORS.bumperLow, { clip: false }), 0, left + 0.05, bumper.bottom, 0.22, e.cab_width - 0.1, split - bumper.bottom);
     const slots = this.material(COLORS.trim, { clip: false });
-    for (const h of [0.5, 0.6]) this.box(this.root, slots, -0.03, e.width / 2 - 0.5, h, 0.02, 1.0, 0.04, { edges: false });
-    this.box(this.root, slots, -0.012, left + 0.5, 0.73, 0.03, e.cab_width - 1.0, 0.04, { edges: false });
+    for (const h of [split + 0.08, split + 0.18]) this.box(this.root, slots, -0.03, e.width / 2 - 0.5, h, 0.02, 1.0, 0.04, { edges: false });
+    this.box(this.root, slots, -0.012, left + 0.5, p.lights - 0.06, 0.03, e.cab_width - 1.0, 0.04, { edges: false });
     const lamp = this.material(COLORS.light, { clip: false });
     const indicator = this.material(COLORS.indicator, { clip: false });
     for (const [y, outer] of [[left + 0.04, left - 0.004], [right - 0.48, right - 0.006]] as const) {
-      this.box(this.root, lamp, -0.004, y, 0.79, 0.05, 0.44, 0.15);
-      this.box(this.root, indicator, 0.05, outer, 0.8, 0.1, 0.01, 0.1, { edges: false });
+      this.box(this.root, lamp, -0.004, y, p.lights, 0.05, 0.44, 0.15);
+      this.box(this.root, indicator, 0.05, outer, p.lights + 0.01, 0.1, 0.01, 0.1, { edges: false });
     }
-    for (const y of [left + 0.35, left + 0.95]) this.box(this.root, dark, 0.66, y, 1.37, 0.03, 0.48, 0.015, { edges: false });
+    for (const y of [left + 0.35, left + 0.95]) this.box(this.root, dark, p.shieldBase[0] + 0.02, y, p.shieldBase[1] + 0.01, 0.03, 0.48, 0.015, { edges: false });
+    const mirrorX = p.shieldBase[0] + 0.31;
+    const mirrorH = p.shieldBase[1] - 0.04;
+    const doors = p.doorLines.slice(1).map((end, index) => [p.doorLines[index], end] as const);
     for (const [mirror, arm, handle, step] of [
       [left - 0.22, left - 0.14, left - 0.01, left - 0.05],
       [right + 0.06, right, right, right - 0.01],
     ] as const) {
-      this.box(this.root, trim, 0.95, mirror, 1.32, 0.08, 0.16, 0.31);
-      this.box(this.root, trim, 1.0, arm, 1.44, 0.03, 0.14, 0.03, { edges: false });
-      this.box(this.root, dark, 1.62, handle, 1.12, 0.12, 0.01, 0.03, { edges: false });
-      this.box(this.root, trim, 1.22, step, 0.33, 0.52, 0.06, 0.06, { edges: false });
+      this.box(this.root, trim, mirrorX, mirror, mirrorH, 0.08, 0.16, 0.31);
+      this.box(this.root, trim, mirrorX + 0.05, arm, mirrorH + 0.12, 0.03, 0.14, 0.03, { edges: false });
+      for (const [start, end] of doors) {
+        this.box(this.root, dark, end - 0.18, handle, p.handleHeight, 0.12, 0.01, 0.03, { edges: false });
+        this.box(this.root, trim, start + 0.03, step, p.stepHeight, end - start - 0.06, 0.06, 0.06, { edges: false });
+      }
     }
     const seam = this.material(COLORS.frame, { clip: 'cab' });
-    for (const x of [1.19, 1.8]) {
-      for (const y of [left - 0.003, right - 0.003]) this.box(this.root, seam, x, y, 0.45, 0.01, 0.006, x < 1.5 ? 0.9 : 1.5, { edges: false });
+    for (const [index, x] of p.doorLines.entries()) {
+      const top = index === 0 ? p.shieldBase[1] : e.cab_height - 0.06;
+      for (const y of [left - 0.003, right - 0.003]) this.box(this.root, seam, x, y, bottom + 0.12, 0.01, 0.006, top - bottom - 0.12, { edges: false });
     }
     this.buildWheels();
   }
@@ -519,7 +577,7 @@ class ModelBuilder {
         const wheel = this.addMesh(this.root, new CylinderGeometry(e.wheel_radius, e.wheel_radius, 0.2, 32), tire, { edges: false, pick: false });
         wheel.rotation.x = Math.PI / 2;
         wheel.position.set(x - e.length / 2, e.wheel_radius, sign * track);
-        for (const [radius, offset, material] of [[0.19, 0.105, rim], [0.07, 0.115, hub]] as const) {
+        for (const [radius, offset, material] of [[e.wheel_radius * 0.58, 0.105, rim], [e.wheel_radius * 0.21, 0.115, hub]] as const) {
           const disc = this.addMesh(this.root, new CylinderGeometry(radius, radius, 0.012, 24), material, { edges: false, pick: false });
           disc.rotation.x = Math.PI / 2;
           disc.position.set(x - e.length / 2, e.wheel_radius, sign * (track + offset));
@@ -558,54 +616,66 @@ class ModelBuilder {
 
   private buildCell() {
     const e = this.data.exterior;
+    const cellColor = e.colors?.cell ?? COLORS.cell;
+    const trimColor = e.colors?.trim ?? COLORS.trim;
     const shape = new Shape();
     shape.moveTo(e.cab_length, e.cell_bottom);
     shape.lineTo(e.length, e.cell_bottom);
     shape.lineTo(e.length, e.height - 0.06);
     shape.quadraticCurveTo(e.length, e.height, e.length - 0.06, e.height);
-    shape.lineTo(e.alcove_front + 0.6, e.height);
-    shape.lineTo(e.alcove_front + 0.02, e.alcove_bottom + 0.17);
-    shape.quadraticCurveTo(e.alcove_front - 0.01, e.alcove_bottom + 0.07, e.alcove_front + 0.08, e.alcove_bottom + 0.03);
-    shape.quadraticCurveTo(e.alcove_front + 0.14, e.alcove_bottom, e.alcove_bottom_front, e.alcove_bottom);
+    if (e.alcove_style === 'raked') {
+      // Frente reta no alto e inclinada para trás até a base da alcova.
+      shape.lineTo(e.alcove_front + 0.04, e.height);
+      shape.quadraticCurveTo(e.alcove_front, e.height, e.alcove_front, e.height - 0.04);
+      shape.lineTo(e.alcove_front, e.alcove_bottom + (e.height - e.alcove_bottom) * 0.55);
+      shape.lineTo(e.alcove_bottom_front, e.alcove_bottom);
+    } else {
+      shape.lineTo(e.alcove_front + 0.6, e.height);
+      shape.lineTo(e.alcove_front + 0.02, e.alcove_bottom + 0.17);
+      shape.quadraticCurveTo(e.alcove_front - 0.01, e.alcove_bottom + 0.07, e.alcove_front + 0.08, e.alcove_bottom + 0.03);
+      shape.quadraticCurveTo(e.alcove_front + 0.14, e.alcove_bottom, e.alcove_bottom_front, e.alcove_bottom);
+    }
     shape.lineTo(e.cab_length, e.alcove_bottom);
     shape.lineTo(e.cab_length, e.cell_bottom);
 
-    this.addMesh(this.root, this.cellPerimeter(shape), this.material(COLORS.cell, { double: true }));
+    this.addMesh(this.root, this.cellPerimeter(shape), this.material(cellColor, { double: true }));
     for (const side of ['left', 'right'] as const) {
-      const wall = this.addMesh(this.root, new ShapeGeometry(shape, 16), this.material(COLORS.cell, { side, double: true }), { edges: false });
+      const wall = this.addMesh(this.root, new ShapeGeometry(shape, 16), this.material(cellColor, { side, double: true }), { edges: false });
       wall.position.set(-e.length / 2, 0, side === 'left' ? e.width / 2 : -e.width / 2);
     }
     // Faixas da parede frontal da célula fora da largura da cabine e acima do teto dela.
-    const front = this.material(COLORS.cell, { double: true });
+    const front = this.material(cellColor, { double: true });
     const margin = (e.width - e.cab_width) / 2;
     for (const y of [0, e.width - margin]) this.box(this.root, front, e.cab_length - 0.01, y, e.cell_bottom, 0.02, margin, e.alcove_bottom - e.cell_bottom, { edges: false });
     this.box(this.root, front, e.cab_length - 0.12, margin, e.cab_height, 0.13, e.cab_width, e.alcove_bottom - e.cab_height, { edges: false });
 
     const skirt = new Shape();
     const rearAxle = e.front_axle + e.wheelbase;
-    const arch = e.cell_bottom - e.skirt_bottom - 0.04;
+    const archRadius = e.wheel_radius + 0.06;
+    const archOffset = Math.sqrt(Math.max(archRadius ** 2 - (e.skirt_bottom - e.wheel_radius) ** 2, 0));
     skirt.moveTo(e.cab_length, e.cell_bottom);
     skirt.lineTo(e.cab_length, e.skirt_bottom);
-    skirt.lineTo(rearAxle - arch, e.skirt_bottom);
-    skirt.absarc(rearAxle, e.skirt_bottom, arch, Math.PI, 0, true);
+    skirt.lineTo(rearAxle - archOffset, e.skirt_bottom);
+    this.wheelArch(skirt, rearAxle, e.skirt_bottom, archRadius, true);
     skirt.lineTo(e.length, e.skirt_bottom);
     skirt.lineTo(e.length, e.cell_bottom);
     skirt.lineTo(e.cab_length, e.cell_bottom);
-    this.extrude(skirt, e.width - 0.02, this.material(COLORS.trim, { clip: false }));
+    this.extrude(skirt, e.width - 0.02, this.material(trimColor, { clip: false }));
 
     if (e.stripe) {
       const height = e.stripe.top - e.stripe.bottom;
       for (const side of ['left', 'right'] as const) {
         const y = side === 'left' ? -0.006 : e.width - 0.006;
-        this.box(this.root, this.material(COLORS.trim, { side }), e.cab_length, y, e.stripe.bottom, e.cell_length, 0.012, height, { edges: false });
+        this.box(this.root, this.material(trimColor, { side }), e.cab_length, y, e.stripe.bottom, e.cell_length, 0.012, height, { edges: false });
       }
-      this.box(this.root, this.material(COLORS.trim), e.length - 0.006, 0, e.stripe.bottom, 0.012, e.width, height, { edges: false });
+      this.box(this.root, this.material(trimColor), e.length - 0.006, 0, e.stripe.bottom, 0.012, e.width, height, { edges: false });
     }
 
     const tail = this.material(COLORS.tail, { clip: false });
-    this.box(this.root, this.material(COLORS.bumper, { clip: false }), e.length - 0.1, 0.02, 0.3, 0.16, e.width - 0.04, 0.32);
-    this.box(this.root, tail, e.length + 0.055, 0.12, 0.38, 0.01, 0.3, 0.14, { edges: false });
-    this.box(this.root, tail, e.length + 0.055, e.width - 0.42, 0.38, 0.01, 0.3, 0.14, { edges: false });
+    const bumperTop = e.skirt_bottom + 0.29;
+    this.box(this.root, this.material(COLORS.bumper, { clip: false }), e.length - 0.1, 0.02, bumperTop - 0.32, 0.16, e.width - 0.04, 0.32);
+    this.box(this.root, tail, e.length + 0.055, 0.12, bumperTop - 0.24, 0.01, 0.3, 0.14, { edges: false });
+    this.box(this.root, tail, e.length + 0.055, e.width - 0.42, bumperTop - 0.24, 0.01, 0.3, 0.14, { edges: false });
 
     const interior = this.data.interior;
     this.box(this.root, this.material(COLORS.floor), interior.originX, e.wall_thickness, e.cell_bottom, interior.length, interior.width, e.floor_height - e.cell_bottom - 0.001, { edges: false });
@@ -613,7 +683,8 @@ class ModelBuilder {
 
   private buildOpenings() {
     const e = this.data.exterior;
-    const palette: Record<Opening['kind'], string> = { window: COLORS.window, door: COLORS.panel, hatch: COLORS.panel, vent: COLORS.panel };
+    const panel = e.colors?.cell ?? COLORS.panel;
+    const palette: Record<Opening['kind'], string> = { window: COLORS.window, door: panel, hatch: panel, vent: panel };
     for (const opening of this.data.openings) {
       const side = opening.side === 'rear' ? undefined : opening.side;
       const frame = this.material(COLORS.frame, { side });

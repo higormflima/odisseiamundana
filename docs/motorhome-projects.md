@@ -457,6 +457,26 @@ basins are drawn in code from the kind.
   the cab width;
 - doors within the room face, openings within the walls and unique IDs.
 
+The cab and the front of the body are also configurable in the YAML, to model
+other vehicles: `cab_profile` describes the cab side profile (front, windshield,
+windows, door lines, bumper, headlights, handles and steps), `alcove_style:
+raked` draws the body front straight at the top and sloping backward, and
+`colors` sets the cab, body and trim colors. Without these fields, the 1994–2002
+Ducato applies. The draft study `dac-iveco-hammer-4x4` uses them for a crew-cab
+Iveco Daily 4x4 with a DAC body, with measurements estimated from the
+manufacturer's public images, which are neither copied nor published. The
+`reference_gallery` field lists those images by their source URL, with
+dimensions, alternative text and credit; the model page shows them in a masonry
+gallery at the end, only in the local preview (`pnpm dev`), with a link to the
+source. With `publication_authorized: true`, recorded with the authorization in
+provenance, the gallery is also published.
+
+Projects with `unlisted: true` are published without links: their pages get
+`noindex` and stay out of the map, sitemap and internal search, and the menu does
+not include them. This does not make the content private, because the repository
+is public and anyone who knows the URL can open it. The `dac-iveco-hammer-4x4`
+study uses this mode.
+
 To try a modification, add an item to `layouts` with another `layout_id` and
 title. With `based_on`, the variant inherits the modules of an earlier layout:
 `remove` lists the IDs that no longer exist and `modules` replaces (same

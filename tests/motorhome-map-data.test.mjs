@@ -23,6 +23,15 @@ test('adiciona ao mapa somente projetos com ponto e página publicada', () => {
   assert.equal(entries[0].lng, point.coordinates.lng);
 });
 
+test('não leva ao mapa projetos publicados sem links (unlisted)', () => {
+  const entries = buildMotorhomeMapEntries({
+    projects: [project('hidden', { representative_point: point, unlisted: true })],
+    pages: [page('hidden')],
+    base: '/',
+  });
+  assert.deepEqual(entries, []);
+});
+
 test('monta card de projeto independente de viagens e respeita a base do site', () => {
   const [entry] = buildMotorhomeMapEntries({
     projects: [project('sample', { representative_point: point, build_location: 'Cidade, Estado', summary: 'Nosso projeto.\n' })],

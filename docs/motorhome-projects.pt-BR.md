@@ -458,6 +458,26 @@ geladeira, almofadas, fogão e pias são desenhados pelo código a partir do tip
   da largura da cabine;
 - portas dentro da face do cômodo, aberturas dentro das paredes e IDs únicos.
 
+A cabine e a frente da célula também são configuráveis no YAML, para modelar
+outros veículos: `cab_profile` descreve o perfil lateral da cabine (frente,
+para-brisa, janelas, linhas das portas, para-choque, faróis, maçanetas e
+degraus), `alcove_style: raked` desenha a frente da célula reta no alto e
+inclinada para trás, e `colors` define as cores da cabine, da célula e dos
+acabamentos. Sem esses campos, vale o Ducato 1994–2002. O estudo em rascunho
+`dac-iveco-hammer-4x4` usa esses campos para um Iveco Daily 4x4 de cabine
+dupla com célula da DAC, com medidas estimadas a partir de imagens públicas
+do fabricante, que não são copiadas nem publicadas. O campo `reference_gallery`
+lista essas imagens pela URL de origem, com dimensões, texto alternativo e
+crédito; a página do modelo as exibe em masonry no fim, apenas na prévia
+local (`pnpm dev`), com link para a fonte. Com `publication_authorized: true`,
+registrado com a autorização na proveniência, a galeria também é publicada.
+
+Projetos com `unlisted: true` são publicados sem links: as páginas recebem
+`noindex` e ficam fora do mapa, do sitemap e da busca interna, e o menu não os
+inclui. Isso não torna o conteúdo privado, porque o repositório é público e
+quem conhecer a URL pode abri-la. O estudo `dac-iveco-hammer-4x4` usa esse
+modo.
+
 Para testar uma modificação, acrescente um item em `layouts` com outro
 `layout_id` e título. Com `based_on`, a variante herda os módulos de um layout
 anterior: `remove` lista os IDs que deixam de existir e `modules` substitui

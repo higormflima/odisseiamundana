@@ -11,6 +11,10 @@
     "title": { "$ref": "#/$defs/text" },
     "summary": { "$ref": "#/$defs/text" },
     "vehicle_model": { "$ref": "#/$defs/text" },
+    "unlisted": {
+      "type": "boolean",
+      "description": "Páginas publicadas sem links: noindex, fora do mapa, do sitemap e da busca interna. Não torna o conteúdo privado."
+    },
     "chassis": { "$ref": "#/$defs/text" },
     "build_location": { "$ref": "#/$defs/text" },
     "map_image": {
@@ -157,6 +161,38 @@
         }
       }
     },
+    "reference_gallery": {
+      "type": "object",
+      "description": "Imagens de terceiros usadas como referência, carregadas do site de origem (sem cópias no repositório). Sem publication_authorized, aparecem só na prévia local.",
+      "required": ["source_url", "credit", "images"],
+      "additionalProperties": false,
+      "properties": {
+        "source_url": { "$ref": "#/$defs/httpsUrl" },
+        "credit": { "$ref": "#/$defs/text" },
+        "publication_authorized": { "type": "boolean", "description": "true somente com autorização do titular das imagens, registrada em provenance." },
+        "images": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["src", "width", "height", "alt"],
+            "additionalProperties": false,
+            "properties": {
+              "src": { "$ref": "#/$defs/httpsUrl" },
+              "width": { "type": "integer", "minimum": 1 },
+              "height": { "type": "integer", "minimum": 1 },
+              "alt": { "$ref": "#/$defs/text" },
+              "en": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": { "alt": { "$ref": "#/$defs/text" } }
+              }
+            }
+          }
+        }
+      }
+    },
     "layout_model": {
       "type": "object",
       "description": "Modelo 3D simplificado do veículo e dos layouts internos, em metros. status controla a publicação do modelo, independente da página.",
@@ -201,7 +237,44 @@
             "roof_thickness": { "$ref": "#/$defs/meters" },
             "interior_height": { "$ref": "#/$defs/meters" },
             "cab_floor": { "$ref": "#/$defs/meters" },
-            "dashboard": { "$ref": "#/$defs/meters" }
+            "dashboard": { "$ref": "#/$defs/meters" },
+            "alcove_style": { "enum": ["rounded", "raked"], "description": "Frente da alcova: arredondada (padrão) ou reta no alto e inclinada para trás." },
+            "colors": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "cab": { "$ref": "#/$defs/hexColor" },
+                "cell": { "$ref": "#/$defs/hexColor" },
+                "trim": { "$ref": "#/$defs/hexColor" }
+              }
+            },
+            "cab_profile": {
+              "type": "object",
+              "description": "Perfil lateral da cabine (x a partir da frente, altura a partir do solo). Campos ausentes usam o Ducato 1994–2002.",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "body_bottom": { "$ref": "#/$defs/meters" },
+                "nose": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/point" } },
+                "shield_base": { "$ref": "#/$defs/point" },
+                "shield_top": { "$ref": "#/$defs/point" },
+                "windows": {
+                  "type": "array",
+                  "items": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/point" } }
+                },
+                "door_lines": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/meters" } },
+                "bumper": {
+                  "type": "object",
+                  "required": ["bottom", "top"],
+                  "additionalProperties": false,
+                  "properties": { "bottom": { "$ref": "#/$defs/meters" }, "top": { "$ref": "#/$defs/meters" } }
+                },
+                "lights": { "$ref": "#/$defs/meters" },
+                "handle_height": { "$ref": "#/$defs/meters" },
+                "step_height": { "$ref": "#/$defs/meters" }
+              }
+            }
           }
         },
         "openings": {
@@ -532,6 +605,9 @@
     "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
     "meters": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
     "coordinate": { "type": "number", "minimum": -20, "maximum": 20 },
+    "point": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0, "maximum": 20 } },
+    "hexColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "httpsUrl": { "type": "string", "pattern": "^https://\\S+$" },
     "text": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "textList": {
       "type": "array",

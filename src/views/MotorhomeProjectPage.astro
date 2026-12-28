@@ -87,7 +87,7 @@ const alternates = alternatesFor('motorhomes', [project.project_id], { en: versi
   title={entry.data.title}
   description={project.summary && truncateText(project.summary)}
   alternates={alternates}
-  noindex={isDraft}
+  noindex={isDraft || source.unlisted === true}
   modifiedTime={lastModified([entry.filePath, metadataPath])}
 >  <article class="story-page motorhome-project">
     {isDraft && <p class="eyebrow">{getDictionary(lang).common.draftPreview}</p>}
