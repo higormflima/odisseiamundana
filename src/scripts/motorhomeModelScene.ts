@@ -744,15 +744,16 @@ class ModelBuilder {
 
     if (e.stripe) {
       const { bottom, top, color = trimColor, pinstripe } = e.stripe;
-      // Filetes finos nas bordas da faixa, levemente salientes para não disputar profundidade com ela.
+      // Faixa e filetes ficam inteiros por fora da parede: nada deles entra na fresta até o revestimento interno.
       const rows = pinstripe ? [bottom, top - pinstripe.height] : [];
       for (const side of ['left', 'right'] as const) {
-        const y = side === 'left' ? -0.006 : e.width - 0.006;
-        this.box(this.root, this.material(color, { side }), e.cab_length, y, bottom, e.cell_length, 0.012, top - bottom);
-        for (const h of rows) this.box(this.root, this.material(pinstripe!.color, { side }), e.cab_length, y - 0.001, h, e.cell_length, 0.014, pinstripe!.height);
+        const y = side === 'left' ? -0.0065 : e.width + 0.0005;
+        const pinY = side === 'left' ? -0.0075 : e.width + 0.0005;
+        this.box(this.root, this.material(color, { side }), e.cab_length, y, bottom, e.cell_length, 0.006, top - bottom);
+        for (const h of rows) this.box(this.root, this.material(pinstripe!.color, { side }), e.cab_length, pinY, h, e.cell_length, 0.007, pinstripe!.height);
       }
-      this.box(this.root, this.material(color), e.length - 0.006, 0, bottom, 0.012, e.width, top - bottom);
-      for (const h of rows) this.box(this.root, this.material(pinstripe!.color), e.length - 0.007, 0, h, 0.014, e.width, pinstripe!.height);
+      this.box(this.root, this.material(color), e.length + 0.0005, 0, bottom, 0.006, e.width, top - bottom);
+      for (const h of rows) this.box(this.root, this.material(pinstripe!.color), e.length + 0.0005, 0, h, 0.007, e.width, pinstripe!.height);
     }
     this.buildInteriorLining();
 
@@ -789,10 +790,10 @@ class ModelBuilder {
    */
   private buildInteriorLining() {
     const e = this.data.exterior;
-    const inset = 0.004;
-    // Só janelas atravessam o revestimento: a porta fechada mostra por dentro o próprio revestimento,
-    // em vez do verso da faixa pintada sobre ela.
-    const through = this.data.openings.filter((o) => o.kind === 'window');
+    // Logo atrás dos painéis de janelas, portas e portinholas (que avançam até 1,4 cm para dentro),
+    // para que nenhum deles atravesse o revestimento.
+    const inset = 0.016;
+    const through = this.data.openings.filter((o) => o.kind === 'window' || o.kind === 'door');
     // O painel começa abaixo da abertura mais baixa (a parte abaixo do piso fica escondida por ele),
     // e só recebe recortes que caibam inteiros no contorno, para a triangulação não se desfazer.
     const bottom = Math.min(e.floor_height, ...through.map((o) => o.bottom)) - 0.01;
@@ -810,15 +811,15 @@ class ModelBuilder {
       mesh.castShadow = false;
       if (side === 'rear') {
         mesh.rotation.y = Math.PI / 2;
-        mesh.position.set(e.length / 2 - e.wall_thickness - inset, 0, e.width / 2);
+        mesh.position.set(e.length / 2 - inset, 0, e.width / 2);
       } else {
-        const z = e.width / 2 - e.wall_thickness - inset;
+        const z = e.width / 2 - inset;
         mesh.position.set(-e.length / 2, 0, side === 'left' ? z : -z);
       }
     };
-    panel('left', e.cab_length, e.length - e.wall_thickness);
-    panel('right', e.cab_length, e.length - e.wall_thickness);
-    panel('rear', e.wall_thickness, e.width - e.wall_thickness);
+    panel('left', e.cab_length, e.length);
+    panel('right', e.cab_length, e.length);
+    panel('rear', 0, e.width);
   }
 
   private buildOpenings() {
