@@ -790,12 +790,15 @@ class ModelBuilder {
   private buildInteriorLining() {
     const e = this.data.exterior;
     const inset = 0.004;
-    const bottom = e.floor_height;
-    const top = e.height - e.roof_thickness;
     const through = this.data.openings.filter((o) => o.kind === 'window' || o.kind === 'door');
+    // O painel começa abaixo da abertura mais baixa (a parte abaixo do piso fica escondida por ele),
+    // e só recebe recortes que caibam inteiros no contorno, para a triangulação não se desfazer.
+    const bottom = Math.min(e.floor_height, ...through.map((o) => o.bottom)) - 0.01;
+    const top = e.height - e.roof_thickness;
     const panel = (side: Side | 'rear', start: number, end: number) => {
       const shape = roundedRect(end - start, top - bottom, 0, start, bottom);
-      for (const o of through.filter((item) => item.side === side)) {
+      const fits = (o: Opening) => o.side === side && o.along > start && o.along + o.width < end && o.bottom > bottom && o.bottom + o.height < top;
+      for (const o of through.filter(fits)) {
         const radius = o.corner_radius ?? (o.kind === 'window' ? 0.06 : 0);
         const hole = roundedRect(o.width, o.height, radius, o.along, o.bottom);
         shape.holes.push(new Path(hole.getPoints(10)));
