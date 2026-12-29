@@ -21,6 +21,7 @@ export const MODULE_COLORS = {
   shower_tray: '#7d8589',
   cab_seat: '#6b6f74',
   mirror: '#cfdde4',
+  partition: '#c8a16a',
 };
 
 /** Tipos que formam cômodos: outros módulos podem ficar inteiramente dentro deles. */
@@ -155,6 +156,7 @@ export function buildLayoutModel(model) {
     interior: deriveInterior(model.exterior),
     openings: model.openings ?? [],
     fixtures: model.fixtures ?? [],
+    decals: model.decals ?? [],
     layouts: resolveLayouts(model.layouts).layouts,
   };
 }

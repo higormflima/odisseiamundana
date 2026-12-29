@@ -227,7 +227,18 @@
               "type": "object",
               "required": ["bottom", "top"],
               "additionalProperties": false,
-              "properties": { "bottom": { "$ref": "#/$defs/meters" }, "top": { "$ref": "#/$defs/meters" } }
+              "properties": {
+                "bottom": { "$ref": "#/$defs/meters" },
+                "top": { "$ref": "#/$defs/meters" },
+                "color": { "$ref": "#/$defs/hexColor", "description": "Cor da faixa; sem ela, usa a cor dos acabamentos (colors.trim)." },
+                "pinstripe": {
+                  "type": "object",
+                  "description": "Filetes finos nas bordas superior e inferior da faixa.",
+                  "required": ["color", "height"],
+                  "additionalProperties": false,
+                  "properties": { "color": { "$ref": "#/$defs/hexColor" }, "height": { "$ref": "#/$defs/meters" } }
+                }
+              }
             },
             "alcove_bottom": { "$ref": "#/$defs/meters" },
             "alcove_bottom_front": { "$ref": "#/$defs/meters" },
@@ -286,12 +297,14 @@
             "additionalProperties": false,
             "properties": {
               "opening_id": { "$ref": "#/$defs/id" },
-              "kind": { "enum": ["window", "door", "hatch", "vent"] },
+              "kind": { "enum": ["window", "door", "hatch", "vent", "lock", "cap", "socket", "marker_light"], "description": "lock (fechadura redonda), cap (tampa redonda de abastecimento), socket (tomada externa) e marker_light (luz de posição) são acessórios pequenos presos à parede." },
               "side": { "enum": ["left", "right", "rear"] },
               "along": { "$ref": "#/$defs/coordinate" },
               "bottom": { "$ref": "#/$defs/coordinate" },
               "width": { "$ref": "#/$defs/meters" },
-              "height": { "$ref": "#/$defs/meters" }
+              "height": { "$ref": "#/$defs/meters" },
+              "curtains": { "type": "boolean", "description": "Janela com cortinas franzidas nas laterais, do lado de dentro." },
+              "corner_radius": { "$ref": "#/$defs/meters", "description": "Raio dos cantos no plano da parede. Janelas usam 0,06 m por padrão; portas e portinholas, cantos retos." }
             }
           }
         },
@@ -304,13 +317,32 @@
             "additionalProperties": false,
             "properties": {
               "fixture_id": { "$ref": "#/$defs/id" },
-              "kind": { "enum": ["solar_panel", "roof_vent", "awning", "ladder"] },
+              "kind": { "enum": ["solar_panel", "roof_vent", "awning", "ladder", "curtain", "ceiling_light", "roof_bar", "chimney", "antenna_base", "deflector"] },
               "x": { "$ref": "#/$defs/coordinate" },
               "y": { "$ref": "#/$defs/coordinate" },
               "z": { "$ref": "#/$defs/coordinate" },
               "length": { "$ref": "#/$defs/meters" },
               "width": { "$ref": "#/$defs/meters" },
               "height": { "$ref": "#/$defs/meters" }
+            }
+          }
+        },
+        "decals": {
+          "type": "array",
+          "description": "Decalques na carroceria (logotipos e nomes). Nas laterais, along é medido a partir da frente do veículo; na frente da alcova e na traseira, a partir do lado esquerdo. bottom é a altura da borda inferior a partir do solo.",
+          "items": {
+            "type": "object",
+            "required": ["decal_id", "sides", "along", "bottom", "width", "height", "color"],
+            "additionalProperties": false,
+            "properties": {
+              "decal_id": { "$ref": "#/$defs/id" },
+              "sides": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["left", "right", "front", "rear"] } },
+              "along": { "$ref": "#/$defs/coordinate" },
+              "bottom": { "$ref": "#/$defs/coordinate" },
+              "width": { "$ref": "#/$defs/meters" },
+              "height": { "$ref": "#/$defs/meters" },
+              "color": { "$ref": "#/$defs/hexColor" },
+              "text": { "$ref": "#/$defs/text", "description": "Texto do decalque; sem texto, desenha o logotipo de faixas diagonais." }
             }
           }
         },
@@ -346,7 +378,7 @@
                   "additionalProperties": false,
                   "properties": {
                     "module_id": { "$ref": "#/$defs/id" },
-                    "kind": { "enum": ["bed", "seat", "table", "kitchen", "cabinet", "bathroom", "appliance", "toilet", "washbasin", "shower_tray", "cab_seat", "mirror"] },
+                    "kind": { "enum": ["bed", "seat", "table", "kitchen", "cabinet", "bathroom", "appliance", "toilet", "washbasin", "shower_tray", "cab_seat", "mirror", "partition"] },
                     "label": { "$ref": "#/$defs/text" },
                     "x": { "$ref": "#/$defs/coordinate" },
                     "y": { "$ref": "#/$defs/coordinate" },

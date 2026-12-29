@@ -1,12 +1,18 @@
 import {
   BoxGeometry, BufferGeometry, CircleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide,
-  EdgesGeometry, ExtrudeGeometry, Float32BufferAttribute, FrontSide, Group, HemisphereLight, LineBasicMaterial,
-  LineSegments, Mesh, MeshStandardMaterial, PCFShadowMap, PerspectiveCamera, Plane,
-  Raycaster, Scene, Shape, ShapeGeometry, TOUCH, TorusGeometry, Vector2, Vector3, WebGLRenderer, Path,
-  type Material, type Object3D,
+  ExtrudeGeometry, Float32BufferAttribute, Fog, Group, HemisphereLight,
+  Mesh, MeshBasicMaterial, MeshStandardMaterial, NeutralToneMapping, PCFShadowMap, PerspectiveCamera, Plane,
+  PlaneGeometry, PMREMGenerator, Raycaster, Scene, Shape, ShapeGeometry, TOUCH, TorusGeometry, Vector2, Vector3,
+  WebGLRenderer, Path, type Material, type Object3D, type Texture,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { MODULE_COLORS } from '../lib/motorhomeLayout.mjs';
+import {
+  applyWorldUVs, createFinishMaterial, edgeShadowTexture, skyTexture, softShadowTexture, stripesDecalTexture,
+  textDecalTexture, type Finish,
+} from './motorhomeModelLook';
 
 type ModuleKind = keyof typeof MODULE_COLORS;
 type ViewMode = 'exterior' | 'roof' | 'wall';
@@ -16,7 +22,7 @@ type ClipGroup = 'cell' | 'cab' | false;
 interface Exterior {
   length: number; width: number; height: number; cab_length: number; cell_length: number;
   cab_width: number; cab_height: number; front_axle: number; wheelbase: number; wheel_radius: number;
-  skirt_bottom: number; cell_bottom: number; stripe?: { bottom: number; top: number };
+  skirt_bottom: number; cell_bottom: number; stripe?: { bottom: number; top: number; color?: string; pinstripe?: { color: string; height: number } };
   alcove_bottom: number; alcove_bottom_front: number; alcove_front: number;
   floor_height: number; wall_thickness: number; roof_thickness: number; interior_height: number;
   cab_floor: number; dashboard: number;
@@ -36,8 +42,9 @@ interface Exterior {
   };
 }
 interface Interior { length: number; width: number; height: number; originX: number; alcoveFloor: number }
-interface Opening { kind: 'window' | 'door' | 'hatch' | 'vent'; side: Side | 'rear'; along: number; bottom: number; width: number; height: number }
-interface Fixture { kind: 'solar_panel' | 'roof_vent' | 'awning' | 'ladder'; x: number; y: number; z: number; length: number; width: number; height: number }
+interface Opening { kind: 'window' | 'door' | 'hatch' | 'vent' | 'lock' | 'cap' | 'socket' | 'marker_light'; side: Side | 'rear'; along: number; bottom: number; width: number; height: number; curtains?: boolean; corner_radius?: number }
+interface Fixture { kind: 'solar_panel' | 'roof_vent' | 'awning' | 'ladder' | 'curtain' | 'ceiling_light' | 'roof_bar' | 'chimney' | 'antenna_base' | 'deflector'; x: number; y: number; z: number; length: number; width: number; height: number }
+interface Decal { sides: Array<Side | 'front' | 'rear'>; along: number; bottom: number; width: number; height: number; color: string; text?: string }
 interface LayoutModule {
   module_id: string; kind: ModuleKind; x: number; y: number; z: number;
   length: number; width: number; height: number;
@@ -47,10 +54,27 @@ interface LayoutModule {
   door?: { side: 'front' | 'rear' | 'left' | 'right'; offset: number; width: number };
 }
 export interface ModelData {
-  exterior: Exterior; interior: Interior; openings: Opening[]; fixtures: Fixture[];
+  exterior: Exterior; interior: Interior; openings: Opening[]; fixtures: Fixture[]; decals: Decal[];
   layouts: { layout_id: string; modules: LayoutModule[] }[];
 }
-interface BoxOptions { edges?: boolean; pick?: boolean }
+interface BoxOptions { pick?: boolean; round?: number }
+const WALL_DETAILS = new Set<Opening['kind']>(['lock', 'cap', 'socket', 'marker_light']);
+
+/** Retângulo de cantos arredondados de (0, 0) a (width, height). */
+function roundedRect(width: number, height: number, radius: number) {
+  const r = Math.min(radius, width / 2, height / 2);
+  const shape = new Shape();
+  shape.moveTo(r, 0);
+  shape.lineTo(width - r, 0);
+  shape.quadraticCurveTo(width, 0, width, r);
+  shape.lineTo(width, height - r);
+  shape.quadraticCurveTo(width, height, width - r, height);
+  shape.lineTo(r, height);
+  shape.quadraticCurveTo(0, height, 0, height - r);
+  shape.lineTo(0, r);
+  shape.quadraticCurveTo(0, 0, r, 0);
+  return shape;
+}
 
 const COLORS = {
   background: '#f5f2ed',
@@ -87,6 +111,32 @@ const COLORS = {
 };
 const HIGHLIGHT = new Color('#00afef');
 
+/** Acabamento principal de cada tipo de móvel. */
+const KIND_FINISH: Record<ModuleKind, Finish> = {
+  bed: 'fabric',
+  seat: 'fabric',
+  table: 'laminate',
+  kitchen: 'wood',
+  cabinet: 'wood',
+  bathroom: 'plastic',
+  appliance: 'plastic',
+  toilet: 'ceramic',
+  washbasin: 'ceramic',
+  shower_tray: 'plastic',
+  cab_seat: 'fabric',
+  mirror: 'mirror',
+  partition: 'wood',
+};
+
+/** Raio dos cantos arredondados, em metros, por acabamento. */
+const ROUNDING: Partial<Record<Finish, number>> = {
+  fabric: 0.035,
+  wood: 0.008,
+  laminate: 0.008,
+  plastic: 0.012,
+  ceramic: 0.03,
+};
+
 const CAMERA_PRESETS: Record<ViewMode, { position: [number, number, number]; target: [number, number, number] }> = {
   exterior: { position: [-6.2, 3.4, 6.4], target: [0, 1.4, 0] },
   roof: { position: [-1.2, 9.4, 4.2], target: [0.4, 0.9, 0] },
@@ -99,17 +149,28 @@ export async function mountModel(root: HTMLElement, host: HTMLElement, data: Mod
   renderer.localClippingEnabled = true;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
+  // Mapeamento de tons neutro: cores naturais sem estourar as luzes nem alterar a paleta.
+  renderer.toneMapping = NeutralToneMapping;
+  renderer.toneMappingExposure = 1;
   host.append(renderer.domElement);
 
   const scene = new Scene();
-  scene.background = new Color(COLORS.background);
-  scene.add(new HemisphereLight(0xffffff, 0xb9b2a6, 2.1));
-  const sun = new DirectionalLight(0xffffff, 1.9);
+  scene.background = skyTexture();
+  scene.fog = new Fog('#efeeea', 16, 34);
+  // Iluminação de estúdio para reflexos realistas em pintura, vidros e metais.
+  const pmrem = new PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.75;
+  pmrem.dispose();
+  scene.add(new HemisphereLight(0xffffff, 0xb9b2a6, 0.8));
+  const sun = new DirectionalLight(0xfff4e6, 2.4);
   sun.position.set(-4, 8, 5);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 25 });
-  sun.shadow.bias = -0.0005;
+  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 25 });
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.02;
+  sun.shadow.radius = 4;
   scene.add(sun);
 
   const camera = new PerspectiveCamera(35, 1, 0.1, 100);
@@ -258,7 +319,6 @@ class ModelBuilder {
   private readonly layoutGroups = new Map<string, Group>();
   private readonly moduleMaterials = new Map<string, MeshStandardMaterial[]>();
   private readonly pickables: Mesh[] = [];
-  private readonly edgeMaterial = new LineBasicMaterial({ color: 0x282829, transparent: true, opacity: 0.22 });
   private currentModule: { key: string; materials: MeshStandardMaterial[] } | undefined;
   private collecting: MeshStandardMaterial[] | undefined;
   private collectingId: string | undefined;
@@ -271,13 +331,13 @@ class ModelBuilder {
       cell: new Plane(new Vector3(0, -1, 0), exterior.floor_height + cellCutHeight(data)),
       cab: new Plane(new Vector3(0, -1, 0), exterior.cab_height - 0.2),
     };
-    this.clipped.cell.push(this.edgeMaterial);
 
     this.buildGround();
     this.buildCab();
     this.buildCell();
     this.buildOpenings();
     this.buildFixtures();
+    this.buildDecals();
     for (const layout of data.layouts) {
       const group = new Group();
       group.visible = false;
@@ -315,7 +375,7 @@ class ModelBuilder {
   }
 
   highlight(layoutId: string, moduleId: string | undefined) {
-    for (const material of this.currentModule?.materials ?? []) material.emissive.setRGB(0, 0, 0);
+    for (const material of this.currentModule?.materials ?? []) material.emissive.copy(material.userData.baseEmissive ?? new Color(0, 0, 0));
     const key = `${layoutId}:${moduleId}`;
     const materials = moduleId ? this.moduleMaterials.get(key) ?? [] : [];
     for (const material of materials) material.emissive.copy(HIGHLIGHT).multiplyScalar(0.45);
@@ -341,17 +401,9 @@ class ModelBuilder {
     return new Vector3(x - length / 2, h, width / 2 - y);
   }
 
-  private material(color: string, options: { clip?: ClipGroup; side?: Side; double?: boolean; opacity?: number } = {}) {
+  private material(color: string, options: { clip?: ClipGroup; side?: Side; double?: boolean; opacity?: number; finish?: Finish } = {}) {
     const opacity = options.opacity ?? 1;
-    const material = new MeshStandardMaterial({
-      color,
-      roughness: 0.8,
-      metalness: 0,
-      side: options.double ? DoubleSide : FrontSide,
-      transparent: opacity < 1,
-      opacity,
-      depthWrite: opacity === 1,
-    });
+    const material = createFinishMaterial(color, options.finish ?? 'plain', { opacity, double: options.double ?? false });
     material.userData.baseOpacity = opacity;
     const clip = options.clip ?? 'cell';
     if (clip) {
@@ -365,10 +417,13 @@ class ModelBuilder {
 
   private addMesh(parent: Object3D, geometry: BufferGeometry, material: Material | Material[], options: BoxOptions = {}) {
     const mesh = new Mesh(geometry, material);
-    const single = Array.isArray(material) ? undefined : material;
-    mesh.castShadow = !single || single.opacity === 1;
+    const materials = Array.isArray(material) ? material : [material];
+    const textured = materials.find((item) => (item as MeshStandardMaterial).map);
+    if (textured) applyWorldUVs(geometry, textured.userData.textureScale ?? 1);
+    const opaque = materials.every((item) => item.opacity === 1);
+    mesh.castShadow = opaque;
+    mesh.receiveShadow = opaque;
     parent.add(mesh);
-    if (options.edges !== false) mesh.add(new LineSegments(new EdgesGeometry(geometry, 30), this.edgeMaterial));
     if (options.pick !== false) {
       if (this.collectingId) mesh.userData.moduleId = this.collectingId;
       this.pickables.push(mesh);
@@ -378,7 +433,9 @@ class ModelBuilder {
 
   /** Caixa em coordenadas externas: x a partir da frente, y a partir da esquerda, h a partir do solo. */
   private box(parent: Object3D, material: Material, x: number, y: number, h: number, length: number, width: number, height: number, options: BoxOptions = {}) {
-    const mesh = this.addMesh(parent, new BoxGeometry(length, height, width), material, options);
+    const radius = Math.min(options.round ?? 0, length / 2 - 0.001, width / 2 - 0.001, height / 2 - 0.001);
+    const geometry = radius > 0.003 ? new RoundedBoxGeometry(length, height, width, 3, radius) : new BoxGeometry(length, height, width);
+    const mesh = this.addMesh(parent, geometry, material, options);
     mesh.position.copy(this.point(x + length / 2, h + height / 2, y + width / 2));
     return mesh;
   }
@@ -415,10 +472,28 @@ class ModelBuilder {
   }
 
   private buildGround() {
-    const ground = new Mesh(new CircleGeometry(9, 64), new MeshStandardMaterial({ color: COLORS.ground, roughness: 1 }));
+    const groundMaterial = createFinishMaterial('#ffffff', 'ground', { opacity: 1, double: false });
+    const geometry = new CircleGeometry(30, 96);
+    applyWorldUVs(geometry, groundMaterial.userData.textureScale);
+    const ground = new Mesh(geometry, groundMaterial);
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     this.root.add(ground);
+    // Sombra de contato sob o veículo: escurece o chão onde as rodas e a carroceria encostam.
+    const e = this.data.exterior;
+    this.root.add(this.shadowPlane(e.length + 0.5, e.width + 0.4, 0.55, new Vector3(0, 0.004, 0)));
+  }
+
+  /** Plano horizontal com sombra suave, para simular oclusão ambiente sob peças apoiadas. */
+  private shadowPlane(length: number, width: number, opacity: number, center: Vector3, texture: Texture = softShadowTexture()) {
+    const plane = new Mesh(
+      new PlaneGeometry(length, width),
+      new MeshBasicMaterial({ color: 0x1d1a16, map: texture, transparent: true, opacity, depthWrite: false }),
+    );
+    plane.rotation.x = -Math.PI / 2;
+    plane.position.copy(center);
+    plane.renderOrder = 1;
+    return plane;
   }
 
   /** Perfil da cabine: valores do YAML (`cab_profile`) com o Ducato 1994–2002 como padrão. */
@@ -472,7 +547,7 @@ class ModelBuilder {
     const bottom = p.bodyBottom;
     const cabColor = e.colors?.cab ?? COLORS.cab;
 
-    const body = this.material(cabColor, { clip: 'cab' });
+    const body = this.material(cabColor, { clip: 'cab', finish: 'paint' });
     const front = new Shape();
     front.moveTo(p.nose[0][0], bottom);
     for (const point of p.nose) front.lineTo(point[0], point[1]);
@@ -500,50 +575,54 @@ class ModelBuilder {
     for (const pane of panes) if (pane.every((point) => point.x >= dash - 1e-3)) sideShape.holes.push(new Path(pane));
     for (const side of ['left', 'right'] as const) {
       const z = side === 'left' ? e.cab_width / 2 : -e.cab_width / 2;
-      const panel = this.addMesh(this.root, new ShapeGeometry(sideShape, 12), this.material(cabColor, { clip: 'cab', side, double: true }));
+      const panel = this.addMesh(this.root, new ShapeGeometry(sideShape, 12), this.material(cabColor, { clip: 'cab', side, double: true, finish: 'paint' }));
       panel.position.set(-e.length / 2, 0, z);
-      const glass = this.material(COLORS.glass, { clip: 'cab', side, double: true, opacity: 0.4 });
+      const glass = this.material(COLORS.glass, { clip: 'cab', side, double: true, opacity: 0.35, finish: 'glass' });
       for (const pane of panes) {
-        const mesh = this.addMesh(this.root, new ShapeGeometry(new Shape(pane)), glass, { edges: false });
+        const mesh = this.addMesh(this.root, new ShapeGeometry(new Shape(pane)), glass);
         mesh.position.set(-e.length / 2, 0, z + Math.sign(z) * 0.004);
       }
     }
 
-    const shield = this.material(COLORS.glass, { clip: 'cab', opacity: 0.4 });
-    this.slab(shield, p.shieldBase, p.shieldTop, e.width / 2, e.cab_width - 0.12, 0.012, { edges: false });
+    const shield = this.material(COLORS.glass, { clip: 'cab', opacity: 0.35, finish: 'glass' });
+    this.slab(shield, p.shieldBase, p.shieldTop, e.width / 2, e.cab_width - 0.12, 0.012);
     for (const y of [left + 0.03, right - 0.03]) this.slab(body, p.shieldBase, p.shieldTop, y, 0.06, 0.03);
     // Teto da cabine preenchido até a base da alcova, sem vão entre as duas.
     this.box(this.root, body, p.shieldTop[0], left, e.cab_height - 0.04, cabRear - p.shieldTop[0], e.cab_width, e.alcove_bottom - e.cab_height + 0.04);
-    this.box(this.root, this.material(COLORS.cabFloor, { clip: 'cab' }), dash, left + 0.02, e.cab_floor - 0.04, cabRear - dash, e.cab_width - 0.04, 0.04, { edges: false });
+    this.box(this.root, this.material(COLORS.cabFloor, { clip: 'cab', finish: 'rubber' }), dash, left + 0.02, e.cab_floor - 0.04, cabRear - dash, e.cab_width - 0.04, 0.04);
 
-    const dark = this.material(COLORS.dashboard, { clip: 'cab' });
+    const dark = this.material(COLORS.dashboard, { clip: 'cab', finish: 'plastic' });
     const dashBottom = p.dashTop - 0.53;
     this.box(this.root, dark, p.shieldBase[0] + 0.18, left + 0.03, dashBottom, dash + 0.06 - p.shieldBase[0] - 0.18, e.cab_width - 0.06, p.dashTop + 0.012 - dashBottom);
     const driverY = left + 0.42;
     const wheel = new Group();
-    const ring = this.addMesh(wheel, new TorusGeometry(0.19, 0.018, 8, 32), dark, { edges: false });
+    const ring = this.addMesh(wheel, new TorusGeometry(0.19, 0.018, 8, 32), dark);
     ring.rotation.y = Math.PI / 2;
-    this.addMesh(wheel, new CylinderGeometry(0.04, 0.04, 0.05, 12), dark, { edges: false }).rotation.z = Math.PI / 2;
+    this.addMesh(wheel, new CylinderGeometry(0.04, 0.04, 0.05, 12), dark).rotation.z = Math.PI / 2;
     wheel.position.copy(this.point(dash + 0.14, p.dashTop - 0.17, driverY));
     wheel.rotation.z = 0.55;
     this.root.add(wheel);
-    this.box(this.root, dark, dash + 0.02, e.width / 2 - 0.08, dashBottom, 0.03, 0.03, 0.22, { edges: false });
+    this.box(this.root, dark, dash + 0.02, e.width / 2 - 0.08, dashBottom, 0.03, 0.03, 0.22);
 
-    const trim = this.material(COLORS.bumper, { clip: false });
+    const trim = this.material(COLORS.bumper, { clip: false, finish: 'plastic' });
     const { bumper } = p;
     const split = bumper.bottom + (bumper.top - bumper.bottom) * 0.4;
     this.box(this.root, trim, -0.02, left - 0.02, split, 0.26, e.cab_width + 0.04, bumper.top - split);
-    this.box(this.root, this.material(COLORS.bumperLow, { clip: false }), 0, left + 0.05, bumper.bottom, 0.22, e.cab_width - 0.1, split - bumper.bottom);
-    const slots = this.material(COLORS.trim, { clip: false });
-    for (const h of [split + 0.08, split + 0.18]) this.box(this.root, slots, -0.03, e.width / 2 - 0.5, h, 0.02, 1.0, 0.04, { edges: false });
-    this.box(this.root, slots, -0.012, left + 0.5, p.lights - 0.06, 0.03, e.cab_width - 1.0, 0.04, { edges: false });
-    const lamp = this.material(COLORS.light, { clip: false });
-    const indicator = this.material(COLORS.indicator, { clip: false });
+    this.box(this.root, this.material(COLORS.bumperLow, { clip: false, finish: 'plastic' }), 0, left + 0.05, bumper.bottom, 0.22, e.cab_width - 0.1, split - bumper.bottom);
+    const slots = this.material(COLORS.trim, { clip: false, finish: 'plastic' });
+    for (const h of [split + 0.08, split + 0.18]) this.box(this.root, slots, -0.03, e.width / 2 - 0.5, h, 0.02, 1.0, 0.04);
+    this.box(this.root, slots, -0.012, left + 0.5, p.lights - 0.06, 0.03, e.cab_width - 1.0, 0.04);
+    const lamp = this.material(COLORS.light, { clip: false, finish: 'glass' });
+    const indicator = this.material(COLORS.indicator, { clip: false, finish: 'glass' });
     for (const [y, outer] of [[left + 0.04, left - 0.004], [right - 0.48, right - 0.006]] as const) {
       this.box(this.root, lamp, -0.004, y, p.lights, 0.05, 0.44, 0.15);
-      this.box(this.root, indicator, 0.05, outer, p.lights + 0.01, 0.1, 0.01, 0.1, { edges: false });
+      this.box(this.root, indicator, 0.05, outer, p.lights + 0.01, 0.1, 0.01, 0.1);
     }
-    for (const y of [left + 0.35, left + 0.95]) this.box(this.root, dark, p.shieldBase[0] + 0.02, y, p.shieldBase[1] + 0.01, 0.03, 0.48, 0.015, { edges: false });
+    for (const y of [left + 0.35, left + 0.95]) this.box(this.root, dark, p.shieldBase[0] + 0.02, y, p.shieldBase[1] + 0.01, 0.03, 0.48, 0.015);
+    // Placa dianteira (sem número) e emblema no centro da grade.
+    const plate = this.material('#f4f4f0', { clip: false, finish: 'plastic' });
+    this.box(this.root, plate, -0.04, e.width / 2 - 0.26, bumper.bottom + 0.04, 0.012, 0.52, 0.11, { pick: false, round: 0.006 });
+    this.box(this.root, this.material('#c9ccce', { clip: false, finish: 'chrome' }), -0.02, e.width / 2 - 0.05, p.lights + 0.02, 0.02, 0.1, 0.07, { pick: false, round: 0.01 });
     const mirrorX = p.shieldBase[0] + 0.31;
     const mirrorH = p.shieldBase[1] - 0.04;
     const doors = p.doorLines.slice(1).map((end, index) => [p.doorLines[index], end] as const);
@@ -552,33 +631,33 @@ class ModelBuilder {
       [right + 0.06, right, right, right - 0.01],
     ] as const) {
       this.box(this.root, trim, mirrorX, mirror, mirrorH, 0.08, 0.16, 0.31);
-      this.box(this.root, trim, mirrorX + 0.05, arm, mirrorH + 0.12, 0.03, 0.14, 0.03, { edges: false });
+      this.box(this.root, trim, mirrorX + 0.05, arm, mirrorH + 0.12, 0.03, 0.14, 0.03);
       for (const [start, end] of doors) {
-        this.box(this.root, dark, end - 0.18, handle, p.handleHeight, 0.12, 0.01, 0.03, { edges: false });
-        this.box(this.root, trim, start + 0.03, step, p.stepHeight, end - start - 0.06, 0.06, 0.06, { edges: false });
+        this.box(this.root, dark, end - 0.18, handle, p.handleHeight, 0.12, 0.01, 0.03);
+        this.box(this.root, trim, start + 0.03, step, p.stepHeight, end - start - 0.06, 0.06, 0.06);
       }
     }
-    const seam = this.material(COLORS.frame, { clip: 'cab' });
+    const seam = this.material('#2a2c2e', { clip: 'cab', finish: 'rubber' });
     for (const [index, x] of p.doorLines.entries()) {
       const top = index === 0 ? p.shieldBase[1] : e.cab_height - 0.06;
-      for (const y of [left - 0.003, right - 0.003]) this.box(this.root, seam, x, y, bottom + 0.12, 0.01, 0.006, top - bottom - 0.12, { edges: false });
+      for (const y of [left - 0.003, right - 0.003]) this.box(this.root, seam, x, y, bottom + 0.12, 0.01, 0.006, top - bottom - 0.12);
     }
     this.buildWheels();
   }
 
   private buildWheels() {
     const e = this.data.exterior;
-    const tire = this.material(COLORS.tire, { clip: false });
-    const rim = this.material(COLORS.rim, { clip: false });
-    const hub = this.material(COLORS.hub, { clip: false });
+    const tire = this.material(COLORS.tire, { clip: false, finish: 'rubber' });
+    const rim = this.material(COLORS.rim, { clip: false, finish: 'metal' });
+    const hub = this.material(COLORS.hub, { clip: false, finish: 'metal' });
     const track = e.cab_width / 2 - 0.14;
     for (const x of [e.front_axle, e.front_axle + e.wheelbase]) {
       for (const sign of [1, -1]) {
-        const wheel = this.addMesh(this.root, new CylinderGeometry(e.wheel_radius, e.wheel_radius, 0.2, 32), tire, { edges: false, pick: false });
+        const wheel = this.addMesh(this.root, new CylinderGeometry(e.wheel_radius, e.wheel_radius, 0.2, 32), tire, { pick: false });
         wheel.rotation.x = Math.PI / 2;
         wheel.position.set(x - e.length / 2, e.wheel_radius, sign * track);
         for (const [radius, offset, material] of [[e.wheel_radius * 0.58, 0.105, rim], [e.wheel_radius * 0.21, 0.115, hub]] as const) {
-          const disc = this.addMesh(this.root, new CylinderGeometry(radius, radius, 0.012, 24), material, { edges: false, pick: false });
+          const disc = this.addMesh(this.root, new CylinderGeometry(radius, radius, 0.012, 24), material, { pick: false });
           disc.rotation.x = Math.PI / 2;
           disc.position.set(x - e.length / 2, e.wheel_radius, sign * (track + offset));
         }
@@ -638,16 +717,16 @@ class ModelBuilder {
     shape.lineTo(e.cab_length, e.alcove_bottom);
     shape.lineTo(e.cab_length, e.cell_bottom);
 
-    this.addMesh(this.root, this.cellPerimeter(shape), this.material(cellColor, { double: true }));
+    this.addMesh(this.root, this.cellPerimeter(shape), this.material(cellColor, { double: true, finish: 'body' }));
     for (const side of ['left', 'right'] as const) {
-      const wall = this.addMesh(this.root, new ShapeGeometry(shape, 16), this.material(cellColor, { side, double: true }), { edges: false });
+      const wall = this.addMesh(this.root, new ShapeGeometry(shape, 16), this.material(cellColor, { side, double: true, finish: 'body' }));
       wall.position.set(-e.length / 2, 0, side === 'left' ? e.width / 2 : -e.width / 2);
     }
     // Faixas da parede frontal da célula fora da largura da cabine e acima do teto dela.
-    const front = this.material(cellColor, { double: true });
+    const front = this.material(cellColor, { double: true, finish: 'body' });
     const margin = (e.width - e.cab_width) / 2;
-    for (const y of [0, e.width - margin]) this.box(this.root, front, e.cab_length - 0.01, y, e.cell_bottom, 0.02, margin, e.alcove_bottom - e.cell_bottom, { edges: false });
-    this.box(this.root, front, e.cab_length - 0.12, margin, e.cab_height, 0.13, e.cab_width, e.alcove_bottom - e.cab_height, { edges: false });
+    for (const y of [0, e.width - margin]) this.box(this.root, front, e.cab_length - 0.01, y, e.cell_bottom, 0.02, margin, e.alcove_bottom - e.cell_bottom);
+    this.box(this.root, front, e.cab_length - 0.12, margin, e.cab_height, 0.13, e.cab_width, e.alcove_bottom - e.cab_height);
 
     const skirt = new Shape();
     const rearAxle = e.front_axle + e.wheelbase;
@@ -660,64 +739,302 @@ class ModelBuilder {
     skirt.lineTo(e.length, e.skirt_bottom);
     skirt.lineTo(e.length, e.cell_bottom);
     skirt.lineTo(e.cab_length, e.cell_bottom);
-    this.extrude(skirt, e.width - 0.02, this.material(trimColor, { clip: false }));
+    this.extrude(skirt, e.width - 0.02, this.material(trimColor, { clip: false, finish: 'plastic' }));
 
     if (e.stripe) {
-      const height = e.stripe.top - e.stripe.bottom;
+      const { bottom, top, color = trimColor, pinstripe } = e.stripe;
+      // Filetes finos nas bordas da faixa, levemente salientes para não disputar profundidade com ela.
+      const rows = pinstripe ? [bottom, top - pinstripe.height] : [];
       for (const side of ['left', 'right'] as const) {
         const y = side === 'left' ? -0.006 : e.width - 0.006;
-        this.box(this.root, this.material(trimColor, { side }), e.cab_length, y, e.stripe.bottom, e.cell_length, 0.012, height, { edges: false });
+        this.box(this.root, this.material(color, { side }), e.cab_length, y, bottom, e.cell_length, 0.012, top - bottom);
+        for (const h of rows) this.box(this.root, this.material(pinstripe!.color, { side }), e.cab_length, y - 0.001, h, e.cell_length, 0.014, pinstripe!.height);
       }
-      this.box(this.root, this.material(trimColor), e.length - 0.006, 0, e.stripe.bottom, 0.012, e.width, height, { edges: false });
+      this.box(this.root, this.material(color), e.length - 0.006, 0, bottom, 0.012, e.width, top - bottom);
+      for (const h of rows) this.box(this.root, this.material(pinstripe!.color), e.length - 0.007, 0, h, 0.014, e.width, pinstripe!.height);
     }
 
-    const tail = this.material(COLORS.tail, { clip: false });
+    const tail = this.material(COLORS.tail, { clip: false, finish: 'glass' });
     const bumperTop = e.skirt_bottom + 0.29;
-    this.box(this.root, this.material(COLORS.bumper, { clip: false }), e.length - 0.1, 0.02, bumperTop - 0.32, 0.16, e.width - 0.04, 0.32);
-    this.box(this.root, tail, e.length + 0.055, 0.12, bumperTop - 0.24, 0.01, 0.3, 0.14, { edges: false });
-    this.box(this.root, tail, e.length + 0.055, e.width - 0.42, bumperTop - 0.24, 0.01, 0.3, 0.14, { edges: false });
+    this.box(this.root, this.material(COLORS.bumper, { clip: false, finish: 'plastic' }), e.length - 0.1, 0.02, bumperTop - 0.32, 0.16, e.width - 0.04, 0.32);
+    this.box(this.root, tail, e.length + 0.055, 0.12, bumperTop - 0.24, 0.01, 0.3, 0.14);
+    this.box(this.root, tail, e.length + 0.055, e.width - 0.42, bumperTop - 0.24, 0.01, 0.3, 0.14);
+    this.box(this.root, this.material('#f4f4f0', { clip: false, finish: 'plastic' }), e.length + 0.06, e.width / 2 - 0.26, bumperTop - 0.2, 0.012, 0.52, 0.11, { pick: false, round: 0.006 });
 
     const interior = this.data.interior;
-    this.box(this.root, this.material(COLORS.floor), interior.originX, e.wall_thickness, e.cell_bottom, interior.length, interior.width, e.floor_height - e.cell_bottom - 0.001, { edges: false });
+    this.box(this.root, this.material(COLORS.floor, { finish: 'floor' }), interior.originX, e.wall_thickness, e.cell_bottom, interior.length, interior.width, e.floor_height - e.cell_bottom - 0.001);
+    // Sombras suaves nos encontros entre piso e paredes (simulam oclusão ambiente).
+    const floorY = e.floor_height + 0.003;
+    const centerX = interior.originX + interior.length / 2 - e.length / 2;
+    const strips: [number, number, number, number][] = [
+      [centerX, -e.width / 2 + e.wall_thickness + 0.09, interior.length, 0],
+      [centerX, e.width / 2 - e.wall_thickness - 0.09, interior.length, Math.PI],
+      [interior.originX - e.length / 2 + 0.09, 0, interior.width, Math.PI / 2],
+      [interior.originX + interior.length - e.length / 2 - 0.09, 0, interior.width, -Math.PI / 2],
+    ];
+    for (const [x, z, span, angle] of strips) {
+      const holder = new Group();
+      holder.position.set(x, 0, z);
+      holder.rotation.y = angle;
+      holder.add(this.shadowPlane(span, 0.18, 0.32, new Vector3(0, floorY, 0), edgeShadowTexture()));
+      this.root.add(holder);
+    }
   }
 
   private buildOpenings() {
     const e = this.data.exterior;
     const panel = e.colors?.cell ?? COLORS.panel;
-    const palette: Record<Opening['kind'], string> = { window: COLORS.window, door: panel, hatch: panel, vent: panel };
     for (const opening of this.data.openings) {
+      if (WALL_DETAILS.has(opening.kind)) {
+        this.wallDetail(opening);
+        continue;
+      }
       const side = opening.side === 'rear' ? undefined : opening.side;
-      const frame = this.material(COLORS.frame, { side });
-      const fill = this.material(palette[opening.kind], { side });
-      const inset = Math.min(0.03, opening.width / 6, opening.height / 6);
-      if (opening.side === 'rear') {
+      const isWindow = opening.kind === 'window';
+      // Janelas: moldura de borracha preta com cantos arredondados e vidro escuro com reflexo.
+      const frame = isWindow
+        ? this.material('#1e2022', { side, finish: 'rubber' })
+        : this.material(COLORS.frame, { side, finish: 'plastic' });
+      const fill = isWindow
+        ? this.material(COLORS.window, { side, finish: 'glass' })
+        : this.material(panel, { side, finish: 'body' });
+      const inset = Math.min(0.035, opening.width / 6, opening.height / 6);
+      // Cantos arredondados no plano da parede: janelas por padrão; portas e portinholas pelo YAML.
+      const radius = opening.corner_radius ?? (isWindow ? 0.06 : 0);
+      const innerRadius = Math.max(radius - inset, 0.012);
+      const rear = opening.side === 'rear';
+      const part = (material: Material, x: number, y: number, h: number, length: number, width: number, height: number, r: number) => {
+        if (radius > 0) this.roundedPanel(material, x, y, h, length, width, height, r, rear);
+        else this.box(this.root, material, x, y, h, length, width, height);
+      };
+      if (rear) {
         const y = opening.along;
-        this.box(this.root, frame, e.length - 0.008, y, opening.bottom, 0.016, opening.width, opening.height, { edges: false });
-        this.box(this.root, fill, e.length - 0.006, y + inset, opening.bottom + inset, 0.024, opening.width - 2 * inset, opening.height - 2 * inset, { edges: false });
+        part(frame, e.length - 0.01, y, opening.bottom, 0.02, opening.width, opening.height, radius);
+        part(fill, e.length - 0.008, y + inset, opening.bottom + inset, 0.028, opening.width - 2 * inset, opening.height - 2 * inset, innerRadius);
       } else {
-        const outer = opening.side === 'left' ? -0.008 : e.width - 0.008;
-        const inner = opening.side === 'left' ? -0.012 : e.width - 0.012;
-        this.box(this.root, frame, opening.along, outer, opening.bottom, opening.width, 0.016, opening.height, { edges: false });
-        this.box(this.root, fill, opening.along + inset, inner, opening.bottom + inset, opening.width - 2 * inset, 0.024, opening.height - 2 * inset, { edges: false });
+        const outer = opening.side === 'left' ? -0.01 : e.width - 0.01;
+        const inner = opening.side === 'left' ? -0.014 : e.width - 0.014;
+        part(frame, opening.along, outer, opening.bottom, opening.width, 0.02, opening.height, radius);
+        part(fill, opening.along + inset, inner, opening.bottom + inset, opening.width - 2 * inset, 0.028, opening.height - 2 * inset, innerRadius);
+      }
+      if (isWindow && opening.curtains) this.windowCurtains(opening);
+    }
+  }
+
+  /**
+   * Painel com cantos arredondados no plano da parede, nas mesmas coordenadas de `box`.
+   * Nas laterais, a espessura está em `width`; na traseira (`rear`), em `length`.
+   */
+  private roundedPanel(material: Material, x: number, y: number, h: number, length: number, width: number, height: number, radius: number, rear: boolean) {
+    const e = this.data.exterior;
+    const span = rear ? width : length;
+    const depth = rear ? length : width;
+    const shape = roundedRect(span, height, radius);
+    const mesh = this.addMesh(this.root, new ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 8 }), material);
+    if (rear) {
+      mesh.rotation.y = Math.PI / 2;
+      mesh.position.set(x - e.length / 2, h, e.width / 2 - y);
+    } else {
+      mesh.position.set(x - e.length / 2, h, e.width / 2 - y - depth);
+    }
+    return mesh;
+  }
+
+  /** Pequenos acessórios presos à parede: fechadura, tampa redonda, tomada externa e luz de posição. */
+  private wallDetail(opening: Opening) {
+    const e = this.data.exterior;
+    const side = opening.side === 'rear' ? undefined : opening.side;
+    const h = opening.bottom + opening.height / 2;
+    const center = opening.side === 'rear'
+      ? this.point(e.length, h, opening.along + opening.width / 2)
+      : this.point(opening.along + opening.width / 2, h, opening.side === 'left' ? 0 : e.width);
+    const normal = opening.side === 'rear' ? new Vector3(1, 0, 0) : new Vector3(0, 0, opening.side === 'left' ? 1 : -1);
+    // Sobre uma porta ou portinhola, o acessório se apoia no painel, que sobressai da parede.
+    const onPanel = this.data.openings.some((other) => !WALL_DETAILS.has(other.kind) && other.side === opening.side
+      && opening.along >= other.along && opening.along + opening.width <= other.along + other.width
+      && opening.bottom >= other.bottom && opening.bottom + opening.height <= other.bottom + other.height);
+    center.addScaledVector(normal, onPanel ? 0.015 : 0);
+    // Grupo com +Z apontando para fora da parede.
+    const group = new Group();
+    group.position.copy(center);
+    group.lookAt(center.clone().add(normal));
+    this.root.add(group);
+    const { width, height } = opening;
+    const disc = (radius: number, depth: number, material: Material) => {
+      const mesh = this.addMesh(group, new CylinderGeometry(radius, radius, depth, 32), material, { pick: false });
+      mesh.rotation.x = Math.PI / 2;
+      mesh.position.z = depth / 2;
+    };
+    const plate = (w: number, ph: number, depth: number, y: number, material: Material, round = 0) => {
+      const geometry = round > 0 ? new RoundedBoxGeometry(w, ph, depth, 3, round) : new BoxGeometry(w, ph, depth);
+      const mesh = this.addMesh(group, geometry, material, { pick: false });
+      mesh.position.set(0, y, depth / 2);
+    };
+    const radius = Math.min(width, height) / 2;
+    if (opening.kind === 'lock') {
+      disc(radius, 0.014, this.material('#151617', { side, finish: 'rubber' }));
+      disc(radius * 0.35, 0.02, this.material('#c9ccce', { side, finish: 'chrome' }));
+    } else if (opening.kind === 'cap') {
+      disc(radius, 0.016, this.material('#151617', { side, finish: 'plastic' }));
+      disc(radius * 0.68, 0.022, this.material('#2a2c2e', { side, finish: 'plastic' }));
+    } else if (opening.kind === 'socket') {
+      plate(width, height, 0.03, 0, this.material('#f1efe8', { side, finish: 'plastic' }), 0.012);
+      plate(width * 0.8, 0.004, 0.032, height * 0.3, this.material('#b9b6ad', { side, finish: 'plastic' }));
+    } else {
+      plate(width, height / 2, 0.025, height / 4, this.material('#f4f2ea', { side, finish: 'glass' }));
+      plate(width, height / 2, 0.025, -height / 4, this.material('#c4262e', { side, finish: 'glass' }));
+    }
+  }
+
+  /** Cortinas franzidas nas duas laterais da janela, do lado de dentro. */
+  private windowCurtains(opening: Opening) {
+    const e = this.data.exterior;
+    const panelWidth = Math.min(0.22, opening.width * 0.28);
+    const top = opening.bottom + opening.height + 0.04;
+    const height = opening.height + 0.1;
+    const fabric = this.material('#ffffff', { side: undefined, double: true, finish: 'curtain' });
+    for (const start of [opening.along - 0.03, opening.along + opening.width + 0.03 - panelWidth]) {
+      if (opening.side === 'rear') {
+        this.curtainPanel(fabric, e.length - e.wall_thickness - 0.03, start, top - height, height, panelWidth, 'x');
+      } else {
+        const y = opening.side === 'left' ? e.wall_thickness + 0.03 : e.width - e.wall_thickness - 0.03;
+        this.curtainPanel(fabric, start, y, top - height, height, panelWidth, 'y');
       }
     }
   }
 
+  /**
+   * Painel de tecido franzido (ondulado). Com `across` = 'y', o painel corre ao longo do veículo
+   * (janelas laterais) a partir de x; com 'x', corre na largura (janela traseira) a partir de y.
+   */
+  private curtainPanel(material: Material, x: number, y: number, bottom: number, height: number, span: number, across: 'x' | 'y') {
+    const geometry = new PlaneGeometry(span, height, 24, 1);
+    const position = geometry.getAttribute('position');
+    for (let i = 0; i < position.count; i += 1) position.setZ(i, Math.sin((position.getX(i) / span) * Math.PI * 8) * 0.018);
+    geometry.computeVertexNormals();
+    const mesh = this.addMesh(this.root, geometry, material, { pick: false });
+    mesh.castShadow = false;
+    if (across === 'y') mesh.position.copy(this.point(x + span / 2, bottom + height / 2, y));
+    else {
+      mesh.position.copy(this.point(x, bottom + height / 2, y + span / 2));
+      mesh.rotation.y = Math.PI / 2;
+    }
+    return mesh;
+  }
+
   private buildFixtures() {
+    const e = this.data.exterior;
     for (const fixture of this.data.fixtures) {
       if (fixture.kind === 'ladder') {
-        const rail = this.material(COLORS.frame, { clip: false });
+        const rail = this.material(COLORS.frame, { clip: false, finish: 'metal' });
         for (const y of [fixture.y, fixture.y + fixture.width - 0.03]) {
-          this.box(this.root, rail, fixture.x, y, fixture.z, fixture.length, 0.03, fixture.height, { edges: false });
+          this.box(this.root, rail, fixture.x, y, fixture.z, fixture.length, 0.03, fixture.height, { round: 0.012 });
         }
         for (let h = fixture.z + 0.2; h < fixture.z + fixture.height; h += 0.3) {
-          this.box(this.root, rail, fixture.x + fixture.length - 0.03, fixture.y, h, 0.03, fixture.width, 0.025, { edges: false });
+          this.box(this.root, rail, fixture.x + fixture.length - 0.03, fixture.y, h, 0.03, fixture.width, 0.025, { round: 0.01 });
         }
         continue;
       }
+      if (fixture.kind === 'curtain') {
+        // Cortina franzida pendurada: largura em y, altura em z, a partir da posição x.
+        this.curtainPanel(this.material('#ffffff', { double: true, finish: 'curtain' }), fixture.x, fixture.y, fixture.z, fixture.height, fixture.width, 'x');
+        continue;
+      }
+      if (fixture.kind === 'ceiling_light') {
+        this.box(this.root, this.material('#fbf8f0', { finish: 'light' }), fixture.x, fixture.y, fixture.z, fixture.length, fixture.width, fixture.height, { pick: false, round: 0.01 });
+        continue;
+      }
+      if (fixture.kind === 'roof_vent') {
+        this.box(this.root, this.material('#eef0f0', { finish: 'plastic' }), fixture.x, fixture.y, fixture.z, fixture.length, fixture.width, fixture.height, { round: 0.02 });
+        this.box(this.root, this.material('#9fb0bb', { finish: 'glass', opacity: 0.85 }), fixture.x + 0.05, fixture.y + 0.05, fixture.z + fixture.height, fixture.length - 0.1, fixture.width - 0.1, 0.012, { pick: false });
+        // Moldura branca da claraboia vista por dentro, logo abaixo do teto.
+        this.box(this.root, this.material('#f6f6f2', { finish: 'plastic' }), fixture.x - 0.05, fixture.y - 0.05, e.height - e.roof_thickness - 0.02, fixture.length + 0.1, fixture.width + 0.1, 0.02, { pick: false, round: 0.008 });
+        continue;
+      }
+      if (fixture.kind === 'roof_bar') {
+        // Barra transversal de suporte do painel solar, com pés nas extremidades.
+        const metal = this.material('#b8bcbf', { finish: 'metal' });
+        const foot = Math.min(0.03, fixture.height / 2);
+        this.box(this.root, metal, fixture.x, fixture.y, fixture.z + foot, fixture.length, fixture.width, fixture.height - foot, { round: 0.008 });
+        for (const y of [fixture.y, fixture.y + fixture.width - 0.08]) {
+          this.box(this.root, metal, fixture.x - 0.01, y, fixture.z, fixture.length + 0.02, 0.08, foot + 0.01, { pick: false });
+        }
+        continue;
+      }
+      if (fixture.kind === 'chimney') {
+        // Chaminé redonda do aquecedor, com chapéu.
+        const radius = Math.min(fixture.length, fixture.width) / 2;
+        const shell = this.material('#e9e8e3', { finish: 'plastic' });
+        const stem = this.addMesh(this.root, new CylinderGeometry(radius * 0.7, radius * 0.8, fixture.height - 0.025, 24), shell);
+        stem.position.copy(this.point(fixture.x + fixture.length / 2, fixture.z + (fixture.height - 0.025) / 2, fixture.y + fixture.width / 2));
+        const cap = this.addMesh(this.root, new CylinderGeometry(radius * 0.6, radius, 0.025, 24), shell);
+        cap.position.copy(this.point(fixture.x + fixture.length / 2, fixture.z + fixture.height - 0.0125, fixture.y + fixture.width / 2));
+        continue;
+      }
+      if (fixture.kind === 'antenna_base') {
+        this.box(this.root, this.material('#dcdcd6', { finish: 'plastic' }), fixture.x, fixture.y, fixture.z, fixture.length, fixture.width, fixture.height, { round: Math.min(0.02, fixture.height / 2) });
+        continue;
+      }
+      if (fixture.kind === 'deflector') {
+        // Defletor de ar: rampa baixa na frente, subindo até a claraboia.
+        const shape = new Shape();
+        shape.moveTo(fixture.x, fixture.z);
+        shape.lineTo(fixture.x + fixture.length, fixture.z);
+        shape.lineTo(fixture.x + fixture.length, fixture.z + fixture.height);
+        shape.lineTo(fixture.x + fixture.length - 0.02, fixture.z + fixture.height);
+        shape.lineTo(fixture.x, fixture.z);
+        const geometry = new ExtrudeGeometry(shape, { depth: fixture.width, bevelEnabled: false });
+        geometry.translate(-e.length / 2, 0, e.width / 2 - fixture.y - fixture.width);
+        this.addMesh(this.root, geometry, this.material('#ecebe6', { finish: 'plastic' }));
+        continue;
+      }
       const color = fixture.kind === 'solar_panel' ? COLORS.solar : fixture.kind === 'awning' ? COLORS.awning : COLORS.light;
-      const side = fixture.kind === 'awning' && fixture.y >= this.data.exterior.width / 2 ? 'right' : undefined;
-      this.box(this.root, this.material(color, { side }), fixture.x, fixture.y, fixture.z, fixture.length, fixture.width, fixture.height);
+      const finish: Finish = fixture.kind === 'solar_panel' ? 'glass' : 'plastic';
+      const side = fixture.kind === 'awning' && fixture.y >= e.width / 2 ? 'right' : undefined;
+      this.box(this.root, this.material(color, { side, finish }), fixture.x, fixture.y, fixture.z, fixture.length, fixture.width, fixture.height, { round: fixture.kind === 'awning' ? 0.05 : 0.01 });
+    }
+  }
+
+  /** Decalques na carroceria: logotipos e nomes nas laterais, na frente da alcova e na traseira. */
+  private buildDecals() {
+    const e = this.data.exterior;
+    for (const decal of this.data.decals) {
+      const texture = decal.text ? textDecalTexture(decal.text, decal.color) : stripesDecalTexture(decal.color);
+      for (const face of decal.sides) {
+        const material = new MeshStandardMaterial({ map: texture, transparent: true, depthWrite: false, roughness: 0.5, side: DoubleSide });
+        material.userData.baseOpacity = 1;
+        material.clipShadows = true;
+        this.clipped.cell.push(material);
+        if (face === 'left' || face === 'right') this.sides[face].push(material);
+        const size = Math.max(decal.width, decal.height);
+        const mesh = new Mesh(new PlaneGeometry(size, size), material);
+        const center = decal.along + decal.width / 2;
+        let position: Vector3;
+        let normal: Vector3;
+        if (face === 'left' || face === 'right') {
+          position = this.point(center, decal.bottom + decal.height / 2, face === 'left' ? 0 : e.width);
+          normal = new Vector3(0, 0, face === 'left' ? 1 : -1);
+        } else if (face === 'rear') {
+          position = this.point(e.length, decal.bottom + decal.height / 2, center);
+          normal = new Vector3(1, 0, 0);
+        } else if (e.alcove_style === 'raked') {
+          position = this.point(e.alcove_front, decal.bottom + decal.height / 2, center);
+          normal = new Vector3(-1, 0, 0);
+        } else {
+          // Frente inclinada da alcova: do topo (alcove_front + 0,6) até alcove_bottom + 0,17.
+          const low = { x: e.alcove_front + 0.02, h: e.alcove_bottom + 0.17 };
+          const run = e.alcove_front + 0.6 - low.x;
+          const rise = e.height - low.h;
+          const slope = Math.hypot(run, rise);
+          const h = decal.bottom + (decal.height / 2) * (rise / slope);
+          position = this.point(low.x + ((h - low.h) * run) / rise, h, center);
+          normal = new Vector3(-rise / slope, run / slope, 0);
+        }
+        mesh.position.copy(position.addScaledVector(normal, 0.012));
+        mesh.lookAt(position.clone().add(normal));
+        mesh.renderOrder = 2;
+        this.root.add(mesh);
+      }
     }
   }
 
@@ -727,33 +1044,47 @@ class ModelBuilder {
     this.collectingId = module.module_id;
     // Alcova: sem corte; cabine: corte próprio, acima dos bancos.
     const clip: ClipGroup = module.x >= 0 ? 'cell' : module.z >= this.data.interior.alcoveFloor ? false : 'cab';
-    const color = (value: string) => this.material(value, { clip, double: true });
-    const main = color(MODULE_COLORS[module.kind]);
+    const color = (value: string, finish: Finish = 'plain') => this.material(value, { clip, double: true, finish });
+    const main = color(MODULE_COLORS[module.kind], KIND_FINISH[module.kind]);
     const { x, y, z, length, width, height } = module;
+    // Cantos arredondados conforme o acabamento: almofadas abauladas, móveis com bordas suaves.
     const box = (material: Material, bx: number, by: number, bz: number, bl: number, bw: number, bh: number, options: BoxOptions = {}) =>
-      this.interiorBox(group, material, bx, by, bz, bl, bw, bh, options);
+      this.interiorBox(group, material, bx, by, bz, bl, bw, bh, { round: ROUNDING[material.userData.finish as Finish] ?? 0, ...options });
 
     switch (module.kind) {
       case 'seat': {
+        // Base de madeira, painel de madeira atrás do encosto e almofada do encosto apoiada sobre a do assento.
         const seatHeight = Math.min(0.45, height);
-        const back = 0.12;
+        const panel = module.backrest ? 0.02 : 0;
+        const back = 0.11;
+        const strip = (offset: number, thickness: number) => {
+          if (module.backrest === 'left') return { x, y: y + offset, length, width: thickness };
+          if (module.backrest === 'right') return { x, y: y + width - offset - thickness, length, width: thickness };
+          if (module.backrest === 'front') return { x: x + offset, y, length: thickness, width };
+          return { x: x + length - offset - thickness, y, length: thickness, width };
+        };
         let seat = { x, y, length, width };
-        let rest = { x, y, length, width };
-        if (module.backrest === 'left') { seat = { ...seat, y: y + back, width: width - back }; rest = { ...rest, width: back }; }
-        if (module.backrest === 'right') { seat = { ...seat, width: width - back }; rest = { ...rest, y: y + width - back, width: back }; }
-        if (module.backrest === 'front') { seat = { ...seat, x: x + back, length: length - back }; rest = { ...rest, length: back }; }
-        if (module.backrest === 'rear') { seat = { ...seat, length: length - back }; rest = { ...rest, x: x + length - back, length: back }; }
-        box(color(COLORS.wood), seat.x, seat.y, z, seat.length, seat.width, seatHeight - 0.12);
+        if (module.backrest === 'left') seat = { ...seat, y: y + panel, width: width - panel };
+        if (module.backrest === 'right') seat = { ...seat, width: width - panel };
+        if (module.backrest === 'front') seat = { ...seat, x: x + panel, length: length - panel };
+        if (module.backrest === 'rear') seat = { ...seat, length: length - panel };
+        const wood = color(COLORS.wood, 'wood');
+        box(wood, seat.x, seat.y, z, seat.length, seat.width, seatHeight - 0.12);
         box(main, seat.x, seat.y, z + seatHeight - 0.12, seat.length, seat.width, 0.12);
-        if (module.backrest) box(color(COLORS.backrest), rest.x, rest.y, z, rest.length, rest.width, height);
+        if (module.backrest) {
+          const p = strip(0, panel);
+          box(wood, p.x, p.y, z, p.length, p.width, height);
+          const r = strip(panel, back);
+          box(color(COLORS.backrest, 'fabric'), r.x, r.y, z + seatHeight, r.length, r.width, height - seatHeight - 0.02);
+        }
         break;
       }
       case 'cab_seat': {
-        const fabric = color(COLORS.seatFabric);
+        const fabric = color(COLORS.seatFabric, 'fabric');
         const towardRear = module.facing === 'rear';
         const backX = towardRear ? x : x + length - 0.12;
         const cushionX = towardRear ? x + 0.12 : x;
-        box(color(COLORS.dashboard), x + 0.08, y + 0.08, z, length - 0.16, width - 0.16, 0.3);
+        box(color(COLORS.dashboard, 'plastic'), x + 0.08, y + 0.08, z, length - 0.16, width - 0.16, 0.3);
         box(fabric, cushionX, y, z + 0.3, length - 0.12, width, 0.14);
         box(main, backX, y, z + 0.3, 0.12, width, height - 0.48);
         box(fabric, backX, y + width / 2 - 0.13, z + height - 0.18, 0.1, 0.26, 0.18);
@@ -761,16 +1092,68 @@ class ModelBuilder {
       }
       case 'table': {
         box(main, x, y, z + height - 0.03, length, width, Math.min(0.03, height));
-        const leg = this.addMesh(group, new CylinderGeometry(0.025, 0.025, z, 12), color('#7a7570'), { edges: false });
+        const leg = this.addMesh(group, new CylinderGeometry(0.025, 0.025, z, 12), color('#8c8c88', 'metal'));
         leg.position.copy(this.point(this.data.interior.originX + x + length / 2, this.data.exterior.floor_height + z / 2, this.data.exterior.wall_thickness + y + width / 2));
+        break;
+      }
+      case 'partition': {
+        // Divisória fina: espessura em x, largura em y; canto superior voltado para o corredor arredondado.
+        const shape = new Shape();
+        const r = Math.min(0.1, width / 2, height / 2);
+        shape.moveTo(0, 0);
+        shape.lineTo(width, 0);
+        shape.lineTo(width, height - r);
+        shape.quadraticCurveTo(width, height, width - r, height);
+        shape.lineTo(0, height);
+        shape.lineTo(0, 0);
+        const geometry = new ExtrudeGeometry(shape, { depth: length, bevelEnabled: false, curveSegments: 10 });
+        geometry.rotateY(Math.PI / 2);
+        const panel = this.addMesh(group, geometry, main);
+        panel.position.copy(this.point(this.data.interior.originX + x, this.data.exterior.floor_height + z, this.data.exterior.wall_thickness + y));
         break;
       }
       case 'kitchen': {
         const top = 0.03;
         box(main, x, y, z, length, width, height - top);
-        box(color('#ddd6c8'), x, y, z + height - top, length, width, top);
-        box(color(COLORS.hob), x + 0.05, y + 0.08, z + height, 0.32, 0.34, 0.008, { edges: false });
-        box(color(COLORS.steel), x + length - 0.42, y + 0.08, z + height, 0.36, 0.32, 0.008, { edges: false });
+        box(color('#ddd6c8', 'laminate'), x, y, z + height - top, length, width, top);
+        // Peça única de inox: cuba quadrada à direita de quem está de frente para a bancada
+        // (lado da frente do veículo) e fogão de duas bocas em diagonal à esquerda.
+        const steel = color(COLORS.steel, 'metal');
+        const counter = z + height;
+        const flat = (material: Material, fx: number, fy: number, fz: number, fl: number, fw: number, radius: number, thickness: number) => {
+          const geometry = new ExtrudeGeometry(roundedRect(fl, fw, radius), { depth: thickness, bevelEnabled: false, curveSegments: 10 });
+          geometry.rotateX(-Math.PI / 2);
+          const mesh = this.addMesh(group, geometry, material);
+          mesh.position.copy(this.point(this.data.interior.originX + fx, this.data.exterior.floor_height + fz, this.data.exterior.wall_thickness + fy));
+          return mesh;
+        };
+        const plate = { x: x + 0.03, y: y + 0.03, length: length - 0.06, width: width - 0.07 };
+        flat(steel, plate.x, plate.y, counter, plate.length, plate.width, 0.025, 0.012);
+        const bowl = Math.min(0.36, plate.width - 0.06);
+        const bowlX = plate.x + 0.04;
+        const bowlY = plate.y + (plate.width - bowl) / 2;
+        flat(color('#8d9396', 'metal'), bowlX, bowlY, counter + 0.012, bowl, bowl, 0.1, 0.002);
+        flat(color('#6f7578', 'metal'), bowlX + 0.03, bowlY + 0.03, counter + 0.014, bowl - 0.06, bowl - 0.06, 0.07, 0.001);
+        const drain = this.addMesh(group, new CylinderGeometry(0.022, 0.022, 0.003, 20), color('#4a4f52', 'metal'));
+        drain.position.copy(this.point(this.data.interior.originX + bowlX + bowl / 2, this.data.exterior.floor_height + counter + 0.016, this.data.exterior.wall_thickness + bowlY + bowl / 2));
+        const black = color(COLORS.hob, 'plastic');
+        const hobStart = bowlX + bowl + 0.05;
+        const hobLength = plate.x + plate.length - 0.03 - hobStart;
+        for (const [fx, fy] of [[0.73, 0.3], [0.27, 0.72]]) {
+          const cx = hobStart + hobLength * fx;
+          const cy = plate.y + plate.width * fy;
+          const center = this.point(this.data.interior.originX + cx, this.data.exterior.floor_height + counter + 0.02, this.data.exterior.wall_thickness + cy);
+          const ring = this.addMesh(group, new TorusGeometry(0.065, 0.007, 8, 32), black);
+          ring.rotation.x = Math.PI / 2;
+          ring.position.copy(center);
+          const cap = this.addMesh(group, new CylinderGeometry(0.032, 0.036, 0.016, 24), black);
+          cap.position.copy(center);
+          for (const angle of [0, Math.PI / 2]) {
+            const bar = this.addMesh(group, new BoxGeometry(0.17, 0.008, 0.012), black);
+            bar.position.copy(center).add(new Vector3(0, 0.012, 0));
+            bar.rotation.y = angle + Math.PI / 4;
+          }
+        }
         // Geladeira na parte traseira; à frente, coluna com gaveta e porta, como nas fotos.
         const face = this.aisleFace(module);
         const fridgeWidth = Math.min(0.55, length * 0.6);
@@ -778,14 +1161,14 @@ class ModelBuilder {
         const bottom = z + 0.06;
         const panelTop = z + height - top - 0.03;
         const drawerBottom = panelTop - 0.14;
-        const door = color(COLORS.doorPanel);
-        const knob = color(COLORS.hob);
+        const door = color(COLORS.doorPanel, 'laminate');
+        const knob = color(COLORS.hob, 'plastic');
         this.frontPanel(group, module, face, x + 0.03, split - 0.02, drawerBottom, panelTop, door);
         this.frontPanel(group, module, face, x + 0.03, split - 0.02, bottom, drawerBottom - 0.025, door);
         const knobX = (x + split) / 2 - 0.015;
         this.frontPanel(group, module, face, knobX, knobX + 0.03, drawerBottom + 0.055, drawerBottom + 0.085, knob, 0.024);
         this.frontPanel(group, module, face, knobX, knobX + 0.03, drawerBottom - 0.12, drawerBottom - 0.09, knob, 0.024);
-        this.frontPanel(group, module, face, split + 0.01, x + length - 0.02, bottom, panelTop - 0.07, color(COLORS.fridge));
+        this.frontPanel(group, module, face, split + 0.01, x + length - 0.02, bottom, panelTop - 0.07, color(COLORS.fridge, 'wood'));
         this.frontPanel(group, module, face, split + 0.01, x + length - 0.02, panelTop - 0.065, panelTop, knob);
         break;
       }
@@ -794,7 +1177,7 @@ class ModelBuilder {
         const face = this.aisleFace(module);
         const count = Math.max(1, Math.round(length / 0.5));
         const step = length / count;
-        const door = color(COLORS.doorPanel);
+        const door = color(COLORS.doorPanel, 'laminate');
         for (let i = 0; i < count; i += 1) {
           this.frontPanel(group, module, face, x + i * step + 0.025, x + (i + 1) * step - 0.025, z + 0.04, z + height - 0.04, door);
         }
@@ -807,30 +1190,36 @@ class ModelBuilder {
         // Assento e tampa na parte da frente; volume do cassete atrás, junto à parede do fundo.
         const seatLength = length * 0.62;
         box(main, x, y, z, length, width, height - 0.06);
-        box(color('#e2e2de'), x + 0.03, y + 0.03, z + height - 0.06, seatLength - 0.03, width - 0.06, 0.04);
+        box(color('#e2e2de', 'ceramic'), x + 0.03, y + 0.03, z + height - 0.06, seatLength - 0.03, width - 0.06, 0.04);
         box(main, x + seatLength + 0.02, y, z + height - 0.06, length - seatLength - 0.02, width, 0.06);
         break;
       }
       case 'washbasin':
         if (module.corner) {
-          this.cornerPrism(group, module, color(COLORS.bathroomCabinet), 0, 1, z, height - 0.06);
+          this.cornerPrism(group, module, color(COLORS.bathroomCabinet, 'plastic'), 0, 1, z, height - 0.06);
           this.cornerPrism(group, module, main, 0, 1, z + height - 0.06, 0.06);
-          this.cornerPrism(group, module, color(COLORS.steel), 0.1, 0.68, z + height, 0.006, { edges: false });
+          this.cornerPrism(group, module, color(COLORS.steel, 'metal'), 0.1, 0.68, z + height, 0.006);
           break;
         }
-        box(color(COLORS.bathroomCabinet), x, y, z, length, width, height - 0.06);
+        box(color(COLORS.bathroomCabinet, 'plastic'), x, y, z, length, width, height - 0.06);
         box(main, x, y, z + height - 0.06, length, width, 0.06);
-        box(color(COLORS.steel), x + 0.08, y + 0.08, z + height, length - 0.16, width - 0.14, 0.006, { edges: false });
+        box(color(COLORS.steel, 'metal'), x + 0.08, y + 0.08, z + height, length - 0.16, width - 0.14, 0.006, { round: 0.003 });
         break;
       case 'bed':
         box(main, x, y, z, length, width, height - 0.05);
-        box(color('#e6ecef'), x + 0.02, y + 0.02, z + height - 0.05, length - 0.04, width - 0.04, 0.05);
+        box(color('#e6ecef', 'fabric'), x + 0.02, y + 0.02, z + height - 0.05, length - 0.04, width - 0.04, 0.05);
         break;
       default:
         box(main, x, y, z, length, width, height);
     }
     this.collecting = undefined;
     this.collectingId = undefined;
+    // Sombra de contato sob móveis apoiados no piso da célula.
+    if (module.x >= 0 && module.z <= 0.01 && !['bathroom', 'shower_tray', 'mirror'].includes(module.kind)) {
+      const e = this.data.exterior;
+      const center = this.point(this.data.interior.originX + x + length / 2, e.floor_height + 0.004, e.wall_thickness + y + width / 2);
+      group.add(this.shadowPlane(length + 0.12, width + 0.12, 0.42, center));
+    }
     this.moduleMaterials.set(`${layoutId}:${module.module_id}`, materials);
   }
 
@@ -869,7 +1258,7 @@ class ModelBuilder {
   /** Painel de porta numa face lateral do módulo, entre x0 e x1 e entre z0 e z1. */
   private frontPanel(group: Group, module: LayoutModule, face: Side, x0: number, x1: number, z0: number, z1: number, material: Material, depth = 0.012) {
     const y = face === 'right' ? module.y + module.width : module.y - depth;
-    this.interiorBox(group, material, x0, y, z0, x1 - x0, depth, z1 - z0, { edges: false });
+    this.interiorBox(group, material, x0, y, z0, x1 - x0, depth, z1 - z0);
   }
 
   /** Cômodo: paredes finas nas faces que não encostam na célula, com vão de porta. */

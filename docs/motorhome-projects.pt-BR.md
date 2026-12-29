@@ -439,7 +439,7 @@ Todas as medidas estão em metros, em dois sistemas de coordenadas:
 As medidas internas são derivadas: comprimento `cell_length − 2 × wall_thickness`,
 largura `width − 2 × wall_thickness` e altura `interior_height`. Cada módulo é uma
 caixa com `kind` (`bed`, `seat`, `table`, `kitchen`, `cabinet`, `bathroom`,
-`appliance`, `toilet`, `washbasin`, `shower_tray`, `cab_seat`, `mirror`) e rótulo
+`appliance`, `toilet`, `washbasin`, `shower_tray`, `cab_seat`, `mirror`, `partition`) e rótulo
 traduzível. Opcionais: `backrest` nos assentos, `facing` (`front` ou `rear`) nos
 bancos da cabine, para simular bancos giratórios, `corner` (`front-left`,
 `front-right`, `rear-left`, `rear-right`), que desenha o módulo como triângulo
@@ -463,7 +463,9 @@ outros veículos: `cab_profile` descreve o perfil lateral da cabine (frente,
 para-brisa, janelas, linhas das portas, para-choque, faróis, maçanetas e
 degraus), `alcove_style: raked` desenha a frente da célula reta no alto e
 inclinada para trás, e `colors` define as cores da cabine, da célula e dos
-acabamentos. Sem esses campos, vale o Ducato 1994–2002. O estudo em rascunho
+acabamentos. A faixa lateral (`stripe`) aceita `color` própria e `pinstripe`
+(`color` e `height`), que desenha filetes finos nas bordas superior e inferior.
+Sem esses campos, vale o Ducato 1994–2002. O estudo em rascunho
 `dac-iveco-hammer-4x4` usa esses campos para um Iveco Daily 4x4 de cabine
 dupla com célula da DAC, com medidas estimadas a partir de imagens públicas
 do fabricante, que não são copiadas nem publicadas. O campo `reference_gallery`
@@ -493,6 +495,29 @@ transparente** (a parede voltada para a câmera fica translúcida). "Sem teto" e
 juntos; "Exterior" desliga os dois. Clicar em um
 móvel, no modelo ou na lista, destaca-o e mostra nome e medidas; superfícies
 cortadas ou translúcidas não bloqueiam a seleção.
+
+Para parecer mais real sem mudar a tecnologia, `src/scripts/motorhomeModelLook.ts`
+gera em código texturas leves (madeira, piso de tacos, tecido, cortina floral,
+solo e céu) e acabamentos de material (pintura com verniz, vidro, borracha,
+metal), atribuídos pelo `kind` de cada módulo; caixas de móveis e estofados têm
+cantos arredondados. A cena usa iluminação de ambiente (`RoomEnvironment`),
+sombras suaves e, como o three.js r188 não tem oclusão de ambiente no WebGL,
+sombras de contato simuladas com planos translúcidos sob o veículo, sob os
+móveis e nos encontros entre piso e paredes. No YAML, `curtains: true` em uma
+abertura acrescenta cortinas franzidas por dentro, `openings` aceita também
+acessórios pequenos presos à parede (`lock`, fechadura redonda; `cap`, tampa de
+abastecimento; `socket`, tomada externa; `marker_light`, luz de posição), que se
+apoiam no painel quando ficam sobre uma porta ou portinhola. Janelas têm cantos
+arredondados (0,06 m por padrão), e `corner_radius` define o raio de qualquer
+abertura, como portas e portinholas. `fixtures` aceita também
+`curtain`, `ceiling_light`, `roof_bar` (barra de suporte do painel solar),
+`chimney` (chaminé redonda), `antenna_base` (base de antena) e `deflector`
+(defletor de ar à frente de uma claraboia), e `decals` coloca logotipos e nomes na carroceria
+(`sides` com `left`, `right`, `front` ou `rear`; `along` a partir da frente nas
+laterais e a partir do lado esquerdo na frente da alcova e na traseira; `bottom`
+a partir do solo; `width`, `height`, `color` e `text` opcional, que ocupa toda a
+largura; sem texto, desenha o logotipo de faixas). Na frente, o decalque segue a
+inclinação da alcova.
 
 A proveniência separa as medidas informadas pelo proprietário
 (`manual`/`confirmed`) das estimadas a partir das fotos

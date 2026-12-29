@@ -437,7 +437,7 @@ All measurements are in meters, in two coordinate systems:
 Interior measurements are derived: length `cell_length − 2 × wall_thickness`,
 width `width − 2 × wall_thickness` and height `interior_height`. Each module is a
 box with a `kind` (`bed`, `seat`, `table`, `kitchen`, `cabinet`, `bathroom`,
-`appliance`, `toilet`, `washbasin`, `shower_tray`, `cab_seat`, `mirror`) and a
+`appliance`, `toilet`, `washbasin`, `shower_tray`, `cab_seat`, `mirror`, `partition`) and a
 translatable label. Optional: `backrest` for seats, `facing` (`front` or `rear`)
 for cab seats, to simulate swivel seats, `corner` (`front-left`, `front-right`,
 `rear-left`, `rear-right`), which draws the module as a triangle with the right
@@ -461,7 +461,9 @@ The cab and the front of the body are also configurable in the YAML, to model
 other vehicles: `cab_profile` describes the cab side profile (front, windshield,
 windows, door lines, bumper, headlights, handles and steps), `alcove_style:
 raked` draws the body front straight at the top and sloping backward, and
-`colors` sets the cab, body and trim colors. Without these fields, the 1994–2002
+`colors` sets the cab, body and trim colors. The side stripe (`stripe`) accepts
+its own `color` and a `pinstripe` (`color` and `height`), which draws thin lines
+along its top and bottom edges. Without these fields, the 1994–2002
 Ducato applies. The draft study `dac-iveco-hammer-4x4` uses them for a crew-cab
 Iveco Daily 4x4 with a DAC body, with measurements estimated from the
 manufacturer's public images, which are neither copied nor published. The
@@ -491,6 +493,29 @@ modes. "Roof off" and "See-through wall" are on/off toggles that can be combined
 "Exterior" turns both off. Clicking a piece of furniture, in the model or in the list, highlights it
 and shows its name and measurements; cut or translucent surfaces do not block
 selection.
+
+To look more realistic without changing the technology,
+`src/scripts/motorhomeModelLook.ts` generates light textures in code (wood,
+parquet floor, fabric, floral curtain, ground and sky) and material finishes
+(clear-coated paint, glass, rubber, metal), assigned by each module's `kind`;
+furniture and upholstery boxes have rounded corners. The scene uses environment
+lighting (`RoomEnvironment`), soft shadows and, since three.js r188 has no
+WebGL ambient occlusion, contact shadows simulated with translucent planes under
+the vehicle, under the furniture and where floor meets walls. In the YAML,
+`curtains: true` on an opening adds gathered curtains inside, `openings` also
+accepts small wall-mounted accessories (`lock`, round lock; `cap`, filler cap;
+`socket`, external socket; `marker_light`, clearance light), which sit on the
+panel when placed over a door or hatch. Windows have rounded corners (0.06 m by
+default), and `corner_radius` sets the radius of any opening, such as doors and
+hatches. `fixtures` also
+accepts `curtain`, `ceiling_light`, `roof_bar` (solar panel support bar),
+`chimney` (round flue), `antenna_base` (antenna mount) and `deflector` (air
+deflector in front of a roof vent), and `decals` places logos and names on the
+body (`sides` with `left`, `right`, `front` or `rear`; `along` from the front on
+the sides and from the left side on the alcove front and the rear; `bottom` from
+the ground; `width`, `height`, `color` and optional `text`, which fills the full
+width; without text, the striped logo is drawn). On the front, the decal follows
+the alcove slope.
 
 Provenance separates the measurements provided by the owner
 (`manual`/`confirmed`) from those estimated from photos

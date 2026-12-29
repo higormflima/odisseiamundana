@@ -69,6 +69,10 @@ layout_model:
     stripe:
       bottom: 1.15
       top: 1.28
+      color: "#3a3a38"
+      pinstripe:
+        color: "#c8783e"
+        height: 0.008
     alcove_bottom: 2.15
     alcove_bottom_front: 0.53
     alcove_front: 0.29
@@ -86,6 +90,8 @@ layout_model:
       bottom: 2.42
       width: 0.80
       height: 0.38
+      corner_radius: 0.10
+      curtains: true
     - opening_id: service-hatch
       kind: hatch
       side: left
@@ -93,6 +99,7 @@ layout_model:
       bottom: 0.70
       width: 0.40
       height: 0.68
+      corner_radius: 0.10
     - opening_id: kitchen-window
       kind: window
       side: left
@@ -100,11 +107,13 @@ layout_model:
       bottom: 1.68
       width: 0.74
       height: 0.58
+      corner_radius: 0.10
+      curtains: true
     - opening_id: fridge-vent-upper
       kind: vent
       side: left
       along: 3.09
-      bottom: 1.56
+      bottom: 1.40
       width: 0.48
       height: 0.18
     - opening_id: fridge-vent-lower
@@ -121,6 +130,8 @@ layout_model:
       bottom: 1.63
       width: 1.51
       height: 0.64
+      corner_radius: 0.10
+      curtains: true
     - opening_id: storage-hatch
       kind: hatch
       side: left
@@ -128,6 +139,7 @@ layout_model:
       bottom: 0.70
       width: 1.55
       height: 0.32
+      corner_radius: 0.10
     - opening_id: dinette-window
       kind: window
       side: right
@@ -135,6 +147,8 @@ layout_model:
       bottom: 1.60
       width: 1.35
       height: 0.64
+      corner_radius: 0.10
+      curtains: true
     - opening_id: entry-door
       kind: door
       side: right
@@ -142,6 +156,7 @@ layout_model:
       bottom: 0.69
       width: 0.57
       height: 1.76
+      corner_radius: 0.10
     - opening_id: bathroom-window
       kind: window
       side: rear
@@ -149,6 +164,7 @@ layout_model:
       bottom: 1.71
       width: 0.63
       height: 0.64
+      corner_radius: 0.10
     - opening_id: rear-hatch
       kind: hatch
       side: rear
@@ -156,31 +172,114 @@ layout_model:
       bottom: 0.75
       width: 0.35
       height: 0.45
-  fixtures:
-    - fixture_id: solar-panel
-      kind: solar_panel
-      x: 4.20
-      y: 0.10
-      z: 2.96
-      length: 1.134
-      width: 1.762
+    - opening_id: entry-door-lock
+      kind: lock
+      side: right
+      along: 4.49
+      bottom: 1.63
+      width: 0.10
       height: 0.10
-    - fixture_id: roof-vent-middle
+    - opening_id: power-socket
+      kind: socket
+      side: right
+      along: 3.67
+      bottom: 0.75
+      width: 0.14
+      height: 0.27
+    - opening_id: filler-cap
+      kind: cap
+      side: right
+      along: 2.19
+      bottom: 0.99
+      width: 0.12
+      height: 0.12
+    - opening_id: rear-marker-right
+      kind: marker_light
+      side: right
+      along: 5.30
+      bottom: 2.82
+      width: 0.05
+      height: 0.09
+    - opening_id: rear-marker-left
+      kind: marker_light
+      side: left
+      along: 5.30
+      bottom: 2.82
+      width: 0.05
+      height: 0.09
+  fixtures:
+    - fixture_id: roof-vent-bathroom
       kind: roof_vent
-      x: 3.45
-      y: 0.70
+      x: 4.90
+      y: 1.335
       z: 2.96
       length: 0.45
       width: 0.45
       height: 0.08
+    - fixture_id: solar-bar-rear
+      kind: roof_bar
+      x: 4.70
+      y: 0.05
+      z: 2.96
+      length: 0.04
+      width: 2.06
+      height: 0.06
+    - fixture_id: solar-bar-front
+      kind: roof_bar
+      x: 3.80
+      y: 0.05
+      z: 2.96
+      length: 0.04
+      width: 2.06
+      height: 0.06
+    - fixture_id: solar-panel
+      kind: solar_panel
+      x: 3.70
+      y: 0.199
+      z: 3.025
+      length: 1.134
+      width: 1.762
+      height: 0.035
+    - fixture_id: roof-vent-middle
+      kind: roof_vent
+      x: 3.08
+      y: 0.855
+      z: 2.96
+      length: 0.45
+      width: 0.45
+      height: 0.08
+    - fixture_id: heater-chimney
+      kind: chimney
+      x: 2.70
+      y: 0.30
+      z: 2.96
+      length: 0.09
+      width: 0.09
+      height: 0.10
+    - fixture_id: tv-antenna-base
+      kind: antenna_base
+      x: 2.62
+      y: 0.08
+      z: 2.96
+      length: 0.14
+      width: 0.10
+      height: 0.04
     - fixture_id: roof-vent-alcove
       kind: roof_vent
-      x: 1.15
-      y: 0.88
+      x: 1.55
+      y: 0.855
       z: 2.96
-      length: 0.40
-      width: 0.40
-      height: 0.06
+      length: 0.45
+      width: 0.45
+      height: 0.08
+    - fixture_id: roof-vent-alcove-deflector
+      kind: deflector
+      x: 1.38
+      y: 0.83
+      z: 2.96
+      length: 0.15
+      width: 0.50
+      height: 0.07
     - fixture_id: awning
       kind: awning
       x: 2.01
@@ -197,6 +296,69 @@ layout_model:
       length: 0.07
       width: 0.25
       height: 1.70
+    - fixture_id: alcove-curtain-left
+      kind: curtain
+      x: 2.15
+      y: 0.03
+      z: 2.36
+      length: 0.03
+      width: 0.52
+      height: 0.48
+    - fixture_id: alcove-curtain-right
+      kind: curtain
+      x: 2.15
+      y: 1.61
+      z: 2.36
+      length: 0.03
+      width: 0.52
+      height: 0.48
+    - fixture_id: ceiling-light-front
+      kind: ceiling_light
+      x: 2.55
+      y: 0.95
+      z: 2.845
+      length: 0.30
+      width: 0.22
+      height: 0.03
+    - fixture_id: ceiling-light-rear
+      kind: ceiling_light
+      x: 4.45
+      y: 0.95
+      z: 2.845
+      length: 0.30
+      width: 0.22
+      height: 0.03
+  decals:
+    - decal_id: front-logo
+      sides: [front]
+      along: 1.49
+      bottom: 2.36
+      width: 0.46
+      height: 0.46
+      color: "#e2762b"
+    - decal_id: front-name
+      sides: [front]
+      along: 0.07
+      bottom: 2.33
+      width: 0.53
+      height: 0.10
+      color: "#2f4f8f"
+      text: Camper one
+    - decal_id: rear-logo
+      sides: [rear]
+      along: 0.58
+      bottom: 2.51
+      width: 0.46
+      height: 0.46
+      color: "#e2762b"
+    - decal_id: rear-name
+      sides: [rear]
+      along: 1.58
+      bottom: 2.74
+      width: 0.48
+      height: 0.08
+      color: "#2f4f8f"
+      text: Camper one
   layouts:
     - layout_id: current
       title: Layout atual
@@ -223,7 +385,7 @@ layout_model:
           y: 0
           z: 0
           length: 0.55
-          width: 0.40
+          width: 0.62
           height: 2.00
           en:
             label: Wardrobe
@@ -231,10 +393,10 @@ layout_model:
           kind: appliance
           label: Aquecedor a gás
           x: 0.08
-          y: 0.40
+          y: 0.62
           z: 0
           length: 0.40
-          width: 0.15
+          width: 0.05
           height: 0.60
           en:
             label: Gas heater
@@ -249,6 +411,17 @@ layout_model:
           height: 0.91
           en:
             label: Sink and hob above the fridge
+        - module_id: kitchen-partition
+          kind: partition
+          label: Divisória entre a cozinha e o sofá
+          x: 1.46
+          y: 0
+          z: 0
+          length: 0.04
+          width: 0.64
+          height: 0.93
+          en:
+            label: Partition between the kitchen and the sofa
         - module_id: rear-sofa
           kind: seat
           label: Sofá traseiro
@@ -675,7 +848,7 @@ provenance:
       - layout_model.exterior.height
       - layout_model.exterior.cab_length
       - layout_model.exterior.cell_length
-      - layout_model.fixtures.solar-panel.height
+      - layout_model.fixtures.solar-panel.height (altura total de 0,10 m sobre o teto, somando as barras de suporte)
       - layout_model.layouts.current (disposição dos módulos)
       - layout_model.layouts.current.rear-corner-seat (existência)
       - layout_model.layouts.beds (cama de casal da dinette com 1,92 × 1,24 m e sofá traseiro como cama de solteiro)
@@ -686,6 +859,11 @@ provenance:
       - layout_model.layouts.current.dinette (área total de 1,92 × 0,94 m)
       - layout_model.layouts.current.dinette-table (comprimento e largura)
       - layout_model.layouts.current.kitchen (comprimento, largura e altura)
+  - source_type: manual
+    verification_status: confirmed
+    source_id: disposição do teto informada pelo proprietário em 2026-12-29
+    fields:
+      - "layout_model.fixtures (ordem de trás para a frente: claraboia do banheiro, painel solar centralizado sobre 2 barras, claraboia da sala centralizada, chaminé e base da antena à esquerda, claraboia da cama com defletor centralizada; as 3 claraboias têm o mesmo tamanho)"
   - source_type: ai_inference
     verification_status: unverified
     source_id: estimativas a partir das fotografias fornecidas pelo proprietário em 2026-11-23 e 2026-12-28
@@ -693,4 +871,5 @@ provenance:
       - layout_model.exterior (demais medidas)
       - layout_model.openings
       - layout_model.fixtures (posições e demais medidas)
+      - layout_model.decals (posição, tamanho e cores a partir das fotos da frente e da traseira; as laterais não têm decalques)
       - layout_model.layouts.current (posições e demais medidas)
