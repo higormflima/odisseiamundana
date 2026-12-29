@@ -790,7 +790,9 @@ class ModelBuilder {
   private buildInteriorLining() {
     const e = this.data.exterior;
     const inset = 0.004;
-    const through = this.data.openings.filter((o) => o.kind === 'window' || o.kind === 'door');
+    // Só janelas atravessam o revestimento: a porta fechada mostra por dentro o próprio revestimento,
+    // em vez do verso da faixa pintada sobre ela.
+    const through = this.data.openings.filter((o) => o.kind === 'window');
     // O painel começa abaixo da abertura mais baixa (a parte abaixo do piso fica escondida por ele),
     // e só recebe recortes que caibam inteiros no contorno, para a triangulação não se desfazer.
     const bottom = Math.min(e.floor_height, ...through.map((o) => o.bottom)) - 0.01;
