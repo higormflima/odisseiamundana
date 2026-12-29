@@ -60,19 +60,19 @@ export interface ModelData {
 interface BoxOptions { pick?: boolean; round?: number }
 const WALL_DETAILS = new Set<Opening['kind']>(['lock', 'cap', 'socket', 'marker_light']);
 
-/** Retângulo de cantos arredondados de (0, 0) a (width, height). */
-function roundedRect(width: number, height: number, radius: number) {
+/** Retângulo de cantos arredondados de (x, y) a (x + width, y + height). */
+function roundedRect(width: number, height: number, radius: number, x = 0, y = 0) {
   const r = Math.min(radius, width / 2, height / 2);
   const shape = new Shape();
-  shape.moveTo(r, 0);
-  shape.lineTo(width - r, 0);
-  shape.quadraticCurveTo(width, 0, width, r);
-  shape.lineTo(width, height - r);
-  shape.quadraticCurveTo(width, height, width - r, height);
-  shape.lineTo(r, height);
-  shape.quadraticCurveTo(0, height, 0, height - r);
-  shape.lineTo(0, r);
-  shape.quadraticCurveTo(0, 0, r, 0);
+  shape.moveTo(x + r, y);
+  shape.lineTo(x + width - r, y);
+  shape.quadraticCurveTo(x + width, y, x + width, y + r);
+  shape.lineTo(x + width, y + height - r);
+  shape.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+  shape.lineTo(x + r, y + height);
+  shape.quadraticCurveTo(x, y + height, x, y + height - r);
+  shape.lineTo(x, y + r);
+  shape.quadraticCurveTo(x, y, x + r, y);
   return shape;
 }
 
@@ -108,6 +108,7 @@ const COLORS = {
   hob: '#2f2f30',
   steel: '#b9bcbe',
   bathroomCabinet: '#8f979c',
+  wallLining: '#efe6d4',
 };
 const HIGHLIGHT = new Color('#00afef');
 
@@ -753,6 +754,7 @@ class ModelBuilder {
       this.box(this.root, this.material(color), e.length - 0.006, 0, bottom, 0.012, e.width, top - bottom);
       for (const h of rows) this.box(this.root, this.material(pinstripe!.color), e.length - 0.007, 0, h, 0.014, e.width, pinstripe!.height);
     }
+    this.buildInteriorLining();
 
     const tail = this.material(COLORS.tail, { clip: false, finish: 'glass' });
     const bumperTop = e.skirt_bottom + 0.29;
@@ -779,6 +781,39 @@ class ModelBuilder {
       holder.add(this.shadowPlane(span, 0.18, 0.32, new Vector3(0, floorY, 0), edgeShadowTexture()));
       this.root.add(holder);
     }
+  }
+
+  /**
+   * Revestimento interno bege das paredes laterais e traseira, do piso ao teto, com recortes
+   * nas janelas e portas. Esconde a faixa e os acessórios externos vistos por dentro.
+   */
+  private buildInteriorLining() {
+    const e = this.data.exterior;
+    const inset = 0.004;
+    const bottom = e.floor_height;
+    const top = e.height - e.roof_thickness;
+    const through = this.data.openings.filter((o) => o.kind === 'window' || o.kind === 'door');
+    const panel = (side: Side | 'rear', start: number, end: number) => {
+      const shape = roundedRect(end - start, top - bottom, 0, start, bottom);
+      for (const o of through.filter((item) => item.side === side)) {
+        const radius = o.corner_radius ?? (o.kind === 'window' ? 0.06 : 0);
+        const hole = roundedRect(o.width, o.height, radius, o.along, o.bottom);
+        shape.holes.push(new Path(hole.getPoints(10)));
+      }
+      const material = this.material(COLORS.wallLining, { side: side === 'rear' ? undefined : side, double: true, finish: 'wall' });
+      const mesh = this.addMesh(this.root, new ShapeGeometry(shape, 10), material, { pick: false });
+      mesh.castShadow = false;
+      if (side === 'rear') {
+        mesh.rotation.y = Math.PI / 2;
+        mesh.position.set(e.length / 2 - e.wall_thickness - inset, 0, e.width / 2);
+      } else {
+        const z = e.width / 2 - e.wall_thickness - inset;
+        mesh.position.set(-e.length / 2, 0, side === 'left' ? z : -z);
+      }
+    };
+    panel('left', e.cab_length, e.length - e.wall_thickness);
+    panel('right', e.cab_length, e.length - e.wall_thickness);
+    panel('rear', e.wall_thickness, e.width - e.wall_thickness);
   }
 
   private buildOpenings() {
