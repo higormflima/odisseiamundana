@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Gera os PDFs de apoio (cheatsheet e checklist) das aulas do curso a partir dos YAML editoriais.
-// Saída: media/downloads-draft/series/ (fora de public/ até a publicação).
+// Saída: public/downloads/series/sistemas-eletricos-motorhomes/ (arquivos publicados junto com o site).
 // Uso: node scripts/build-series-pdfs.mjs
 
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
@@ -11,7 +11,7 @@ import { jsPDF } from 'jspdf';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sourceDir = path.join(projectRoot, 'content', 'series', 'sistemas-eletricos-motorhomes', 'downloads');
-const outputDir = path.join(projectRoot, 'media', 'downloads-draft', 'series');
+const outputDir = path.join(projectRoot, 'public', 'downloads', 'series', 'sistemas-eletricos-motorhomes');
 
 const MARGIN = 18;
 const PAGE_BOTTOM = 280;

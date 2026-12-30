@@ -94,6 +94,8 @@ const motorhomeChildren: NavigationLink[] = [
     ],
   }] : []),
   { label: t.layout.nav.electricalPlanner, href: pathTo(lang, 'electricalPlanner') },
+  // Curso publicado apenas em português; em outros idiomas o item não aparece.
+  ...(lang === 'pt' ? [{ label: t.layout.nav.courseElectricalSystems, href: pathTo(lang, 'motorhomes', 'curso-sistemas-eletricos') }] : []),
 ];
 const navigationLinks: NavigationLink[] = [
   { label: t.layout.nav.home, href: pathTo(lang, 'home') },
