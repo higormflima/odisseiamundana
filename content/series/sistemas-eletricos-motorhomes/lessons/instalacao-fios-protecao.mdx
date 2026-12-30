@@ -1,0 +1,100 @@
+---
+series_id: sistemas-eletricos-motorhomes
+lesson_id: instalacao-fios-protecao
+youtube_video_id: mYXe20BrcvQ
+title: Instalação elétrica de motorhome, fios e proteções
+description: Cuidados de fiação, bitola e proteção na instalação elétrica de motorhome, com revisão técnica por profissional habilitado.
+language: pt
+status: draft
+sort_order: 3
+---
+
+import YouTubeVideo from '../../../../src/components/YouTubeVideo.astro';
+import SeriesLessonList from '../../../../src/components/SeriesLessonList.astro';
+
+<YouTubeVideo
+  videoId="mYXe20BrcvQ"
+  title="Aula 3: instalação elétrica de motorhome, fios e proteções"
+/>
+
+Esta aula mostra como ligar os painéis, o controlador, a bateria e as cargas, e como escolher fios e proteções. Ela descreve a lógica da instalação, mas não substitui o projeto revisado por um profissional habilitado.
+
+{/* RASCUNHO: revisão técnica obrigatória antes de publicar. Validar com profissional habilitado: proteção de corrente contínua, dimensionamento de fusíveis e disjuntores, e os alertas de segurança desta aula. */}
+
+## Resumo em cinco pontos
+
+1. Ligar painéis em série soma a tensão; em paralelo, soma a corrente. Em ambos os casos, a potência total é a mesma.
+2. Confira a tensão do arranjo: ela precisa passar da tensão de carga da bateria e ficar abaixo do limite de entrada do controlador.
+3. Prefira controlador MPPT, que aproveita melhor a energia dos painéis.
+4. Escolha a bitola do fio pela corrente e pela distância. Quanto mais longe, mais grosso o fio.
+5. Proteja cada trecho do circuito com fusível ou disjuntor específico para corrente contínua.
+
+## Ligação dos painéis
+
+Quando há um painel, basta levar o positivo e o negativo ao controlador. Com dois ou mais painéis, existem duas opções:
+
+- **Em série:** o positivo de um painel vai ao negativo do outro. A tensão soma e a corrente se mantém.
+- **Em paralelo:** todos os positivos se juntam e todos os negativos se juntam. A tensão se mantém e a corrente soma.
+
+Na nossa instalação, usamos dois painéis de 275 W em paralelo. Com tensão de trabalho de 30,8 V e corrente de 8,88 A por painel, o conjunto ficou com cerca de 30,8 V e 17,76 A. Em série, o mesmo conjunto teria cerca de 61,6 V e 8,88 A.
+
+Dois limites precisam ser respeitados:
+
+- A tensão do arranjo precisa ser maior que a tensão de carga da bateria. Para bateria de 12 V, a referência é cerca de 14,4 V; para 24 V, cerca de 28,8 V.
+- A tensão do arranjo não pode passar do limite de entrada do controlador, informado na ficha técnica.
+
+{/* Pendente de validação antes de publicar: conferir tensão de trabalho e corrente dos painéis com a ficha técnica do modelo, e os limites de tensão de carga citados. */}
+
+## Controlador de carga
+
+Há dois tipos. O **PWM** é mais simples e barato, mas aproveita menos a energia do painel. O **MPPT** busca o ponto de máxima potência do painel e aproveita melhor a energia gerada.
+
+Cada controlador tem um limite de potência de painel. Se o arranjo ultrapassar esse limite, a energia excedente não é aproveitada em boa parte do dia. Nós usamos um controlador de 30 A com painéis que passavam do limite de potência dele, e a diferença aparecia nos dias de sol forte. Se o orçamento permitir, escolha um controlador compatível com o arranjo.
+
+{/* Pendente de validação antes de publicar: o limite de potência do controlador de 30 A (390 W em 12 V e 780 W em 24 V) precisa ser conferido na ficha do modelo instalado. */}
+
+Um controlador típico tem seis bornes: dois para os painéis, dois para a bateria e dois para as cargas. As cargas são as luzes, a geladeira, o climatizador e a bomba d'água.
+
+O inversor puxa corrente alta e não deve ficar ligado às cargas do controlador. Ligue o inversor direto na bateria, com proteção próxima a ela.
+
+{/* Pendente de validação antes de publicar: a orientação de ligar o inversor direto na bateria precisa de confirmação com o manual do controlador e do inversor. */}
+
+## Bateria: série e paralelo
+
+Com uma bateria, o sistema fica em 12 V. Com duas ou mais, é possível ligar em paralelo, mantendo 12 V e somando a capacidade, ou em série, subindo a tensão para 24 V.
+
+Um banco em 24 V permite fios mais finos, porque a mesma potência circula com menos corrente. Também amplia o limite de potência do controlador. Em contrapartida, os equipamentos precisam ser de 24 V, o que é mais difícil de encontrar. Nós deixamos o sistema em 12 V, porque tínhamos uma bateria.
+
+## Fios e bitolas
+
+A bitola do fio depende de duas coisas: a corrente que passa por ele e a distância entre os pontos ligados. Para equipamentos, calcule a corrente como potência dividida pela tensão. Por exemplo, um inversor de 500 W em 12 V puxa cerca de 42 A da bateria. Confira na tabela de bitolas para corrente contínua o diâmetro que corresponde a essa corrente e ao comprimento do trecho.
+
+Fio fino demais para a corrente esquenta e pode causar incêndio. Por isso, quando um trecho é longo, use fio mais grosso e reduza o comprimento sempre que possível.
+
+## Proteção dos circuitos
+
+Cada trecho do sistema deve ter fusível ou disjuntor: entre os painéis e o controlador, entre a bateria e o controlador, e entre o controlador e as cargas. O valor deve ficar um pouco acima da corrente normal do trecho. Se ficar igual à corrente, o dispositivo desarma ou queima sem necessidade.
+
+O disjuntor pode ser rearmado; o fusível precisa ser trocado depois de queimar. Os disjuntores de uso residencial são para corrente alternada e não devem ser usados no circuito de corrente contínua. Para esse circuito, use disjuntor específico para corrente contínua ou fusível. Na nossa instalação, o fusível entre a bateria e o controlador é a proteção mais importante.
+
+{/* Pendente de validação antes de publicar: a regra de uso de disjuntor de corrente contínua e a escolha do fusível como proteção principal precisam de revisão técnica. Não incluir o caso de uso indevido de disjuntor de corrente alternada no circuito de corrente contínua. */}
+
+## Erros comuns e alertas de segurança
+
+- **Misturar painéis de tamanhos ou fabricantes diferentes.** Use painéis iguais para evitar desequilíbrio entre eles.
+- **Usar fio fino em trecho longo.** O fio esquenta e pode causar incêndio.
+- **Inverter a polaridade.** Confira positivo e negativo antes de energizar.
+- **Usar disjuntor de corrente alternada em corrente contínua.** A proteção pode não atuar na corrente correta.
+- **Instalar sem proteção.** Cada trecho precisa de fusível ou disjuntor.
+
+Se você não tem experiência com eletricidade, contrate um profissional para revisar o projeto e fazer a instalação.
+
+## Fontes
+
+{/* Pendente: fichas técnicas dos painéis e do controlador; tabela de bitolas para corrente contínua; referência normativa a ser escolhida com profissional habilitado. */}
+
+## Próxima aula
+
+Na aula 4 comparamos baterias de lítio e de chumbo-ácido e o efeito da profundidade de descarga na vida útil.
+
+<SeriesLessonList seriesId="sistemas-eletricos-motorhomes" currentLessonId="instalacao-fios-protecao" />

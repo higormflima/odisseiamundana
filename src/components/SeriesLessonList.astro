@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import type { Lang } from '../i18n/config.ts';
+import { isVisible, pathTo } from '../i18n/site.ts';
+
+interface Props {
+  seriesId: string;
+  currentLessonId?: string;
+  lang?: Lang;
+}
+
+const { seriesId, currentLessonId, lang = 'pt' } = Astro.props;
+const lessons = (await getCollection('seriesPages', (page) =>
+  page.data.series_id.id === seriesId && page.data.lesson_id !== undefined))
+  .sort((a, b) => (a.data.sort_order ?? 0) - (b.data.sort_order ?? 0));
+---
+
+<ol class="series-lesson-list">
+  {lessons.map((lesson) => {
+    const lessonId = lesson.data.lesson_id ?? '';
+    const linkable = isVisible(lesson.data.status) && lessonId !== currentLessonId;
+    return (
+      <li>
+        {linkable
+          ? <a href={pathTo(lang, 'motorhomes', 'curso-sistemas-eletricos', lessonId)}>{lesson.data.title}</a>
+          : <span>{lesson.data.title}</span>}
+      </li>
+    );
+  })}
+</ol>

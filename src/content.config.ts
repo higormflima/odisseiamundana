@@ -88,6 +88,28 @@ const motorhomeSystemPages = defineCollection({
   ),
 });
 
+const seriesMetadata = defineCollection({
+  loader: glob({
+    pattern: '**/*.yaml',
+    base: './metadata/series',
+    generateId: ({ entry }) => entry.replace(/\.yaml$/i, ''),
+  }),
+});
+
+const seriesPages = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './content/series' }),
+  schema: z.object({
+    series_id: reference('seriesMetadata'),
+    lesson_id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
+    youtube_video_id: z.string().regex(/^[A-Za-z0-9_-]{11}$/).optional(),
+    title: z.string(),
+    description: z.string().min(1),
+    language: z.enum(['pt', 'en']),
+    status: z.enum(['draft', 'reviewed', 'published']),
+    sort_order: z.number().int().optional(),
+  }),
+});
+
 export const collections = {
   journeyPages,
   journeyMetadata,
@@ -97,4 +119,6 @@ export const collections = {
   motorhomeProjectPages,
   motorhomeProjectMetadata,
   motorhomeSystemPages,
+  seriesMetadata,
+  seriesPages,
 };

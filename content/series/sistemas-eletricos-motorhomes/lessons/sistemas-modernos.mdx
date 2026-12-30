@@ -1,0 +1,79 @@
+---
+series_id: sistemas-eletricos-motorhomes
+lesson_id: sistemas-modernos
+youtube_video_id: ttNVBz6k2bc
+title: Sistemas modernos para motorhome, DC-DC, alternador e carregadores
+description: Recursos de sistemas elétricos modernos para motorhome, como carregador DC-DC, controle pelo alternador e monitoramento da bateria.
+language: pt
+status: draft
+sort_order: 5
+---
+
+import YouTubeVideo from '../../../../src/components/YouTubeVideo.astro';
+import SeriesLessonList from '../../../../src/components/SeriesLessonList.astro';
+
+<YouTubeVideo
+  videoId="ttNVBz6k2bc"
+  title="Aula 5: sistemas modernos para motorhome"
+/>
+
+Além dos painéis e da bateria, um sistema moderno pode recarregar o banco pelo motor do veículo, pela tomada de um camping ou por um gerador. Esta aula mostra essas opções e como o sistema fica organizado.
+
+{/* RASCUNHO: revisar com fabricantes antes de publicar: ligação ao alternador, carregadores DC-DC e circuitos de 127 V. Não citar marcas e modelos sem ficha. */}
+
+## Resumo em cinco pontos
+
+1. O carregador DC-DC recarrega a bateria pelo alternador do veículo, de forma controlada, enquanto o motor está ligado.
+2. Ligar o alternador direto na bateria não é recomendado, porque a corrente do alternador não é regulada para carregar a bateria.
+3. O carregador de bateria ligado à tomada recarrega o banco quando a motorhome está em camping com energia externa.
+4. A chave de transferência automática dá prioridade à energia externa e desliga o inversor quando ela está presente.
+5. O gerador é uma alternativa de recarga. Dimensione-o pela soma das cargas que vão funcionar juntas.
+
+## Carregador DC-DC
+
+O alternador gera energia para o veículo, mas a corrente que ele entrega não é regulada para carregar uma bateria de ciclo profundo. O carregador DC-DC recebe a energia do alternador, regula a tensão e carrega a bateria de serviço enquanto o motor está ligado.
+
+Assim, a recarga acontece durante o deslocamento, com a corrente regulada para a bateria.
+
+{/* Pendente de validação antes de publicar: o apresentador relata que, no início, ligou o alternador direto na bateria. Decidir se o relato entra no texto. A recomendação de não fazer isso e o motivo técnico precisam de fonte do fabricante do alternador e do DC-DC. */}
+
+## Carregador de bateria com energia externa
+
+Em camping ou em locais com tomada, um carregador de bateria instalado a bordo recarrega o banco rapidamente. Basta ligar a extensão na entrada externa da motorhome.
+
+{/* Pendente: confirmar a corrente do carregador citado na legenda, que aparece sem unidade clara, antes de citar qualquer valor. */}
+
+## Circuitos de 12 V e de 127 V
+
+Os equipamentos em 12 V ficam ligados direto no quadro da bateria: iluminação, claraboia, climatizador, geladeira convertida para 12 V, bomba d'água e a caixa de esgoto. Um aquecedor a diesel também precisa de 12 V para dar partida, quando for instalado.
+
+Os equipamentos em 127 V ou 220 V ficam no circuito do inversor. Quando o inversor está ligado, as tomadas desse circuito recebem energia da bateria.
+
+## Transferência automática
+
+Uma chave de transferência automática detecta a energia externa. Quando ela está presente, desliga o inversor e alimenta as tomadas de 127 V pela entrada externa. Assim, a bateria não é usada quando há tomada disponível.
+
+{/* Pendente de validação antes de publicar: a chave de transferência e a ligação das tomadas de 127 V precisam de revisão técnica por profissional habilitado. */}
+
+## Gerador
+
+Um gerador a gasolina ou a diesel pode recarregar o banco quando não há sol nem tomada. Para dimensioná-lo, some a potência de todos os equipamentos que vão funcionar ao mesmo tempo, acrescente a potência necessária para recarregar a bateria e uma margem de segurança. Depois, escolha o tamanho comercial imediatamente acima.
+
+{/* Pendente: o método de cálculo do gerador da planilha de origem arredonda a potência para cima em kVA. Conferir a planilha e a norma antes de publicar qualquer valor. */}
+
+## Erros comuns e alertas de segurança
+
+- **Ligar o alternador direto na bateria.** Use um carregador DC-DC, que regula a corrente.
+- **Dimensionar o carregador sem olhar a corrente do banco.** Um carregador muito forte exige bateria e fios compatíveis.
+- **Usar o gerador em ambiente fechado.** O monóxido de carbono é letal. Ele deve funcionar ao ar livre e longe de janelas e entradas de ar.
+- **Instalar chave de transferência ou tomadas de 127 V sem profissional.** Essas ligações exigem revisão técnica.
+
+## Fontes
+
+{/* Pendente: fichas técnicas dos carregadores DC-DC, carregadores de bateria e chaves de transferência; norma aplicável para a instalação de 127 V. */}
+
+## Próxima aula
+
+Este é o último capítulo do curso. Para revisar, volte à trilha de estudo e percorra as aulas na ordem.
+
+<SeriesLessonList seriesId="sistemas-eletricos-motorhomes" currentLessonId="sistemas-modernos" />

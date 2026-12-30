@@ -1,0 +1,134 @@
+---
+series_id: sistemas-eletricos-motorhomes
+lesson_id: dimensionamento-energia-solar
+youtube_video_id: oFDV3xsheTI
+title: Como dimensionar energia solar para motorhome
+description: Aprenda a calcular consumo diário, banco de baterias e potência de painéis solares para motorhome, com exemplo passo a passo e fórmulas do Planejador Elétrico.
+language: pt
+status: draft
+sort_order: 2
+---
+
+import YouTubeVideo from '../../../../src/components/YouTubeVideo.astro';
+import SeriesLessonList from '../../../../src/components/SeriesLessonList.astro';
+
+<YouTubeVideo
+  videoId="oFDV3xsheTI"
+  title="Aula 2: como dimensionar energia solar para motorhome"
+/>
+
+Nesta aula você calcula o que o sistema precisa entregar: o consumo diário, a bateria que guarda essa energia e os painéis que a repõem. O método é o mesmo usado pelo [Planejador Elétrico](/pt/planejador-eletrico/), e o exemplo pode ser refeito com os seus números.
+
+## Resumo em cinco pontos
+
+1. Comece pelo consumo: some a energia de cada aparelho, em Wh por dia.
+2. Acrescente o consumo do inversor, se houver cargas em 127 V ou 220 V, e o consumo em espera.
+3. Dimensione a bateria pela energia que você quer guardar para os dias sem sol, descontando a profundidade de descarga.
+4. Dimensione os painéis pela energia que precisam repor por dia, usando as horas de sol do mês mais fraco.
+5. Confira o controlador e o inversor com as fichas técnicas antes de comprar.
+
+## Conceitos desta aula
+
+- **Energia (Wh):** potência em watts multiplicada pelo tempo de uso em horas. Um aparelho de 50 W usado por 4 horas consome 200 Wh.
+- **Autonomia:** número de dias que o banco aguenta sem recarga solar.
+- **Profundidade de descarga (DoD):** parcela da capacidade usada antes de recarregar. Para LiFePO4, o curso recomenda a faixa de 80% a 90%, a confirmar na ficha do fabricante da bateria escolhida. O valor de 100% que alguns fabricantes publicam é a condição do ensaio e não garante vida útil em uso diário.
+- **Horas de sol pleno (HSP):** energia solar de um dia expressa em horas de sol a 1.000 W/m². Varia com a região e a estação do ano.
+- **Eficiência do inversor:** parte da energia da bateria que chega às cargas em corrente alternada. Por isso a bateria precisa fornecer mais energia do que a carga consome.
+
+## Passo a passo com exemplo
+
+Os valores a seguir são um exemplo para ilustrar a conta, não o consumo da nossa motorhome. Troque pelos seus dados.
+
+### 1. Consumo diário
+
+Para cada aparelho, calcule a energia por dia:
+
+**energia do aparelho (Wh/dia) = potência (W) × horas de uso por dia**
+
+Para geladeira de compressor, o compressor liga por ciclos. Use a potência de funcionamento multiplicada pelas horas em que pode operar e pelo ciclo de trabalho informado pelo fabricante ou medido com um medidor de energia.
+
+Para cargas em 127 V ou 220 V, a bateria fornece mais energia do que a carga consome:
+
+**energia da bateria = energia da carga ÷ eficiência do inversor**
+
+Some ainda o consumo do inversor sem carga: potência em espera × horas sem carga.
+
+Exemplo: consumo em 12 V de 500 Wh/dia; cargas em 220 V de 200 Wh/dia com eficiência de inversor de 0,90; inversor em espera de 20 W durante 8 horas (160 Wh). Esses valores são o cenário inicial do Planejador, que você pode editar.
+
+- 500 + 200 ÷ 0,90 + 160 ≈ **882 Wh/dia**
+
+### 2. Banco de baterias
+
+**energia utilizável = consumo diário × dias de autonomia**
+
+**energia nominal = energia utilizável ÷ (profundidade de descarga × eficiência de descarga)**
+
+**capacidade em Ah = energia nominal ÷ tensão nominal da bateria**
+
+Exemplo com 1 dia de autonomia, LiFePO4 com DoD de 0,8 (início da faixa recomendada) e eficiência de descarga de 0,96 (perfil de referência do Planejador):
+
+- Energia utilizável: 882 Wh
+- Energia nominal: 882 ÷ (0,8 × 0,96) ≈ **1.148 Wh**
+- Capacidade: 1.148 ÷ 12,8 V ≈ **90 Ah**, o que é atendido por uma bateria de 100 Ah em 12,8 V (1.280 Wh).
+
+Para chumbo-ácido, a profundidade de descarga recomendada é bem menor. Confirme o valor na ficha do fabricante antes de fazer a conta.
+
+### 3. Painéis solares
+
+Primeiro, calcule a energia que os painéis precisam gerar, já descontando as perdas da bateria:
+
+**energia a gerar (Wh/dia) = consumo no barramento da bateria ÷ eficiência da bateria**
+
+Para LiFePO4, a eficiência da bateria é a eficiência de carga multiplicada pela de descarga da ficha técnica. Para chumbo-ácido, o manual do CRESESB sugere 86% como ponto de partida.
+
+Depois, calcule a potência necessária:
+
+**potência (Wp) = energia a gerar ÷ (HSP × 0,75 × 0,90)**
+
+Os fatores 0,75 e 0,90 são perdas usuais do método do CRESESB: o primeiro cobre sujeira, degradação, tolerância e temperatura do painel; o segundo cobre fiação, controlador e demais perdas do sistema.
+
+Use o HSP do mês de pior irradiação, consultado no [SunData](https://cresesb.cepel.br/index.php?section=sundata) do CRESESB. Dimensionar pela média anual superestima a geração no inverno.
+
+Exemplo, com o consumo de 882 Wh/dia do passo 1, eficiência de carga de 0,995 e de descarga de 0,96 (perfil LiFePO4 do Planejador) e HSP de 4 horas (valor apenas ilustrativo):
+
+- Eficiência da bateria: 0,995 × 0,96 ≈ 0,955
+- Energia a gerar: 882 ÷ 0,955 ≈ 924 Wh/dia
+- Potência: 924 ÷ (4 × 0,75 × 0,90) ≈ **342 Wp**
+
+## O que fizemos na nossa instalação
+
+Na nossa Iveco instalamos dois painéis Canadian Solar de 275 Wp cada, ligados em paralelo, somando 550 Wp. A bateria era uma Heliar Freedom DF4100, de chumbo-ácido, com 220 Ah em C20 segundo o catálogo do fabricante. A capacidade muda com a taxa de descarga (200 Ah em C10 e 240 Ah em C100), por isso usamos o valor em C20, a referência do Planejador.
+
+{/* Decisão do proprietário: a página publicada da Iveco fica como está (DF4001, 240 Ah). Esta aula cita o modelo do catálogo (DF4100, 220 Ah em C20); a diferença permanece registrada para a revisão final. */}
+
+Esses números retratam a nossa instalação, não um modelo para copiar. Com as contas desta aula, você refaz o dimensionamento para o seu veículo e para o seu uso.
+
+## Erros comuns
+
+- **Usar a potência da etiqueta como consumo contínuo.** Compressores ligam por ciclos; a conta precisa do ciclo de trabalho.
+- **Esquecer o consumo do inversor sem carga.** Ele se soma ao consumo durante o dia inteiro.
+- **Dimensionar pela média anual de sol.** No inverno, a irradiação cai muito em boa parte do país; use o mês crítico.
+- **Confundir Ah com Wh.** A mesma bateria de 100 Ah entrega energias diferentes em 12 V e em 24 V.
+- **Tratar 100% de profundidade de descarga como uso diário.** Esse valor vem de ensaio e não significa uso sem perda de vida útil.
+
+Esta aula trata do cálculo. Fiação, proteções e a ligação dos equipamentos estão nas aulas 3 e 5 e devem ser feitas ou revisadas por profissional habilitado.
+
+## Material para baixar
+
+Esta aula tem um cheatsheet com as fórmulas e os passos e um checklist com os dados que você precisa levantar antes de dimensionar.
+
+{/* Pendente: links dos PDFs entram quando o material for aprovado para publicação. */}
+
+## Fontes
+
+- CRESESB/CEPEL. *Manual de Engenharia para Sistemas Fotovoltaicos* (2014), seção 6.2, método do mês crítico, Eq. 6.2 e 6.3, p. 309. [PDF do manual](https://cresesb.cepel.br/index.php/publicacoes/download/Manual_de_Engenharia_FV_2014.pdf?section=publicacoes&cid=481).
+- CRESESB. [SunData](https://cresesb.cepel.br/index.php?section=sundata): irradiação solar por local, usada para escolher o HSP.
+- [Planejador Elétrico](/pt/planejador-eletrico/): premissas e fórmulas usadas nesta aula.
+
+{/* Pendente: incluir a ficha técnica da bateria e do painel usados no exemplo, se forem citados. */}
+
+## Próxima aula
+
+Na aula 3 vemos fiação, bitolas e proteções da instalação. A trilha completa do curso está abaixo.
+
+<SeriesLessonList seriesId="sistemas-eletricos-motorhomes" currentLessonId="dimensionamento-energia-solar" />

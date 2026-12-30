@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import SeriesPage from '../../../../views/SeriesPage.astro';
+import { isVisible } from '../../../../i18n/site.ts';
+
+// Rota única do curso: o hub (slug vazio) e as aulas. Em produção só entram páginas `published`.
+export async function getStaticPaths() {
+  const pages = await getCollection('seriesPages', (page) =>
+    page.data.series_id.id === 'sistemas-eletricos-motorhomes' && isVisible(page.data.status));
+  return pages.map((entry) => ({
+    params: { slug: entry.data.lesson_id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+
+<SeriesPage lang="pt" entry={entry} />

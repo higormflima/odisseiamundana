@@ -12,6 +12,7 @@ const schemaFiles = {
   video: 'video.schema.json',
   collaboration: 'collaboration.schema.json',
   'motorhome-project': 'motorhome-project.schema.json',
+  series: 'series.schema.json',
 };
 const validators = new Map();
 
@@ -94,6 +95,36 @@ function validateMotorhomeProject(data, errors) {
   }
 }
 
+function isCalendarDate(value) {
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function validateSeries(data, errors) {
+  const addError = (instancePath, keyword, message) => errors.push({ instancePath, keyword, message });
+  const videoIds = new Set();
+
+  for (const [index, video] of data.videos.entries()) {
+    if (videoIds.has(video.video_id)) {
+      addError(`/videos/${index}/video_id`, 'uniqueId', 'deve ser único na série');
+    }
+    videoIds.add(video.video_id);
+    if (new URL(video.youtube_url).searchParams.get('v') !== video.video_id) {
+      addError(`/videos/${index}/youtube_url`, 'videoUrl', 'deve corresponder ao video_id');
+    }
+  }
+
+  for (const [index, videoId] of data.playlist_order.entries()) {
+    if (!videoIds.has(videoId)) {
+      addError(`/playlist_order/${index}`, 'reference', `vídeo inexistente na série: ${videoId}`);
+    }
+  }
+
+  if (!isCalendarDate(data.playlist_checked_at)) {
+    addError('/playlist_checked_at', 'calendarDate', 'deve ser uma data existente');
+  }
+}
+
 export function validateMetadataText(source, kind = 'journey') {
   const validate = validators.get(kind);
   if (!validate) throw new Error(`Tipo de metadado desconhecido: ${kind}`);
@@ -113,6 +144,10 @@ export function validateMetadataText(source, kind = 'journey') {
     if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
       errors.push({ instancePath: '/date/day', keyword: 'calendarDate', message: 'deve ser uma data existente' });
     }
+  }
+
+  if (schemaValid && kind === 'series') {
+    validateSeries(data, errors);
   }
 
   if (schemaValid && kind === 'motorhome-project') {

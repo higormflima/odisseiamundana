@@ -1,0 +1,86 @@
+---
+series_id: sistemas-eletricos-motorhomes
+lesson_id: conceitos-basicos
+youtube_video_id: lJr_5bIjEPs
+title: Conceitos básicos de sistemas elétricos para motorhome
+description: Conceitos de tensão, corrente, energia, bateria e inversor para entender um sistema elétrico de motorhome antes de dimensionar.
+language: pt
+status: draft
+sort_order: 1
+---
+
+import YouTubeVideo from '../../../../src/components/YouTubeVideo.astro';
+import SeriesLessonList from '../../../../src/components/SeriesLessonList.astro';
+
+<YouTubeVideo
+  videoId="lJr_5bIjEPs"
+  title="Aula 1: conceitos básicos de sistemas elétricos para motorhome"
+/>
+
+Antes de calcular qualquer coisa, vale entender o que cada componente faz e por que a motorhome funciona de um jeito diferente de uma casa ligada à rede elétrica.
+
+## Resumo em cinco pontos
+
+1. A nossa casa sobre rodas é off grid: a energia é produzida no próprio veículo e guardada em bateria.
+2. Os painéis geram corrente contínua, e a tensão e a corrente oscilam ao longo do dia com a luz do sol.
+3. O controlador de carga regula a energia antes de entregá-la à bateria e a protege.
+4. A bateria da casa é de ciclo profundo, diferente da bateria do carro.
+5. O inversor converte 12 V em 127 V ou 220 V, mas consome energia mesmo sem carga e perde eficiência na conversão.
+
+## On grid e off grid
+
+No sistema **on grid**, a instalação está ligada à rede elétrica da rua. Os painéis produzem energia e entregam à rede o excedente que a casa não usa.
+
+No sistema **off grid**, não há rede. A energia produzida precisa ser guardada em baterias para ser usada depois. É o caso da motorhome, de casas em áreas rurais sem acesso à rede e de outros sistemas isolados.
+
+## Componentes do sistema
+
+- **Módulo fotovoltaico (painel solar):** converte a luz do sol em energia elétrica. "Foto" vem de luz e "voltaico" vem de tensão elétrica.
+- **Controlador de carga:** regula a tensão e a corrente que chegam da placa e entrega à bateria dentro do limite seguro.
+- **Bateria estacionária:** armazena a energia. Não é a mesma bateria do motor do veículo.
+- **Inversor:** converte a corrente contínua de 12 V em corrente alternada de 127 V ou 220 V.
+- **Cabos, fusíveis e disjuntores:** levam a energia com segurança e protegem cada trecho do circuito.
+
+## Bateria automotiva ou estacionária?
+
+A bateria automotiva foi feita para descarregar uma pequena parte da carga e ser recarregada logo em seguida. A bateria estacionária suporta descargas mais profundas e recargas repetidas.
+
+Por isso, uma bateria automotiva usada como banco da casa e descarregada até quase zero perde vida útil rápido. Mesmo a estacionária não deve ser descarregada até o fim, como uma bateria de celular. Quanto mais profunda a descarga, menos ciclos a bateria entrega.
+
+{/* Pendente de validação antes de publicar: a legenda traz dois números de ciclos para 30% de descarga (cerca de 300 e menos de 1.000) e um prazo de 2,5 anos que não batem entre si. Confirmar com a ficha ou o gráfico do fabricante antes de incluir qualquer número. */}
+
+## Corrente contínua e corrente alternada
+
+- **Corrente contínua (CC):** é a que sai dos painéis e está na bateria. Na motorhome, o padrão é 12 V.
+- **Corrente alternada (CA):** é a das tomadas de 127 V ou 220 V. No Brasil, a frequência é de 60 Hz. A tensão de 127 V é a que muita gente chama de 110 V.
+
+A polaridade da bateria importa: inverter o positivo e o negativo pode danificar equipamentos e o próprio sistema. Use a cor dos cabos como referência e confira antes de ligar.
+
+{/* Pendente de validação antes de publicar: a legenda diz que a luz pisca 60 vezes por segundo. Com rede de 60 Hz, a lâmpada pisca 120 vezes por segundo, duas vezes por ciclo. Corrigir antes de publicar. */}
+
+## Inversor: quanto e qual escolher
+
+Para escolher o inversor, some a potência de todos os equipamentos de 127 V ou 220 V que vão funcionar ao mesmo tempo. Equipamentos com motor, como micro-ondas e compressores, têm pico de partida acima da potência de trabalho, então a ficha técnica deve ser lida com atenção.
+
+Os inversores podem ser de onda senoidal pura ou de onda quadrada (modificada). A senoidal pura custa mais e é a opção mais segura para motores e eletrônica sensível. A onda modificada pode servir para cargas simples, mas confirme na ficha de cada aparelho.
+
+Como o inversor consome energia mesmo sem carga e perde eficiência na conversão, o ideal é usar o inversor o menos possível. Sempre que um equipamento funcionar em 12 V, ligue-o direto na bateria.
+
+{/* Pendente de validação antes de publicar: a afirmação de que equipamentos com motor ou eletrônica não funcionam bem com onda modificada e a estimativa de consumo do inversor sem carga precisam de fonte (fichas dos fabricantes). */}
+
+## No nosso sistema
+
+Na nossa Iveco, a maior parte das cargas funciona em 12 V: iluminação em LED, geladeira convertida para 12 V e bomba d'água. Usamos um inversor pequeno, de 500 W, só para carregar notebooks, a bateria da parafusadeira e o acendimento elétrico do fogão. Essa escolha reduziu a perda de energia na conversão.
+
+## Erros comuns
+
+- **Comprar bateria automotiva para uso contínuo.** Ela perde vida útil rápido quando descarregada com frequência.
+- **Escolher o inversor só pela potência de trabalho.** Os picos de partida também precisam caber no inversor.
+- **Ligar tudo em 127 V sem necessidade.** Cada conversão consome energia extra.
+- **Inverter a polaridade ao ligar a bateria.** Confira as cores e os terminais antes de fechar o circuito.
+
+## Próxima aula
+
+Na aula 2 calculamos o consumo diário, o banco de baterias e a potência dos painéis solares.
+
+<SeriesLessonList seriesId="sistemas-eletricos-motorhomes" currentLessonId="conceitos-basicos" />
