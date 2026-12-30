@@ -10,34 +10,73 @@ sort_order: 4
 ---
 
 import YouTubeVideo from '../../../../src/components/YouTubeVideo.astro';
+import SeriesLessonList from '../../../../src/components/SeriesLessonList.astro';
 
 <YouTubeVideo
   videoId="xXvKpd7_SNY"
   title="Aula 4: bateria de lítio ou chumbo-ácido para motorhome"
 />
 
-{/* RASCUNHO - esqueleto. Pendente: profundidade de descarga LiFePO4 com faixa de 80% a 90% (decisão de 2026-12-30); preços só com fonte datada e componente CostTable. */}
+A bateria é o item que mais pesa no orçamento e no peso da motorhome. Esta aula compara as duas opções mais usadas e mostra como a profundidade de descarga muda a vida útil de cada uma.
+
+{/* RASCUNHO: preços só entram com fonte datada e pelo componente CostTable. A faixa de 80% a 90% para LiFePO4 é a decisão do proprietário de 2026-12-30. */}
 
 ## Resumo em cinco pontos
 
-{/* Pendente. */}
-
-## Conceitos desta aula
-
-{/* Pendente: LiFePO4, chumbo-ácido, AGM, DoD, BMS e temperatura de carga. */}
+1. A bateria de lítio LiFePO4 é mais leve, guarda mais energia no mesmo volume e perde menos carga parada.
+2. A bateria de chumbo-ácido custa menos no início, mas é pesada e tem menos ciclos de vida.
+3. A profundidade de descarga define quantos ciclos a bateria entrega.
+4. Para LiFePO4, o curso recomenda usar de 80% a 90% da capacidade, a confirmar na ficha do fabricante.
+5. Para chumbo-ácido, a profundidade recomendada é bem menor. Confirme o valor na ficha.
 
 ## Comparação
 
-{/* Pendente: tabela com CostTable somente se houver preços verificados. */}
+| Propriedade | LiFePO4 | Chumbo-ácido estacionária |
+|---|---|---|
+| Energia por peso e volume | Maior | Menor |
+| Peso de referência | Cerca de 11 kg em 100 Ah | Cerca de 27 kg em 115 Ah |
+| Autodescarga | Menor | Maior |
+| Profundidade recomendada | 80% a 90% | Bem menor; ver a ficha |
+| Vida útil anunciada | Cerca de 15 anos ou mais | Cerca de 5 anos |
+| Carregamento | Não carregar abaixo de 0 °C | Ver a ficha do fabricante |
+
+{/* Pendente de validação antes de publicar: pesos e vida útil são referências dos vídeos e precisam da ficha do modelo escolhido; a faixa de carregamento abaixo de 0 °C é orientação geral de fabricantes de LiFePO4 e deve ser confirmada na ficha. Preço não entra nesta tabela sem fonte datada. */}
+
+## Profundidade de descarga e vida útil
+
+Profundidade de descarga é a parte da capacidade que você usa antes de recarregar. Se você usa metade da bateria por dia, a profundidade é de 50%.
+
+A vida útil é medida em ciclos, e a profundidade de descarga muda quantos ciclos a bateria entrega. Com um ciclo por dia, 6.000 ciclos equivalem a cerca de 16 anos; 1.000 ciclos equivalem a cerca de 2,7 anos.
+
+Por isso, a mesma bateria dura muito mais quando usada com menos profundidade. Dimensionar o banco pela carga que você realmente consome é o que evita trocas precoces.
+
+{/* Pendente de validação antes de publicar: os números de ciclos citados precisam da tabela do fabricante, com as condições do ensaio (profundidade e temperatura). */}
+
+## LiFePO4 e chumbo-ácido na prática
+
+A bateria de lítio LiFePO4 tem um BMS, um sistema que protege contra sobrecarga, descarga excessiva e curto-circuito. Para uso diário com profundidade de 80% a 90%, ela é a opção que mais entrega ao longo dos anos.
+
+O chumbo-ácido pode atender bem a uma viagem curta ou a um consumo baixo, desde que o banco seja dimensionado para usar só uma parcela pequena da capacidade. Foi assim que nós viajamos com ela: dimensionamos o banco para que o consumo ficasse bem abaixo da capacidade nominal.
+
+{/* Pendente de validação antes de publicar: a frase sobre temperatura e segurança contra incêndio da bateria de lítio precisa de ficha técnica. */}
+
+## Como escolher
+
+Se o orçamento permite, o LiFePO4 costuma ser a melhor escolha para uso frequente, porque tem mais ciclos, pesa menos e exige menos espaço. Se o orçamento é curto, o consumo é baixo ou o uso é esporádico, o chumbo-ácido pode atender, desde que o dimensionamento seja feito com cuidado.
 
 ## Erros comuns
 
-{/* Pendente. */}
+- **Comparar só o preço de compra.** O custo por ciclo ao longo da vida útil é o que decide.
+- **Dimensionar pela capacidade nominal e ignorar a profundidade de descarga.** A bateria utilizável é menor que a nominal.
+- **Carregar lítio abaixo de 0 °C.** Confira a faixa de carregamento na ficha antes de instalar em local frio.
+- **Usar 100% da capacidade como rotina.** O valor de 100% aparece em ensaios; não significa uso diário sem perda de vida útil.
 
 ## Fontes
 
-{/* Pendente. */}
+{/* Pendente: fichas técnicas dos modelos de bateria escolhidos; tabela de ciclos por profundidade de descarga do fabricante; fontes datadas para qualquer preço. */}
 
 ## Próxima aula
 
-{/* Pendente. */}
+Na aula 5 vemos carregadores DC-DC, carregadores de bateria, transferência automática e gerador.
+
+<SeriesLessonList seriesId="sistemas-eletricos-motorhomes" currentLessonId="bateria-litio-ou-chumbo" />

@@ -53,9 +53,9 @@ Para cargas em 127 V ou 220 V, a bateria fornece mais energia do que a carga con
 
 Some ainda o consumo do inversor sem carga: potência em espera × horas sem carga.
 
-Exemplo: consumo em 12 V de 500 Wh/dia; cargas em 220 V de 200 Wh/dia com eficiência de inversor de 0,88 (valor ilustrativo); inversor em espera de 5 W durante 20 horas (100 Wh).
+Exemplo: consumo em 12 V de 500 Wh/dia; cargas em 220 V de 200 Wh/dia com eficiência de inversor de 0,85 (valor de referência desta série); inversor em espera de 5 W durante 20 horas (100 Wh).
 
-- 500 + 200 ÷ 0,88 + 100 ≈ **830 Wh/dia**
+- 500 + 200 ÷ 0,85 + 100 ≈ **835 Wh/dia**
 
 ### 2. Banco de baterias
 
@@ -67,9 +67,9 @@ Exemplo: consumo em 12 V de 500 Wh/dia; cargas em 220 V de 200 Wh/dia com efici�
 
 Exemplo com 1 dia de autonomia, LiFePO4 com DoD de 0,8 (início da faixa recomendada) e eficiência de descarga de 0,96 (perfil de referência do Planejador):
 
-- Energia utilizável: 830 Wh
-- Energia nominal: 830 ÷ (0,8 × 0,96) ≈ **1.081 Wh**
-- Capacidade: 1.081 ÷ 12,8 V ≈ **84 Ah**, o que é atendido por uma bateria de 100 Ah em 12,8 V (1.280 Wh).
+- Energia utilizável: 835 Wh
+- Energia nominal: 835 ÷ (0,8 × 0,96) ≈ **1.087 Wh**
+- Capacidade: 1.087 ÷ 12,8 V ≈ **85 Ah**, o que é atendido por uma bateria de 100 Ah em 12,8 V (1.280 Wh).
 
 Para chumbo-ácido, a profundidade de descarga recomendada é bem menor. Confirme o valor na ficha do fabricante antes de fazer a conta.
 
@@ -89,11 +89,11 @@ Os fatores 0,75 e 0,90 são perdas usuais do método do CRESESB: o primeiro cobr
 
 Use o HSP do mês de pior irradiação, consultado no [SunData](https://cresesb.cepel.br/index.php?section=sundata) do CRESESB. Dimensionar pela média anual superestima a geração no inverno.
 
-Exemplo, com o consumo de 830 Wh/dia do passo 1, eficiência de carga de 0,995 e de descarga de 0,96 (perfil LiFePO4 do Planejador) e HSP de 4 horas (valor apenas ilustrativo):
+Exemplo, com o consumo de 835 Wh/dia do passo 1, eficiência de carga de 0,995 e de descarga de 0,96 (perfil LiFePO4 do Planejador) e HSP de 4 horas (valor apenas ilustrativo):
 
 - Eficiência da bateria: 0,995 × 0,96 ≈ 0,955
-- Energia a gerar: 830 ÷ 0,955 ≈ 869 Wh/dia
-- Potência: 869 ÷ (4 × 0,75 × 0,90) ≈ **322 Wp**
+- Energia a gerar: 835 ÷ 0,955 ≈ 874 Wh/dia
+- Potência: 874 ÷ (4 × 0,75 × 0,90) ≈ **324 Wp**
 
 ## O que fizemos na nossa instalação
 
