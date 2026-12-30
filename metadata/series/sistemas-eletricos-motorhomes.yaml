@@ -1,0 +1,97 @@
+series_id: sistemas-eletricos-motorhomes
+title: Sistemas Elétricos para Motorhomes
+playlist_id: PLA8vGdq_0fiOPrVT0oKc7LBb_MdjdxPvJ
+playlist_checked_at: 2026-12-30
+playlist_order:
+  - 1SGVUXVl16s
+  - lJr_5bIjEPs
+  - oFDV3xsheTI
+  - mYXe20BrcvQ
+  - xXvKpd7_SNY
+  - ttNVBz6k2bc
+videos:
+  - video_id: 1SGVUXVl16s
+    youtube_url: https://www.youtube.com/watch?v=1SGVUXVl16s
+    title: "#0 Introdução"
+    thumbnail_url: https://i.ytimg.com/vi/1SGVUXVl16s/maxresdefault.jpg
+    duration_seconds: 45
+    video_published_at: 2026-04-18T10:38:39Z
+    narration_status: present
+    caption_status: available
+    transcript_files:
+      - imports/youtube/channel/1SGVUXVl16s.raw.pt-orig.vtt
+    review_files:
+      - transcripts/series/sistemas-eletricos-motorhomes/1SGVUXVl16s.review.md
+  - video_id: lJr_5bIjEPs
+    youtube_url: https://www.youtube.com/watch?v=lJr_5bIjEPs
+    title: "#1 Conceitos Básicos"
+    thumbnail_url: https://i.ytimg.com/vi_webp/lJr_5bIjEPs/maxresdefault.webp
+    duration_seconds: 643
+    video_published_at: 2026-04-18T10:39:25Z
+    narration_status: present
+    caption_status: available
+    transcript_files:
+      - imports/youtube/channel/lJr_5bIjEPs.raw.pt-orig.vtt
+    review_files:
+      - transcripts/series/sistemas-eletricos-motorhomes/lJr_5bIjEPs.review.md
+  - video_id: oFDV3xsheTI
+    youtube_url: https://www.youtube.com/watch?v=oFDV3xsheTI
+    title: "#2 Dimensionamento do Sistema"
+    thumbnail_url: https://i.ytimg.com/vi_webp/oFDV3xsheTI/maxresdefault.webp
+    duration_seconds: 1033
+    video_published_at: 2026-04-18T10:39:54Z
+    narration_status: present
+    caption_status: available
+    transcript_files:
+      - imports/youtube/channel/oFDV3xsheTI.raw.pt-orig.vtt
+    review_files:
+      - transcripts/series/sistemas-eletricos-motorhomes/oFDV3xsheTI.review.md
+  - video_id: mYXe20BrcvQ
+    youtube_url: https://www.youtube.com/watch?v=mYXe20BrcvQ
+    title: "#3 Instalações"
+    thumbnail_url: https://i.ytimg.com/vi_webp/mYXe20BrcvQ/maxresdefault.webp
+    duration_seconds: 865
+    video_published_at: 2026-04-18T10:40:23Z
+    narration_status: present
+    caption_status: available
+    transcript_files:
+      - imports/youtube/channel/mYXe20BrcvQ.raw.pt-orig.vtt
+    review_files:
+      - transcripts/series/sistemas-eletricos-motorhomes/mYXe20BrcvQ.review.md
+  - video_id: xXvKpd7_SNY
+    youtube_url: https://www.youtube.com/watch?v=xXvKpd7_SNY
+    title: "#4 Bateria de Lítio"
+    thumbnail_url: https://i.ytimg.com/vi_webp/xXvKpd7_SNY/maxresdefault.webp
+    duration_seconds: 453
+    video_published_at: 2026-04-18T10:40:53Z
+    narration_status: present
+    caption_status: available
+    transcript_files:
+      - imports/youtube/channel/xXvKpd7_SNY.raw.pt-orig.vtt
+    review_files:
+      - transcripts/series/sistemas-eletricos-motorhomes/xXvKpd7_SNY.review.md
+  - video_id: ttNVBz6k2bc
+    youtube_url: https://www.youtube.com/watch?v=ttNVBz6k2bc
+    title: "#5 Sistemas Modernos"
+    thumbnail_url: https://i.ytimg.com/vi/ttNVBz6k2bc/maxresdefault.jpg
+    duration_seconds: 1359
+    video_published_at: 2026-04-18T10:41:26Z
+    narration_status: present
+    caption_status: available
+    transcript_files:
+      - imports/youtube/channel/ttNVBz6k2bc.raw.pt-orig.vtt
+    review_files:
+      - transcripts/series/sistemas-eletricos-motorhomes/ttNVBz6k2bc.review.md
+provenance:
+  - source_type: youtube_metadata
+    verification_status: confirmed
+    source_id: yt-dlp 2026.12.12, consulta da playlist em 2026-12-30
+    fields: [title, playlist_id, playlist_order, videos.title, videos.duration_seconds, videos.video_published_at, videos.thumbnail_url]
+  - source_type: transcript
+    verification_status: unverified
+    source_id: legendas automáticas pt-orig (ASR), preservadas em imports/youtube/channel/
+    fields: [videos.transcript_files, videos.caption_status, videos.narration_status]
+  - source_type: manual
+    verification_status: confirmed
+    source_id: confirmação do proprietário em 2026-12-30
+    fields: [videos.video_published_at]

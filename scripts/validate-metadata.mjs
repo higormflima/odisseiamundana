@@ -9,6 +9,7 @@ const metadataCollections = [
   { kind: 'video', directory: path.join(projectRoot, 'metadata', 'videos') },
   { kind: 'collaboration', directory: path.join(projectRoot, 'metadata', 'collaborations') },
   { kind: 'motorhome-project', directory: path.join(projectRoot, 'metadata', 'motorhome-projects') },
+  { kind: 'series', directory: path.join(projectRoot, 'metadata', 'series') },
 ];
 
 async function listYamlFiles(directory) {

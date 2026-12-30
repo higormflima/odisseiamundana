@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odisseiamundana.com/schemas/series.schema.json",
+  "title": "Metadados de série/playlist — rascunho 0.1",
+  "description": "Contrato para playlists do YouTube que não pertencem a uma viagem nem a um projeto de motorhome.",
+  "type": "object",
+  "required": ["series_id", "title", "playlist_id", "playlist_checked_at", "playlist_order", "videos"],
+  "additionalProperties": false,
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Identificador estável da série, em kebab-case; deve coincidir com o nome do arquivo."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Título canônico da série em português."
+    },
+    "description": {
+      "type": "string",
+      "description": "Descrição editorial curta da série, quando houver."
+    },
+    "playlist_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "Identificador da playlist no YouTube."
+    },
+    "playlist_checked_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Data (AAAA-MM-DD) em que a playlist foi consultada pela última vez."
+    },
+    "playlist_order": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{11}$"
+      },
+      "description": "Ordem dos video_id conforme a playlist, da posição 1 em diante."
+    },
+    "videos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["video_id", "youtube_url", "title", "duration_seconds", "video_published_at"],
+        "additionalProperties": false,
+        "properties": {
+          "video_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{11}$",
+            "description": "Identificador do vídeo no YouTube."
+          },
+          "youtube_url": {
+            "type": "string",
+            "pattern": "^https://www\\.youtube\\.com/watch\\?v=[A-Za-z0-9_-]{11}$",
+            "description": "URL canônica do vídeo no YouTube; o parâmetro v deve coincidir com video_id."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Título canônico do vídeo em português, conforme os metadados do YouTube (idioma pt)."
+          },
+          "thumbnail_url": {
+            "type": "string",
+            "description": "URL da miniatura hospedada pelo YouTube."
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Duração do vídeo em segundos, conforme yt-dlp."
+          },
+          "video_published_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "description": "Data e hora UTC de publicação informada pelo YouTube; não é a data de gravação."
+          },
+          "narration_status": {
+            "type": "string",
+            "enum": ["expected", "present", "absent", "unknown"],
+            "description": "Estado da narração, distinto da disponibilidade de legendas."
+          },
+          "caption_status": {
+            "type": "string",
+            "enum": ["available", "unavailable", "not_expected", "not_checked"],
+            "description": "Disponibilidade conhecida de uma faixa de legenda utilizável."
+          },
+          "transcript_files": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Caminhos relativos ao repositório para as transcrições brutas preservadas."
+          },
+          "review_files": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Caminhos relativos ao repositório para as revisões das transcrições automáticas."
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_type", "verification_status"],
+        "additionalProperties": false,
+        "properties": {
+          "source_type": {
+            "type": "string",
+            "enum": ["manual", "transcript", "youtube_metadata", "external_source", "ai_inference"]
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": ["unverified", "reviewed", "confirmed"]
+          },
+          "source_id": { "type": "string" },
+          "fields": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

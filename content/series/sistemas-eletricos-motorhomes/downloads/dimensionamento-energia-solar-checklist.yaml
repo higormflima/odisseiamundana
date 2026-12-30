@@ -1,0 +1,30 @@
+# Fonte editorial do checklist da aula 2. Rascunho: gerado por scripts/build-series-pdfs.mjs em media/downloads-draft/series/.
+# Use apenas caracteres do Latin-1 (sem ×, ÷, ≈).
+title: Checklist - Dados para dimensionar o sistema solar
+file_name: dimensionamento-energia-solar-checklist.pdf
+footer: Odisseia Mundana | odisseiamundana.com
+sections:
+  - heading: Consumo
+    items:
+      - "Lista de aparelhos com potência (etiqueta ou medição) e horas de uso por dia."
+      - "Ciclo de funcionamento da geladeira e do climatizador, se houver."
+      - "Potência e consumo em espera do inversor (ficha técnica)."
+  - heading: Tensões e inversor
+    items:
+      - "Tensão do sistema: 12 V ou 24 V."
+      - "Tensão de saída compatível com a região e os aparelhos: 127 V ou 220 V."
+      - "Potência contínua e de pico necessária para os aparelhos em corrente alternada."
+  - heading: Bateria
+    items:
+      - "Tipo de bateria: LiFePO4, chumbo-ácido ou AGM."
+      - "Profundidade de descarga e eficiências na ficha do fabricante."
+      - "Dias de autonomia desejados."
+  - heading: Painéis e local
+    items:
+      - "HSP do mês de pior irradiação (CRESESB SunData)."
+      - "Área disponível no teto e inclinação possível."
+      - "Sombras de antenas, claraboias e ar-condicionado."
+  - heading: Controlador
+    items:
+      - "Tipo de controlador (MPPT ou PWM) e corrente máxima."
+      - "Tensão máxima de circuito aberto suportada pelo controlador, para o arranjo de painéis escolhido."

@@ -1,0 +1,501 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 5174
+>>
+stream
+0.5670000000000001 w
+0 G
+BT
+/F2 16 Tf
+18.3999999999999986 TL
+0 g
+51.0236220472441033 790.8663779527558972 Td
+(Cheatsheet - Dimensionamento de energia solar para) Tj
+T* (motorhome) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0 g
+51.0236220472441033 733.0396062992125508 Td
+(1. Consumo diário \(Wh/dia\)) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 712.0632283464566399 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 712.0632283464566399 Td
+(Energia de cada aparelho = potência \(W\) x horas de uso por dia.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 694.4175590551180903 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 694.4175590551180903 Td
+(Geladeira de compressor: potência de funcionamento x horas em que pode operar x ciclo de trabalho.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 676.7718897637794271 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 676.7718897637794271 Td
+(Cargas em 127 V ou 220 V: energia da bateria = energia da carga / eficiência do inversor.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 659.1262204724409912 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 659.1262204724409912 Td
+(Não esqueça o consumo do inversor sem carga: potência em espera x horas sem carga.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0 g
+51.0236220472441033 635.8112598425196893 Td
+(2. Banco de baterias) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 614.8348818897637784 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 614.8348818897637784 Td
+(Energia utilizável = consumo diário x dias de autonomia.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 597.1892125984252289 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 597.1892125984252289 Td
+(Energia nominal = energia utilizável / \(profundidade de descarga x eficiência de descarga\).) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 579.5435433070865656 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 579.5435433070865656 Td
+(LiFePO4: use 80% a 90% como faixa de referência e confirme na ficha do fabricante.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 561.8978740157481298 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 561.8978740157481298 Td
+(Capacidade \(Ah\) = energia nominal \(Wh\) / tensão nominal \(ex.: 12,8 V para LiFePO4 de 12 V\).) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 544.2522047244094665 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 544.2522047244094665 Td
+(Chumbo-ácido: a profundidade de descarga é menor; use o valor da ficha do fabricante.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0 g
+51.0236220472441033 520.9372440944882783 Td
+(3. Painéis solares) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 499.9608661417323106 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 499.9608661417323106 Td
+(Eficiência da bateria: LiFePO4 = eficiência de carga x eficiência de descarga da ficha; chumbo-ácido =) Tj
+T* (86% \(manual do CRESESB, ponto de partida\).) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 468.921496062992162 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 468.921496062992162 Td
+(Energia a gerar = consumo no barramento da bateria / eficiência da bateria.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 451.2758267716536125 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 451.2758267716536125 Td
+(Potência \(Wp\) = energia a gerar / \(HSP x 0,75 x 0,90\).) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 433.6301574803150629 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 433.6301574803150629 Td
+(HSP: use o valor do mês de pior irradiação, consultado no CRESESB SunData.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0 g
+51.0236220472441033 410.3151968503938178 Td
+(4. Antes de comprar) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 389.338818897637907 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 389.338818897637907 Td
+(Confira a corrente do controlador: potência instalada / tensão nominal do banco.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 371.6931496062993006 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 371.6931496062993006 Td
+(Confira no datasheet a tensão e a corrente máximas do controlador frente ao arranjo de painéis.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+51.0236220472441033 354.047480314960751 Td
+(-) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0 g
+65.1968503937007995 354.047480314960751 Td
+(A instalação deve ser feita ou revisada por profissional habilitado.) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0 g
+51.0236220472441033 19.8427559055116944 Td
+(Odisseia Mundana | odisseiamundana.com) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R ]
+/Count 1
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+6 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+8 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+/F3 7 0 R
+/F4 8 0 R
+/F5 9 0 R
+/F6 10 0 R
+/F7 11 0 R
+/F8 12 0 R
+/F9 13 0 R
+/F10 14 0 R
+/F11 15 0 R
+/F12 16 0 R
+/F13 17 0 R
+/F14 18 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+19 0 obj
+<<
+/Producer (jsPDF 4.2.1)
+/CreationDate (D:20261230150208+01'00')
+>>
+endobj
+20 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000005378 00000 n 
+0000007195 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000005435 00000 n 
+0000005560 00000 n 
+0000005690 00000 n 
+0000005823 00000 n 
+0000005960 00000 n 
+0000006083 00000 n 
+0000006212 00000 n 
+0000006344 00000 n 
+0000006480 00000 n 
+0000006608 00000 n 
+0000006735 00000 n 
+0000006864 00000 n 
+0000006997 00000 n 
+0000007099 00000 n 
+0000007443 00000 n 
+0000007529 00000 n 
+trailer
+<<
+/Size 21
+/Root 20 0 R
+/Info 19 0 R
+/ID [ <A4E29C96E5BD64CF821329894DCFD447> <A4E29C96E5BD64CF821329894DCFD447> ]
+>>
+startxref
+7633
+%%EOF

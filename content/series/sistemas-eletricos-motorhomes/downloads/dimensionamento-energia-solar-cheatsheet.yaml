@@ -1,0 +1,30 @@
+# Fonte editorial do PDF da aula 2. Rascunho: o script scripts/build-series-pdfs.mjs gera o arquivo em media/downloads-draft/series/.
+# Use apenas caracteres do Latin-1 (sem ×, ÷, ≈): a multiplicação aparece como "x" e a divisão como "/".
+title: Cheatsheet - Dimensionamento de energia solar para motorhome
+file_name: dimensionamento-energia-solar-cheatsheet.pdf
+footer: Odisseia Mundana | odisseiamundana.com
+sections:
+  - heading: 1. Consumo diário (Wh/dia)
+    items:
+      - "Energia de cada aparelho = potência (W) x horas de uso por dia."
+      - "Geladeira de compressor: potência de funcionamento x horas em que pode operar x ciclo de trabalho."
+      - "Cargas em 127 V ou 220 V: energia da bateria = energia da carga / eficiência do inversor."
+      - "Não esqueça o consumo do inversor sem carga: potência em espera x horas sem carga."
+  - heading: 2. Banco de baterias
+    items:
+      - "Energia utilizável = consumo diário x dias de autonomia."
+      - "Energia nominal = energia utilizável / (profundidade de descarga x eficiência de descarga)."
+      - "LiFePO4: use 80% a 90% como faixa de referência e confirme na ficha do fabricante."
+      - "Capacidade (Ah) = energia nominal (Wh) / tensão nominal (ex.: 12,8 V para LiFePO4 de 12 V)."
+      - "Chumbo-ácido: a profundidade de descarga é menor; use o valor da ficha do fabricante."
+  - heading: 3. Painéis solares
+    items:
+      - "Eficiência da bateria: LiFePO4 = eficiência de carga x eficiência de descarga da ficha; chumbo-ácido = 86% (manual do CRESESB, ponto de partida)."
+      - "Energia a gerar = consumo no barramento da bateria / eficiência da bateria."
+      - "Potência (Wp) = energia a gerar / (HSP x 0,75 x 0,90)."
+      - "HSP: use o valor do mês de pior irradiação, consultado no CRESESB SunData."
+  - heading: 4. Antes de comprar
+    items:
+      - "Confira a corrente do controlador: potência instalada / tensão nominal do banco."
+      - "Confira no datasheet a tensão e a corrente máximas do controlador frente ao arranjo de painéis."
+      - "A instalação deve ser feita ou revisada por profissional habilitado."

@@ -1,0 +1,35 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import type { Lang } from '../i18n/config.ts';
+import { pathTo } from '../i18n/site.ts';
+import { getDictionary } from '../i18n/ui.ts';
+import { lastModified } from '../lib/lastModified.ts';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'seriesPages'>;
+}
+
+const { lang, entry } = Astro.props;
+const t = getDictionary(lang);
+const { Content } = await render(entry);
+const isDraft = entry.data.status !== 'published';
+const isHub = entry.data.lesson_id === undefined;
+const hubPath = pathTo(lang, 'motorhomes', 'curso-sistemas-eletricos');
+---
+
+<SiteLayout
+  lang={lang}
+  title={entry.data.title}
+  description={entry.data.description}
+  noindex={isDraft}
+  modifiedTime={lastModified([entry.filePath])}
+>
+  <article class="story-page series-page">
+    {!isHub && <a class="back-link" href={hubPath}>← Voltar ao curso</a>}
+    {isDraft && <p class="eyebrow draft-label">{t.common.draftPreview}</p>}
+    <header class="story-header"><h1>{entry.data.title}</h1></header>
+    <div class="story-body"><Content /></div>
+  </article>
+</SiteLayout>
