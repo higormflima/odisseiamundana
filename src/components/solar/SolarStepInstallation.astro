@@ -1,0 +1,73 @@
+---
+import { installationGroups, type InstallationField } from '../../lib/solar/installation-form.ts';
+import { langFromUrl } from '../../i18n/site.ts';
+import { solarTerm } from '../../i18n/solar.ts';
+
+const lang = Astro.props.lang ?? langFromUrl(Astro.url);
+const tr = (pt: string, en: string) => solarTerm(lang, pt, en);
+const label = (field: InstallationField) => `${tr(...field.label)}${field.required ? '' : tr(' (opcional)', ' (optional)')}`;
+const lists = installationGroups.map((group) => ({ ...group, lists: [group.fields, group.manual ?? []] }));
+---
+
+<fieldset class="solar-step" data-step-panel="installation" data-installation-step hidden>
+  <legend tabindex="-1">{tr('Instalação e diagrama (opcional)', 'Installation and diagram (optional)')}</legend>
+  <p class="solar-step-intro">{tr('Informe as distâncias e os dados dos equipamentos para receber um diagrama elétrico preliminar, com cabos, fusíveis e disjuntores calculados. Se preferir, pule esta etapa e gere o relatório.', 'Enter the distances and equipment data to get a preliminary electrical diagram with calculated cables, fuses and breakers. If you prefer, skip this step and generate the report.')}</p>
+
+  <label class="solar-checkbox solar-solar-toggle">
+    <input type="checkbox" data-field-key="installation" />
+    {tr('Quero o diagrama elétrico preliminar', 'I want the preliminary electrical diagram')}
+  </label>
+
+  <div data-installation-fields hidden>
+    <p class="solar-installation-warning" role="note"><strong>{tr('Só para estudo.', 'For study only.')}</strong> {tr('O diagrama não serve para montar nem energizar a instalação. Antes disso, um profissional habilitado precisa revisar e aprovar o projeto.', 'The diagram must not be used to assemble or energise the installation. Before that, a qualified professional must review and approve the design.')}</p>
+    <p class="solar-field-note">{tr('Preencha com os manuais e as etiquetas dos seus equipamentos. O que for opcional pode ficar em branco: aparece como “a definir” no diagrama.', 'Use the manuals and labels of your equipment. Optional fields can stay blank: they appear as “to be defined” in the diagram.')}</p>
+
+    {lists.map((group) => (
+      <section class="solar-installation-group" aria-labelledby={`solar-inst-title-${group.id}`} data-installation-when={group.when}>
+        <h3 id={`solar-inst-title-${group.id}`}>{tr(...group.title)}</h3>
+        {group.note && <p class="solar-field-note">{tr(...group.note)}</p>}
+        {group.lists.map((fields, manual) => {
+          if (fields.length === 0) return null;
+          const Wrapper = manual ? 'details' : 'div';
+          return (
+            <Wrapper class={manual ? 'solar-info' : undefined}>
+              {manual ? <summary>{tr('Dados do manual (opcionais)', 'Data from the manual (optional)')}</summary> : null}
+              <div class="solar-custom-grid">
+                {fields.map((field) => field.kind === 'toggle' ? (
+                  <label class="solar-checkbox solar-installation-wide" data-installation-when={field.when}>
+                    <input type="checkbox" data-field-key={field.key} />
+                    {tr(...field.label)}
+                  </label>
+                ) : (
+                  <label class="solar-field" data-installation-when={field.when}>
+                    <span>{field.kind === 'select' ? tr(...field.label) : label(field)}</span>
+                    {field.kind === 'select' ? (
+                      <select data-field-key={field.key}>
+                        {field.options!.map(([value, text]) => <option value={value}>{tr(...text)}</option>)}
+                      </select>
+                    ) : (
+                      <span class="solar-field-control">
+                        {field.kind === 'text'
+                          ? <input type="text" maxlength="24" data-field-key={field.key} />
+                          : <input type="number" min={field.min ?? (field.whole ? 1 : 0.01)} max={field.max} step={field.whole ? 1 : 'any'} required={field.required} data-field-key={field.key} />}
+                        {field.unit && <span>{field.unit}</span>}
+                      </span>
+                    )}
+                  </label>
+                ))}
+              </div>
+            </Wrapper>
+          );
+        })}
+      </section>
+    ))}
+
+    <p class="solar-field-note" data-installation-solar-note>{tr('Para incluir os painéis no diagrama, ative a estimativa na etapa Solar.', 'To include the panels in the diagram, enable the estimate in the Solar step.')}</p>
+
+    <section class="solar-installation-group" aria-labelledby="solar-inst-circuits-title">
+      <h3 id="solar-inst-circuits-title">{tr('Circuitos dos equipamentos', 'Equipment circuits')}</h3>
+      <p class="solar-field-note">{tr('Cada equipamento começa com um circuito próprio, com seu fusível ou disjuntor. Para que dois dividam o mesmo circuito, escolha “Junto com”. A distância vai do quadro até o ponto mais distante.', 'Each appliance starts with its own circuit, with its own fuse or breaker. To make two share a circuit, choose “Together with”. The distance runs from the panel to the farthest point.')}</p>
+      <ul class="solar-installation-circuits" data-installation-circuits></ul>
+    </section>
+  </div>
+</fieldset>

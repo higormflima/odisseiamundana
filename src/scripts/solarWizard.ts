@@ -23,13 +23,16 @@ import type { SolarReportDocument } from '../lib/solar/report-presentation.ts';
 import { createSolarPdfPreview } from '../lib/solar/pdf-preview.ts';
 import { createSolarReportWorkbook } from '../lib/solar/report-xlsx.ts';
 import { applyFields, clearStoredState, collectFields, readStoredState, writeStoredState } from './solarWizardStorage.ts';
+import { visualToHtml } from '../lib/solar/visual-diagram.ts';
+import { initSolarInstallation, renderDiagramSheets, renderVisualDiagram } from './solarInstallation.ts';
+import type { DiagramResult } from './solarInstallation.ts';
 import { pageLang } from '../i18n/config.ts';
 import { intlLocale } from '../i18n/format.ts';
 import { batteryProfileName, categoryLabel as localizeCategoryLabel, countryName, equipmentName, getSolarText, profileNames, solarTerm, validationMessage } from '../i18n/solar.ts';
 
 type CustomLoadEntry = { name: string; categoryId: string; load: ElectricalLoad };
 
-const solarApplicationVersion = '0.3.0';
+const solarApplicationVersion = '0.4.0';
 export function initSolarWizard(root: HTMLElement): void {
   const lang = pageLang();
   const text = getSolarText(lang);
@@ -55,8 +58,15 @@ export function initSolarWizard(root: HTMLElement): void {
   let preparedPdfFile: File | undefined;
   let pdfGeneration = 0;
   let lastReportDocument: SolarReportDocument | undefined;
+  let diagram: DiagramResult | undefined;
   let restoring = false;
+  let summaryBusEnergyWh: number | undefined;
+  let summaryParallelCount = 1;
   let saveTimer: number | undefined;
+
+  const installation = initSolarInstallation(root, lang, () => ({
+    loads: getInstallationLoads(), solar: solarEnabled(), parallel: summaryParallelCount > 1,
+  }));
 
   function scheduleSave() {
     if (restoring) return;
@@ -100,6 +110,7 @@ export function initSolarWizard(root: HTMLElement): void {
       activeStep === panels.length - 2 ? text.generateReport : text.next;
     stepStatus.textContent = '';
     updateSummary();
+    installation.refresh();
     scheduleSave();
     if (activeStep === panels.length - 1) renderReport();
     if (activeStep > 0) panels[activeStep].querySelector<HTMLElement>('legend')?.focus();
@@ -151,6 +162,13 @@ export function initSolarWizard(root: HTMLElement): void {
         : load];
     });
     return [...catalogLoads, ...customLoads.map(({ load }) => load)];
+  }
+
+  function getInstallationLoads() {
+    return getCompatibleLoads().map((load) => {
+      const catalogItem = equipmentCatalog.find((item) => item.id === load.id);
+      return { load, name: catalogItem ? equipmentName(lang, catalogItem) : customLoads.find((entry) => entry.load.id === load.id)?.name ?? load.id };
+    });
   }
 
   function renderSelectedLoads() {
@@ -903,6 +921,7 @@ export function initSolarWizard(root: HTMLElement): void {
       const generatedAt = new Date();
       const report = buildSolarReport({
         lang,
+        diagram: installation.enabled(),
         projectName: get<HTMLInputElement>('[data-project-name]').value.trim(),
         generatedAt: generatedAt.toLocaleString(intlLocale(lang)),
         applicationVersion: solarApplicationVersion,
@@ -966,9 +985,29 @@ export function initSolarWizard(root: HTMLElement): void {
       setReportList('[data-report-warnings]', reportDocument.warnings);
       get<HTMLElement>('[data-report-warning-box]').hidden = reportDocument.warnings.length === 0;
       get<HTMLElement>('[data-report-disclaimer]').textContent = reportDocument.disclaimer;
+      const { seriesCount, parallelCount, unitCapacityAh, withinKnownLimit } = report.batteryConfiguration;
+      const outputVoltageV = report.inverterOutputVoltageV;
+      const noBank = tr('O diagrama não foi gerado: o banco calculado passa do limite de baterias em paralelo. Revise a etapa Bateria.', 'The diagram was not generated: the calculated bank exceeds the parallel battery limit. Review the Battery step.');
+      diagram = !installation.enabled() ? undefined : !withinKnownLimit ? { message: noBank } : installation.build({
+        systemVoltageV: systemVoltage(),
+        loads: getInstallationLoads(),
+        solar: solarEnabled(),
+        battery: { series: seriesCount, parallel: parallelCount, unitCapacityAh },
+        ...(report.inverter && report.inverterRatedPowerW !== undefined && outputVoltageV !== null
+          ? { inverter: { ratedPowerW: report.inverterRatedPowerW, efficiency: report.inverterEfficiency, outputVoltageV } }
+          : {}),
+      }, reportDocument.title);
+      get<HTMLElement>('[data-report-diagram-section]').hidden = !diagram;
+      get<HTMLElement>('[data-report-diagram-number]').textContent = reportDocument.solar.length ? '07' : '06';
+      get<HTMLElement>('[data-report-diagram-note]').textContent = diagram?.message
+        ?? tr('Só para estudo: não use para montar nem energizar a instalação. O desenho simples ajuda a entender o sistema; o diagrama técnico, também incluído no PDF, é para levar ao profissional que vai conferir o projeto.', 'For study only: do not use it to assemble or energise the installation. The simple drawing helps you understand the system; the technical diagram, also included in the PDF, is for the professional who will check the design.');
+      renderVisualDiagram(get<HTMLElement>('[data-report-visual]'), diagram?.visual, lang);
+      renderDiagramSheets(get<HTMLElement>('[data-report-diagram]'), diagram?.sheets ?? []);
       reportContent.hidden = false;
       downloadButton.disabled = false;
-      status.textContent = tr('Guia atualizado com as estimativas de consumo, bateria e inversor.', 'Guide updated with consumption, battery and inverter estimates.');
+      status.textContent = diagram?.message ?? (diagram
+        ? tr('Guia atualizado, com o diagrama elétrico preliminar no fim.', 'Guide updated, with the preliminary electrical diagram at the end.')
+        : tr('Guia atualizado com as estimativas de consumo, bateria e inversor.', 'Guide updated with consumption, battery and inverter estimates.'));
       lastReportDocument = reportDocument;
       return reportDocument;
     } catch (calculationError) {
@@ -985,10 +1024,10 @@ export function initSolarWizard(root: HTMLElement): void {
       .replace(/^-|-$/g, '') || tr('planejador-eletrico', 'electrical-planner');
   }
 
-  let summaryBusEnergyWh: number | undefined;
 
   function updateSummary() {
     summaryBusEnergyWh = undefined;
+    summaryParallelCount = 1;
     syncSolarBatteryEfficiency();
     updateLoadTotal();
     updateSummaryCore();
@@ -1074,6 +1113,7 @@ export function initSolarWizard(root: HTMLElement): void {
         return;
       }
       const parallelCount = Math.ceil(sizing.nominalCapacityAh / batteryConfig.unitCapacityAh);
+      summaryParallelCount = parallelCount;
       if (batteryConfig.maxParallelBatteries !== undefined && parallelCount > batteryConfig.maxParallelBatteries) {
         countNode.textContent = tr(`Excede ${batteryConfig.maxParallelBatteries} em paralelo`, `Exceeds ${batteryConfig.maxParallelBatteries} in parallel`);
         summaryStatus.textContent = tr('A capacidade calculada supera a configuração em paralelo publicada para esse perfil. Não há recomendação de quantidade.', 'Calculated capacity exceeds the published parallel configuration for this profile. No quantity recommendation is available.');
@@ -1185,18 +1225,28 @@ export function initSolarWizard(root: HTMLElement): void {
     if (!validatePanel()) return;
     setPanel(activeStep + 1);
   });
-  get<HTMLButtonElement>('[data-download-xlsx]').addEventListener('click', () => {
-    const reportDocument = lastReportDocument ?? renderReport();
-    if (!reportDocument) return;
-    const file = new Blob([createSolarReportWorkbook(reportDocument)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  function downloadFile(file: Blob, name: string) {
     const url = URL.createObjectURL(file);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `${filenameBase(reportDocument.title)}.xlsx`;
+    link.download = name;
     document.body.append(link);
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  get<HTMLButtonElement>('[data-download-visual]').addEventListener('click', () => {
+    if (!diagram?.visual || !lastReportDocument) return;
+    const suffix = tr('desenho-eletrico', 'electrical-drawing');
+    downloadFile(new Blob([visualToHtml(diagram.visual, lang)], { type: 'text/html' }), `${filenameBase(lastReportDocument.title)}-${suffix}.html`);
+  });
+
+  get<HTMLButtonElement>('[data-download-xlsx]').addEventListener('click', () => {
+    const reportDocument = lastReportDocument ?? renderReport();
+    if (!reportDocument) return;
+    const file = new Blob([createSolarReportWorkbook(reportDocument)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    downloadFile(file, `${filenameBase(reportDocument.title)}.xlsx`);
     get<HTMLElement>('[data-project-file-status]').textContent = tr('Planilha baixada. Ela abre no Excel, no Numbers e no Google Planilhas, com as abas Resumo e Consumo.', 'Spreadsheet downloaded. It opens in Excel, Numbers and Google Sheets with Summary and Consumption tabs.');
   });
   get<HTMLButtonElement>('[data-download-pdf]').addEventListener('click', async (event) => {
@@ -1227,7 +1277,7 @@ export function initSolarWizard(root: HTMLElement): void {
           .catch(() => undefined),
       ]);
       if (generation !== pdfGeneration) return;
-      const pdf = createSolarReportPdf(reportDocument, { regular, bold, display, logoPng });
+      const pdf = createSolarReportPdf(reportDocument, { regular, bold, display, logoPng }, diagram?.sheets);
       preparedPdfFile = new File([pdf.output('blob')], `${filenameBase(reportDocument.title)}.pdf`, { type: 'application/pdf' });
       preparedPdfUrl = URL.createObjectURL(preparedPdfFile);
       get<HTMLButtonElement>('[data-open-pdf]').hidden = false;
@@ -1307,6 +1357,7 @@ export function initSolarWizard(root: HTMLElement): void {
   if (stored) {
     restoring = true;
     applyFields(form, stored.fields);
+    installation.restore(Object.fromEntries(Object.entries(stored.fields).map(([key, value]) => [key.replace(/^installation:/, ''), value])));
     stored.customLoads
       .filter((entry) => typeof entry?.name === 'string' && typeof entry.load?.id === 'string')
       .forEach((entry) => customLoads.push(entry));
@@ -1322,6 +1373,7 @@ export function initSolarWizard(root: HTMLElement): void {
   updateInverterFields();
   renderSelectedLoads();
   updateSummary();
+  installation.refresh();
   if (stored) {
     restoring = false;
     const savedStep = Number.isInteger(stored.activeStep) ? Math.min(Math.max(stored.activeStep, 0), panels.length - 1) : 0;

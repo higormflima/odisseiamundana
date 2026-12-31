@@ -33,6 +33,10 @@ Os MDX não importam componentes: `SeriesPage.astro` já entrega `Callout`, `Cal
 
 As versões em inglês das aulas 3 e 5 e dos mesmos PDFs acrescentam bitolas AWG, tensões de 120 V e 230 V e normas de outros países, por isso precisam de aprovação própria. O proprietário também a informou em 31/12/2026.
 
+**Correção de 31/12/2026:** na aula 3 e no PDF de cabos e fusíveis, nos dois idiomas, o exemplo do inversor de 500 W trocou o cabo de 16 mm² e o fusível de 60 A por "conforme o manual". O proprietário informou no mesmo dia que o revisor conferiu e aprovou a mudança.
+
+**Diferença mantida em relação ao diagrama elétrico:** as [regras do diagrama](./regras-diagrama-eletrico.pt-BR.md) pedem pelo menos 2,5 mm² em corrente contínua. O curso continua com 1,5 mm² nos 7 spots de LED e no comentário da geladeira em 24 V, por decisão do proprietário em 31/12/2026.
+
 O campo não esconde a página: o build mostra um aviso para as aulas pendentes e continua. Os PDFs pendentes não geram aviso. Quem publica precisa conferir. Depois do aval, troque para `approved` e registre quem revisou e a data nos arquivos de `transcripts/series/sistemas-eletricos-motorhomes/`.
 
 ## Premissas das contas

@@ -72,6 +72,28 @@ const tr = (pt: string, en: string) => solarTerm(lang, pt, en);
       <ul data-report-calculation-notes></ul>
       <p class="solar-report-disclaimer" data-report-disclaimer></p>
     </section>
+
+    <section class="solar-report-section" data-report-diagram-section hidden>
+      <h3><span data-report-diagram-number>06</span> {tr('Diagrama elétrico preliminar', 'Preliminary electrical diagram')}</h3>
+      <p class="solar-report-callout" data-report-diagram-note></p>
+      <div class="solar-visual" data-report-visual hidden>
+        <h4 class="solar-report-subtitle">{tr('Desenho simples', 'Simple drawing')}</h4>
+        <div class="solar-visual-stage" tabindex="0" role="region" data-visual-stage></div>
+        <div class="solar-visual-detail" aria-live="polite" data-visual-detail></div>
+        <div class="solar-visual-alerts" data-visual-alerts hidden>
+          <strong>{tr('Dados e conferências que faltam', 'Missing data and checks')}</strong>
+          <ul></ul>
+        </div>
+        <details>
+          <summary>{tr('O que é cada parte', 'What each part is')}</summary>
+          <ul class="solar-visual-parts" data-visual-parts></ul>
+        </details>
+        <button class="button button-secondary" type="button" data-download-visual>{tr('Baixar desenho simples', 'Download simple drawing')}</button>
+        <p class="solar-field-note">{tr('O arquivo abre no navegador, mesmo sem internet, e pode ser impresso ou enviado.', 'The file opens in the browser, even offline, and can be printed or sent.')}</p>
+        <h4 class="solar-report-subtitle">{tr('Diagrama técnico', 'Technical diagram')}</h4>
+      </div>
+      <div class="solar-diagram" data-report-diagram></div>
+    </section>
   </article>
 
   <SolarSupport lang={lang} />

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1188 840" role="img" font-family="Manrope, Arial, sans-serif">
+<title>Aterramento e corrente alternada — Exemplo 2: lítio com DC-DC, 12 V</title>
+<desc>DOCUMENTO PRELIMINAR PARA ESTUDO Este diagrama possui caráter exclusivamente informativo e não constitui projeto executivo de instalação elétrica. Os dimensionamentos apresentados dependem da confirmação das características dos equipamentos, das condições reais de instalação e da verificação dos dispositivos de proteção. A execução da instalação deverá ser precedida de análise e aprovação por profissional legalmente habilitado, com a documentação de responsabilidade técnica aplicável. Não utilizar este documento diretamente para montagem, modificação ou energização da instalação elétrica.</desc>
+<rect width="1188" height="840" fill="#fff"/>
+<g fill="none" stroke="#111" stroke-linejoin="round">
+<path d="M80 40L1148 40L1148 800L80 800L80 40" stroke-width="3"/>
+<path d="M94 296L224 296L224 384L94 384L94 296" stroke-width="1.4"/>
+<path d="M224 372L259 372L259 450" stroke-width="1.4"/>
+<path d="M262 450L261.9 450.78L261.6 451.5L261.12 452.12L260.5 452.6L259.78 452.9L259 453L258.22 452.9L257.5 452.6L256.88 452.12L256.4 451.5L256.1 450.78L256 450L256.1 449.22L256.4 448.5L256.88 447.88L257.5 447.4L258.22 447.1L259 447L259.78 447.1L260.5 447.4L261.12 447.88L261.6 448.5L261.9 449.22L262 450" stroke-width="1.4" fill="#111"/>
+<path d="M224 320L609 320L609 255L744 255" stroke-width="1.4"/>
+<path d="M224 346L624 346L624 281L744 281" stroke-width="1.4"/>
+<path d="M304 346L304 450" stroke-width="1.4" stroke-dasharray="3 2"/>
+<path d="M307 450L306.9 450.78L306.6 451.5L306.12 452.12L305.5 452.6L304.78 452.9L304 453L303.22 452.9L302.5 452.6L301.88 452.12L301.4 451.5L301.1 450.78L301 450L301.1 449.22L301.4 448.5L301.88 447.88L302.5 447.4L303.22 447.1L304 447L304.78 447.1L305.5 447.4L306.12 447.88L306.6 448.5L306.9 449.22L307 450" stroke-width="1.4" fill="#111"/>
+<path d="M744 231L964 231L964 319L744 319L744 231" stroke-width="0.8"/>
+<path d="M94 450L1134 450" stroke-width="3"/>
+<path d="M198 450L198 490" stroke-width="1.4" stroke-dasharray="3 2"/>
+<path d="M201 450L200.9 450.78L200.6 451.5L200.12 452.12L199.5 452.6L198.78 452.9L198 453L197.22 452.9L196.5 452.6L195.88 452.12L195.4 451.5L195.1 450.78L195 450L195.1 449.22L195.4 448.5L195.88 447.88L196.5 447.4L197.22 447.1L198 447L198.78 447.1L199.5 447.4L200.12 447.88L200.6 448.5L200.9 449.22L201 450" stroke-width="1.4" fill="#111"/>
+<path d="M108 490L288 490L288 520L108 520L108 490" stroke-width="1.4"/>
+<path d="M406 450L406 490" stroke-width="1.4"/>
+<path d="M409 450L408.9 450.78L408.6 451.5L408.12 452.12L407.5 452.6L406.78 452.9L406 453L405.22 452.9L404.5 452.6L403.88 452.12L403.4 451.5L403.1 450.78L403 450L403.1 449.22L403.4 448.5L403.88 447.88L404.5 447.4L405.22 447.1L406 447L406.78 447.1L407.5 447.4L408.12 447.88L408.6 448.5L408.9 449.22L409 450" stroke-width="1.4" fill="#111"/>
+<path d="M316 490L496 490L496 520L316 520L316 490" stroke-width="1.4"/>
+<path d="M406 520L406 530" stroke-width="1.4"/>
+<path d="M392 530L420 530" stroke-width="1.4"/>
+<path d="M392 530L385 540" stroke-width="0.8"/>
+<path d="M406 530L399 540" stroke-width="0.8"/>
+<path d="M420 530L413 540" stroke-width="0.8"/>
+<path d="M614 450L614 490" stroke-width="1.4"/>
+<path d="M617 450L616.9 450.78L616.6 451.5L616.12 452.12L615.5 452.6L614.78 452.9L614 453L613.22 452.9L612.5 452.6L611.88 452.12L611.4 451.5L611.1 450.78L611 450L611.1 449.22L611.4 448.5L611.88 447.88L612.5 447.4L613.22 447.1L614 447L614.78 447.1L615.5 447.4L616.12 447.88L616.6 448.5L616.9 449.22L617 450" stroke-width="1.4" fill="#111"/>
+<path d="M524 490L704 490L704 520L524 520L524 490" stroke-width="1.4"/>
+<path d="M822 450L822 490" stroke-width="1.4"/>
+<path d="M825 450L824.9 450.78L824.6 451.5L824.12 452.12L823.5 452.6L822.78 452.9L822 453L821.22 452.9L820.5 452.6L819.88 452.12L819.4 451.5L819.1 450.78L819 450L819.1 449.22L819.4 448.5L819.88 447.88L820.5 447.4L821.22 447.1L822 447L822.78 447.1L823.5 447.4L824.12 447.88L824.6 448.5L824.9 449.22L825 450" stroke-width="1.4" fill="#111"/>
+<path d="M732 490L912 490L912 520L732 520L732 490" stroke-width="1.4"/>
+<path d="M1030 450L1030 490" stroke-width="1.4"/>
+<path d="M1033 450L1032.9 450.78L1032.6 451.5L1032.12 452.12L1031.5 452.6L1030.78 452.9L1030 453L1029.22 452.9L1028.5 452.6L1027.88 452.12L1027.4 451.5L1027.1 450.78L1027 450L1027.1 449.22L1027.4 448.5L1027.88 447.88L1028.5 447.4L1029.22 447.1L1030 447L1030.78 447.1L1031.5 447.4L1032.12 447.88L1032.6 448.5L1032.9 449.22L1033 450" stroke-width="1.4" fill="#111"/>
+<path d="M940 490L1120 490L1120 520L940 520L940 490" stroke-width="1.4"/>
+<path d="M428 716L698 716L698 758L428 758L428 716" stroke-width="0.8"/>
+<path d="M698 716L928 716L928 758L698 758L698 716" stroke-width="0.8"/>
+<path d="M928 716L1148 716L1148 758L928 758L928 716" stroke-width="0.8"/>
+<path d="M428 758L728 758L728 800L428 800L428 758" stroke-width="0.8"/>
+<path d="M728 758L948 758L948 800L728 800L728 758" stroke-width="0.8"/>
+<path d="M948 758L1038 758L1038 800L948 800L948 758" stroke-width="0.8"/>
+<path d="M1038 758L1088 758L1088 800L1038 800L1038 758" stroke-width="0.8"/>
+<path d="M1088 758L1148 758L1148 800L1088 800L1088 758" stroke-width="0.8"/>
+<path d="M428 716L1148 716L1148 800L428 800L428 716" stroke-width="1.4"/>
+</g>
+<g fill="#111">
+<text x="94" y="60" font-size="14" font-weight="700">Aterramento e corrente alternada</text>
+<text x="1134" y="59" font-size="10" font-weight="700" text-anchor="end">DOCUMENTO PRELIMINAR PARA ESTUDO. Não utilizar para montagem ou energização.</text>
+<text x="102" y="338" font-size="10.5" font-weight="700">Inversor</text>
+<text x="102" y="351" font-size="10">-TB1</text>
+<text x="218" y="323.5" font-size="10" text-anchor="end">1</text>
+<text x="218" y="349.5" font-size="10" text-anchor="end">2</text>
+<text x="218" y="375.5" font-size="10" text-anchor="end">PE</text>
+<text x="314" y="398" font-size="10">Ligação N-PE a definir</text>
+<text x="756" y="273" font-size="10.5" font-weight="700">Circuitos CA não informados</text>
+<text x="1134" y="442" font-size="10.5" font-weight="700" text-anchor="end">-WE1 · Barramento de proteção (PE) e equipotencialização</text>
+<text x="198" y="509" font-size="10.5" font-weight="700" text-anchor="middle">Negativo CC do banco</text>
+<text x="406" y="509" font-size="10.5" font-weight="700" text-anchor="middle">Estrutura do veículo</text>
+<text x="614" y="509" font-size="10.5" font-weight="700" text-anchor="middle">Carcaças dos equipamentos</text>
+<text x="822" y="509" font-size="10.5" font-weight="700" text-anchor="middle">Massas metálicas da casa</text>
+<text x="1030" y="509" font-size="10.5" font-weight="700" text-anchor="middle">Molduras dos painéis</text>
+<text x="94" y="568" font-size="10.5" font-weight="700">CORRENTE ALTERNADA INCOMPLETA: proteção contra choques e transferência ainda não definidas.</text>
+<text x="94" y="583" font-size="10.5">Tracejado: ligação ou dado a confirmar pelo profissional.</text>
+<text x="94" y="598" font-size="10.5">Corrente alternada: informe os condutores ativos, a ligação neutro-terra do inversor e, se houver chave, os polos dela.</text>
+<text x="434" y="729" font-size="9">Projeto</text>
+<text x="434" y="747" font-size="12" font-weight="700">Exemplo 2: lítio com DC-DC, 12 V</text>
+<text x="704" y="729" font-size="9">Documento</text>
+<text x="704" y="747" font-size="12" font-weight="700">Aterramento e corrente alternada</text>
+<text x="934" y="729" font-size="9">Situação</text>
+<text x="934" y="747" font-size="12" font-weight="700">PRELIMINAR · CA incompleta</text>
+<text x="434" y="771" font-size="9">Gerado por</text>
+<text x="434" y="789" font-size="12">Planejador Elétrico — odisseiamundana.com</text>
+<text x="734" y="771" font-size="9">Responsável técnico</text>
+<text x="734" y="789" font-size="12">não definido</text>
+<text x="954" y="771" font-size="9">Data</text>
+<text x="954" y="789" font-size="12">31/12/2026</text>
+<text x="1044" y="771" font-size="9">Rev.</text>
+<text x="1044" y="789" font-size="12">0</text>
+<text x="1094" y="771" font-size="9">Folha</text>
+<text x="1094" y="789" font-size="12">2/4</text>
+<text x="92" y="738" font-size="9">Cabos de cobre a 40 °C; dois condutores carregados.</text>
+<text x="92" y="753" font-size="9">Queda de até 2,5% por trecho; distância só de ida.</text>
+<text x="92" y="768" font-size="9">Símbolos simplificados: ver a legenda.</text>
+<text x="92" y="783" font-size="9">Aterramento: folha 2. Normas e pendências: folha 4.</text>
+</g>
+</svg>

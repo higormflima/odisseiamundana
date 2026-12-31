@@ -8,7 +8,7 @@ The Electrical Planner is a local pre-sizing tool for off-grid systems, with the
 
 The previous name was Odisseia Solar. Internal code identifiers (the `solar/` folders, `.solar-*` classes, and the legacy `odisseia-solar-project` format) remain; only the public address changed. The public interface provides a PDF report and an Excel spreadsheet (`.xlsx`), without JSON import or export.
 
-The steps are: **Vehicle → Loads → Battery → Solar (optional) → Report**. For loads, users can start with a ready-made profile, search the catalog, adjust power, hours and duty cycle, or add their own equipment. Help explains how to determine consumption from the label, Inmetro's ENCE label, a plug-in meter, or a battery monitor.
+The steps are: **Vehicle → Loads → Battery → Solar (optional) → Installation (optional) → Report**. For loads, users can start with a ready-made profile, search the catalog, adjust power, hours and duty cycle, or add their own equipment. Help explains how to determine consumption from the label, Inmetro's ENCE label, a plug-in meter, or a battery monitor.
 
 ## Architecture
 
@@ -23,6 +23,12 @@ The steps are: **Vehicle → Loads → Battery → Solar (optional) → Report**
 | Planner styles (`.solar-`-prefixed selectors) | `src/styles/solar-wizard.css` |
 | Local insolation, load, profile, solar-factor, and component catalogs | `src/lib/solar/catalogs.ts` |
 | Domain types and pure calculation functions | `src/lib/solar/calculations.ts` |
+| Installation step fields and conversion of the answers to the electrical model | `src/lib/solar/installation-form.ts` |
+| Electrical model, cables and protections for the diagram ([approved rules](./regras-diagrama-eletrico.md)) | `src/lib/solar/installation.ts` |
+| Circuit list, conditional fields and diagram generation on the page | `src/scripts/solarInstallation.ts` |
+| Drawing of the technical diagram sheets and SVG | `src/lib/solar/single-line-diagram.ts` |
+| Simple drawing, explanation of each part and downloadable HTML file | `src/lib/solar/visual-diagram.ts` |
+| Own illustrations and choice of picture for each appliance | `src/lib/solar/diagram-art.ts` |
 | Report composition from calculation functions | `src/lib/solar/report.ts` |
 | Text and values shared between the screen and PDF | `src/lib/solar/report-presentation.ts` |
 | Local A4 PDF generation with embedded fonts | `src/lib/solar/report-pdf.ts` |
@@ -137,7 +143,25 @@ I_entrada_DC = P_entrada ÷ tensão_do_veículo
 I_entrada_AC = P_entrada ÷ (tensão_AC × fator_de_potência)
 ```
 
-Battery, alternator, or circuit limits can only be checked when their data are known. Cables and protection remain deferred; the implementation does not choose cross-sections or rated currents without installation data and specific regulatory validation.
+Battery, alternator, or circuit limits can only be checked when their data are known. Cables and protection are calculated only in the Installation step, from the data entered by the user.
+
+### Installation and diagram (optional step)
+
+The step generates the preliminary electrical diagram on screen and at the end of the PDF. The calculation and drawing follow the [electrical diagram rules](./regras-diagrama-eletrico.md).
+
+There are two drawings of the same calculation:
+
+- **Simple drawing**, for the general user: pictures, colours and a short explanation of each part, by tapping it or in a list. It appears only on the page and can be downloaded as a single HTML file, without scripts, that opens offline.
+- **Technical diagram**, for the professional: the sheets with symbols, schedule and open points, on the page and in the PDF.
+
+Codes, cables and protection are always the same in both; `tests/solar-visual-diagram.test.mjs` checks this. The pictures are our own drawings: do not use manufacturer photos or logos.
+
+- **Reused data:** loads, voltage, bank and inverter come from the previous steps. Panels are included only when the Solar step is enabled.
+- **Required or optional:** only distances and data without which nothing can be calculated are required. Optional fields left blank appear as "to be defined"; no value is assumed, except 40 °C along the cable route, which can be changed.
+- **Grouped circuits:** the user enters one number for the main cables, one for the direct-current circuits and one for the alternating-current circuits (which includes D3). The number applies to every run in the group, so users are told to count the worst section.
+- **Appliance circuits:** each load starts with its own circuit and can be joined with an earlier load in the list that has the same supply.
+- **Limits of this version:** one panel array with one controller. The diagram is not generated if the bank exceeds the parallel battery limit or if required data is missing; the report states the reason.
+- **New fields:** they live in `installationGroups`, with text in both languages. The key (`data-field-key`) also identifies the value saved in the browser; do not rename it without need.
 
 ## Data updates
 
@@ -156,7 +180,7 @@ When updating a record:
 
 - The registered HSP values are modeled national annual averages, not local measurements or the critical month used in the CRESESB method.
 - The three options are LiFePO₄ (NPP profiles), lead-acid (Freedom DF4100, 220 Ah C20), and AGM (Rolls S12-230AGM-RE, 210 Ah C20). Initial Freedom/AGM DoD is 20%/50%, editable and with separately documented bases; there are no generic efficiencies or automatic adjustment by discharge rate.
-- The guide does not size alternator or mains recharging, chargers, cables, fuses, or circuit breakers. Panels and controller receive only the coverage estimate and minimum current; maximum input voltage, series/parallel arrangement, and thermal correction require datasheets for the selected panel and controller.
+- The guide does not size alternator or mains recharging or chargers. Cables, fuses, and circuit breakers appear only in the preliminary diagram of the Installation step. In the Solar step, panels and controller receive only the coverage estimate and minimum current; maximum input voltage, series/parallel arrangement, and thermal correction require datasheets for the selected panel and controller.
 - There are generic power and daily-use examples in every category, alongside manufacturer references (Dometic, Resfri Ar); they do not represent universal specifications. Generic DC examples apply at 12 and 24 V; manufacturer references at another voltage remain visible but disabled and, on a 24 V bank, can be included through the 24→12 V converter, with converter loss included in consumption.
 - Ready-made profiles (weekend, full-time travel, remote work) only select catalog items; they do not represent travelers' average consumption.
 - The Victron SUN reference is for 230 V nominal output; the initial 220 V scenario is an editable planning assumption, not a product specification. Continuous-power comparison does not confirm starting peaks.

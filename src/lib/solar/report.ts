@@ -32,6 +32,8 @@ export interface SolarReportInput {
   vehicleLabelPt: string;
   systemVoltageV: 12 | 24;
   loads: SolarReportLoadInput[];
+  /** O relatório acompanha o diagrama elétrico preliminar. */
+  diagram?: boolean;
   /** Estimativa solar opcional; ausente quando o usuário não pede painéis. */
   solar?: SolarReportSolarInput;
   inverter: {
@@ -246,7 +248,7 @@ export function buildSolarReport(input: SolarReportInput): SolarReport {
         tr('Energia solar: método do mês crítico do Manual de Engenharia para Sistemas Fotovoltaicos (CRESESB/CEPEL, 2014), com a HSP informada. Médias anuais escondem os meses de pouco sol; para uso no inverno, informe a HSP do mês mais crítico do local.', 'Solar energy: critical-month method from the Photovoltaic Systems Engineering Manual (CRESESB/CEPEL, 2014), using the entered PSH. Annual averages hide low-sun months; for winter use, enter the local critical-month PSH.'),
         tr('Controlador de carga: a corrente mínima é uma estimativa conservadora (potência nominal dos painéis ÷ tensão do banco). Confira na ficha do controlador e dos painéis a tensão máxima de entrada, sobretudo em dias frios, quando a tensão dos módulos aumenta.', 'Charge controller: minimum current is a conservative estimate (panel nominal power ÷ bank voltage). Check maximum input voltage on the controller and panel datasheets, especially on cold days when module voltage rises.'),
       ] : []),
-      tr(`Fora deste guia: ${solar ? '' : 'painéis, controlador, '}carregadores, cabos, proteções e energia/tempo de recarga não foram dimensionados aqui. Esses itens precisam do projeto da instalação e das normas brasileiras aplicáveis ao veículo.`, `Outside this guide: ${solar ? '' : 'panels, controller, '}chargers, cables, protections, and recharge energy/time were not sized here. These items require the installation design and applicable vehicle regulations.`),
+      input.diagram ? tr('Cabos, fusíveis e disjuntores: os valores aparecem só no diagrama elétrico preliminar e precisam da revisão de um profissional habilitado. Energia e tempo de recarga não foram calculados.', 'Cables, fuses and breakers: the values appear only in the preliminary electrical diagram and must be reviewed by a qualified professional. Recharge energy and time were not calculated.') : tr(`Fora deste guia: ${solar ? '' : 'painéis, controlador, '}carregadores, cabos, proteções e energia/tempo de recarga não foram dimensionados aqui. Esses itens precisam do projeto da instalação e das normas brasileiras aplicáveis ao veículo.`, `Outside this guide: ${solar ? '' : 'panels, controller, '}chargers, cables, protections, and recharge energy/time were not sized here. These items require the installation design and applicable vehicle regulations.`),
     ],
   };
 }

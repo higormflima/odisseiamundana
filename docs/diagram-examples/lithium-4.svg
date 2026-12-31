@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1188 840" role="img" font-family="Manrope, Arial, sans-serif">
+<title>Dados, premissas e pendências — Exemplo 2: lítio com DC-DC, 12 V</title>
+<desc>DOCUMENTO PRELIMINAR PARA ESTUDO Este diagrama possui caráter exclusivamente informativo e não constitui projeto executivo de instalação elétrica. Os dimensionamentos apresentados dependem da confirmação das características dos equipamentos, das condições reais de instalação e da verificação dos dispositivos de proteção. A execução da instalação deverá ser precedida de análise e aprovação por profissional legalmente habilitado, com a documentação de responsabilidade técnica aplicável. Não utilizar este documento diretamente para montagem, modificação ou energização da instalação elétrica.</desc>
+<rect width="1188" height="840" fill="#fff"/>
+<g fill="none" stroke="#111" stroke-linejoin="round">
+<path d="M80 40L1148 40L1148 800L80 800L80 40" stroke-width="3"/>
+<path d="M428 716L698 716L698 758L428 758L428 716" stroke-width="0.8"/>
+<path d="M698 716L928 716L928 758L698 758L698 716" stroke-width="0.8"/>
+<path d="M928 716L1148 716L1148 758L928 758L928 716" stroke-width="0.8"/>
+<path d="M428 758L728 758L728 800L428 800L428 758" stroke-width="0.8"/>
+<path d="M728 758L948 758L948 800L728 800L728 758" stroke-width="0.8"/>
+<path d="M948 758L1038 758L1038 800L948 800L948 758" stroke-width="0.8"/>
+<path d="M1038 758L1088 758L1088 800L1038 800L1038 758" stroke-width="0.8"/>
+<path d="M1088 758L1148 758L1148 800L1088 800L1088 758" stroke-width="0.8"/>
+<path d="M428 716L1148 716L1148 800L428 800L428 716" stroke-width="1.4"/>
+</g>
+<g fill="#111">
+<text x="94" y="60" font-size="14" font-weight="700">Dados, premissas e pendências</text>
+<text x="1134" y="59" font-size="10" font-weight="700" text-anchor="end">DOCUMENTO PRELIMINAR PARA ESTUDO. Não utilizar para montagem ou energização.</text>
+<text x="94" y="88" font-size="12" font-weight="700">Aviso</text>
+<text x="94" y="105" font-size="9.5" font-weight="700">DOCUMENTO PRELIMINAR PARA ESTUDO</text>
+<text x="94" y="121" font-size="9.5">Este diagrama possui caráter exclusivamente informativo e não</text>
+<text x="94" y="133" font-size="9.5">constitui projeto executivo de instalação elétrica.</text>
+<text x="94" y="149" font-size="9.5">Os dimensionamentos apresentados dependem da confirmação das</text>
+<text x="94" y="161" font-size="9.5">características dos equipamentos, das condições reais de</text>
+<text x="94" y="173" font-size="9.5">instalação e da verificação dos dispositivos de proteção.</text>
+<text x="94" y="189" font-size="9.5">A execução da instalação deverá ser precedida de análise e</text>
+<text x="94" y="201" font-size="9.5">aprovação por profissional legalmente habilitado, com a</text>
+<text x="94" y="213" font-size="9.5">documentação de responsabilidade técnica aplicável.</text>
+<text x="94" y="229" font-size="9.5">Não utilizar este documento diretamente para montagem,</text>
+<text x="94" y="241" font-size="9.5">modificação ou energização da instalação elétrica.</text>
+<text x="94" y="271" font-size="12" font-weight="700">Pendências dos dados</text>
+<text x="94" y="288" font-size="9.5">Banco: falta o fusível de cada ramo em paralelo, no manual da</text>
+<text x="94" y="300" font-size="9.5">bateria.</text>
+<text x="94" y="316" font-size="9.5">Corrente alternada: informe os condutores ativos, a ligação</text>
+<text x="94" y="328" font-size="9.5">neutro-terra do inversor e, se houver chave, os polos dela.</text>
+<text x="94" y="358" font-size="12" font-weight="700">Verificações do profissional</text>
+<text x="94" y="375" font-size="9.5">Proteções CC: curva, partida das cargas, tensão CC e</text>
+<text x="94" y="387" font-size="9.5">capacidade de interrupção de cada dispositivo.</text>
+<text x="94" y="403" font-size="9.5">Cabos: isolação, forma de instalação, terminais, conexões,</text>
+<text x="94" y="415" font-size="9.5">proteção mecânica e curto-circuito.</text>
+<text x="94" y="431" font-size="9.5">Banco: limites do BMS e compatibilidade com F4. O BMS não</text>
+<text x="94" y="443" font-size="9.5">substitui a proteção.</text>
+<text x="94" y="459" font-size="9.5">D1: seccionamento dos dois polos conforme o controlador;</text>
+<text x="94" y="471" font-size="9.5">dispositivo próprio para CC e sem polaridade.</text>
+<text x="94" y="487" font-size="9.5">Inversor: comprovar que a corrente de curto disponível e a</text>
+<text x="94" y="499" font-size="9.5">proteção interna coordenam com cabos, disjuntores e DR.</text>
+<text x="94" y="515" font-size="9.5">Corrente alternada: DR adequado às fontes, continuidade do PE</text>
+<text x="94" y="527" font-size="9.5">e uma única ligação neutro-terra por vez.</text>
+<text x="94" y="543" font-size="9.5">Equipotencialização da estrutura, das massas e do negativo</text>
+<text x="94" y="555" font-size="9.5">CC, com a seção dos condutores.</text>
+<text x="94" y="585" font-size="12" font-weight="700">Dados fornecidos pelo usuário</text>
+<text x="94" y="602" font-size="9.5">Banco: 12 V, 1S2P × 100 Ah; curto-circuito presumido:</text>
+<text x="94" y="614" font-size="9.5">4.000 A; fusível principal: Class T, 125 V, interrupção</text>
+<text x="94" y="626" font-size="9.5">20.000 A.</text>
+<text x="94" y="642" font-size="9.5">Painéis solares: 2S1P × 275 Wp; Voc 38 V, Vmp 31 V, Isc</text>
+<text x="94" y="654" font-size="9.5">9,45 A, Imp 8,88 A; fusível máximo: 15 A; mínima local: 0 °C.</text>
+<text x="94" y="670" font-size="9.5">Controlador: 40 A; máximo: 100 V, 40 A.</text>
+<text x="94" y="686" font-size="9.5">Carregador DC-DC: entrada 40 A, saída 30 A.</text>
+<text x="449.33" y="88" font-size="9.5">Geladeira: 84 W.</text>
+<text x="449.33" y="104" font-size="9.5">Bomba: 75 W.</text>
+<text x="449.33" y="120" font-size="9.5">Spots de LED: 21 W.</text>
+<text x="449.33" y="136" font-size="9.5">Inversor: 1.000 W, 220 V, eficiência 90%.</text>
+<text x="449.33" y="152" font-size="9.5">Corrente alternada: não informado.</text>
+<text x="449.33" y="182" font-size="12" font-weight="700">Premissas</text>
+<text x="449.33" y="199" font-size="9.5">Capacidade dos cabos: cobre, PVC 70 °C, método B1, dois</text>
+<text x="449.33" y="211" font-size="9.5">condutores carregados, a 40 °C no trajeto (NBR 5410:2004,</text>
+<text x="449.33" y="223" font-size="9.5">tabelas 36 e 40).</text>
+<text x="449.33" y="239" font-size="9.5">Agrupamento em feixe ou conduto fechado (NBR 5410:2004,</text>
+<text x="449.33" y="251" font-size="9.5">tabela 42). Sem a quantidade de circuitos, o trecho fica a</text>
+<text x="449.33" y="263" font-size="9.5">definir.</text>
+<text x="449.33" y="279" font-size="9.5">Corrente do circuito ≤ proteção ≤ capacidade corrigida do</text>
+<text x="449.33" y="291" font-size="9.5">cabo.</text>
+<text x="449.33" y="307" font-size="9.5">Fusíveis CC: valor do manual do aparelho; sem ele, folga</text>
+<text x="449.33" y="319" font-size="9.5">preliminar de 25%.</text>
+<text x="449.33" y="335" font-size="9.5">Seção mínima: 2,5 mm² em corrente contínua e em tomadas; 1,5</text>
+<text x="449.33" y="347" font-size="9.5">mm² em iluminação de corrente alternada.</text>
+<text x="449.33" y="363" font-size="9.5">Queda de até 2,5% por trecho. Nos painéis, sobre a tensão de</text>
+<text x="449.33" y="375" font-size="9.5">operação do conjunto.</text>
+<text x="449.33" y="391" font-size="9.5">Positivo e negativo por cabos próprios, sem retorno pela</text>
+<text x="449.33" y="403" font-size="9.5">estrutura.</text>
+<text x="449.33" y="433" font-size="12" font-weight="700">Normas de referência</text>
+<text x="449.33" y="450" font-size="9.5">Este documento não declara conformidade com nenhuma norma.</text>
+<text x="449.33" y="466" font-size="9.5">NBR 5410:2004: referência para cabos e corrente alternada;</text>
+<text x="449.33" y="478" font-size="9.5">não cobre integralmente veículos.</text>
+<text x="449.33" y="494" font-size="9.5">NBR 16690: critério de proteção das fileiras de painéis.</text>
+<text x="449.33" y="510" font-size="9.5">IEC 60364-7-721 e EN 1648-2: referências complementares, não</text>
+<text x="449.33" y="522" font-size="9.5">normas brasileiras obrigatórias.</text>
+<text x="449.33" y="538" font-size="9.5">NBR IEC 61439 e especificações dos cabos automotivos: a</text>
+<text x="449.33" y="550" font-size="9.5">conferir pelo profissional.</text>
+<text x="449.33" y="566" font-size="9.5">NBR 16752 e IEC 81346-2: referências para folha e</text>
+<text x="449.33" y="578" font-size="9.5">identificação.</text>
+<text x="434" y="729" font-size="9">Projeto</text>
+<text x="434" y="747" font-size="12" font-weight="700">Exemplo 2: lítio com DC-DC, 12 V</text>
+<text x="704" y="729" font-size="9">Documento</text>
+<text x="704" y="747" font-size="12" font-weight="700">Dados, premissas e pendências</text>
+<text x="934" y="729" font-size="9">Situação</text>
+<text x="934" y="747" font-size="12" font-weight="700">PRELIMINAR · CA incompleta</text>
+<text x="434" y="771" font-size="9">Gerado por</text>
+<text x="434" y="789" font-size="12">Planejador Elétrico — odisseiamundana.com</text>
+<text x="734" y="771" font-size="9">Responsável técnico</text>
+<text x="734" y="789" font-size="12">não definido</text>
+<text x="954" y="771" font-size="9">Data</text>
+<text x="954" y="789" font-size="12">31/12/2026</text>
+<text x="1044" y="771" font-size="9">Rev.</text>
+<text x="1044" y="789" font-size="12">0</text>
+<text x="1094" y="771" font-size="9">Folha</text>
+<text x="1094" y="789" font-size="12">4/4</text>
+<text x="92" y="738" font-size="9">Cabos de cobre a 40 °C; dois condutores carregados.</text>
+<text x="92" y="753" font-size="9">Queda de até 2,5% por trecho; distância só de ida.</text>
+<text x="92" y="768" font-size="9">Símbolos simplificados: ver a legenda.</text>
+<text x="92" y="783" font-size="9">Aterramento: folha 2. Normas e pendências: folha 4.</text>
+</g>
+</svg>
