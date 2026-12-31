@@ -1,30 +1,97 @@
-# Fonte editorial do PDF da aula 2. Rascunho: o script scripts/build-series-pdfs.mjs gera o arquivo em media/downloads-draft/series/.
-# Use apenas caracteres do Latin-1 (sem ×, ÷, ≈): a multiplicação aparece como "x" e a divisão como "/".
-title: Cheatsheet - Dimensionamento de energia solar para motorhome
+# Fonte editorial do guia rápido (M1). PDF gerado por scripts/build-series-pdfs.mjs.
+series_id: sistemas-eletricos-motorhomes
+material_id: guia-rapido
+title: Guia rápido de energia no motorhome
+summary: Todas as fórmulas, um exemplo resolvido e tabelas de consumo e conversão para deixar na bancada.
 file_name: dimensionamento-energia-solar-cheatsheet.pdf
-footer: Odisseia Mundana | odisseiamundana.com
+kind: guide
+pages: 2
+lesson_ids: [conceitos-basicos, dimensionamento-energia-solar]
+sort_order: 1
+revised: 2026-12-31
 sections:
-  - heading: 1. Consumo diário (Wh/dia)
-    items:
-      - "Energia de cada aparelho = potência (W) x horas de uso por dia."
-      - "Geladeira de compressor: potência de funcionamento x horas em que pode operar x ciclo de trabalho."
-      - "Cargas em 127 V ou 220 V: energia da bateria = energia da carga / eficiência do inversor."
-      - "Não esqueça o consumo do inversor sem carga: potência em espera x horas sem carga."
-  - heading: 2. Banco de baterias
-    items:
-      - "Energia utilizável = consumo diário x dias de autonomia."
-      - "Energia nominal = energia utilizável / (profundidade de descarga x eficiência de descarga)."
-      - "LiFePO4: use 80% a 90% como faixa de referência e confirme na ficha do fabricante."
-      - "Capacidade (Ah) = energia nominal (Wh) / tensão nominal (ex.: 12,8 V para LiFePO4 de 12 V)."
-      - "Chumbo-ácido: a profundidade de descarga é menor; use o valor da ficha do fabricante."
-  - heading: 3. Painéis solares
-    items:
-      - "Eficiência da bateria: LiFePO4 = eficiência de carga x eficiência de descarga da ficha; chumbo-ácido = 86% (manual do CRESESB, ponto de partida)."
-      - "Energia a gerar = consumo no barramento da bateria / eficiência da bateria."
-      - "Potência (Wp) = energia a gerar / (HSP x 0,75 x 0,90)."
-      - "HSP: use o valor do mês de pior irradiação, consultado no CRESESB SunData."
-  - heading: 4. Antes de comprar
-    items:
-      - "Confira a corrente do controlador: potência instalada / tensão nominal do banco."
-      - "Confira no datasheet a tensão e a corrente máximas do controlador frente ao arranjo de painéis."
-      - "A instalação deve ser feita ou revisada por profissional habilitado."
+  - heading: As contas de sempre
+    blocks:
+      - type: columns
+        left:
+          - { type: formula, title: Potência e corrente, formula: "W = V × A     A = W ÷ V", note: "Climatizador de 60 W em 12 V: 60 ÷ 12 = 5 A" }
+          - { type: formula, title: Energia por dia, formula: "Wh = W × horas de uso", note: "60 W por 4 h: 60 × 4 = 240 Wh" }
+        right:
+          - { type: formula, title: Capacidade da bateria, formula: "Ah = Wh ÷ V     Wh = Ah × V", note: "100 Ah em 12 V guardam 1.200 Wh" }
+          - { type: formula, title: Aparelho de tomada, formula: "Wh na bateria = Wh ÷ 0,85", note: "Compensa a perda do inversor: 200 ÷ 0,85 ≈ 235 Wh" }
+  - heading: Dimensione em três passos
+    blocks:
+      - type: table
+        columns: [Passo, Fórmula, "Exemplo: luzes, notebook, climatizador e geladeira"]
+        widths: [20, 38, 42]
+        rows:
+          - ["**1. Consumo**", "Some potência × horas de todos os aparelhos", "105 + 305 + 240 + 672 = **1.322 Wh por dia**"]
+          - ["**2. Bateria**", "Wh × dias de autonomia ÷ descarga ÷ tensão", "LiFePO4, 1 dia: 1.322 ÷ 0,85 ÷ 12,8 ≈ **122 Ah**\nChumbo-ácido, 1 dia: 1.322 ÷ 0,30 ÷ 12 ≈ **367 Ah**"]
+          - ["**3. Painéis**", "Wh ÷ (horas de sol × 0,7)", "Com 5 h de sol: 1.322 ÷ 3,5 ≈ **378 Wp**"]
+      - { type: callout, tone: tip, title: "Horas de sol", text: "Use as horas de sol pleno do mês mais fraco da viagem. Consulte o SunData, do CRESESB. A média do Brasil fica perto de 5 h." }
+  - heading: Quanto da bateria você pode usar
+    blocks:
+      - type: table
+        columns: [Bateria, Descarga no dia a dia, "Energia útil em 100 Ah", Ciclos publicados]
+        widths: [28, 22, 24, 26]
+        rows:
+          - ["LiFePO4 (12,8 V)", "80% a 90%", "1.024 a 1.152 Wh", "2.500 a 80%"]
+          - ["AGM (12 V)", "até 50%", "600 Wh", "ver a ficha do modelo"]
+          - ["Chumbo-ácido (12 V)", "30%", "360 Wh", "900 a 30%; 450 a 50%"]
+  - heading: Consumo típico para começar a lista
+    page_break: true
+    blocks:
+      - type: columns
+        left:
+          - type: table
+            columns: [Em 12 V, Uso, Wh por dia]
+            widths: [48, 28, 24]
+            rows:
+              - ["Luminária LED, 3 W", "4 h", "12"]
+              - ["Bomba-d'água, 75 W", "20 min", "25"]
+              - ["Celular, 10 W", "3 h", "30"]
+              - ["Exaustor de teto, 30 W", "6 h", "180"]
+              - ["Starlink Mini, 25 W", "8 h", "200"]
+              - ["Roteador, 10 W", "24 h", "240"]
+              - ["Geladeira, 55 W", "12 h de compressor", "660"]
+        right:
+          - type: table
+            columns: [Na tomada, Uso, Wh por dia]
+            widths: [48, 28, 24]
+            rows:
+              - ["Secador, 1.500 W", "6 min", "150"]
+              - ["TV LED 32\", 50 W", "3 h", "150"]
+              - ["Micro-ondas, 1.200 W", "10 min", "200"]
+              - ["Cafeteira, 900 W", "15 min", "225"]
+              - ["Notebook, 60 W", "4 h", "240"]
+              - ["Indução, 1.800 W", "30 min a 70%", "630"]
+              - ["Ar, 1.500 W", "8 h a 60%", "7.200"]
+      - { type: text, text: "Os valores são cenários de uso, não medições do seu aparelho. Na coluna da tomada, divida por 0,85 para incluir a perda do inversor.", small: true }
+  - heading: Corrente que cada potência puxa
+    blocks:
+      - type: table
+        columns: [Potência, "12 V", "24 V", "12 V pelo inversor", "Tomada de 127 V"]
+        widths: [20, 20, 20, 20, 20]
+        rows:
+          - ["60 W", "5 A", "2,5 A", "5,9 A", "0,5 A"]
+          - ["100 W", "8,3 A", "4,2 A", "9,8 A", "0,8 A"]
+          - ["500 W", "42 A", "21 A", "49 A", "3,9 A"]
+          - ["1.000 W", "83 A", "42 A", "98 A", "7,9 A"]
+          - ["1.500 W", "125 A", "63 A", "147 A", "11,8 A"]
+          - ["2.000 W", "167 A", "83 A", "196 A", "15,7 A"]
+  - heading: Painéis e inversor
+    blocks:
+      - type: columns
+        left:
+          - type: bullets
+            items:
+              - "**Em série** a tensão soma. **Em paralelo** a corrente soma. A potência é a mesma."
+              - "A tensão do painel **sobe no frio**. Compare a Voc no frio com o limite do controlador."
+              - "Painel de 275 Wp: perto de 1,6 m² de teto."
+        right:
+          - type: bullets
+            items:
+              - "Inversor: some o que funciona **ao mesmo tempo** e confira o pico de partida."
+              - "Onda **senoidal pura** para motores, micro-ondas e eletrônicos sensíveis."
+              - "Desligue o inversor quando não usar. Parado, ele também gasta."
+      - { type: callout, tone: tip, title: "9.000 BTU/h não são 2.600 W de consumo", text: "Esse é o frio produzido. O consumo elétrico fica perto de 800 W. Procure a potência elétrica na etiqueta." }

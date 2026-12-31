@@ -2,7 +2,7 @@
 
 # Voluntary contributions
 
-The Electrical Planner displays the **"Gostou da ferramenta? Apoie o projeto"** block at the report stage. Configuration is in `src/lib/support.ts`, and the block is in `src/components/solar/SolarSupport.astro`. Each channel appears only when it is active and complete; when no channels are configured, the block is not rendered.
+The Electrical Planner displays the **"Gostou da ferramenta? Apoie o projeto"** block at the report stage. The electrical course home page shows the same block at the end, with its own title and text. Configuration is in `src/lib/support.ts`, and the block is in `src/components/solar/SolarSupport.astro`. Each channel appears only when it is active and complete; when no channels are configured, the block is not rendered.
 
 ## Pix
 

@@ -59,6 +59,16 @@ Valorizar paisagens, experiências e momentos originais. Usar imagens grandes co
 
 Homepage, cabeçalho, navegação, rodapé, arquivo de viagens, artigos, botões, links, galerias e players devem compartilhar os tokens CSS globais. Estados de foco precisam ser visíveis e contrastantes. Em mobile, preservar legibilidade, proporção do logo e enquadramento fotográfico.
 
+## Exceção: curso de sistemas elétricos
+
+Aprovada pelo proprietário em 31/12/2026, somente para as páginas de `/pt/motorhomes/curso-sistemas-eletricos/`, as imagens de compartilhamento e os PDFs do curso.
+
+- **Tema escuro com amarelo:** fundo `#131619`, painéis `#1C2024`, texto `#F2EFE8` e destaque `#FFC91F`. Laranja `#FF9F43` indica corrente contínua e alertas; azul `#35C4F5` indica corrente alternada. As cores têm função: a mesma cor significa a mesma coisa em diagramas, gráficos e avisos.
+- **Visual de painel e ilustrações próprias** de van, energia e circuitos são permitidos. Animações param com `prefers-reduced-motion`.
+- **O que não muda:** logo oficial, DM Serif Display e Manrope, cabeçalho e rodapé do site, foco visível e contraste legível.
+- **Onde fica:** todas as regras estão em `src/styles/course.css`, com escopo na classe `.course`. Não reutilizar esse tema em outras páginas sem nova aprovação.
+- **Fotos da construção:** o curso usa quatro fotos da elétrica já publicadas (`construction-009`, `010`, `017` e `047`), escolhidas pelo proprietário. A edição se limita a recorte, luz, contraste e nitidez. Outras fotos exigem nova escolha.
+
 ## Regras para o Codex
 
 1. Consultar este documento antes de qualquer alteração visual.

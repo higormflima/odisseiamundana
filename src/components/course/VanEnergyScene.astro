@@ -1,0 +1,76 @@
+---
+// Ilustração de abertura: a energia sai do sol, passa pelo sistema e chega aos aparelhos do motorhome.
+---
+
+<svg class="van-scene" viewBox="0 0 760 470" role="img" aria-labelledby="van-scene-title">
+  <title id="van-scene-title">Ilustração de um motorhome em corte: a energia do sol chega aos painéis, passa pelo controlador, pela bateria e pelo inversor e alimenta luz, geladeira e tomada.</title>
+  <defs>
+    <radialGradient id="van-sun-glow"><stop offset="0" stop-color="#ffc91f" stop-opacity=".5" /><stop offset="1" stop-color="#ffc91f" stop-opacity="0" /></radialGradient>
+    <linearGradient id="van-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4249" /><stop offset="1" stop-color="#272c31" /></linearGradient>
+  </defs>
+
+  <circle cx="640" cy="88" r="130" fill="url(#van-sun-glow)" />
+  <circle cx="640" cy="88" r="34" fill="#ffc91f" />
+  <g stroke="#ffc91f" stroke-width="4" stroke-linecap="round">
+    <path d="M640 34V18M640 158v-16M586 88h-16M710 88h-16M602 50l-11-11M689 137l-11-11M678 50l11-11M591 137l11-11" />
+  </g>
+
+  <path d="M0 372 96 262l58 62 84-112 96 124 60-58 92 94 70-66 98 86h106v20H0z" fill="#20252a" />
+  <path d="M0 412h760" stroke="#454c54" stroke-width="3" />
+  <path d="M24 438h92M172 438h120M352 438h70M486 438h130M668 438h60" stroke="#ffc91f" stroke-opacity=".35" stroke-width="4" stroke-linecap="round" />
+
+  <g class="wire kind-pv">
+    <path class="energy-flow" d="M602 104 430 146M598 88 330 144M608 70 230 142" />
+  </g>
+
+  <path d="M92 190a18 18 0 0 1 18-18h432a26 26 0 0 1 22 12l30 50h36a22 22 0 0 1 19 11l30 52 14 8a16 16 0 0 1 8 14v48a10 10 0 0 1-10 10H102a10 10 0 0 1-10-10z" fill="url(#van-body)" stroke="#8b949c" stroke-width="3" />
+  <path d="M592 250h34a10 10 0 0 1 9 5l21 41h-64z" fill="#15181b" stroke="#8b949c" stroke-width="3" />
+  <path d="M686 330h14M92 340h-8" stroke="#ff9f43" stroke-width="7" stroke-linecap="round" />
+
+  <g fill="#123247" stroke="#ffc91f" stroke-width="3">
+    <path d="M150 150h132v14H150zM304 150h132v14H304z" />
+    <path d="M183 150v14M216 150v14M249 150v14M337 150v14M370 150v14M403 150v14" stroke-width="2" />
+  </g>
+  <path d="M166 164v8M266 164v8M320 164v8M420 164v8" stroke="#8b949c" stroke-width="4" />
+
+  <rect x="112" y="192" width="446" height="154" rx="10" fill="#121517" stroke="#59616a" stroke-width="2" />
+  <path d="M112 332h446" stroke="#59616a" stroke-width="2" />
+
+  <g class="wire kind-dc">
+    <path d="M162 164v46M162 250v32M198 306h38M198 292h16v-76h112M326 216h72v32" />
+    <path class="energy-flow" d="M162 164v46M162 250v32M198 306h38M198 292h16v-76h112M326 216h72v32" />
+  </g>
+  <g class="wire kind-ac">
+    <path d="M300 306h40v18h150v-18" />
+    <path class="energy-flow" d="M300 306h40v18h150v-18" />
+  </g>
+
+  <g fill="#23282d" stroke="#ffc91f" stroke-width="2.500">
+    <rect x="134" y="210" width="56" height="40" rx="6" />
+    <rect x="126" y="282" width="72" height="48" rx="6" />
+    <path d="M140 282v-7h12v7M172 282v-7h12v7" />
+  </g>
+  <path d="M144 220h36v10h-36z" fill="#ffc91f" fill-opacity=".25" stroke="#ffc91f" stroke-width="1.500" />
+  <path d="M150 241h.1M162 241h.1M174 241h.1" stroke="#ffc91f" stroke-width="5" stroke-linecap="round" />
+  <path d="m166 290-10 17h9l-3 14 12-19h-9z" fill="#ffc91f" />
+
+  <rect x="236" y="286" width="64" height="40" rx="6" fill="#23282d" stroke="#00afef" stroke-width="2.500" />
+  <path d="M248 306q10-20 20 0t20 0" fill="none" stroke="#00afef" stroke-width="2.500" />
+
+  <path d="M326 204v12" stroke="#ffc91f" stroke-width="2.500" />
+  <path d="m310 228 16-14 16 14z" fill="#ffc91f" />
+  <path class="lamp-glow" d="m306 232-22 52h84l-22-52z" fill="#ffc91f" fill-opacity=".12" />
+
+  <rect x="374" y="248" width="50" height="84" rx="5" fill="#23282d" stroke="#d9dde0" stroke-width="2.500" />
+  <path d="M374 274h50M382 256v10M382 282v16" stroke="#d9dde0" stroke-width="2.500" stroke-linecap="round" />
+
+  <rect x="472" y="272" width="36" height="36" rx="7" fill="#23282d" stroke="#00afef" stroke-width="2.500" />
+  <path d="M484 290h.1M496 290h.1M490 298h.1" stroke="#00afef" stroke-width="5" stroke-linecap="round" />
+
+  <g fill="#0e1012" stroke="#8b949c" stroke-width="4">
+    <circle cx="208" cy="376" r="35" /><circle cx="606" cy="376" r="35" />
+  </g>
+  <g fill="none" stroke="#ffc91f" stroke-width="3">
+    <circle cx="208" cy="376" r="14" /><circle cx="606" cy="376" r="14" />
+  </g>
+</svg>

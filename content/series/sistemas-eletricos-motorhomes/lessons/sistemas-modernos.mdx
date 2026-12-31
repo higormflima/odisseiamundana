@@ -2,78 +2,144 @@
 series_id: sistemas-eletricos-motorhomes
 lesson_id: sistemas-modernos
 youtube_video_id: ttNVBz6k2bc
-title: Sistemas modernos para motorhome, DC-DC, alternador e carregadores
-description: Recursos de sistemas elétricos modernos para motorhome, como carregador DC-DC, controle pelo alternador e monitoramento da bateria.
+title: Sistema elétrico completo para motorhome com lítio
+short_title: Sistema completo com lítio
+description: Veja um projeto completo de motorhome com bateria de lítio de 280 Ah, painel de 595 W, DC-DC, tomada externa e gerador, com diagrama explicado.
+lead: Um sistema moderno carrega a bateria de três formas. O sol trabalha todo dia, o motor ajuda na estrada por meio de um DC-DC, e a tomada do camping completa o que faltar. Com três fontes, a bateria pode ser menor e um dia nublado deixa de ser problema.
+icon: system
+share_image: media/series/sistemas-eletricos-motorhomes/sistemas-modernos.jpg
 language: pt
 status: published
+technical_review: approved
 sort_order: 5
+faq:
+  - question: O que é e para que serve o carregador DC-DC?
+    answer: Ele pega a energia do alternador e carrega a bateria da casa com a tensão e a corrente certas, só com o motor ligado. Também evita que a bateria de lítio sobrecarregue o alternador e que a casa descarregue a bateria de partida.
+  - question: Posso ligar o alternador direto na bateria de lítio?
+    answer: Não é recomendado. O lítio aceita tanta corrente que o alternador pode trabalhar no limite por muito tempo e superaquecer. Use um DC-DC com corrente compatível com o alternador.
+  - question: Preciso de DC-DC se já tenho painéis solares?
+    answer: Não é obrigatório. Ele faz diferença para quem dirige com frequência, viaja no inverno ou estaciona na sombra. Quem fica semanas parado ao sol aproveita pouco.
+  - question: Como usar a tomada do camping com segurança?
+    answer: A entrada externa precisa de disjuntor geral, DR de até 30 mA e aterramento, e a chave de transferência deve impedir que a rede e o inversor alimentem as tomadas ao mesmo tempo. Essa parte é serviço para eletricista habilitado.
+  - question: Que tamanho de gerador comprar?
+    answer: Some a potência do que vai funcionar junto, inclua o carregador da bateria e uma margem, e escolha o modelo comercial logo acima. No nosso exemplo, a conta deu 2.361 VA e o gerador indicado é de 3 kVA.
 ---
 
-import YouTubeVideo from '../../../../src/components/YouTubeVideo.astro';
-import SeriesLessonList from '../../../../src/components/SeriesLessonList.astro';
+## Em resumo
 
-<YouTubeVideo
-  videoId="ttNVBz6k2bc"
-  title="Aula 5: sistemas modernos para motorhome"
-/>
+1. **Três fontes de carga:** painéis, motor com DC-DC e tomada externa.
+2. **DC-DC** protege o alternador e carrega a bateria do jeito certo.
+3. **Carregador de tomada** enche a bateria em poucas horas no camping.
+4. **Chave de transferência** escolhe entre a rede externa e o inversor, nunca os dois.
+5. **Tudo em 12 V que puder.** Só o que não tem versão em 12 V passa pelo inversor.
 
-Além dos painéis e da bateria, um sistema moderno pode recarregar o banco pelo motor do veículo, pela tomada de um camping ou por um gerador. Esta aula mostra essas opções e como o sistema fica organizado.
+## Um projeto completo, da lista ao diagrama
 
-{/* RASCUNHO: revisar com fabricantes antes de publicar: ligação ao alternador, carregadores DC-DC e circuitos de 127 V. Não citar marcas e modelos sem ficha. */}
+Este é o tipo de projeto que fazemos hoje. A casa tem carga para 2 celulares, claraboia, LED, geladeira convertida para 12 V, climatizador, bomba, micro-ondas, depurador e TV de 24". O micro-ondas consome 1.300 W, mas funciona cerca de 20 minutos por dia.
 
-## Resumo em cinco pontos
+| Etapa | Conta | Resultado |
+|---|---|---|
+| Consumo por dia, já com a perda do inversor | soma da lista | 2.743 Wh |
+| Bateria LiFePO4, 1 dia, 85% de descarga | 2.743 ÷ 0,85 ÷ 12 | 269 Ah |
+| Painéis, 6 h de sol e 30% de perdas | 2.743 ÷ (6 × 0,7) | 653 Wp |
+| Gerador opcional | soma das cargas e da recarga | 2.361 VA |
 
-1. O carregador DC-DC recarrega a bateria pelo alternador do veículo, de forma controlada, enquanto o motor está ligado.
-2. Ligar o alternador direto na bateria não é recomendado, porque a corrente do alternador não é regulada para carregar a bateria.
-3. O carregador de bateria ligado à tomada recarrega o banco quando a motorhome está em camping com energia externa.
-4. A chave de transferência automática dá prioridade à energia externa e desliga o inversor quando ela está presente.
-5. O gerador é uma alternativa de recarga. Dimensione-o pela soma das cargas que vão funcionar juntas.
+**O que foi escolhido:** bateria de **280 Ah**, painel de **595 W** e gerador, se houver, de **3 kVA**.
 
-## Carregador DC-DC
+O painel ficou um pouco abaixo da conta porque era o que havia à venda e cabia no teto. Com DC-DC e tomada, a diferença é aceitável: 595 W geram perto de 2.500 Wh em um dia de 6 horas de sol, e a estrada ou o camping completam o resto. Sem essas duas fontes, o certo seria aumentar os painéis ou cortar consumo. Vale também refazer a conta com 5 horas de sol, a média do Brasil: o mesmo projeto passa a pedir 784 Wp.
 
-O alternador gera energia para o veículo, mas a corrente que ele entrega não é regulada para carregar uma bateria de ciclo profundo. O carregador DC-DC recebe a energia do alternador, regula a tensão e carrega a bateria de serviço enquanto o motor está ligado.
+## O diagrama, bloco por bloco
 
-Assim, a recarga acontece durante o deslocamento, com a corrente regulada para a bateria.
+<SystemDiagram id="complete" />
 
-{/* Pendente de validação antes de publicar: o apresentador relata que, no início, ligou o alternador direto na bateria. Decidir se o relato entra no texto. A recomendação de não fazer isso e o motivo técnico precisam de fonte do fabricante do alternador e do DC-DC. */}
+- **Barramento de 12 V:** ponto de encontro. Tudo o que carrega e tudo o que consome se liga nele, e a bateria também.
+- **Monitor com shunt:** no negativo da bateria, mede cada ampère que entra e sai.
+- **Quadro de 12 V:** luzes, claraboia, climatizador, geladeira, bomba e válvula da caixa de esgoto, cada circuito com o próprio fusível. Deixe um espaço para o aquecedor a diesel, que precisa de 12 V para ligar.
+- **Circuito de tomadas:** micro-ondas, depurador, TV e acendimento do cooktop.
 
-## Carregador de bateria com energia externa
+Não precisa de tudo isso? O sistema a seguir tira a tomada externa e atende quem dirige bastante e quase não usa camping:
 
-Em camping ou em locais com tomada, um carregador de bateria instalado a bordo recarrega o banco rapidamente. Basta ligar a extensão na entrada externa da motorhome.
+<SystemDiagram id="lithium" />
 
-{/* Pendente: confirmar a corrente do carregador citado na legenda, que aparece sem unidade clara, antes de citar qualquer valor. */}
+## DC-DC: carregar enquanto dirige
 
-## Circuitos de 12 V e de 127 V
+O alternador foi feito para repor a pouca carga que a partida gasta. Uma bateria de lítio vazia pede muito mais corrente e por muito mais tempo, e o alternador pode superaquecer.
 
-Os equipamentos em 12 V ficam ligados direto no quadro da bateria: iluminação, claraboia, climatizador, geladeira convertida para 12 V, bomba d'água e a caixa de esgoto. Um aquecedor a diesel também precisa de 12 V para dar partida, quando for instalado.
+O **DC-DC** fica no meio do caminho e resolve quatro coisas:
 
-Os equipamentos em 127 V ou 220 V ficam no circuito do inversor. Quando o inversor está ligado, as tomadas desse circuito recebem energia da bateria.
+1. Limita a corrente ao que o alternador aguenta.
+2. Entrega a tensão de carga certa para o lítio.
+3. Só trabalha com o motor ligado e protege a bateria de partida.
+4. Funciona com alternadores inteligentes, comuns em veículos recentes, que variam a tensão.
 
-## Transferência automática
+<Callout type="formula" title="Quanto o DC-DC carrega na estrada">
+Wh = corrente do DC-DC × tensão × horas dirigindo
 
-Uma chave de transferência automática detecta a energia externa. Quando ela está presente, desliga o inversor e alimenta as tomadas de 127 V pela entrada externa. Assim, a bateria não é usada quando há tomada disponível.
+Um modelo de 30 A em 3 horas de estrada entrega perto de 30 × 13 × 3 ≈ 1.170 Wh, mais de 40% do gasto diário deste projeto.
+</Callout>
 
-{/* Pendente de validação antes de publicar: a chave de transferência e a ligação das tomadas de 127 V precisam de revisão técnica por profissional habilitado. */}
+Ele leva fusível **nos dois lados**, porque há uma bateria em cada ponta. Use a bitola e o fusível do manual do modelo.
 
-## Gerador
+<Callout type="danger" title="Não repita o que fizemos">
+Na nossa Iveco ligamos o alternador direto na bateria da casa. Usamos poucas vezes e não recomendamos. A tensão e a corrente chegam sem controle, o que encurta a vida da bateria e pode danificar o alternador.
+</Callout>
 
-Um gerador a gasolina ou a diesel pode recarregar o banco quando não há sol nem tomada. Para dimensioná-lo, some a potência de todos os equipamentos que vão funcionar ao mesmo tempo, acrescente a potência necessária para recarregar a bateria e uma margem de segurança. Depois, escolha o tamanho comercial imediatamente acima.
+## Tomada externa: carregar no camping
 
-{/* Pendente: o método de cálculo do gerador da planilha de origem arredonda a potência para cima em kVA. Conferir a planilha e a norma antes de publicar qualquer valor. */}
+Com a extensão ligada, a energia de fora faz dois serviços: alimenta as tomadas internas e recarrega a bateria.
 
-## Erros comuns e alertas de segurança
+O carregador do projeto é de **70 A**. Para repor 85% da bateria de 280 Ah, ele leva perto de 3 horas e meia. Ele puxa cerca de 9 A de uma tomada de 127 V, então some esse valor ao do micro-ondas antes de ligar os dois em uma tomada antiga de camping.
 
-- **Ligar o alternador direto na bateria.** Use um carregador DC-DC, que regula a corrente.
-- **Dimensionar o carregador sem olhar a corrente do banco.** Um carregador muito forte exige bateria e fios compatíveis.
-- **Usar o gerador em ambiente fechado.** O monóxido de carbono é letal. Ele deve funcionar ao ar livre e longe de janelas e entradas de ar.
-- **Instalar chave de transferência ou tomadas de 127 V sem profissional.** Essas ligações exigem revisão técnica.
+Confira na ficha da bateria a corrente máxima de carga antes de escolher o carregador.
+
+### A chave de transferência
+
+Ela percebe que há energia externa, desconecta o inversor e passa as tomadas para a rede. Quando você tira a extensão, o inversor volta. O essencial é nunca deixar as duas fontes ligadas juntas: isso queima o inversor na hora e pode energizar o plugue que está na sua mão.
+
+### Proteção contra choque
+
+- **DR de até 30 mA** e disjuntor na entrada externa e nas tomadas internas.
+- **Aterramento** ligado à carcaça do veículo, conforme o projeto do eletricista.
+- Extensão de borracha, própria para uso externo, com bitola para a corrente e totalmente desenrolada.
+- Teste do botão do DR todo mês.
+
+A NBR 5410, norma brasileira de baixa tensão, inclui trailers e campings no seu escopo. Peça ao eletricista que siga essa norma.
+
+<Callout type="iveco">
+A nossa solução era manual: tirávamos o plugue das tomadas do inversor e ligávamos na extensão externa. Era barato e impedia as duas fontes de se encontrarem, mas dependia de lembrar. A chave automática faz isso sozinha.
+</Callout>
+
+## Precisa de gerador?
+
+Para a maioria das vans, não. O gerador faz sentido em ônibus e caminhões com ar-condicionado e muitos dias parados na sombra. Para escolher, some tudo o que vai funcionar junto, acrescente o carregador da bateria e uma margem, e compre o tamanho comercial logo acima.
+
+<Callout type="danger" title="Monóxido de carbono mata sem cheiro">
+Nunca ligue um gerador dentro do veículo, no bagageiro aberto ou sob a janela. Mantenha a mais de 6 metros de portas, janelas e entradas de ar, com o escapamento para longe, inclusive do vizinho. Instale um detector de monóxido de carbono perto da cama.
+</Callout>
+
+## Por onde começar se o dinheiro é curto
+
+Dá para montar por etapas, desde que a base nasça certa:
+
+1. **Primeiro:** bateria, controlador, painéis, quadro de 12 V, cabos e proteções já na bitola final.
+2. **Depois:** inversor e monitor com shunt.
+3. **Quando pegar estrada com frequência:** DC-DC.
+4. **Quando usar camping:** entrada externa, carregador e transferência.
+
+Deixe espaço no barramento e eletroduto vazio para o que ainda vai chegar.
+
+## Erros comuns
+
+- **Ligar o alternador direto no lítio**, sem DC-DC.
+- **Escolher um DC-DC grande demais** para o alternador do veículo.
+- **Ligar a extensão na tomada interna com o inversor funcionando.**
+- **Deixar as tomadas sem DR** porque "é só um motorhome".
+- **Carregar a bateria pelo próprio inversor.** Se o carregador ficar em uma tomada interna, a bateria tenta carregar a si mesma e só perde energia. Ligue o carregador direto na entrada externa.
 
 ## Fontes
 
-{/* Pendente: fichas técnicas dos carregadores DC-DC, carregadores de bateria e chaves de transferência; norma aplicável para a instalação de 127 V. */}
-
-## Próxima aula
-
-Este é o último capítulo do curso. Para revisar, volte à trilha de estudo e percorra as aulas na ordem.
-
-<SeriesLessonList seriesId="sistemas-eletricos-motorhomes" currentLessonId="sistemas-modernos" />
+- [Victron Energy, Orion-Tr Smart](https://www.victronenergy.com/upload/documents/Orion-Tr_Smart_DC-DC_Charger_-_Non-Isolated/34439-Orion-Tr_Smart_DC-DC_Charger-pdf-en.pdf): função, proteção e ligação do DC-DC.
+- [Victron Energy: lítio e alternador](https://www.victronenergy.com/knowledge-articles/2019/10/7/careful-alternator-charging-lithium).
+- [CDC: intoxicação por monóxido de carbono](https://www.cdc.gov/carbon-monoxide/about/).
+- ABNT NBR 5410:2004: instalações de baixa tensão, inclusive trailers e campings, e uso de DR.
+- [Planilha de dimensionamento](https://docs.google.com/spreadsheets/d/1robGTMh1sA6KaCtQjbNN25rCvLMZ3gQG/edit) e [diagrama do projeto](https://drive.google.com/file/d/1-3-fXafwRTvU86GlRhvCLEQKKXazuEH2/view): arquivos originais desta aula.

@@ -38,3 +38,8 @@
 
 - Revisar o áudio linha a linha.
 - Decidir se “Motorhome” (título do vídeo) ou “Motorhomes” (playlist) será o padrão editorial.
+
+## Decisões aplicadas na página (2026-12-31)
+
+- A introdução deixou de ter página própria. O vídeo está na página inicial do curso, e o endereço antigo redireciona para ela.
+- O padrão editorial das páginas é “o motorhome”, no masculino.

@@ -55,3 +55,9 @@
 
 - Revisar o áudio linha a linha.
 - Decidir se “motor home” (com espaço) será padronizado como “motorhome” nas páginas.
+
+## Decisões aplicadas na página (2026-12-31)
+
+- A afirmação de que inverter fase e neutro “não tem problema” não foi publicada.
+- A tensão de tomada foi padronizada como 127 V ou 220 V; a aula explica por que se fala em “110 V”.
+- Formas de onda, ciclos por descarga e consumo do inversor foram conferidos nas fontes listadas na aula.

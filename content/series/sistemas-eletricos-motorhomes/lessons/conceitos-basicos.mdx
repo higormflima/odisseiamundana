@@ -2,85 +2,124 @@
 series_id: sistemas-eletricos-motorhomes
 lesson_id: conceitos-basicos
 youtube_video_id: lJr_5bIjEPs
-title: Conceitos básicos de sistemas elétricos para motorhome
-description: Conceitos de tensão, corrente, energia, bateria e inversor para entender um sistema elétrico de motorhome antes de dimensionar.
+title: "Elétrica de motorhome: conceitos básicos"
+short_title: Conceitos básicos
+description: Entenda volts, ampères, watts e Ah, a diferença entre 12 V e 127 V e o papel do painel, controlador, bateria e inversor no motorhome.
+lead: O sistema elétrico de um motorhome gera energia nos painéis, guarda na bateria e entrega aos aparelhos em 12 V ou, passando pelo inversor, em 127 V ou 220 V. Quem entende esse caminho e quatro unidades de medida consegue fazer todas as contas do curso.
+icon: bolt
+share_image: media/series/sistemas-eletricos-motorhomes/conceitos-basicos.jpg
 language: pt
 status: published
 sort_order: 1
+faq:
+  - question: Qual é a diferença entre Ah e Wh?
+    answer: Ah é a capacidade da bateria e só diz quanta energia existe quando você sabe a tensão. Wh já é energia. Para converter, multiplique Ah por volts. Uma bateria de 100 Ah guarda 1.200 Wh em 12 V e 2.400 Wh em 24 V.
+  - question: Posso usar bateria de carro no motorhome?
+    answer: Para alimentar a casa, não é boa ideia. A bateria de carro foi feita para dar um pico de energia na partida e recarregar logo depois. Descarregada todos os dias, ela se perde em pouco tempo.
+  - question: Preciso mesmo de um inversor?
+    answer: Só se você tiver aparelhos de tomada. Luzes, bomba, geladeira, ventilador e carregadores USB existem em 12 V. Se restarem poucos aparelhos pequenos, um inversor pequeno resolve.
+  - question: Que tamanho de inversor eu preciso?
+    answer: Some a potência consumida pelos aparelhos de tomada que vão funcionar ao mesmo tempo, acrescente uma folga e confira se o pico de partida do maior deles cabe na potência de pico do inversor.
+  - question: Inversor de onda modificada estraga aparelhos?
+    answer: Pode aquecer motores e micro-ondas e atrapalhar relógios, controles e alguns carregadores. Notebooks com fonte simples costumam tolerar. Na dúvida, escolha onda senoidal pura.
 ---
 
-import YouTubeVideo from '../../../../src/components/YouTubeVideo.astro';
-import SeriesLessonList from '../../../../src/components/SeriesLessonList.astro';
+## Em resumo
 
-<YouTubeVideo
-  videoId="lJr_5bIjEPs"
-  title="Aula 1: conceitos básicos de sistemas elétricos para motorhome"
+1. **Tensão (V)** é a pressão, **corrente (A)** é a vazão, **potência (W)** é o trabalho feito a cada instante e **energia (Wh)** é a potência ao longo do tempo.
+2. O motorhome é **off grid**: produz a própria energia e guarda em bateria.
+3. A bateria da casa precisa ser de **ciclo profundo**, feita para descarregar e recarregar muitas vezes.
+4. Quanto mais fundo você descarrega, **menos ciclos** a bateria dura.
+5. Aparelhos em **12 V** gastam menos, porque não passam pela perda do inversor.
+
+## Volts, ampères, watts e watts-hora sem mistério
+
+Imagine uma caixa-d'água no alto da casa. Quanto mais alta a caixa, mais pressão no cano: essa é a **tensão**. A água que passa pelo cano a cada segundo é a **corrente**. A força com que ela gira uma roda é a **potência**. E a água guardada na caixa é a **energia**.
+
+<WaterAnalogy />
+
+A comparação também explica por que os cabos do motorhome são grossos. Em 12 V a "pressão" é baixa, e para entregar a mesma potência é preciso muito mais vazão. Um aparelho de 600 W puxa menos de 5 A em uma tomada de 127 V e 50 A em uma bateria de 12 V.
+
+<Callout type="formula" title="As três contas que você vai usar sempre">
+W = V × A &nbsp;·&nbsp; Wh = W × horas &nbsp;·&nbsp; Ah = Wh ÷ V
+
+Exemplo: um climatizador de 60 W em 12 V puxa 60 ÷ 12 = 5 A. Ligado por 4 horas, gasta 60 × 4 = 240 Wh, ou 240 ÷ 12 = 20 Ah da bateria.
+</Callout>
+
+<Calculator type="units" />
+
+## Off grid: a sua casa longe da rede
+
+Em um sistema **on grid**, os painéis trabalham junto com a rede da rua. O que sobra vai para a rede, e o que falta vem dela. Não é preciso bateria.
+
+Em um sistema **off grid**, não há rede. A energia do dia precisa ser guardada para a noite e para os dias nublados. É o caso de sítios isolados e do seu motorhome, e é por isso que a bateria tem tanto peso no projeto.
+
+## As peças do sistema, do sol à tomada
+
+<SystemDiagram id="basic" />
+
+- **Painel solar (módulo fotovoltaico):** transforma luz em corrente contínua. A tensão e a corrente mudam com o sol, as nuvens e o calor.
+- **Controlador de carga:** fica entre o painel e a bateria. Ajusta a energia que chega e para de carregar na hora certa.
+- **Bateria:** guarda a energia. É separada da bateria que dá partida no motor.
+- **Inversor:** transforma os 12 V da bateria em 127 V ou 220 V para os aparelhos de tomada.
+- **Cabos, fusíveis e disjuntores:** levam a energia e cortam o circuito quando algo dá errado.
+
+## Bateria de carro ou estacionária?
+
+A bateria **automotiva** entrega muita corrente por poucos segundos, dá a partida e volta a ser carregada pelo motor. Ela quase não descarrega. A bateria **estacionária**, de ciclo profundo, foi feita para alimentar aparelhos por horas.
+
+Mesmo a estacionária não gosta de chegar ao fim. O gráfico mostra quantos ciclos uma bateria estacionária de chumbo-ácido entrega conforme a parte da carga que você usa a cada dia:
+
+<BarChart
+  title="Ciclos de uma bateria estacionária de chumbo-ácido"
+  note="Valores aproximados do gráfico do manual técnico Freedom (2008), a 25 °C. O tempo considera um ciclo por dia. A idade e o calor também encurtam a vida da bateria: o mesmo manual projeta cerca de 4 anos a 25 °C com 20% de descarga."
+  items={[
+    { label: 'Usando 10%', value: 2500, display: '2.500 (6,8 anos)' },
+    { label: 'Usando 20%', value: 1500, display: '1.500 (4,1 anos)' },
+    { label: 'Usando 30%', value: 900, display: '900 (2,5 anos)' },
+    { label: 'Usando 50%', value: 450, display: '450 (1,2 ano)', tone: 'alert' },
+    { label: 'Usando 80%', value: 150, display: '150 (5 meses)', tone: 'alert' },
+  ]}
 />
 
-Antes de calcular qualquer coisa, vale entender o que cada componente faz e por que a motorhome funciona de um jeito diferente de uma casa ligada à rede elétrica.
-
-## Resumo em cinco pontos
-
-1. A nossa casa sobre rodas é off grid: a energia é produzida no próprio veículo e guardada em bateria.
-2. Os painéis geram corrente contínua, e a tensão e a corrente oscilam ao longo do dia com a luz do sol.
-3. O controlador de carga regula a energia antes de entregá-la à bateria e a protege.
-4. A bateria da casa é de ciclo profundo, diferente da bateria do carro.
-5. O inversor converte 12 V em 127 V ou 220 V, mas consome energia mesmo sem carga e perde eficiência na conversão.
-
-## On grid e off grid
-
-No sistema **on grid**, a instalação está ligada à rede elétrica da rua. Os painéis produzem energia e entregam à rede o excedente que a casa não usa.
-
-No sistema **off grid**, não há rede. A energia produzida precisa ser guardada em baterias para ser usada depois. É o caso da motorhome, de casas em áreas rurais sem acesso à rede e de outros sistemas isolados.
-
-## Componentes do sistema
-
-- **Módulo fotovoltaico (painel solar):** converte a luz do sol em energia elétrica. "Foto" vem de luz e "voltaico" vem de tensão elétrica.
-- **Controlador de carga:** regula a tensão e a corrente que chegam da placa e entrega à bateria dentro do limite seguro.
-- **Bateria estacionária:** armazena a energia. Não é a mesma bateria do motor do veículo.
-- **Inversor:** converte a corrente contínua de 12 V em corrente alternada de 127 V ou 220 V.
-- **Cabos, fusíveis e disjuntores:** levam a energia com segurança e protegem cada trecho do circuito.
-
-## Bateria automotiva ou estacionária?
-
-A bateria automotiva foi feita para descarregar uma pequena parte da carga e ser recarregada logo em seguida. A bateria estacionária suporta descargas mais profundas e recargas repetidas.
-
-Por isso, uma bateria automotiva usada como banco da casa e descarregada até quase zero perde vida útil rápido. Mesmo a estacionária não deve ser descarregada até o fim, como uma bateria de celular. Quanto mais profunda a descarga, menos ciclos a bateria entrega.
-
-{/* Pendente de validação antes de publicar: a legenda traz dois números de ciclos para 30% de descarga (cerca de 300 e menos de 1.000) e um prazo de 2,5 anos que não batem entre si. Confirmar com a ficha ou o gráfico do fabricante antes de incluir qualquer número. */}
+A bateria de lítio aguenta descargas bem mais fundas. Comparamos as duas na [aula 4](/pt/motorhomes/curso-sistemas-eletricos/bateria-litio-ou-chumbo/).
 
 ## Corrente contínua e corrente alternada
 
-- **Corrente contínua (CC):** é a que sai dos painéis e está na bateria. Na motorhome, o padrão é 12 V.
-- **Corrente alternada (CA):** é a das tomadas de 127 V ou 220 V. No Brasil, a frequência é de 60 Hz. A tensão de 127 V é a que muita gente chama de 110 V.
+A **corrente contínua (CC)** corre sempre no mesmo sentido e tem positivo e negativo. É a do painel, da bateria e dos aparelhos de 12 V. Inverter os fios pode queimar o aparelho, por isso usamos vermelho para o positivo e preto para o negativo.
 
-A polaridade da bateria importa: inverter o positivo e o negativo pode danificar equipamentos e o próprio sistema. Use a cor dos cabos como referência e confira antes de ligar.
+A **corrente alternada (CA)** muda de sentido o tempo todo. No Brasil, completa 60 ciclos por segundo (60 Hz) e chega às tomadas em 127 V ou 220 V. O "110 V" que muita gente fala é, na prática, 127 V.
 
-{/* Pendente de validação antes de publicar: a legenda diz que a luz pisca 60 vezes por segundo. Com rede de 60 Hz, a lâmpada pisca 120 vezes por segundo, duas vezes por ciclo. Corrigir antes de publicar. */}
+<Callout type="tip" title="Escolha uma tensão só para as tomadas">
+Decida entre 127 V e 220 V antes de comprar inversor e aparelhos e mantenha tudo na mesma tensão. Misturar as duas é o caminho mais curto para queimar um eletrodoméstico.
+</Callout>
 
-## Inversor: quanto e qual escolher
+## Como escolher o inversor
 
-Para escolher o inversor, some a potência de todos os equipamentos de 127 V ou 220 V que vão funcionar ao mesmo tempo. Equipamentos com motor, como micro-ondas e compressores, têm pico de partida acima da potência de trabalho, então a ficha técnica deve ser lida com atenção.
+**1. Some o que funciona junto.** Notebook de 65 W mais TV de 40 W pedem 105 W. Não é preciso somar aparelhos que você nunca liga ao mesmo tempo.
 
-Os inversores podem ser de onda senoidal pura ou de onda quadrada (modificada). A senoidal pura custa mais e é a opção mais segura para motores e eletrônica sensível. A onda modificada pode servir para cargas simples, mas confirme na ficha de cada aparelho.
+**2. Confira o pico de partida.** Geladeiras, bombas e outros aparelhos com motor puxam, por um instante, bem mais do que a potência normal. Micro-ondas também pede folga: a potência anunciada costuma ser a de cozimento, e a consumida, que está na etiqueta, é maior.
 
-Como o inversor consome energia mesmo sem carga e perde eficiência na conversão, o ideal é usar o inversor o menos possível. Sempre que um equipamento funcionar em 12 V, ligue-o direto na bateria.
+**3. Escolha a forma de onda.**
 
-{/* Pendente de validação antes de publicar: a afirmação de que equipamentos com motor ou eletrônica não funcionam bem com onda modificada e a estimativa de consumo do inversor sem carga precisam de fonte (fichas dos fabricantes). */}
+<WaveformDiagram />
 
-## No nosso sistema
+**4. Lembre que ele também consome.** O inversor perde cerca de 15% na conversão e gasta energia mesmo sem nada ligado. Desligue quando não estiver usando.
 
-Na nossa Iveco, a maior parte das cargas funciona em 12 V: iluminação em LED, geladeira convertida para 12 V e bomba d'água. Usamos um inversor pequeno, de 500 W, só para carregar notebooks, a bateria da parafusadeira e o acendimento elétrico do fogão. Essa escolha reduziu a perda de energia na conversão.
+<Callout type="iveco">
+Quase tudo na nossa Iveco funciona em 12 V: iluminação de LED, geladeira convertida, climatizador e bomba-d'água. O inversor de 500 W ficou só para notebooks, bateria da parafusadeira e acendimento do fogão. Sem nenhum aparelho ligado, ele ainda consumia 0,5 A. Em um dia inteiro seriam 12 Ah, ou 144 Wh: um terço do que gastam as luzes e o notebook do exemplo da aula 2.
+</Callout>
 
 ## Erros comuns
 
-- **Comprar bateria automotiva para uso contínuo.** Ela perde vida útil rápido quando descarregada com frequência.
-- **Escolher o inversor só pela potência de trabalho.** Os picos de partida também precisam caber no inversor.
-- **Ligar tudo em 127 V sem necessidade.** Cada conversão consome energia extra.
-- **Inverter a polaridade ao ligar a bateria.** Confira as cores e os terminais antes de fechar o circuito.
+- **Comprar bateria de carro para a casa.** Ela perde capacidade rápido com descarga diária.
+- **Olhar só os Ah.** Compare sempre em Wh: 100 Ah em 24 V guardam o dobro de 100 Ah em 12 V.
+- **Escolher o inversor só pela potência normal.** O pico de partida também precisa caber.
+- **Deixar o inversor ligado o dia todo.** Mesmo parado, ele gasta bateria.
+- **Ligar tudo na tomada por costume.** Se existe versão em 12 V, ela quase sempre compensa.
 
-## Próxima aula
+## Fontes
 
-Na aula 2 calculamos o consumo diário, o banco de baterias e a potência dos painéis solares.
-
-<SeriesLessonList seriesId="sistemas-eletricos-motorhomes" currentLessonId="conceitos-basicos" />
+- [Manual técnico de baterias estacionárias Freedom](https://www.neosolar.com.br/media/pdf/manuais/Freedom_Baterias_Estacionarias_manual_tecnico_pt.pdf): ciclos por profundidade de descarga.
+- [Samlex America: onda senoidal pura e modificada](https://samlexamerica.com/resources-support/faq/pure-sine-wave-versus-modified-sine-wave-inverters/).
+- [Hayama: perguntas frequentes sobre inversores](https://hayama.com.br/perguntas-frequentes/inversores-de-tensao).

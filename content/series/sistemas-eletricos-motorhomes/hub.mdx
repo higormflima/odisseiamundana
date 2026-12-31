@@ -1,73 +1,49 @@
 ---
 series_id: sistemas-eletricos-motorhomes
 youtube_video_id: 1SGVUXVl16s
-title: Curso de sistemas elétricos para motorhome
-description: Curso gratuito sobre sistemas elétricos para motorhome, com seis aulas em vídeo, cheatsheets e checklists em PDF para calcular consumo, bateria e energia solar.
+title: Curso de elétrica para motorhome, grátis
+short_title: Curso de elétrica
+description: Curso gratuito de elétrica para motorhome em 5 aulas, com vídeos, calculadoras e PDFs para dimensionar energia solar, baterias, cabos e fusíveis.
+lead: Aprenda a calcular quanto de energia a sua casa sobre rodas precisa, escolher bateria e painéis e entender cada cabo e cada fusível da instalação. Com vídeos, calculadoras e materiais para imprimir.
+icon: bolt
+share_image: media/series/sistemas-eletricos-motorhomes/curso.jpg
 language: pt
 status: published
+faq:
+  - question: Preciso saber elétrica para acompanhar?
+    answer: Não. A aula 1 começa do zero, com volts, ampères e watts. As contas usam só multiplicação e divisão, e as calculadoras fazem o resto.
+  - question: Posso montar o sistema sozinho depois do curso?
+    answer: O curso ajuda a planejar, comprar e conversar com o instalador. Se você não tem experiência com instalações elétricas, contrate um profissional habilitado para montar, ou pelo menos para revisar, principalmente a parte de 127 V ou 220 V.
+  - question: Vale para van, trailer, ônibus e barco?
+    answer: As contas de consumo, bateria e painéis valem para qualquer sistema fora da rede. Barcos têm exigências próprias contra corrosão e infiltração, que o curso não trata.
+  - question: O curso serve para sistemas de 24 V?
+    answer: Sim. Os exemplos usam 12 V, o mais comum em vans e motorhomes menores, e mostramos o que muda em 24 V. As calculadoras aceitam as duas tensões.
+  - question: O curso e os materiais são gratuitos?
+    answer: Sim. Os vídeos, as páginas, as calculadoras e os PDFs são gratuitos e não pedem cadastro.
 ---
 
-import YouTubeVideo from '../../../src/components/YouTubeVideo.astro';
-import SeriesLessonList from '../../../src/components/SeriesLessonList.astro';
+## Ferramentas para o seu projeto
 
-<YouTubeVideo
-  videoId="1SGVUXVl16s"
-  title="Introdução ao curso de sistemas elétricos para motorhome"
-/>
+- **[Planejador Elétrico](/pt/planejador-eletrico/):** preencha os seus aparelhos e receba a estimativa de bateria, painéis, controlador e inversor, com relatório em PDF e planilha.
+- **[O sistema elétrico da nossa Iveco](/pt/motorhomes/iveco-daily-3510/solar-power/):** o que instalamos, como planejamos e o que hoje não repetiríamos.
 
-Montamos o sistema elétrico da nossa Iveco Daily 35.10 e o usamos durante a viagem pelo Brasil. Este curso reúne as aulas que gravamos sobre o tema, com material de apoio para acompanhar cada uma delas.
+<CoursePhoto name="iveco-paineis-lateral" height={765} alt="Nossa Iveco branca vista do alto, com dois painéis solares no teto e a porta lateral aberta" caption="A nossa Iveco com os dois painéis no teto. É dela que saem os exemplos marcados em azul nas aulas." />
 
-Se você não tem experiência com instalações elétricas, contrate um profissional para a instalação. O curso ajuda a entender o sistema e a fazer a conta, mas não substitui o projeto nem a montagem feita por quem está habilitado.
-
-## O que você vai aprender
-
-Ao final das seis aulas, você saberá calcular o consumo diário da sua casa sobre rodas, dimensionar o banco de baterias e os painéis solares, entender a função do controlador e do inversor e conhecer os cuidados básicos de instalação.
-
-O curso tem cerca de 1h13 de vídeo, distribuído em seis aulas.
-
-## Trilha de estudo
-
-Siga a ordem: cada aula usa conceitos da anterior.
-
-<SeriesLessonList seriesId="sistemas-eletricos-motorhomes" />
-
-## Ferramentas
-
-- [Planejador Elétrico](/pt/planejador-eletrico/): faz a conta descrita na aula de dimensionamento e gera relatório em PDF e planilha. O resultado é uma estimativa de planejamento, não um projeto executivo.
-- [Sistema fotovoltaico da nossa Iveco](/pt/motorhomes/iveco-daily-3510/solar-power/): mostra como o sistema foi montado na prática.
-
-{/* Pendente de revisão: confirmar se o link do Planejador deve ficar nesta seção ou apenas na aula 2. */}
+<Callout type="danger" title="Antes de mexer em qualquer fio">
+Uma bateria de 12 V não costuma dar choque, mas um curto nela derrete ferramentas e começa incêndios. Já as tomadas de 127 V ou 220 V podem matar. Se você não tem experiência, contrate um profissional habilitado.
+</Callout>
 
 ## Glossário
 
-- **Ah (ampère-hora):** unidade da capacidade da bateria. Para virar energia, multiplique pela tensão: 100 Ah em 12 V equivalem a 1.200 Wh.
-- **Wh (watt-hora):** unidade de energia. É a potência em watts multiplicada pelo tempo de uso em horas.
-- **BMS:** sistema que monitora a bateria e a protege contra sobrecarga, sobredescarga e curto-circuito.
-- **DoD (profundidade de descarga):** parcela da capacidade usada antes de recarregar a bateria.
-- **DC-DC:** conversor de corrente contínua usado, por exemplo, para carregar a bateria de serviço a partir do motor do veículo de forma controlada.
-- **HSP (horas de sol pleno):** energia solar de um dia expressa em horas de sol a 1.000 W/m². Varia com a região e a estação.
-- **MPPT:** controlador que busca o ponto de máxima potência do painel solar.
-- **PWM:** controlador mais simples, que em geral aproveita menos a energia do painel do que o MPPT.
-
-## Perguntas frequentes
-
-### Preciso ser eletricista para montar o sistema?
-
-Se você não tem experiência com instalações elétricas, recomendamos contratar um profissional. O curso ajuda a entender o sistema, mas a instalação deve ser feita ou revisada por quem está habilitado.
-
-### Ah e Wh são a mesma coisa?
-
-Não. Ah mede a capacidade de corrente da bateria; Wh mede energia. Para converter, multiplique a capacidade em Ah pela tensão do banco.
-
-### O Planejador Elétrico substitui um projeto?
-
-Não. Ele faz um pré-dimensionamento com os dados informados e mostra as premissas, que podem ser editadas. Para a instalação, consulte um profissional.
-
-{/* Pendente de revisão: perguntas adicionais (ex.: LiFePO4 ou chumbo-ácido) só depois da revisão das aulas 4 e 5. */}
-
-## Material para baixar
-
-A aula de dimensionamento traz um cheatsheet e um checklist em PDF para imprimir e levar para a bancada ou para a conversa com o instalador.
-
-- [Cheatsheet: dimensionamento de energia solar (PDF)](/downloads/series/sistemas-eletricos-motorhomes/dimensionamento-energia-solar-cheatsheet.pdf)
-- [Checklist: dados para dimensionar (PDF)](/downloads/series/sistemas-eletricos-motorhomes/dimensionamento-energia-solar-checklist.pdf)
+- **Ah (ampère-hora):** capacidade da bateria. Multiplicada pela tensão, vira energia: 100 Ah em 12 V são 1.200 Wh.
+- **BMS:** circuito que protege a bateria de lítio contra sobrecarga, descarga excessiva, curto e temperatura fora da faixa.
+- **DC-DC:** carregador que usa a energia do alternador para carregar a bateria da casa com o motor ligado.
+- **DoD (profundidade de descarga):** parte da capacidade usada antes de recarregar.
+- **DR:** dispositivo que corta a energia ao detectar fuga de corrente. Protege pessoas contra choque.
+- **HSP (horas de sol pleno):** a energia solar de um dia inteiro, expressa em horas de sol forte (1.000 W/m²).
+- **MPPT:** controlador que ajusta tensão e corrente para tirar o máximo do painel.
+- **PWM:** controlador mais simples e barato, que aproveita menos a energia do painel.
+- **Shunt:** peça instalada no negativo da bateria que mede tudo o que entra e sai. É o que faz um monitor de bateria ser confiável.
+- **Voc:** tensão do painel sem nada ligado. É a mais alta que ele produz e sobe no frio.
+- **Wh (watt-hora):** energia. Um aparelho de 50 W ligado por 4 horas gasta 200 Wh.
+- **Wp (watt-pico):** potência do painel em condição de laboratório. No teto, ele entrega menos.

@@ -2,99 +2,183 @@
 series_id: sistemas-eletricos-motorhomes
 lesson_id: instalacao-fios-protecao
 youtube_video_id: mYXe20BrcvQ
-title: Instalação elétrica de motorhome, fios e proteções
-description: Cuidados de fiação, bitola e proteção na instalação elétrica de motorhome, com revisão técnica por profissional habilitado.
+title: "Instalação elétrica de motorhome: fios e fusíveis"
+short_title: Instalação, fios e fusíveis
+description: "Painéis em série ou paralelo, controlador MPPT, bitola dos cabos, fusíveis e ordem de ligação na elétrica do motorhome, com calculadoras."
+lead: "Uma instalação segura depende de três escolhas: painéis ligados dentro do limite do controlador, cabos grossos o bastante para a corrente e a distância, e um fusível em cada circuito para proteger o cabo. Comece planejando os pontos antes de fechar as paredes."
+icon: cable
+share_image: media/series/sistemas-eletricos-motorhomes/instalacao-fios-protecao.jpg
 language: pt
 status: published
+technical_review: approved
 sort_order: 3
+faq:
+  - question: É melhor ligar os painéis em série ou em paralelo?
+    answer: Se houver risco de sombra em um dos painéis ou o controlador tiver limite de tensão baixo, prefira paralelo. Se o cabo até o controlador for longo e o controlador aceitar a tensão no frio, a série reduz a corrente e permite cabo mais fino. A potência total é a mesma.
+  - question: Posso usar disjuntor residencial no circuito de 12 V?
+    answer: Não. O disjuntor residencial é feito para corrente alternada e pode não interromper um arco em corrente contínua. Use disjuntor próprio para corrente contínua, com tensão compatível, ou fusível.
+  - question: Qual cabo usar para a geladeira de 12 V?
+    answer: Para 7 A a 5 metros de distância, a conta dá 6 mm². Com 1,5 mm² o cabo até suporta a corrente, mas a geladeira receberia mais de 1 V a menos e poderia desligar antes da hora.
+  - question: O fusível protege o aparelho ou o cabo?
+    answer: O cabo. Se houver um curto, o fusível abre antes que o fio esquente a ponto de pegar fogo. Por isso ele fica perto da bateria e nunca pode ser maior do que o cabo suporta.
+  - question: Onde ligo o inversor?
+    answer: Direto na bateria ou no barramento principal, com fusível próprio e cabo curto. A saída de carga do controlador não foi feita para a corrente do inversor.
 ---
 
-import YouTubeVideo from '../../../../src/components/YouTubeVideo.astro';
-import SeriesLessonList from '../../../../src/components/SeriesLessonList.astro';
+## Em resumo
 
-<YouTubeVideo
-  videoId="mYXe20BrcvQ"
-  title="Aula 3: instalação elétrica de motorhome, fios e proteções"
-/>
+1. **Planeje antes de fechar as paredes:** pontos, passagem dos cabos e lugar dos equipamentos.
+2. **Série soma tensão, paralelo soma corrente.** A potência é a mesma.
+3. **O frio aumenta a tensão do painel.** Confira a Voc no frio contra o limite do controlador.
+4. **Em 12 V, a distância manda na bitola.** Calcule a queda de tensão, não só a corrente.
+5. **Um fusível por circuito**, perto da bateria e nunca maior do que o cabo suporta.
 
-Esta aula mostra como ligar os painéis, o controlador, a bateria e as cargas, e como escolher fios e proteções. Ela descreve a lógica da instalação, mas não substitui o projeto revisado por um profissional habilitado.
+<Callout type="danger" title="Até onde ir por conta própria">
+Esta aula explica a lógica para você planejar, comprar e conferir. Se você não tem experiência, deixe a montagem com um profissional habilitado. Isso vale em dobro para tomadas de 127 V ou 220 V.
+</Callout>
 
-{/* RASCUNHO: revisão técnica obrigatória antes de publicar. Validar com profissional habilitado: proteção de corrente contínua, dimensionamento de fusíveis e disjuntores, e os alertas de segurança desta aula. */}
+## Antes do primeiro furo: planeje os pontos
 
-## Resumo em cinco pontos
+A elétrica entra depois da estrutura e antes do revestimento. Com as paredes fechadas, cada cabo esquecido vira um buraco.
 
-1. Ligar painéis em série soma a tensão; em paralelo, soma a corrente. Em ambos os casos, a potência total é a mesma.
-2. Confira a tensão do arranjo: ela precisa passar da tensão de carga da bateria e ficar abaixo do limite de entrada do controlador.
-3. Prefira controlador MPPT, que aproveita melhor a energia dos painéis.
-4. Escolha a bitola do fio pela corrente e pela distância. Quanto mais longe, mais grosso o fio.
-5. Proteja cada trecho do circuito com fusível ou disjuntor específico para corrente contínua.
+- Desenhe a planta e marque luzes, tomadas, interruptores, bomba, geladeira e climatizador.
+- Junte bateria, controlador, inversor e quadro no mesmo lugar, com cabos curtos e boa ventilação. O manual do nosso controlador pede 15 cm livres acima e abaixo.
+- Deixe o visor do controlador ou do monitor à vista. Você vai olhar para ele todo dia.
+- Passe os cabos em eletroduto ou use cabo PP. Nunca deixe fio encostado em quina de metal.
+- Deixe sobra em cada ponta e isole as pontas soltas.
+- Vermelho para o positivo, preto para o negativo e uma **etiqueta em cada cabo**. Temos um modelo pronto nos materiais desta aula.
 
-## Ligação dos painéis
+<Callout type="iveco">
+Passamos os cabos de 7 spots, 2 fitas de LED e 3 tomadas antes de fechar as paredes. Dos painéis até o controlador, descemos dois cabos de 6 mm². Bateria e conexões ficaram juntas no bagageiro, sob a cama.
+</Callout>
 
-Quando há um painel, basta levar o positivo e o negativo ao controlador. Com dois ou mais painéis, existem duas opções:
+<CoursePhoto name="iveco-bateria-no-bagageiro" height={1020} alt="Bateria vermelha presa com fitas metálicas no bagageiro, com os cabos descendo pela parede" caption="A bateria da nossa casa no bagageiro, sob a cama: presa com fitas metálicas e com os cabos chegando pela parede." />
 
-- **Em série:** o positivo de um painel vai ao negativo do outro. A tensão soma e a corrente se mantém.
-- **Em paralelo:** todos os positivos se juntam e todos os negativos se juntam. A tensão se mantém e a corrente soma.
+## Painéis em série ou em paralelo?
 
-Na nossa instalação, usamos dois painéis de 275 W em paralelo. Com tensão de trabalho de 30,8 V e corrente de 8,88 A por painel, o conjunto ficou com cerca de 30,8 V e 17,76 A. Em série, o mesmo conjunto teria cerca de 61,6 V e 8,88 A.
+<SeriesParallelDiagram />
 
-Dois limites precisam ser respeitados:
+| | Em série | Em paralelo |
+|---|---|---|
+| O que soma | tensão | corrente |
+| Cabo até o controlador | mais fino | mais grosso |
+| Sombra em um painel | prejudica o conjunto | prejudica menos os outros |
+| Principal cuidado | não passar do limite de tensão no frio | não passar do limite de corrente |
 
-- A tensão do arranjo precisa ser maior que a tensão de carga da bateria. Para bateria de 12 V, a referência é cerca de 14,4 V; para 24 V, cerca de 28,8 V.
-- A tensão do arranjo não pode passar do limite de entrada do controlador, informado na ficha técnica.
+Duas condições precisam ser atendidas nos dois casos:
 
-{/* Pendente de validação antes de publicar: conferir tensão de trabalho e corrente dos painéis com a ficha técnica do modelo, e os limites de tensão de carga citados. */}
+- **Tensão mínima:** acima da tensão de carga da bateria, perto de 14,4 V em um banco de 12 V e 28,8 V em um de 24 V. Controladores MPPT pedem ainda alguns volts de sobra.
+- **Tensão máxima:** a tensão em circuito aberto (**Voc**), corrigida para o dia mais frio, precisa ficar abaixo do limite do controlador.
 
-## Controlador de carga
+A segunda condição é a que mais queima equipamento. O painel frio produz mais tensão. Dois painéis de 38,0 V em série somam 76,0 V na etiqueta, mas chegam a 81,9 V a 0 °C e 84,2 V a −10 °C. Com três em série, passariam dos 100 V que o nosso controlador aceita.
 
-Há dois tipos. O **PWM** é mais simples e barato, mas aproveita menos a energia do painel. O **MPPT** busca o ponto de máxima potência do painel e aproveita melhor a energia gerada.
+<Calculator type="panels" />
 
-Cada controlador tem um limite de potência de painel. Se o arranjo ultrapassar esse limite, a energia excedente não é aproveitada em boa parte do dia. Nós usamos um controlador de 30 A com painéis que passavam do limite de potência dele, e a diferença aparecia nos dias de sol forte. Se o orçamento permitir, escolha um controlador compatível com o arranjo.
+<Callout type="tip" title="Uma receita simples que funciona">
+Use painéis iguais, do mesmo fabricante, ligados em paralelo, com um MPPT de potência maior que a soma deles. Com três ou mais painéis em paralelo, cada um precisa do próprio fusível, no valor máximo indicado na etiqueta.
+</Callout>
 
-{/* Pendente de validação antes de publicar: o limite de potência do controlador de 30 A (390 W em 12 V e 780 W em 24 V) precisa ser conferido na ficha do modelo instalado. */}
+<CoursePhoto name="iveco-paineis-instalados" height={906} alt="Dois painéis solares lado a lado, fixados em um suporte sobre o teto branco da nossa Iveco" caption="Os nossos dois painéis iguais, ligados em paralelo e fixados no suporte que construímos para o teto." />
 
-Um controlador típico tem seis bornes: dois para os painéis, dois para a bateria e dois para as cargas. As cargas são as luzes, a geladeira, o climatizador e a bomba d'água.
+## Como escolher o controlador
 
-O inversor puxa corrente alta e não deve ficar ligado às cargas do controlador. Ligue o inversor direto na bateria, com proteção próxima a ela.
+**MPPT ou PWM?** O PWM é barato e puxa a tensão do painel para perto da tensão da bateria, desperdiçando parte da potência. O MPPT converte a tensão que sobra em corrente. Com espaço contado no teto, compensa.
 
-{/* Pendente de validação antes de publicar: a orientação de ligar o inversor direto na bateria precisa de confirmação com o manual do controlador e do inversor. */}
+Na ficha do controlador, confira três números:
 
-## Bateria: série e paralelo
+1. **Tensão máxima de entrada**, comparada à Voc no frio.
+2. **Corrente ou potência de carga.** Um controlador de 30 A entrega cerca de 390 W em 12 V e 780 W em 24 V.
+3. **Potência máxima dos painéis**, que alguns fabricantes permitem ser maior do que a de carga.
 
-Com uma bateria, o sistema fica em 12 V. Com duas ou mais, é possível ligar em paralelo, mantendo 12 V e somando a capacidade, ou em série, subindo a tensão para 24 V.
+<Callout type="iveco">
+Ligamos 550 Wp em um controlador que aproveita até 390 W em 12 V. O manual permite, mas, com sol forte, a diferença se perdia. A folga ajudava em dias nublados e com sol baixo. Com mais orçamento, teríamos escolhido um controlador maior.
+</Callout>
 
-Um banco em 24 V permite fios mais finos, porque a mesma potência circula com menos corrente. Também amplia o limite de potência do controlador. Em contrapartida, os equipamentos precisam ser de 24 V, o que é mais difícil de encontrar. Nós deixamos o sistema em 12 V, porque tínhamos uma bateria.
+## 12 V ou 24 V?
 
-## Fios e bitolas
+Duas baterias iguais podem ser ligadas em paralelo, para somar capacidade em 12 V, ou em série, para formar 24 V. Em 24 V a corrente cai pela metade. Os cabos ficam mais finos e o mesmo controlador aproveita o dobro da potência.
 
-A bitola do fio depende de duas coisas: a corrente que passa por ele e a distância entre os pontos ligados. Para equipamentos, calcule a corrente como potência dividida pela tensão. Por exemplo, um inversor de 500 W em 12 V puxa cerca de 42 A da bateria. Confira na tabela de bitolas para corrente contínua o diâmetro que corresponde a essa corrente e ao comprimento do trecho.
+O problema é achar luzes, bomba e geladeira em 24 V. Para vans e motorhomes pequenos, 12 V é mais prático. Em ônibus e caminhões, que já são de 24 V, vale estudar a opção.
 
-Fio fino demais para a corrente esquenta e pode causar incêndio. Por isso, quando um trecho é longo, use fio mais grosso e reduza o comprimento sempre que possível.
+## Qual bitola de cabo usar
 
-## Proteção dos circuitos
+O cabo precisa passar em **dois testes**, e a bitola certa é a maior entre os dois:
 
-Cada trecho do sistema deve ter fusível ou disjuntor: entre os painéis e o controlador, entre a bateria e o controlador, e entre o controlador e as cargas. O valor deve ficar um pouco acima da corrente normal do trecho. Se ficar igual à corrente, o dispositivo desarma ou queima sem necessidade.
+1. **Corrente:** o fio não pode esquentar além do que a isolação aguenta.
+2. **Queda de tensão:** o aparelho precisa receber tensão suficiente. A meta é perder no máximo 2,5%, ou 0,3 V em 12 V.
 
-O disjuntor pode ser rearmado; o fusível precisa ser trocado depois de queimar. Os disjuntores de uso residencial são para corrente alternada e não devem ser usados no circuito de corrente contínua. Para esse circuito, use disjuntor específico para corrente contínua ou fusível. Na nossa instalação, o fusível entre a bateria e o controlador é a proteção mais importante.
+<Callout type="formula" title="Queda de tensão em cabo de cobre">
+Queda (V) = 0,0206 × 2 × distância (m) × corrente (A) ÷ bitola (mm²)
 
-{/* Pendente de validação antes de publicar: a regra de uso de disjuntor de corrente contínua e a escolha do fusível como proteção principal precisam de revisão técnica. Não incluir o caso de uso indevido de disjuntor de corrente alternada no circuito de corrente contínua. */}
+Geladeira de 7 A a 5 m: com 1,5 mm², a queda é de 0,96 V, ou 8%. Com 6 mm², cai para 0,24 V, ou 2%.
+</Callout>
 
-## Erros comuns e alertas de segurança
+No exemplo da geladeira, a corrente sozinha aceitaria um cabo de 1,5 mm². Quem pede 6 mm² é a distância. Em 24 V, a mesma geladeira ficaria bem com 1,5 mm².
 
-- **Misturar painéis de tamanhos ou fabricantes diferentes.** Use painéis iguais para evitar desequilíbrio entre eles.
-- **Usar fio fino em trecho longo.** O fio esquenta e pode causar incêndio.
-- **Inverter a polaridade.** Confira positivo e negativo antes de energizar.
-- **Usar disjuntor de corrente alternada em corrente contínua.** A proteção pode não atuar na corrente correta.
-- **Instalar sem proteção.** Cada trecho precisa de fusível ou disjuntor.
+<Calculator type="cable" />
 
-Se você não tem experiência com eletricidade, contrate um profissional para revisar o projeto e fazer a instalação.
+Não esqueça o lado da bateria: com MPPT, a corrente **depois** do controlador é maior que a dos painéis, porque a tensão baixa e a potência se mantém. Dimensione esse trecho pela corrente máxima do controlador.
+
+## Fusíveis e disjuntores: um para cada trecho
+
+<SystemDiagram id="basic" />
+
+O valor do fusível fica entre dois limites: **acima** da corrente normal, com folga perto de 25% para não queimar à toa, e **abaixo** da corrente que o cabo suporta. Se não houver valor que caiba entre os dois, engrosse o cabo.
+
+| Trecho do exemplo | Corrente | Distância | Cabo | Proteção |
+|---|---|---|---|---|
+| Painéis → controlador (2 × 275 Wp em paralelo) | 17,8 A | 2 m | 6 mm² | 25 A, própria para CC |
+| Controlador de 30 A → bateria | 30 A | 1 m | 10 mm² | 40 A |
+| Bateria → inversor de 500 W | 49 A | 1 m | 16 mm² | 60 A |
+| Quadro → geladeira de 7 A | 7 A | 5 m | 6 mm² | 10 A |
+| Quadro → bomba de 75 W | 6,3 A | 4 m | 4 mm² | 10 A |
+| Quadro → 7 spots de LED | 1,8 A | 6 m | 1,5 mm² | 5 A |
+
+Os valores são um exemplo calculado para 12 V, cabos de cobre em ambiente de até 40 °C e queda de 2,5%. A corrente do inversor já inclui a perda de 15%. Quando o manual do aparelho indicar cabo ou fusível, **siga o manual**.
+
+- **Fusível:** barato e confiável. Queimou, troca. É a melhor proteção para o positivo da bateria, instalado o mais perto possível do polo.
+- **Disjuntor para corrente contínua:** pode ser rearmado e serve de chave para manutenção. Confira a tensão máxima e se existe lado certo para ligar.
+
+<Callout type="danger" title="Não repita o que fizemos">
+Na nossa Iveco usamos disjuntores residenciais, de corrente alternada, em parte do circuito de 12 V. Escolhemos pelo preço e para ter uma chave, sabendo que não protegeriam direito. Em corrente contínua o arco não se apaga sozinho, e um disjuntor inadequado pode pegar fogo em vez de desligar.
+</Callout>
+
+## Terminais, torque e vibração
+
+Um motorhome é uma casa que passa por um terremoto a cada estrada de terra. Boa parte dos problemas aparece nas conexões, não nos equipamentos.
+
+- Crimpe terminais com a ferramenta certa e puxe para testar.
+- Aperte os parafusos com o torque do manual e reaperte depois dos primeiros quilômetros.
+- Fixe os cabos a cada palmo e deixe uma pequena folga junto dos equipamentos.
+- Use passa-fio de borracha em todo furo de chapa.
+- Proteja os polos da bateria com capa isolante.
+
+## Ordem para ligar e desligar
+
+O controlador reconhece a tensão do sistema pela bateria. Por isso ela vem primeiro:
+
+1. Deixe **todos os fusíveis e disjuntores abertos** e confira as polaridades com o multímetro.
+2. Ligue a **bateria** ao controlador.
+3. Ligue as **cargas de 12 V**.
+4. Ligue os **painéis**.
+5. Feche a proteção da bateria, veja se o controlador acende e só então feche cargas e painéis.
+6. Ligue o **inversor** por último, sem nada nas tomadas.
+
+Para desligar, faça o caminho contrário: painéis, cargas e bateria. Cubra os painéis ou trabalhe sem sol, porque **painel iluminado está sempre energizado**.
+
+## Erros comuns
+
+- **Escolher o cabo só pela corrente** e perder tensão no caminho.
+- **Ignorar o frio** ao ligar painéis em série.
+- **Pôr um fusível maior porque o antigo queimava.** O cabo passa a ser o fusível.
+- **Misturar painéis diferentes** no mesmo conjunto.
+- **Ligar o inversor na saída de carga do controlador.**
+- **Fechar a parede sem fotografar os cabos.** Uma foto economiza horas anos depois.
 
 ## Fontes
 
-{/* Pendente: fichas técnicas dos painéis e do controlador; tabela de bitolas para corrente contínua; referência normativa a ser escolhida com profissional habilitado. */}
-
-## Próxima aula
-
-Na aula 4 comparamos baterias de lítio e de chumbo-ácido e o efeito da profundidade de descarga na vida útil.
-
-<SeriesLessonList seriesId="sistemas-eletricos-motorhomes" currentLessonId="instalacao-fios-protecao" />
+- [Manual do controlador Epever TRIRON](https://www.epever.com/upload/cert/file/1811/TRIRON-SMS-EL-V1.2.pdf): limites, ordem de ligação, fusível e ventilação.
+- [Ficha do painel Canadian Solar CS6K-275P](https://natec.com/wp-content/uploads/2016/10/Datasheet_Canadian_Solar_CS6K-P.pdf): tensões, correntes e coeficiente de temperatura.
+- Victron Energy, Wiring Unlimited: [teoria](https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/theory.html) e [cabos em corrente contínua](https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/dc-wiring.html).
+- ABNT NBR 5410:2004, tabelas 36 e 40: corrente nos cabos e correção por temperatura.
+- ABNT NBR 16690:2019: proteção em corrente contínua de arranjos fotovoltaicos.

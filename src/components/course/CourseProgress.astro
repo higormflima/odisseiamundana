@@ -1,0 +1,30 @@
+---
+import CourseIcon from './CourseIcon.astro';
+
+// Progresso guardado só no navegador do visitante. Sem JavaScript, o bloco não aparece.
+interface Props {
+  lessonIds: string[];
+  /** Aula atual: mostra o botão de concluir. Sem ela, mostra apenas o andamento. */
+  lessonId?: string;
+}
+
+const { lessonIds, lessonId } = Astro.props;
+---
+
+<div class="course-progress" data-course-progress data-lessons={lessonIds.join(' ')} data-lesson={lessonId} hidden data-pagefind-ignore>
+  {lessonId && (
+    <button class="course-button" type="button" aria-pressed="false" data-progress-toggle>
+      <CourseIcon name="check" size={18} /> <span data-progress-label>Marcar aula como concluída</span>
+    </button>
+  )}
+  <div>
+    <p data-progress-text role="status"></p>
+    <progress max={lessonIds.length} value="0" aria-label="Aulas concluídas" data-progress-bar></progress>
+  </div>
+</div>
+
+<script>
+  import { initCourseProgress } from '../../scripts/courseProgress.ts';
+
+  initCourseProgress();
+</script>

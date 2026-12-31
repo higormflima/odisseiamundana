@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { supportChannels, visibleSupportChannels } from '../src/lib/support.ts';
 
@@ -37,4 +38,15 @@ test('configuração publicada é válida, exibe o Pix e mantém o GitHub Sponso
   const visible = visibleSupportChannels(supportChannels);
   assert.ok(visible.pix);
   assert.equal(visible.githubSponsorsUrl, undefined);
+});
+
+test('scripts entregues sem conversão pelo Astro não usam sintaxe TypeScript', async () => {
+  const src = new URL('../src/', import.meta.url);
+  const files = (await readdir(src, { recursive: true })).filter((name) => name.endsWith('.astro'));
+  for (const name of files) {
+    const source = await readFile(new URL(name.replaceAll('\\', '/'), src), 'utf8');
+    for (const [, code] of source.matchAll(/<script[^>]*(?:define:vars|is:inline)[^>]*>([\s\S]*?)<\/script>/g)) {
+      assert.doesNotMatch(code, /querySelector(?:All)?<|\bas HTML\w+|: (?:string|number|HTML\w+)\b/, name);
+    }
+  }
 });

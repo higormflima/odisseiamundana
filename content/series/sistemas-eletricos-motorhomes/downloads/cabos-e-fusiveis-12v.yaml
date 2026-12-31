@@ -1,0 +1,54 @@
+# Fonte editorial das tabelas de cabos e fusíveis (M4). As tabelas são calculadas por src/lib/series/calculators.ts.
+series_id: sistemas-eletricos-motorhomes
+material_id: cabos-e-fusiveis
+title: Cabos e fusíveis em 12 V
+summary: Bitola por corrente e distância, corrente máxima de cada cabo e exemplos de fusível por trecho.
+file_name: cabos-e-fusiveis-12v.pdf
+kind: table
+pages: 2
+lesson_ids: [instalacao-fios-protecao]
+sort_order: 4
+technical_review: approved
+revised: 2026-12-31
+sections:
+  - heading: Até que distância cada cabo serve
+    blocks:
+      - { type: text, text: "Procure a corrente do circuito na linha e ande para a direita até achar uma distância **igual ou maior** que a sua. O topo da coluna é a bitola. A distância é só de ida: a volta já está na conta." }
+      - { type: length_table, voltage: 12, currents: [2, 5, 7, 10, 15, 20, 30, 40, 50, 60, 80, 100], sections: [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50] }
+      - { type: text, small: true, text: "Metros de ida em 12 V com queda de até 2,5% (0,3 V), cobre a 70 °C. Traço: a corrente passa do limite do cabo a 30 °C. Em 24 V, as distâncias dobram para a mesma corrente." }
+      - { type: formula, title: Para outros valores, formula: "Bitola (mm²) = 0,0206 × 2 × metros × ampères ÷ queda em volts", note: "Geladeira de 7 A a 5 m, com 0,3 V de queda: 0,0206 × 2 × 5 × 7 ÷ 0,3 = 4,8. Use o tamanho comercial acima: 6 mm²." }
+  - heading: Corrente máxima de cada cabo
+    blocks:
+      - { type: ampacity_table, sections: [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95] }
+      - { type: text, small: true, text: "NBR 5410:2004, tabelas 36 e 40: cobre, isolação de PVC, dois condutores em eletroduto. Vários circuitos no mesmo eletroduto exigem redução adicional." }
+  - heading: Como escolher o fusível
+    page_break: true
+    blocks:
+      - type: steps
+        items:
+          - "Calcule a corrente do circuito: potência ÷ tensão. No inversor, divida também por 0,85."
+          - "Multiplique por 1,25 e suba para o próximo valor comercial."
+          - "Confira se o valor é **menor** que a corrente máxima do cabo na temperatura do local. Se não for, engrosse o cabo."
+          - "Se o manual do aparelho indicar outro valor, siga o manual."
+      - type: table
+        columns: [Trecho, Corrente, Distância, Cabo, Proteção]
+        widths: [40, 14, 14, 14, 18]
+        rows:
+          - ["Painéis → controlador (2 × 275 Wp em paralelo)", "17,8 A", "2 m", "6 mm²", "25 A, para CC"]
+          - ["Controlador de 30 A → bateria", "30 A", "1 m", "10 mm²", "40 A"]
+          - ["Bateria → inversor de 500 W", "49 A", "1 m", "16 mm²", "60 A"]
+          - ["Quadro → geladeira de 7 A", "7 A", "5 m", "6 mm²", "10 A"]
+          - ["Quadro → bomba de 75 W", "6,3 A", "4 m", "4 mm²", "10 A"]
+          - ["Quadro → 7 spots de LED", "1,8 A", "6 m", "1,5 mm²", "5 A"]
+      - { type: text, small: true, text: "Exemplo para 12 V, com ambiente de até 40 °C e queda de 2,5%. Não é projeto pronto: refaça com os seus dados." }
+  - heading: Meus circuitos
+    blocks:
+      - type: form_table
+        columns: [Circuito, Corrente (A), Distância (m), Cabo (mm²), Fusível (A)]
+        widths: [40, 15, 15, 15, 15]
+        rows: 8
+      - type: columns
+        left:
+          - { type: callout, tone: danger, title: "Nunca aumente o fusível", text: "Se ele queima, há sobrecarga ou curto. Um fusível maior deixa o cabo esquentar no lugar dele." }
+        right:
+          - { type: callout, tone: danger, title: "Disjuntor de casa não serve em 12 V", text: "Ele é feito para corrente alternada e pode não apagar o arco em corrente contínua." }

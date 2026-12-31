@@ -58,3 +58,10 @@
 
 - Revisar o áudio linha a linha.
 - Validar os itens de segurança elétrica (disjuntores em CC/CA e dimensionamento de proteção) com profissional habilitado.
+
+## Decisões aplicadas na página (2026-12-31)
+
+- O uso de disjuntores residenciais em 12 V aparece como alerta, em relato na primeira pessoa do plural. Aprovado pelo proprietário.
+- A potência de 1170 W não foi publicada; a aula usa os 550 Wp do registro do projeto.
+- Tensões, correntes e limites foram conferidos na ficha do painel e no manual do controlador citados na aula.
+- **Revisão técnica concluída:** o proprietário informou em 2026-12-31 que um eletricista revisou a aula 3 e o PDF “Cabos e fusíveis em 12 V” (`technical_review: approved`). O nome do profissional não foi informado.

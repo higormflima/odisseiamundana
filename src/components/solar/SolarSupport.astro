@@ -1,29 +1,43 @@
 ---
 import { supportChannels, visibleSupportChannels } from '../../lib/support.ts';
+import type { Lang } from '../../i18n/config.ts';
 import { assetPath } from '../../i18n/site.ts';
 import { langFromUrl } from '../../i18n/site.ts';
 import { getSolarText } from '../../i18n/solar.ts';
 
 const channels = visibleSupportChannels(supportChannels);
 const hasChannels = Boolean(channels.pix || channels.githubSponsorsUrl);
+interface Props {
+  lang?: Lang;
+  /** Textos próprios da página; sem eles, valem os do Planejador. */
+  title?: string;
+  intro?: string;
+  qrAlt?: string;
+  /** Nível do título: 3 no Planejador, 2 quando o bloco é uma seção da página. */
+  level?: 2 | 3;
+}
+
 const lang = Astro.props.lang ?? langFromUrl(Astro.url);
 const t = getSolarText(lang);
+const { title = t.supportTitle, intro = t.supportIntro, qrAlt = t.pixAlt, level = 3 } = Astro.props;
+const Title = `h${level}` as 'h2' | 'h3';
+const Channel = `h${level + 1}` as 'h3' | 'h4';
 ---
 
 {hasChannels && (
   <section class="solar-support" aria-labelledby="solar-support-title" data-solar-support>
-    <h3 id="solar-support-title">{t.supportTitle}</h3>
-    <p>{t.supportIntro}</p>
+    <Title id="solar-support-title">{title}</Title>
+    <p>{intro}</p>
     <div class="solar-support-channels">
       {channels.pix && (
         <div class="solar-support-pix">
-          <h4>Pix</h4>
+          <Channel>Pix</Channel>
           {channels.pix.qrImageSrc && (
-            <img src={assetPath(channels.pix.qrImageSrc)} alt={t.pixAlt} width="180" height="180" loading="lazy" />
+            <img src={assetPath(channels.pix.qrImageSrc)} alt={qrAlt} width="180" height="180" loading="lazy" />
           )}
           <p class="solar-field-note">{t.pixHelp}</p>
           <div class="solar-support-actions">
-            <button class="button" type="button" data-copy-pix data-copy-value={channels.pix.copyPasteCode ?? channels.pix.key}>
+            <button class="button" type="button" data-copy-pix data-copy-value={channels.pix.copyPasteCode ?? channels.pix.key} data-copied={t.pixCopied} data-prompt={t.copyPixPrompt}>
               {channels.pix.copyPasteCode ? t.copyPixCode : t.copyPixKey}
             </button>
             {channels.pix.paymentUrl && (
@@ -36,7 +50,7 @@ const t = getSolarText(lang);
       )}
       {channels.githubSponsorsUrl && (
         <div class="solar-support-github">
-          <h4>GitHub Sponsors</h4>
+          <Channel>GitHub Sponsors</Channel>
           <p class="solar-field-note">{t.sponsorHelp}</p>
           <a class="button button-secondary" href={channels.githubSponsorsUrl} target="_blank" rel="noopener noreferrer">{t.supportGithub}</a>
         </div>
@@ -45,17 +59,7 @@ const t = getSolarText(lang);
   </section>
 )}
 
-<script define:vars={{ copied: t.pixCopied, prompt: t.copyPixPrompt }}>
-  const button = document.querySelector<HTMLButtonElement>('[data-copy-pix]');
-  const status = document.querySelector<HTMLElement>('[data-copy-pix-status]');
-  button?.addEventListener('click', async () => {
-    if (!status) return;
-    const value = button.dataset.copyValue ?? '';
-    try {
-      await navigator.clipboard.writeText(value);
-      status.textContent = copied;
-    } catch {
-      window.prompt(prompt, value);
-    }
-  });
+<script>
+  import { initCopyPix } from '../../scripts/copyPix.ts';
+  initCopyPix();
 </script>

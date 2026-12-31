@@ -107,6 +107,32 @@ const seriesPages = defineCollection({
     language: z.enum(['pt', 'en']),
     status: z.enum(['draft', 'reviewed', 'published']),
     sort_order: z.number().int().optional(),
+    /** Nome curto da aula nos cards, na trilha e na navegação. */
+    short_title: z.string().min(1),
+    /** Resposta direta ao tema, exibida na abertura da página. */
+    lead: z.string().min(1),
+    icon: z.enum(['bolt', 'calculator', 'cable', 'battery', 'system']).default('bolt'),
+    share_image: z.string().regex(/^media\/.+\.jpg$/),
+    faq: z.array(z.object({ question: z.string().min(1), answer: z.string().min(1) })).default([]),
+    /** `pending` avisa no build que a página ainda aguarda revisão de eletricista habilitado. */
+    technical_review: z.enum(['not-required', 'pending', 'approved']).default('not-required'),
+  }),
+});
+
+// Materiais em PDF: o mesmo YAML descreve o card no site e o conteúdo gerado por scripts/build-series-pdfs.mjs.
+const seriesMaterials = defineCollection({
+  loader: glob({ pattern: '*/downloads/*.yaml', base: './content/series' }),
+  schema: z.object({
+    series_id: reference('seriesMetadata'),
+    material_id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    title: z.string().min(1),
+    summary: z.string().min(1),
+    file_name: z.string().regex(/^[a-z0-9-]+\.pdf$/),
+    kind: z.enum(['guide', 'checklist', 'diagram', 'table', 'troubleshooting', 'labels', 'worksheet']),
+    pages: z.number().int().positive(),
+    lesson_ids: z.array(z.string()).min(1),
+    sort_order: z.number().int(),
+    technical_review: z.enum(['not-required', 'pending', 'approved']).default('not-required'),
   }),
 });
 
@@ -121,4 +147,5 @@ export const collections = {
   motorhomeSystemPages,
   seriesMetadata,
   seriesPages,
+  seriesMaterials,
 };

@@ -1,30 +1,116 @@
-# Fonte editorial do checklist da aula 2. Rascunho: gerado por scripts/build-series-pdfs.mjs em media/downloads-draft/series/.
-# Use apenas caracteres do Latin-1 (sem ×, ÷, ≈).
-title: Checklist - Dados para dimensionar o sistema solar
+# Fonte editorial do checklist (M2). PDF gerado por scripts/build-series-pdfs.mjs.
+series_id: sistemas-eletricos-motorhomes
+material_id: checklist
+title: Checklist da elétrica do motorhome
+summary: Do levantamento à manutenção, com caixas para marcar e campos para preencher no computador ou à mão.
 file_name: dimensionamento-energia-solar-checklist.pdf
-footer: Odisseia Mundana | odisseiamundana.com
+kind: checklist
+pages: 4
+lesson_ids: [dimensionamento-energia-solar, instalacao-fios-protecao, sistemas-modernos]
+sort_order: 2
+revised: 2026-12-31
 sections:
-  - heading: Consumo
-    items:
-      - "Lista de aparelhos com potência (etiqueta ou medição) e horas de uso por dia."
-      - "Ciclo de funcionamento da geladeira e do climatizador, se houver."
-      - "Potência e consumo em espera do inversor (ficha técnica)."
-  - heading: Tensões e inversor
-    items:
-      - "Tensão do sistema: 12 V ou 24 V."
-      - "Tensão de saída compatível com a região e os aparelhos: 127 V ou 220 V."
-      - "Potência contínua e de pico necessária para os aparelhos em corrente alternada."
-  - heading: Bateria
-    items:
-      - "Tipo de bateria: LiFePO4, chumbo-ácido ou AGM."
-      - "Profundidade de descarga e eficiências na ficha do fabricante."
-      - "Dias de autonomia desejados."
-  - heading: Painéis e local
-    items:
-      - "HSP do mês de pior irradiação (CRESESB SunData)."
-      - "Área disponível no teto e inclinação possível."
-      - "Sombras de antenas, claraboias e ar-condicionado."
-  - heading: Controlador
-    items:
-      - "Tipo de controlador (MPPT ou PWM) e corrente máxima."
-      - "Tensão máxima de circuito aberto suportada pelo controlador, para o arranjo de painéis escolhido."
+  - heading: 1. Meu projeto
+    blocks:
+      - type: fields
+        columns: 3
+        items: [Veículo, Tensão do sistema (V), Tensão das tomadas (V), Pessoas a bordo, Dias sem sol nem tomada, Horas de sol pleno, Área livre no teto (m²), Orçamento (R$), Data]
+  - heading: 2. Lista de aparelhos
+    blocks:
+      - type: form_table
+        columns: [Aparelho, "12 V ou tomada", Potência (W), Quantidade, Horas por dia, Wh por dia]
+        widths: [32, 16, 14, 12, 13, 13]
+        rows: 14
+      - type: fields
+        columns: 3
+        items: ["Total por dia (Wh)", "Bateria necessária (Ah)", "Painéis necessários (Wp)"]
+      - { type: text, small: true, text: "Aparelhos de tomada: divida o Wh por 0,85. Bateria: total × dias ÷ descarga ÷ tensão. Painéis: total ÷ (horas de sol × 0,7)." }
+  - heading: 3. Antes de comprar
+    page_break: true
+    blocks:
+      - type: checklist
+        items:
+          - "Medi o teto e desenhei os painéis, longe da sombra de claraboia, antena e climatizador."
+          - "A tensão dos painéis **no frio** (Voc corrigida) fica abaixo do limite do controlador."
+          - "A corrente de carga do controlador atende à potência dos painéis na tensão da minha bateria."
+          - "O controlador e os carregadores têm perfil para o meu tipo de bateria."
+          - "A corrente contínua da bateria (ou do BMS) é maior que a corrente máxima do inversor."
+          - "O inversor aguenta o pico de partida e tem a forma de onda certa para os meus aparelhos."
+          - "Inversor, tomadas e aparelhos usam a **mesma tensão**: 127 V ou 220 V."
+          - "Calculei a bitola de cada cabo pela corrente **e** pela distância."
+          - "Os fusíveis e disjuntores de 12 V são próprios para corrente contínua."
+          - "Somei o peso de baterias, painéis e cabos à carga do veículo."
+          - "Guardei os manuais e as fichas técnicas de tudo."
+      - type: form_table
+        columns: [Item, Marca e modelo, Dado principal, Preço, Loja e data]
+        widths: [18, 28, 20, 14, 20]
+        first_column: [Bateria, Painéis, Controlador, Inversor, DC-DC, Carregador, Quadro e fusíveis, Monitor com shunt, Cabos e terminais, Suportes e vedação, Mão de obra]
+      - { type: notes, title: Dúvidas para o vendedor ou instalador, height: 48 }
+  - heading: 4. Durante a instalação
+    page_break: true
+    blocks:
+      - type: columns
+        left:
+          - type: checklist
+            title: Antes de fechar as paredes
+            items:
+              - "Planta com todos os pontos marcada na parede."
+              - "Cabos em eletroduto ou PP, longe de quinas de metal."
+              - "Passa-fio de borracha em cada furo de chapa."
+              - "Sobra de cabo em cada ponta, com as pontas isoladas."
+              - "**Etiqueta** nas duas pontas de cada cabo."
+              - "Fotos de todas as paredes abertas."
+          - type: checklist
+            title: Painéis
+            items:
+              - "Suporte fixado na estrutura do veículo."
+              - "Vão de ar sob os painéis."
+              - "Furos do teto vedados e testados com água."
+        right:
+          - type: checklist
+            title: Bateria e quadro
+            items:
+              - "Bateria presa, sem jogo, e ventilada conforme o manual."
+              - "Fusível principal o mais perto possível do polo positivo."
+              - "Um fusível para cada circuito."
+              - "Terminais crimpados com ferramenta e testados com um puxão."
+              - "Parafusos com o torque do manual."
+              - "Polos cobertos com capa isolante."
+          - type: checklist
+            title: Parte de 127 V ou 220 V
+            items:
+              - "Serviço feito ou revisado por eletricista habilitado."
+              - "DR de até 30 mA na entrada externa e nas tomadas."
+              - "Aterramento conferido."
+              - "Transferência que impede rede e inversor juntos."
+      - { type: callout, tone: danger, title: "Painel no sol está sempre energizado", text: "Cubra os painéis ou trabalhe sem sol. Retire anéis e relógio e use ferramentas isoladas perto da bateria." }
+  - heading: 5. Primeira ligação
+    blocks:
+      - type: checklist
+        items:
+          - "Todos os fusíveis e disjuntores **abertos**. Polaridade conferida com multímetro em cada ponto."
+          - "Bateria ligada ao controlador. Proteção fechada. Tensão e tipo de bateria corretos no visor."
+          - "Cargas de 12 V ligadas, um circuito por vez."
+          - "Painéis ligados. O controlador mostra carga."
+          - "Inversor ligado por último, primeiro sem nada nas tomadas."
+          - "Botão de teste do DR funciona."
+          - "Depois de 30 minutos em uso, nenhum cabo, terminal ou fusível quente ao toque."
+      - type: fields
+        columns: 4
+        items: ["Bateria em repouso (V)", "Voc dos painéis (V)", "Tensão na geladeira (V)", "Data"]
+  - heading: 6. Manutenção
+    page_break: true
+    blocks:
+      - type: table
+        columns: [Quando, O que fazer]
+        widths: [24, 76]
+        rows:
+          - ["Depois da 1ª viagem", "Reapertar terminais e conferir fixação de bateria e painéis."]
+          - ["Todo mês", "Limpar os painéis com água e pano macio. Apertar o botão de teste do DR. Olhar o histórico do monitor."]
+          - ["A cada 6 meses", "Procurar oxidação, cabo ressecado e marca de calor. Conferir o nível da solução em baterias que permitem."]
+          - ["Antes de guardar", "Desligar o inversor. Deixar a carga no nível indicado pelo fabricante da bateria e desligar as cargas."]
+      - type: form_table
+        columns: [Data, Quilometragem, O que foi feito, Bateria (V)]
+        widths: [16, 18, 52, 14]
+        rows: 10
+      - { type: notes, title: Anotações, height: 58 }
