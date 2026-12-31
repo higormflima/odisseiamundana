@@ -2,7 +2,7 @@
 
 # Contribuições voluntárias
 
-O Planejador Elétrico mostra, na etapa do relatório, o bloco **"Gostou da ferramenta? Apoie o projeto"**. A configuração fica em `src/lib/support.ts` e o bloco em `src/components/solar/SolarSupport.astro`. Cada canal só aparece quando está ativo e completo; sem nenhum canal, o bloco não é renderizado.
+O Planejador Elétrico mostra, na etapa do relatório, o bloco **"Gostou da ferramenta? Apoie o projeto"**. A página inicial do curso de elétrica mostra o mesmo bloco no fim, com título e texto próprios. A configuração fica em `src/lib/support.ts` e o bloco em `src/components/solar/SolarSupport.astro`. Cada canal só aparece quando está ativo e completo; sem nenhum canal, o bloco não é renderizado.
 
 ## Pix
 

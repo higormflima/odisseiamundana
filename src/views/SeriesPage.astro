@@ -1,10 +1,32 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import YouTubeVideo from '../components/YouTubeVideo.astro';
+import BarChart from '../components/course/BarChart.astro';
+import Calculator from '../components/course/Calculator.astro';
+import Callout from '../components/course/Callout.astro';
+import CourseIcon from '../components/course/CourseIcon.astro';
+import CoursePhoto from '../components/course/CoursePhoto.astro';
+import CourseProgress from '../components/course/CourseProgress.astro';
+import DataTable from '../components/course/DataTable.astro';
+import FaqList from '../components/course/FaqList.astro';
+import LessonCards from '../components/course/LessonCards.astro';
+import MaterialCards from '../components/course/MaterialCards.astro';
+import SeriesParallelDiagram from '../components/course/SeriesParallelDiagram.astro';
+import SystemDiagram from '../components/course/SystemDiagram.astro';
+import VanEnergyScene from '../components/course/VanEnergyScene.astro';
+import WaterAnalogy from '../components/course/WaterAnalogy.astro';
+import WaveformDiagram from '../components/course/WaveformDiagram.astro';
+import SolarSupport from '../components/solar/SolarSupport.astro';
 import type { Lang } from '../i18n/config.ts';
-import { pathTo } from '../i18n/site.ts';
+import { assetPath, pathTo } from '../i18n/site.ts';
 import { getDictionary } from '../i18n/ui.ts';
 import { lastModified } from '../lib/lastModified.ts';
+import {
+  coursePath, courseStructuredData, getCourseLessons, getCourseMaterials, getSeriesVideo,
+} from '../lib/series/course.ts';
+import { formatDuration } from '../lib/series/format.ts';
+import '../styles/course.css';
 
 interface Props {
   lang: Lang;
@@ -13,23 +35,165 @@ interface Props {
 
 const { lang, entry } = Astro.props;
 const t = getDictionary(lang);
-const { Content } = await render(entry);
-const isDraft = entry.data.status !== 'published';
-const isHub = entry.data.lesson_id === undefined;
-const hubPath = pathTo(lang, 'motorhomes', 'curso-sistemas-eletricos');
+const { data } = entry;
+const { Content, headings } = await render(entry);
+const isDraft = data.status !== 'published';
+const lessonId = data.lesson_id;
+const seriesId = data.series_id.id;
+const hubPath = coursePath(lang);
+
+const lessons = await getCourseLessons(seriesId, lang);
+const lessonIds = lessons.map(({ id }) => id);
+const materials = await getCourseMaterials(seriesId, lessonId);
+const video = await getSeriesVideo(seriesId, data.youtube_video_id);
+const position = lessons.findIndex(({ id }) => id === lessonId);
+const previous = position > 0 ? lessons[position - 1] : undefined;
+const next = position >= 0 ? lessons[position + 1] : undefined;
+const totalSeconds = lessons.reduce((sum, lesson) => sum + (lesson.video?.duration_seconds ?? 0), video?.duration_seconds ?? 0);
+
+const toc = [
+  ...headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => ({ slug, text })),
+  ...(data.faq.length ? [{ slug: 'perguntas-frequentes', text: 'Perguntas frequentes' }] : []),
+  ...(materials.length ? [{ slug: 'materiais', text: 'Materiais para baixar' }] : []),
+];
+const crumbs = [
+  { name: t.layout.nav.home, href: pathTo(lang, 'home') },
+  { name: 'Curso de elétrica', href: hubPath },
+  ...(lessonId ? [{ name: data.short_title, href: coursePath(lang, lessonId) }] : []),
+];
+const structuredData = courseStructuredData({
+  site: Astro.site ?? Astro.url, crumbs, video, title: data.title, description: data.description,
+});
+
+if (data.technical_review === 'pending' && import.meta.env.PROD) {
+  console.warn(`[curso] ${lessonId ?? 'hub'}: revisão técnica pendente. Não publicar antes do aval do eletricista.`);
+}
+
+const components = {
+  BarChart, Calculator, Callout, CoursePhoto, SeriesParallelDiagram, SystemDiagram, WaterAnalogy, WaveformDiagram, table: DataTable,
+};
 ---
 
 <SiteLayout
   lang={lang}
-  title={entry.data.title}
-  description={entry.data.description}
+  title={data.title}
+  description={data.description}
+  image={assetPath(data.share_image)}
+  imageAlt={`${data.title}. Curso gratuito da Odisseia Mundana.`}
+  ogType={lessonId ? 'article' : 'website'}
   noindex={isDraft}
   modifiedTime={lastModified([entry.filePath])}
 >
-  <article class="story-page series-page">
-    {!isHub && <a class="back-link" href={hubPath}>← Voltar ao curso</a>}
-    {isDraft && <p class="eyebrow draft-label">{t.common.draftPreview}</p>}
-    <header class="story-header"><h1>{entry.data.title}</h1></header>
-    <div class="story-body"><Content /></div>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+  <article class:list={['course', lessonId ? 'course-lesson' : 'course-hub']}>
+    <header class="course-hero">
+      <div class="course-hero-text">
+        {lessonId && (
+          <nav class="course-breadcrumb" aria-label="Você está em">
+            <ol>
+              {crumbs.map(({ name, href }, index) => (
+                <li>{index < crumbs.length - 1 ? <a href={href}>{name}</a> : <span aria-current="page">{name}</span>}</li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <p class="course-eyebrow">
+          <CourseIcon name={data.icon} size={20} />
+          {lessonId
+            ? `Aula ${data.sort_order} de ${lessons.length}${video ? ` · vídeo de ${formatDuration(video.duration_seconds)}` : ''}`
+            : `Curso gratuito · ${lessons.length} aulas · ${formatDuration(totalSeconds)} de vídeo`}
+        </p>
+        {isDraft && <p class="course-draft">{t.common.draftPreview}</p>}
+        {import.meta.env.DEV && data.technical_review === 'pending' && <p class="course-draft">Revisão do eletricista pendente (aviso visível só no desenvolvimento)</p>}
+        <h1>{data.title}</h1>
+        <p class="course-lead">{data.lead}</p>
+        {!lessonId && lessons[0] && (
+          <div class="course-actions">
+            <a class="course-button" href={lessons[0].href}><CourseIcon name="bolt" size={18} /> Começar pela aula 1</a>
+            <a class="course-button is-secondary" href="#materiais">Ver materiais em PDF</a>
+          </div>
+        )}
+      </div>
+      {!lessonId && <VanEnergyScene />}
+    </header>
+
+    {lessonId ? (
+      <div class="course-layout">
+        <aside class="course-sidebar" data-pagefind-ignore>
+          <nav aria-label="Nesta aula">
+            <p class="course-sidebar-title">Nesta aula</p>
+            <ol>{toc.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ol>
+          </nav>
+        </aside>
+        <div class="course-main">
+          {data.youtube_video_id && <YouTubeVideo videoId={data.youtube_video_id} title={`Aula ${data.sort_order}: ${data.title}`} lang={lang} />}
+          <details class="course-toc-mobile" data-pagefind-ignore>
+            <summary>Nesta aula</summary>
+            <ol>{toc.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ol>
+          </details>
+          <div class="course-body"><Content components={components} /></div>
+          {data.faq.length > 0 && (
+            <section class="course-section">
+              <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+              <FaqList items={data.faq} />
+            </section>
+          )}
+          {materials.length > 0 && (
+            <section class="course-section">
+              <h2 id="materiais">Materiais para baixar</h2>
+              <MaterialCards materials={materials} />
+            </section>
+          )}
+          <CourseProgress lessonIds={lessonIds} lessonId={lessonId} />
+          <nav class="course-pager" aria-label="Outras aulas" data-pagefind-ignore>
+            {previous
+              ? <a href={previous.href} rel="prev"><span>← Aula {previous.number}</span><strong>{previous.entry.data.short_title}</strong></a>
+              : <a href={hubPath}><span>← Início do curso</span><strong>Trilha e materiais</strong></a>}
+            {next
+              ? <a class="is-next" href={next.href} rel="next"><span>Aula {next.number} →</span><strong>{next.entry.data.short_title}</strong></a>
+              : <a class="is-next" href={pathTo(lang, 'electricalPlanner')}><span>Coloque em prática →</span><strong>Planejador Elétrico</strong></a>}
+          </nav>
+        </div>
+      </div>
+    ) : (
+      <div class="course-hub-content">
+        <section class="course-section" aria-labelledby="trilha">
+          <h2 id="trilha">Trilha de estudo</h2>
+          <p class="section-intro">Siga a ordem: cada aula usa o que a anterior explicou.</p>
+          <CourseProgress lessonIds={lessonIds} />
+          <LessonCards lessons={lessons} />
+        </section>
+        {data.youtube_video_id && (
+          <section class="course-section course-intro-video" aria-labelledby="apresentacao">
+            <div>
+              <h2 id="apresentacao">Veja a apresentação</h2>
+              <p>Em menos de um minuto, contamos o que esperar do curso e como acompanhar as aulas.</p>
+            </div>
+            <YouTubeVideo videoId={data.youtube_video_id} title="Apresentação do curso de elétrica para motorhome" lang={lang} />
+          </section>
+        )}
+        <section class="course-section" aria-labelledby="materiais">
+          <h2 id="materiais">Materiais para baixar</h2>
+          <p class="section-intro">Imprima, preencha e leve para a bancada ou para a conversa com o instalador.</p>
+          <MaterialCards materials={materials} />
+        </section>
+        <div class="course-body"><Content components={components} /></div>
+        {data.faq.length > 0 && (
+          <section class="course-section course-narrow">
+            <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+            <FaqList items={data.faq} />
+          </section>
+        )}
+        <div class="course-section course-support" id="contribuir" data-pagefind-ignore>
+          <SolarSupport
+            lang={lang}
+            level={2}
+            title="O curso ajudou? Contribua com um Pix"
+            intro="As aulas, as calculadoras e os PDFs são gratuitos, sem anúncios e sem cadastro. Se eles ajudaram no seu projeto, você pode contribuir com qualquer valor. É voluntário, e tudo continua aberto para quem não puder."
+            qrAlt="QR Code Pix para contribuir com o curso de elétrica"
+          />
+        </div>
+      </div>
+    )}
   </article>
 </SiteLayout>

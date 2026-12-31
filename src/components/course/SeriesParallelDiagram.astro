@@ -1,0 +1,36 @@
+---
+// Dois painéis de referência (Vmp 31,0 V; Imp 8,88 A) ligados em série e em paralelo.
+const panel = (x: number) => `M${x} 30h88v110h-88zM${x + 29} 30v110M${x + 59} 30v110M${x} 57h88M${x} 85h88M${x} 112h88`;
+---
+
+<figure class="course-figure">
+  <div class="waveforms">
+    <div>
+      <svg viewBox="0 0 340 220" role="img" aria-label="Dois painéis em série: o negativo do primeiro vai ao positivo do segundo; sobram um positivo e um negativo">
+        <path d={panel(50)} fill="#123247" stroke="#59616a" stroke-width="1.500" />
+        <path d={panel(202)} fill="#123247" stroke="#59616a" stroke-width="1.500" />
+        <g fill="none" stroke-width="4" stroke-linecap="round">
+          <path d="M70 140v52" stroke="#ff6b5e" />
+          <path d="M118 140v24h104v-24" stroke="#ffc91f" />
+          <path d="M270 140v52" stroke="#aeb5bb" />
+        </g>
+        <g fill="#f2efe8" font-size="22" font-weight="700" text-anchor="middle"><text x="70" y="214">+</text><text x="270" y="214">−</text></g>
+      </svg>
+      <p><strong>Em série: a tensão soma</strong><br />62,0 V × 8,88 A ≈ 550 W</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 340 220" role="img" aria-label="Dois painéis em paralelo: positivos unidos entre si e negativos unidos entre si">
+        <path d={panel(50)} fill="#123247" stroke="#59616a" stroke-width="1.500" />
+        <path d={panel(202)} fill="#123247" stroke="#59616a" stroke-width="1.500" />
+        <g fill="none" stroke-width="4" stroke-linecap="round">
+          <path d="M70 140v52M70 160h152v-20" stroke="#ff6b5e" />
+          <path d="M118 140v38h152M270 140v52" stroke="#aeb5bb" />
+        </g>
+        <circle cx="70" cy="160" r="5" fill="#ff6b5e" /><circle cx="270" cy="178" r="5" fill="#aeb5bb" />
+        <g fill="#f2efe8" font-size="22" font-weight="700" text-anchor="middle"><text x="70" y="214">+</text><text x="270" y="214">−</text></g>
+      </svg>
+      <p><strong>Em paralelo: a corrente soma</strong><br />31,0 V × 17,76 A ≈ 550 W</p>
+    </div>
+  </div>
+  <figcaption><p>Exemplo com dois painéis de 275 Wp (31,0 V e 8,88 A cada, segundo a ficha do Canadian Solar CS6K-275P).</p></figcaption>
+</figure>

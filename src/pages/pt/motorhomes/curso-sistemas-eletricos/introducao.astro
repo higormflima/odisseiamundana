@@ -1,0 +1,25 @@
+---
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+import { pathTo } from '../../../../i18n/site.ts';
+
+// Endereço antigo da introdução, hoje reunida à página inicial do curso. Preserva parâmetros e âncora.
+const newPath = pathTo('pt', 'motorhomes', 'curso-sistemas-eletricos');
+---
+
+<SiteLayout
+  lang="pt"
+  title="Introdução ao curso de elétrica"
+  description="A introdução agora faz parte da página inicial do curso de elétrica para motorhome."
+  canonicalPath={newPath}
+  noindex
+>
+  <meta http-equiv="refresh" content={`0;url=${newPath}`} slot="head" />
+  <script is:inline slot="head" define:vars={{ newPath }}>
+    window.location.replace(newPath + window.location.search + window.location.hash);
+  </script>
+  <section class="redirect-page">
+    <p class="eyebrow">Curso de elétrica</p>
+    <h1>A introdução mudou de endereço</h1>
+    <a class="text-link" href={newPath}>Ir para a página inicial do curso <span aria-hidden="true">↗</span></a>
+  </section>
+</SiteLayout>

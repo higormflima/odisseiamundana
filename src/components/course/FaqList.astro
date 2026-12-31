@@ -1,0 +1,12 @@
+---
+interface Props { items: Array<{ question: string; answer: string }> }
+---
+
+<div class="course-faq">
+  {Astro.props.items.map(({ question, answer }) => (
+    <details>
+      <summary>{question}</summary>
+      <p>{answer}</p>
+    </details>
+  ))}
+</div>

@@ -1,0 +1,53 @@
+# Fonte editorial do comparador (M7). PDF gerado por scripts/build-series-pdfs.mjs.
+series_id: sistemas-eletricos-motorhomes
+material_id: comparador-de-baterias
+title: Comparador de baterias
+summary: Preencha com três cotações e descubra qual entrega energia mais barata, com um exemplo resolvido.
+file_name: comparador-de-baterias.pdf
+kind: worksheet
+pages: 1
+lesson_ids: [bateria-litio-ou-chumbo]
+sort_order: 7
+revised: 2026-12-31
+sections:
+  - heading: Preencha com as suas cotações
+    blocks:
+      - type: form_table
+        columns: [Dado, "Exemplo: LiFePO4", "Exemplo: chumbo-ácido", Opção A, Opção B, Opção C]
+        widths: [27, 14, 14, 15, 15, 15]
+        example_columns: 2
+        first_column:
+          - "Marca e modelo"
+          - "A. Capacidade (Ah)"
+          - "B. Tensão (V)"
+          - "C. Descarga por ciclo"
+          - "D. Ciclos nessa descarga"
+          - "E. Peso (kg)"
+          - "F. Preço (R$)"
+          - "Útil por ciclo (Wh) = A × B × C"
+          - "Vida toda (kWh) = útil × D ÷ 1.000"
+          - "R$ por kWh = F ÷ vida toda"
+          - "Wh por kg = útil ÷ E"
+        examples:
+          - ["referência", "100", "12,8", "0,80", "2.500", "11", "cotar", "1.024", "2.560", "F ÷ 2.560", "93"]
+          - ["referência", "220", "12", "0,30", "900", "pesar", "cotar", "792", "713", "F ÷ 713", "792 ÷ E"]
+  - heading: Antes de decidir
+    blocks:
+      - type: columns
+        left:
+          - type: checklist
+            title: Compare do mesmo jeito
+            items:
+              - "Os ciclos valem para a **mesma descarga** que usei em C."
+              - "A capacidade está no mesmo regime (C20 para chumbo-ácido)."
+              - "Somei frete, terminais e a troca do carregador, se for preciso."
+              - "Quantas trocas vou fazer em 10 anos?"
+        right:
+          - type: checklist
+            title: Pergunte ao vendedor
+            items:
+              - "Corrente contínua máxima do BMS."
+              - "Temperatura mínima de **carga**."
+              - "Garantia em anos e em ciclos, e quem atende no Brasil."
+              - "Aceita ligação em paralelo ou em série?"
+      - { type: callout, tone: tip, title: "Como ler o resultado", text: "Vence a opção com menor R$ por kWh que também cabe no peso, no espaço e no orçamento de hoje. Para uso esporádico, a bateria pode envelhecer antes de gastar os ciclos: nesse caso, o preço de compra pesa mais." }

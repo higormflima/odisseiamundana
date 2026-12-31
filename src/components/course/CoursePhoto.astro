@@ -1,0 +1,29 @@
+---
+import { assetPath } from '../../i18n/site.ts';
+
+interface Props {
+  /** Nome gerado por scripts/build-series-photos.mjs, sem a largura. */
+  name: string;
+  alt: string;
+  caption: string;
+  /** Altura da versão de 1360 px, para reservar o espaço antes de carregar. */
+  height: number;
+}
+
+const { name, alt, caption, height } = Astro.props;
+const src = (width: number) => assetPath(`media/series/sistemas-eletricos-motorhomes/photos/${name}-${width}.webp`);
+---
+
+<figure class="course-photo">
+  <img
+    src={src(1360)}
+    srcset={`${src(720)} 720w, ${src(1360)} 1360w`}
+    sizes="(max-width: 900px) 100vw, 860px"
+    width="1360"
+    height={height}
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>{caption}</figcaption>
+</figure>

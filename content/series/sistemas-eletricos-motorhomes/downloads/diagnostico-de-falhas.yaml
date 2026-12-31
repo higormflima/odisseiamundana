@@ -1,0 +1,72 @@
+# Fonte editorial do guia de diagnóstico (M5). PDF gerado por scripts/build-series-pdfs.mjs.
+series_id: sistemas-eletricos-motorhomes
+material_id: diagnostico
+title: Faltou energia? Descubra por quê
+summary: Do sintoma à causa provável, com o teste para fazer com um multímetro simples. Para levar na viagem.
+file_name: diagnostico-de-falhas.pdf
+kind: troubleshooting
+pages: 2
+lesson_ids: [instalacao-fios-protecao, bateria-litio-ou-chumbo, sistemas-modernos]
+sort_order: 5
+revised: 2026-12-31
+sections:
+  - heading: Comece por aqui
+    blocks:
+      - type: steps
+        items:
+          - "**Cheiro de queimado, fumaça ou bateria estufada?** Desligue tudo, saia do veículo e chame ajuda."
+          - "Meça a tensão **nos polos da bateria**. Ela diz se o problema é falta de carga ou falta de caminho."
+          - "Siga o caminho da energia, da bateria até o aparelho, medindo antes e depois de cada fusível."
+          - "Onde a tensão some, está o defeito."
+      - { type: callout, tone: danger, title: "Só meça o lado de 12 V", text: "Tomadas, inversor aberto, entrada externa e gerador são serviço para eletricista habilitado." }
+  - heading: Nada liga em 12 V
+    blocks:
+      - type: table
+        columns: [O que você vê, Teste, Causa provável]
+        widths: [28, 38, 34]
+        rows:
+          - ["Tudo apagado, bateria abaixo de 11 V", "Medir nos polos", "Bateria descarregada ou no fim da vida"]
+          - ["Tudo apagado, 0 V ou quase isso em bateria de lítio", "Medir nos polos e olhar o aplicativo do BMS", "BMS desligou por carga baixa, frio, curto ou corrente alta"]
+          - ["Bateria boa, quadro sem tensão", "Medir antes e depois do fusível principal", "Fusível queimado ou terminal solto"]
+          - ["Só um circuito apagado", "Medir antes e depois do fusível dele", "Fusível, emenda ou interruptor"]
+          - ["Fusível queima de novo na hora", "Desligar o aparelho e testar outra vez", "Curto no aparelho ou no cabo. **Não aumente o fusível**"]
+  - heading: A bateria não carrega
+    blocks:
+      - type: table
+        columns: [O que você vê, Teste, Causa provável]
+        widths: [28, 38, 34]
+        rows:
+          - ["Sol forte e o controlador mostra 0 A", "Medir a tensão dos painéis na entrada do controlador", "Disjuntor desligado, conector solto ou painel com defeito"]
+          - ["Carga baixa em dia de sol", "Olhar sombra e sujeira ao meio-dia", "Sombra de antena ou claraboia, poeira, painel quente demais"]
+          - ["Carrega de manhã e para antes do meio-dia", "Ver a tensão da bateria no visor", "Bateria cheia. É o funcionamento normal"]
+          - ["Lítio não carrega no frio", "Ver a temperatura no aplicativo", "Proteção de baixa temperatura do BMS"]
+          - ["Não carrega com o motor ligado", "Medir a entrada e a saída do DC-DC", "Fusível, sinal de ignição ou ajuste de tensão do DC-DC"]
+          - ["Enche rápido e acaba rápido", "Comparar os Ah usados com a etiqueta", "Bateria perdeu capacidade"]
+  - heading: Funciona mal
+    page_break: true
+    blocks:
+      - type: table
+        columns: [O que você vê, Teste, Causa provável]
+        widths: [28, 38, 34]
+        rows:
+          - ["Geladeira desliga à noite", "Medir na bateria e na geladeira com ela ligada", "Diferença acima de 0,5 V: cabo fino ou conexão ruim"]
+          - ["Luz enfraquece quando a bomba liga", "Medir no quadro com a bomba ligada", "Bateria fraca ou cabo do quadro fino"]
+          - ["Inversor apita e desliga", "Medir na entrada do inversor com carga", "Tensão baixa por cabo fino, bateria fraca ou aparelho grande demais"]
+          - ["Micro-ondas ou motor zumbe e esquenta", "Ver o tipo de onda na etiqueta do inversor", "Inversor de onda modificada"]
+          - ["Terminal quente ou escurecido", "Desligar tudo antes de tocar", "Aperto frouxo ou crimpagem ruim"]
+  - heading: Tensão da bateria em repouso
+    blocks:
+      - type: table
+        columns: [Carga, "100%", "80%", "50%", "20%"]
+        widths: [32, 17, 17, 17, 17]
+        rows:
+          - ["Chumbo-ácido", "12,7 V", "12,5 V", "12,1 V", "11,7 V"]
+          - ["LiFePO4", "13,6 V", "13,3 V", "13,0 V", "12,8 V"]
+      - { type: text, small: true, text: "Valores aproximados, sem carga nem consumo há algumas horas. No lítio, confie mais no monitor com shunt do que no voltímetro." }
+  - heading: Minhas medições
+    blocks:
+      - { type: text, text: "Anote os valores quando tudo está funcionando. Eles são a melhor referência no dia em que algo falhar." }
+      - type: form_table
+        columns: [Onde medir, Tudo normal (V), No dia da falha (V), Data e observação]
+        widths: [34, 18, 20, 28]
+        first_column: [Polos da bateria, Entrada do quadro, Geladeira ligada, Entrada do inversor, Painéis ao meio-dia, Bateria do motor]

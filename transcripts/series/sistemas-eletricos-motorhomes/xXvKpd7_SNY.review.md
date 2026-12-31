@@ -61,3 +61,9 @@
 - Revisar o áudio linha a linha.
 - Aplicar a faixa de 80 a 90% nos textos derivados e na aula do curso. O vídeo #5 registra 85% (ver correção naquele registro).
 - Não publicar preços sem fonte datada.
+
+## Decisões aplicadas na página (2026-12-31)
+
+- Descarga do LiFePO4 publicada como 80% a 90%, conforme a decisão de 2026-12-30.
+- Os preços do vídeo não foram publicados. A aula e o PDF comparador pedem a cotação do leitor.
+- As durações em anos do vídeo foram substituídas por ciclos de fabricantes, com a fonte e a profundidade de descarga indicadas.

@@ -58,3 +58,9 @@
 
 - Revisar o áudio linha a linha.
 - Confirmar os preços de bateria e de ar-condicionado com fonte datada, antes de qualquer uso público.
+
+## Decisões aplicadas na página (2026-12-31)
+
+- Ar-condicionado de 9.000 BTU/h: os 2.600 W do vídeo são capacidade de refrigeração, não consumo. A aula usa cerca de 800 W elétricos, conforme o catálogo citado nela. Correção aprovada pelo proprietário.
+- O valor “5825h” e os preços ditos no vídeo não foram publicados.
+- Chumbo-ácido com 30% de descarga, com nota sobre os 20% iniciais do Planejador Elétrico. Aprovado pelo proprietário.

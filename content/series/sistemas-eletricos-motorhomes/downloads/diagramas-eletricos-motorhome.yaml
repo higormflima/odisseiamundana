@@ -1,0 +1,25 @@
+# Fonte editorial dos diagramas (M3). O desenho vem de src/lib/series/diagrams.ts, o mesmo das aulas.
+series_id: sistemas-eletricos-motorhomes
+material_id: diagramas
+title: Três diagramas elétricos de motorhome
+summary: Sistema básico, lítio com DC-DC e completo com tomada externa, com a lista de proteções de cada um.
+file_name: diagramas-eletricos-motorhome.pdf
+kind: diagram
+orientation: landscape
+pages: 3
+lesson_ids: [instalacao-fios-protecao, sistemas-modernos]
+sort_order: 3
+technical_review: approved
+revised: 2026-12-31
+sections:
+  - heading: 1. Sistema básico
+    blocks:
+      - { type: diagram, id: basic }
+  - heading: 2. Lítio com DC-DC
+    page_break: true
+    blocks:
+      - { type: diagram, id: lithium }
+  - heading: 3. Completo, com tomada externa
+    page_break: true
+    blocks:
+      - { type: diagram, id: complete }

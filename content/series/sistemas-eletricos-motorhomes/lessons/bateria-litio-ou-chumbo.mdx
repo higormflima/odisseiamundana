@@ -2,81 +2,151 @@
 series_id: sistemas-eletricos-motorhomes
 lesson_id: bateria-litio-ou-chumbo
 youtube_video_id: xXvKpd7_SNY
-title: Bateria de lítio ou chumbo-ácido para motorhome
-description: Comparação entre bateria de lítio LiFePO4 e chumbo-ácido para motorhome, com profundidade de descarga, vida útil e cuidados de uso.
+title: Bateria de lítio ou chumbo para motorhome?
+short_title: Lítio ou chumbo-ácido
+description: Compare LiFePO4, AGM e chumbo-ácido para motorhome em peso, ciclos e custo por kWh, com calculadora e o que muda ao trocar chumbo por lítio.
+lead: Para morar ou viajar bastante, a bateria de lítio LiFePO4 costuma vencer. Ela pesa menos, usa quase toda a carga e dura muito mais ciclos. O chumbo-ácido ainda faz sentido quando o orçamento é curto, o consumo é baixo e as viagens são poucas.
+icon: battery
+share_image: media/series/sistemas-eletricos-motorhomes/bateria-litio-ou-chumbo.jpg
 language: pt
 status: published
 sort_order: 4
+faq:
+  - question: 100 Ah de lítio equivalem a quantos Ah de chumbo-ácido?
+    answer: Pela energia que você pode usar no dia a dia, perto de 300 Ah. São cerca de 1.090 Wh no lítio a 85% contra 360 Wh em cada 100 Ah de chumbo-ácido a 30%.
+  - question: Posso só tirar a bateria de chumbo e colocar uma de lítio?
+    answer: Nem sempre. Antes, confira se o controlador e o carregador têm perfil para LiFePO4, se há DC-DC entre o motor e a bateria e se os fusíveis têm capacidade de interrupção suficiente para um banco de lítio.
+  - question: Bateria de lítio funciona no frio?
+    answer: Ela fornece energia abaixo de zero, mas não deve ser carregada congelada. A faixa de carga da ficha que usamos como referência começa em 5 °C, e outros fabricantes indicam 0 °C. Para viajar no inverno, procure modelos com aquecimento ou proteção de carga em baixa temperatura.
+  - question: Quantos anos dura uma bateria LiFePO4?
+    answer: Uma ficha com 2.500 ciclos a 80% de descarga equivale a quase 7 anos com um ciclo completo por dia. Quem descarrega menos ganha ciclos. A idade e o calor também contam.
+  - question: Posso ligar uma bateria de lítio em paralelo com uma de chumbo?
+    answer: Não ligue direto. As tensões de carga e de repouso são diferentes, e uma bateria passa a trabalhar contra a outra. Se precisar manter as duas, separe com um DC-DC.
 ---
 
-import YouTubeVideo from '../../../../src/components/YouTubeVideo.astro';
-import SeriesLessonList from '../../../../src/components/SeriesLessonList.astro';
+## Em resumo
 
-<YouTubeVideo
-  videoId="xXvKpd7_SNY"
-  title="Aula 4: bateria de lítio ou chumbo-ácido para motorhome"
+1. O número da etiqueta engana: compare a **energia que dá para usar**, não os Ah totais.
+2. **LiFePO4:** use de 80% a 90% da carga. **AGM:** até 50%. **Chumbo-ácido estacionária:** 30%.
+3. Na mesma energia útil, o lítio pesa cerca de **seis vezes menos**.
+4. O preço que importa é o do **kWh entregue** ao longo da vida da bateria.
+5. Lítio pede **carregador com perfil próprio**, DC-DC e cuidado com o frio.
+
+## As três opções lado a lado
+
+| | LiFePO4 | AGM | Chumbo-ácido estacionária |
+|---|---|---|---|
+| Descarga no dia a dia | 80% a 90% | até 50% | 30% |
+| Ciclos publicados | 2.500 a 80%; 5.000 a 50% | conforme a ficha do modelo | 900 a 30%; 450 a 50% |
+| Peso de referência | 11 kg (100 Ah) | alto, também é de chumbo | 27 kg (115 Ah) |
+| Tensão de carga em 12 V | 14,2 V | 14,7 V | 14,4 a 15,5 V |
+| Manutenção | nenhuma; o BMS protege | nenhuma | conforme o modelo |
+| Local de instalação | longe do frio extremo | ventilado | ventilado: libera hidrogênio na carga |
+| Ponto fraco | preço de compra | não gosta de descarga funda | peso e poucos ciclos |
+
+Os números são de fichas de fabricantes citadas no fim da página e servem de referência. Confira sempre a ficha do modelo que você vai comprar, porque a variação é grande. Há LiFePO4 anunciada com mais de 3.000 ciclos a 100% de descarga, em condições de laboratório.
+
+## O que a profundidade de descarga faz com a bateria
+
+Usar 50% por dia não é "metade do desgaste" de usar 100%. A relação muda de uma química para outra:
+
+<BarChart
+  title="Ciclos por profundidade de descarga"
+  note="LiFePO4: ficha Victron Lithium Battery Smart. Chumbo-ácido: valores aproximados do gráfico do manual Freedom (2008), a 25 °C. São ensaios de fabricantes, não garantia de vida útil."
+  items={[
+    { label: 'LiFePO4 a 50%', value: 5000, display: '5.000', tone: 'ac' },
+    { label: 'LiFePO4 a 70%', value: 3000, display: '3.000', tone: 'ac' },
+    { label: 'LiFePO4 a 80%', value: 2500, display: '2.500', tone: 'ac' },
+    { label: 'Chumbo-ácido a 20%', value: 1500, display: '1.500' },
+    { label: 'Chumbo-ácido a 30%', value: 900, display: '900' },
+    { label: 'Chumbo-ácido a 50%', value: 450, display: '450', tone: 'alert' },
+  ]}
 />
 
-A bateria é o item que mais pesa no orçamento e no peso da motorhome. Esta aula compara as duas opções mais usadas e mostra como a profundidade de descarga muda a vida útil de cada uma.
+Por isso recomendamos ficar entre 80% e 90% no lítio. Dá para ir a 100% de vez em quando, mas fazer disso rotina troca durabilidade por poucos Ah.
 
-{/* RASCUNHO: preços só entram com fonte datada e pelo componente CostTable. A faixa de 80% a 90% para LiFePO4 é a decisão do proprietário de 2026-12-30. */}
+## Quanto custa cada kWh da bateria
 
-## Resumo em cinco pontos
+O lítio assusta no caixa e compensa no uso. Para enxergar isso, some toda a energia que a bateria entrega até o fim dos ciclos:
 
-1. A bateria de lítio LiFePO4 é mais leve, guarda mais energia no mesmo volume e perde menos carga parada.
-2. A bateria de chumbo-ácido custa menos no início, mas é pesada e tem menos ciclos de vida.
-3. A profundidade de descarga define quantos ciclos a bateria entrega.
-4. Para LiFePO4, o curso recomenda usar de 80% a 90% da capacidade, a confirmar na ficha do fabricante.
-5. Para chumbo-ácido, a profundidade recomendada é bem menor. Confirme o valor na ficha.
+<Callout type="formula" title="Energia na vida toda">
+kWh = Ah × V × descarga × ciclos ÷ 1.000
 
-## Comparação
+Custo por kWh = preço da bateria ÷ kWh da vida toda.
+</Callout>
 
-| Propriedade | LiFePO4 | Chumbo-ácido estacionária |
+<BarChart
+  title="Energia entregue até o fim dos ciclos"
+  note="Cálculo com os ciclos do gráfico anterior: 100 Ah em 12,8 V a 80% e 220 Ah em 12 V a 30%."
+  items={[
+    { label: 'LiFePO4 de 100 Ah', value: 2560, display: '2.560 kWh', tone: 'ac' },
+    { label: 'Chumbo-ácido de 220 Ah', value: 713, display: '713 kWh' },
+  ]}
+/>
+
+Uma bateria de lítio com menos da metade dos Ah entrega 3,6 vezes mais energia. Se ela custar até 3,6 vezes o preço da outra, já empata, sem contar o peso e as trocas que você deixa de fazer. Coloque as suas cotações:
+
+<Calculator type="battery" />
+
+## Peso: a conta que ninguém faz
+
+Cada quilo a mais gasta combustível e consome a carga útil do veículo. Dividindo a energia útil pelo peso:
+
+- **LiFePO4 de 100 Ah:** 1.088 Wh em 11 kg, perto de **99 Wh por kg**.
+- **Chumbo-ácido de 115 Ah:** 414 Wh em 27 kg, perto de **15 Wh por kg**.
+
+Para guardar os 820 Wh do exemplo básico da [aula 2](/pt/motorhomes/curso-sistemas-eletricos/dimensionamento-energia-solar/), seriam 11 kg de lítio ou cerca de 54 kg de chumbo.
+
+## Qual escolher
+
+**Vá de LiFePO4** se você mora no veículo, viaja com frequência, tem geladeira e trabalha a bordo, ou está perto do limite de peso.
+
+**O chumbo-ácido resolve** se o orçamento é curto, o consumo é só de luzes e pequenos aparelhos ou a viagem é única e curta. Dimensione com folga para não passar dos 30%.
+
+**A AGM** fica no meio: não derrama, aguenta melhor a vibração e aceita descarga um pouco maior, mas continua pesada.
+
+<Callout type="iveco">
+Viajamos com uma bateria estacionária de chumbo-ácido e poucos aparelhos. Foi a escolha que cabia no bolso, e ela atendeu à viagem. Hoje, nos projetos que dimensionamos, quase sempre usamos LiFePO4.
+</Callout>
+
+## Vai trocar chumbo por lítio? Confira antes
+
+1. **Controlador solar:** precisa de perfil LiFePO4 ou de ajuste manual da tensão, sem equalização e sem compensação de temperatura.
+2. **Carregador de tomada:** mesma regra. Os modos de "recuperação" para chumbo podem usar tensão alta demais.
+3. **Alternador:** o lítio aceita muita corrente e pode sobrecarregar o alternador. Use um DC-DC, tema da [aula 5](/pt/motorhomes/curso-sistemas-eletricos/sistemas-modernos/).
+4. **Fusível principal:** um banco de lítio entrega corrente de curto muito alta. O fusível precisa de capacidade de interrupção compatível.
+5. **BMS:** confira a corrente máxima contínua. O inversor precisa caber nela.
+6. **Temperatura:** instale dentro da área habitada se for viajar para lugares frios.
+
+<Callout type="danger" title="Nunca carregue lítio congelado">
+Carregar LiFePO4 abaixo da temperatura mínima da ficha danifica as células de forma permanente. Verifique se o BMS bloqueia a carga no frio ou se a bateria tem aquecimento.
+</Callout>
+
+## Como saber quanta carga resta
+
+Com chumbo-ácido em repouso há algumas horas, o voltímetro dá uma boa ideia. No lítio, a tensão muda só meio volt entre 80% e 20%, e o voltímetro engana.
+
+| Carga | Chumbo-ácido em repouso | LiFePO4 em repouso |
 |---|---|---|
-| Energia por peso e volume | Maior | Menor |
-| Peso de referência | Cerca de 11 kg em 100 Ah | Cerca de 27 kg em 115 Ah |
-| Autodescarga | Menor | Maior |
-| Profundidade recomendada | 80% a 90% | Bem menor; ver a ficha |
-| Vida útil anunciada | Cerca de 15 anos ou mais | Cerca de 5 anos |
-| Carregamento | Não carregar abaixo de 0 °C | Ver a ficha do fabricante |
+| 100% | 12,7 V | 13,6 V |
+| 80% | 12,5 V | 13,3 V |
+| 50% | 12,1 V | 13,0 V |
+| 20% | 11,7 V | 12,8 V |
 
-{/* Pendente de validação antes de publicar: pesos e vida útil são referências dos vídeos e precisam da ficha do modelo escolhido; a faixa de carregamento abaixo de 0 °C é orientação geral de fabricantes de LiFePO4 e deve ser confirmada na ficha. Preço não entra nesta tabela sem fonte datada. */}
-
-## Profundidade de descarga e vida útil
-
-Profundidade de descarga é a parte da capacidade que você usa antes de recarregar. Se você usa metade da bateria por dia, a profundidade é de 50%.
-
-A vida útil é medida em ciclos, e a profundidade de descarga muda quantos ciclos a bateria entrega. Com um ciclo por dia, 6.000 ciclos equivalem a cerca de 16 anos; 1.000 ciclos equivalem a cerca de 2,7 anos.
-
-Por isso, a mesma bateria dura muito mais quando usada com menos profundidade. Dimensionar o banco pela carga que você realmente consome é o que evita trocas precoces.
-
-{/* Pendente de validação antes de publicar: os números de ciclos citados precisam da tabela do fabricante, com as condições do ensaio (profundidade e temperatura). */}
-
-## LiFePO4 e chumbo-ácido na prática
-
-A bateria de lítio LiFePO4 tem um BMS, um sistema que protege contra sobrecarga, descarga excessiva e curto-circuito. Para uso diário com profundidade de 80% a 90%, ela é a opção que mais entrega ao longo dos anos.
-
-O chumbo-ácido pode atender bem a uma viagem curta ou a um consumo baixo, desde que o banco seja dimensionado para usar só uma parcela pequena da capacidade. Foi assim que nós viajamos com ela: dimensionamos o banco para que o consumo ficasse bem abaixo da capacidade nominal.
-
-{/* Pendente de validação antes de publicar: a frase sobre temperatura e segurança contra incêndio da bateria de lítio precisa de ficha técnica. */}
-
-## Como escolher
-
-Se o orçamento permite, o LiFePO4 costuma ser a melhor escolha para uso frequente, porque tem mais ciclos, pesa menos e exige menos espaço. Se o orçamento é curto, o consumo é baixo ou o uso é esporádico, o chumbo-ácido pode atender, desde que o dimensionamento seja feito com cuidado.
+Para lítio, instale um **monitor com shunt**. Ele fica no negativo da bateria e conta tudo o que entra e sai.
 
 ## Erros comuns
 
-- **Comparar só o preço de compra.** O custo por ciclo ao longo da vida útil é o que decide.
-- **Dimensionar pela capacidade nominal e ignorar a profundidade de descarga.** A bateria utilizável é menor que a nominal.
-- **Carregar lítio abaixo de 0 °C.** Confira a faixa de carregamento na ficha antes de instalar em local frio.
-- **Usar 100% da capacidade como rotina.** O valor de 100% aparece em ensaios; não significa uso diário sem perda de vida útil.
+- **Comparar só o preço de compra.** Compare o custo por kWh.
+- **Somar baterias de idades, marcas ou tipos diferentes.** A pior limita as outras.
+- **Manter o carregador no perfil de chumbo** depois de trocar para lítio.
+- **Fechar chumbo-ácido em um baú sem ventilação.** O hidrogênio da carga pode explodir.
+- **Confiar no voltímetro com lítio.** Quando a tensão cai de verdade, a carga já acabou.
 
 ## Fontes
 
-{/* Pendente: fichas técnicas dos modelos de bateria escolhidos; tabela de ciclos por profundidade de descarga do fabricante; fontes datadas para qualquer preço. */}
-
-## Próxima aula
-
-Na aula 5 vemos carregadores DC-DC, carregadores de bateria, transferência automática e gerador.
-
-<SeriesLessonList seriesId="sistemas-eletricos-motorhomes" currentLessonId="bateria-litio-ou-chumbo" />
+- [Victron Energy, Lithium Battery Smart](https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/technical-data.html): ciclos, tensões e temperaturas.
+- [Manual técnico Freedom](https://www.neosolar.com.br/media/pdf/manuais/Freedom_Baterias_Estacionarias_manual_tecnico_pt.pdf): ciclos, tensões de carga e ventilação do chumbo-ácido.
+- [Rolls S12-230AGM-RE](https://rollsbattery.com/battery/s12-230agm-re/): tensão de carga e uso de AGM.
+- [Solar Gen Advisor](https://www.solargenadvisor.com/battery-voltage-chart/): tensões em repouso, com dados Trojan, Lifeline e Renogy.
+- [Victron Energy: cuidados ao carregar lítio com o alternador](https://www.victronenergy.com/knowledge-articles/2019/10/7/careful-alternator-charging-lithium).

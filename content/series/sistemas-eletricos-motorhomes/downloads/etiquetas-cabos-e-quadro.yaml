@@ -1,0 +1,63 @@
+# Fonte editorial das etiquetas (M6). PDF gerado por scripts/build-series-pdfs.mjs.
+series_id: sistemas-eletricos-motorhomes
+material_id: etiquetas
+title: Etiquetas para cabos e quadro
+summary: Bandeirinhas para dobrar nos cabos, etiquetas para o quadro e avisos de segurança, prontos para recortar.
+file_name: etiquetas-cabos-e-quadro.pdf
+kind: labels
+pages: 2
+lesson_ids: [instalacao-fios-protecao]
+sort_order: 6
+revised: 2026-12-31
+sections:
+  - heading: Bandeirinhas para os cabos
+    blocks:
+      - { type: text, text: "Imprima em papel adesivo ou cubra com fita transparente. Recorte na linha tracejada, passe o meio em volta do cabo e cole uma metade na outra. Use uma em **cada ponta**." }
+      - type: flags
+        items:
+          - { text: "PAINÉIS +", kind: pv }
+          - { text: "PAINÉIS −", kind: pv }
+          - { text: "CONTROLADOR → BATERIA +", kind: dc }
+          - { text: "CONTROLADOR → BATERIA −", kind: dc }
+          - { text: "BATERIA → QUADRO +", kind: dc }
+          - { text: "BATERIA → QUADRO −", kind: dc }
+          - { text: "BATERIA → INVERSOR +", kind: dc }
+          - { text: "BATERIA → INVERSOR −", kind: dc }
+          - { text: "DC-DC ENTRADA (MOTOR)", kind: dc }
+          - { text: "DC-DC SAÍDA (CASA)", kind: dc }
+          - { text: "GELADEIRA", kind: dc }
+          - { text: "BOMBA-D'ÁGUA", kind: dc }
+          - { text: "CLIMATIZADOR", kind: dc }
+          - { text: "CLARABOIA", kind: dc }
+          - { text: "LUZ SALA", kind: dc }
+          - { text: "LUZ COZINHA", kind: dc }
+          - { text: "LUZ QUARTO", kind: dc }
+          - { text: "LUZ BANHEIRO", kind: dc }
+          - { text: "TOMADA USB / 12 V", kind: dc }
+          - { text: "AQUECEDOR", kind: dc }
+          - { text: "TOMADAS 127 V", kind: ac }
+          - { text: "TOMADAS 220 V", kind: ac }
+          - { text: "ENTRADA EXTERNA", kind: ac }
+          - { text: "CARREGADOR", kind: ac }
+          - { text: "", kind: dc }
+          - { text: "", kind: dc }
+          - { text: "", kind: ac }
+          - { text: "", kind: ac }
+  - heading: Etiquetas do quadro
+    page_break: true
+    blocks:
+      - { type: text, text: "Escreva o valor do fusível de cada circuito. As em branco podem ser preenchidas no computador antes de imprimir." }
+      - type: panel_labels
+        items: [Luzes, Geladeira, Bomba-d'água, Climatizador, Claraboia, USB e 12 V, Aquecedor, Caixa de esgoto, "", "", "", ""]
+  - heading: Avisos
+    blocks:
+      - type: warnings
+        items:
+          - { title: "NÃO AUMENTE O FUSÍVEL", text: "Se queimou, procure a causa.", kind: dc }
+          - { title: "PAINÉIS ENERGIZADOS COM SOL", text: "Desligue aqui antes de mexer no controlador.", kind: pv }
+          - { title: "PARA DESLIGAR TUDO", text: "1. Painéis   2. Cargas   3. Bateria", kind: dc }
+          - { title: "PARA LIGAR TUDO", text: "1. Bateria   2. Cargas   3. Painéis", kind: dc }
+          - { title: "TENSÃO DAS TOMADAS: 127 V", text: "Confira a etiqueta do aparelho.", kind: ac }
+          - { title: "TENSÃO DAS TOMADAS: 220 V", text: "Confira a etiqueta do aparelho.", kind: ac }
+          - { title: "DESLIGUE O INVERSOR", text: "Ao sair e ao dormir.", kind: ac }
+          - { title: "TESTE O DR TODO MÊS", text: "Aperte o botão T: deve desligar.", kind: ac }

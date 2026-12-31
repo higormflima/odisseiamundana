@@ -1,0 +1,103 @@
+---
+import CourseIcon from './CourseIcon.astro';
+
+interface Field {
+  name: string;
+  label: string;
+  unit?: string;
+  value?: number;
+  min?: number;
+  max?: number;
+  step?: number | 'any';
+  placeholder?: string;
+  options?: Array<{ value: number; label: string }>;
+}
+
+interface Props { type: 'units' | 'panels' | 'cable' | 'battery' }
+
+const calculators: Record<Props['type'], { title: string; intro: string; fields: Field[]; note?: string }> = {
+  units: {
+    title: 'Conversor de unidades',
+    intro: 'Digite a potência e o tempo de uso de um aparelho para ver a corrente e a energia.',
+    fields: [
+      { name: 'watts', label: 'Potência do aparelho', unit: 'W', value: 60, min: 0 },
+      { name: 'hours', label: 'Uso por dia', unit: 'h', value: 4, min: 0, max: 24 },
+      { name: 'voltage', label: 'Tensão da bateria', options: [{ value: 12, label: '12 V' }, { value: 24, label: '24 V' }] },
+      { name: 'efficiency', label: 'Ligado em', options: [{ value: 1, label: '12 V ou 24 V, direto' }, { value: 0.85, label: 'Tomada, pelo inversor (85%)' }] },
+    ],
+  },
+  panels: {
+    title: 'Painéis em série ou em paralelo',
+    intro: 'Use os dados da etiqueta do painel e o limite de tensão do manual do controlador.',
+    fields: [
+      { name: 'series', label: 'Painéis em série', value: 2, min: 1, max: 12, step: 1 },
+      { name: 'parallel', label: 'Conjuntos em paralelo', value: 1, min: 1, max: 12, step: 1 },
+      { name: 'vmp', label: 'Tensão de trabalho (Vmp)', unit: 'V', value: 31, min: 0 },
+      { name: 'imp', label: 'Corrente de trabalho (Imp)', unit: 'A', value: 8.88, min: 0 },
+      { name: 'voc', label: 'Tensão em circuito aberto (Voc)', unit: 'V', value: 38, min: 0 },
+      { name: 'isc', label: 'Corrente de curto (Isc)', unit: 'A', value: 9.45, min: 0 },
+      { name: 'vocCoefficient', label: 'Coeficiente da Voc', unit: '%/°C', value: -0.31, min: -1, max: 0 },
+      { name: 'minTemperature', label: 'Menor temperatura da viagem', unit: '°C', value: 0, min: -40, max: 40 },
+      { name: 'limit', label: 'Limite de tensão do controlador', unit: 'V', value: 100, min: 0 },
+    ],
+    note: 'Os valores iniciais são os do painel de 275 Wp e do controlador citados nesta aula.',
+  },
+  cable: {
+    title: 'Bitola do cabo e queda de tensão',
+    intro: 'Informe a corrente do trecho e a distância de ida. A conta já inclui a volta.',
+    fields: [
+      { name: 'current', label: 'Corrente do trecho', unit: 'A', value: 7, min: 0 },
+      { name: 'length', label: 'Distância de ida', unit: 'm', value: 5, min: 0 },
+      { name: 'voltage', label: 'Tensão do trecho', options: [{ value: 12, label: '12 V' }, { value: 24, label: '24 V' }] },
+      { name: 'ambient', label: 'Temperatura onde passa o cabo', options: [{ value: 30, label: 'até 30 °C' }, { value: 40, label: 'até 40 °C' }, { value: 50, label: 'até 50 °C' }] },
+      { name: 'maxDropPercent', label: 'Queda máxima', unit: '%', value: 2.5, min: 0.5, max: 10 },
+    ],
+    note: 'Cabo de cobre com isolação de PVC, dois condutores em eletroduto. Vários circuitos no mesmo eletroduto pedem correção adicional.',
+  },
+  battery: {
+    title: 'Quanto custa a energia de cada bateria',
+    intro: 'Compare cotações pelo que a bateria entrega na vida toda, não só pelo preço.',
+    fields: [
+      { name: 'capacity', label: 'Capacidade', unit: 'Ah', value: 100, min: 0 },
+      { name: 'voltage', label: 'Tensão nominal', unit: 'V', value: 12.8, min: 0 },
+      { name: 'depth', label: 'Descarga por ciclo', unit: '%', value: 80, min: 1, max: 100 },
+      { name: 'cycles', label: 'Ciclos nessa descarga', value: 2500, min: 1, step: 1 },
+      { name: 'price', label: 'Preço da sua cotação', unit: 'R$', min: 0, placeholder: 'opcional' },
+    ],
+    note: 'Os ciclos vêm da ficha do fabricante e valem para a descarga indicada nela.',
+  },
+};
+
+const { type } = Astro.props;
+const { title, intro, fields, note } = calculators[type];
+const id = (name: string) => `calc-${type}-${name}`;
+---
+
+<section class="course-calculator" data-course-calculator={type} aria-labelledby={id('title')} data-pagefind-ignore>
+  <header>
+    <span class="calculator-icon"><CourseIcon name="calculator" /></span>
+    <div>
+      <p class="figure-title" id={id('title')}>{title}</p>
+      <p>{intro}</p>
+    </div>
+  </header>
+  <form novalidate>
+    {fields.map(({ name, label, unit, options, value, min, max, step = 'any', placeholder }) => (
+      <div class="calculator-field">
+        <label for={id(name)}>{label}</label>
+        {options
+          ? <select id={id(name)} name={name}>{options.map((option) => <option value={option.value}>{option.label}</option>)}</select>
+          : <span class="calculator-input"><input id={id(name)} name={name} type="number" inputmode="decimal" value={value} min={min} max={max} step={step} placeholder={placeholder} />{unit && <span aria-hidden="true">{unit}</span>}</span>}
+      </div>
+    ))}
+  </form>
+  <div class="calculator-result" role="status" aria-live="polite" data-calculator-result></div>
+  {note && <p class="calculator-note">{note}</p>}
+  <noscript><p class="calculator-note">Ative o JavaScript do navegador para usar a calculadora.</p></noscript>
+</section>
+
+<script>
+  import { initCourseCalculators } from '../../scripts/courseCalculators.ts';
+
+  initCourseCalculators();
+</script>

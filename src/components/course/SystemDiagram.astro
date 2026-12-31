@@ -1,0 +1,46 @@
+---
+import { diagramPrimitives, diagramProtections, systemDiagrams, type SystemDiagramId } from '../../lib/series/diagrams.ts';
+
+interface Props { id: SystemDiagramId }
+
+const diagram = systemDiagrams[Astro.props.id];
+const shapes = diagramPrimitives(diagram);
+const titleId = `diagram-${diagram.id}`;
+const line = (points: Array<[number, number]>) => points.map(([x, y], index) => `${index ? 'L' : 'M'}${x} ${y}`).join(' ');
+---
+
+<figure class="course-figure">
+  <div class="course-scroll" tabindex="0" role="region" aria-label={`Diagrama: ${diagram.title}`}>
+    <svg class="system-diagram" viewBox={`0 0 ${diagram.width} ${diagram.height}`} role="img" aria-labelledby={titleId}>
+      <title id={titleId}>{`${diagram.title}. ${diagram.description}`}</title>
+      {shapes.map((shape) => {
+        if (shape.type === 'path') return (
+          <g class={`wire kind-${shape.role}`}>
+            <path d={line(shape.points)} />
+            <path class="energy-flow" d={line(shape.points)} />
+          </g>
+        );
+        if (shape.type === 'rect') return (
+          <rect class={`shape-${shape.role} kind-${shape.kind}`} x={shape.x} y={shape.y} width={shape.w} height={shape.h} rx={shape.r} />
+        );
+        return (
+          <text class={`text-${shape.role} kind-${shape.kind}`} x={shape.x} y={shape.y} font-size={shape.size} font-weight={shape.bold ? 700 : 400} text-anchor={shape.align === 'center' ? 'middle' : 'start'}>{shape.text}</text>
+        );
+      })}
+    </svg>
+  </div>
+  <figcaption>
+    <p>Diagrama simplificado: cada linha representa o par positivo e negativo. As proteções ficam no positivo em 12 V e seguem a norma na parte de 127 V ou 220 V.</p>
+    <ul class="circuit-legend">
+      <li class="kind-pv">Painéis</li>
+      <li class="kind-dc">12 V, corrente contínua</li>
+      <li class="kind-ac">127 V ou 220 V, corrente alternada</li>
+    </ul>
+    <details>
+      <summary>O que é cada proteção</summary>
+      <dl class="protection-list">
+        {diagramProtections(diagram).map(({ code, text }) => <div><dt>{code}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </details>
+  </figcaption>
+</figure>

@@ -1,0 +1,23 @@
+---
+const sine = `M20 90 ${Array.from({ length: 61 }, (_, i) => `L${20 + i * 5} ${(90 - 55 * Math.sin((i / 60) * Math.PI * 4)).toFixed(1)}`).join(' ')}`;
+const modified = 'M20 90h18V38h39v52h36v52h39V90h36V38h39v52h36v52h39V90h18';
+---
+
+<figure class="course-figure">
+  <div class="waveforms">
+    <div>
+      <svg viewBox="0 0 340 180" role="img" aria-label="Gráfico da onda senoidal pura: curva suave e contínua">
+        <path d="M20 90h300" stroke="#59616a" stroke-width="1.500" />
+        <path d={sine} fill="none" stroke="#00afef" stroke-width="4" stroke-linejoin="round" />
+      </svg>
+      <p><strong>Onda senoidal pura</strong><br />Igual à da rede. Serve para qualquer aparelho dentro da potência do inversor.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 340 180" role="img" aria-label="Gráfico da onda modificada: degraus retos">
+        <path d="M20 90h300" stroke="#59616a" stroke-width="1.500" />
+        <path d={modified} fill="none" stroke="#ff9f43" stroke-width="4" stroke-linejoin="round" />
+      </svg>
+      <p><strong>Onda modificada</strong><br />Em degraus. Custa menos, mas motores e micro-ondas aquecem mais e alguns aparelhos falham.</p>
+    </div>
+  </div>
+</figure>

@@ -1,0 +1,24 @@
+---
+interface Props {
+  title: string;
+  /** Nota curta abaixo do gráfico: fonte e condições dos dados. */
+  note?: string;
+  items: Array<{ label: string; value: number; display: string; tone?: 'energy' | 'alert' | 'ac' }>;
+}
+
+const { title, note, items } = Astro.props;
+const max = Math.max(...items.map(({ value }) => value));
+---
+
+<figure class="course-figure bar-chart">
+  <p class="figure-title">{title}</p>
+  <dl>
+    {items.map(({ label, value, display, tone = 'energy' }) => (
+      <div>
+        <dt>{label}</dt>
+        <dd><span class={`bar tone-${tone}`} style={`--bar:${(value / max).toFixed(3)}`} aria-hidden="true"></span><strong>{display}</strong></dd>
+      </div>
+    ))}
+  </dl>
+  {note && <figcaption><p>{note}</p></figcaption>}
+</figure>

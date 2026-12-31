@@ -1,0 +1,21 @@
+---
+import CourseIcon from './CourseIcon.astro';
+import type { CourseLesson } from '../../lib/series/course.ts';
+import { formatDuration } from '../../lib/series/format.ts';
+
+interface Props { lessons: CourseLesson[] }
+---
+
+<ol class="lesson-cards">
+  {Astro.props.lessons.map(({ id, number, entry, href, video }) => (
+    <li data-lesson-card={id}>
+      <a href={href}>
+        <span class="lesson-icon"><CourseIcon name={entry.data.icon} size={30} /></span>
+        <span class="lesson-meta">Aula {number}{video && ` · ${formatDuration(video.duration_seconds)}`}</span>
+        <strong>{entry.data.short_title}</strong>
+        <span class="lesson-description">{entry.data.description}</span>
+        <span class="lesson-done" data-lesson-done hidden><CourseIcon name="check" size={16} /> Concluída</span>
+      </a>
+    </li>
+  ))}
+</ol>
