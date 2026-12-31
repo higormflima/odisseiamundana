@@ -33,6 +33,10 @@ The MDX files import no components: `SeriesPage.astro` already provides `Callout
 
 The English versions of lessons 3 and 5 and of the same PDFs add AWG sizes, 120 V and 230 V outlets, and standards from other countries, so they need their own approval. The owner reported it on 2026-12-31 as well.
 
+**Correction of 2026-12-31:** in lesson 3 and the cable-and-fuse PDF, in both languages, the 500 W inverter example replaced the 16 mm² cable and 60 A fuse with "as per the manual". The owner reported on the same day that the reviewer had checked and approved the change.
+
+**Difference kept from the electrical diagram:** the [diagram rules](./regras-diagrama-eletrico.md) require at least 2.5 mm² in direct current. The course keeps 1.5 mm² for the 7 LED spotlights and in the comment on the 24 V fridge, by the owner's decision on 2026-12-31.
+
 The field does not hide the page: the build prints a warning for pending lessons and continues. Pending PDFs print no warning. Whoever publishes must check. After approval, change it to `approved` and record the reviewer and date in the files under `transcripts/series/sistemas-eletricos-motorhomes/`.
 
 ## Calculation assumptions

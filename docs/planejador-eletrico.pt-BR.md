@@ -1,4 +1,4 @@
-﻿[English](./planejador-eletrico.md) | [Português (Brasil)](./planejador-eletrico.pt-BR.md)
+[English](./planejador-eletrico.md) | [Português (Brasil)](./planejador-eletrico.pt-BR.md)
 
 # Planejador Elétrico — arquitetura e manutenção
 
@@ -8,7 +8,7 @@ O Planejador Elétrico é uma ferramenta local de pré-dimensionamento de sistem
 
 O nome anterior era Odisseia Solar. Os identificadores internos de código (pastas `solar/`, classes `.solar-*` e o formato legado `odisseia-solar-project`) permanecem; só o endereço público mudou. A interface pública oferece o relatório PDF e a planilha Excel (.xlsx), sem importação ou exportação JSON.
 
-As etapas são: **Veículo → Cargas → Bateria → Solar (opcional) → Relatório**. Nas cargas, o usuário pode começar por um perfil pronto, buscar no catálogo, ajustar potência, horas e ciclo de funcionamento, ou adicionar equipamentos próprios. Uma ajuda explica como descobrir o consumo pela etiqueta, pela ENCE do Inmetro, por medidor de tomada ou por monitor de bateria.
+As etapas são: **Veículo → Cargas → Bateria → Solar (opcional) → Instalação (opcional) → Relatório**. Nas cargas, o usuário pode começar por um perfil pronto, buscar no catálogo, ajustar potência, horas e ciclo de funcionamento, ou adicionar equipamentos próprios. Uma ajuda explica como descobrir o consumo pela etiqueta, pela ENCE do Inmetro, por medidor de tomada ou por monitor de bateria.
 
 ## Arquitetura
 
@@ -23,6 +23,12 @@ As etapas são: **Veículo → Cargas → Bateria → Solar (opcional) → Relat
 | Estilos do planejador (seletores prefixados por `.solar-`) | `src/styles/solar-wizard.css` |
 | Catálogos locais de insolação, cargas, perfis, fatores solares e componentes | `src/lib/solar/catalogs.ts` |
 | Tipos de domínio e funções puras de cálculo | `src/lib/solar/calculations.ts` |
+| Campos da etapa Instalação e conversão das respostas para o modelo elétrico | `src/lib/solar/installation-form.ts` |
+| Modelo elétrico, cabos e proteções do diagrama ([regras aprovadas](./regras-diagrama-eletrico.pt-BR.md)) | `src/lib/solar/installation.ts` |
+| Desenho das folhas do diagrama técnico e SVG | `src/lib/solar/single-line-diagram.ts` |
+| Desenho simples, explicações de cada peça e arquivo HTML para baixar | `src/lib/solar/visual-diagram.ts` |
+| Ilustrações próprias e escolha da figura de cada aparelho | `src/lib/solar/diagram-art.ts` |
+| Lista de circuitos, campos condicionais e geração do diagrama na página | `src/scripts/solarInstallation.ts` |
 | Composição do relatório a partir das funções de cálculo | `src/lib/solar/report.ts` |
 | Texto e valores compartilhados entre tela e PDF | `src/lib/solar/report-presentation.ts` |
 | Geração local do PDF A4 com fontes incorporadas | `src/lib/solar/report-pdf.ts` |
@@ -136,7 +142,25 @@ I_entrada_DC = P_entrada ÷ tensão_do_veículo
 I_entrada_AC = P_entrada ÷ (tensão_AC × fator_de_potência)
 ```
 
-Os limites da bateria, alternador ou circuito só podem ser verificados quando seus dados forem conhecidos. Cabos e proteções permanecem adiados; a implementação não escolhe seções ou correntes nominais sem dados de instalação e validação normativa específica.
+Os limites da bateria, alternador ou circuito só podem ser verificados quando seus dados forem conhecidos. Cabos e proteções são calculados só na etapa Instalação, com os dados informados pelo usuário.
+
+### Instalação e diagrama (etapa opcional)
+
+A etapa gera o diagrama elétrico preliminar na tela e no fim do PDF. O cálculo e o desenho seguem as [regras do diagrama elétrico](./regras-diagrama-eletrico.pt-BR.md).
+
+São dois desenhos do mesmo cálculo:
+
+- **Desenho simples**, para o usuário comum: figuras, cores e uma explicação curta de cada peça, ao tocar nela ou em lista. Fica só na página e pode ser baixado como um arquivo HTML único, sem scripts, que abre sem internet.
+- **Diagrama técnico**, para o profissional: as folhas com símbolos, tabela e pendências, na página e no PDF.
+
+Os códigos, cabos e proteções são sempre os mesmos nos dois; `tests/solar-visual-diagram.test.mjs` confere isso. As figuras são desenhos próprios: não use fotos nem logotipos de fabricantes.
+
+- **Dados reaproveitados:** cargas, tensão, banco e inversor vêm das etapas anteriores. Os painéis só entram com a etapa Solar ativada.
+- **Obrigatório ou opcional:** só distâncias e dados sem os quais não há conta são obrigatórios. O opcional em branco aparece como "a definir"; nenhum valor é presumido, exceto os 40 °C no caminho dos cabos, que podem ser trocados.
+- **Circuitos agrupados:** o usuário informa um número para os cabos principais, um para os circuitos em corrente contínua e um para os de corrente alternada (que inclui D3). O número vale para todos os trechos do grupo, por isso a orientação é contar o pior trecho.
+- **Circuitos dos equipamentos:** cada carga começa com circuito próprio e pode ser ligada junto com uma carga anterior da lista, da mesma alimentação.
+- **Limites desta versão:** um conjunto de painéis com um controlador. O diagrama não é gerado se o banco passar do limite de baterias em paralelo ou se faltar um dado obrigatório; o relatório informa o motivo.
+- **Campos novos:** ficam em `installationGroups`, com texto nos dois idiomas. A chave (`data-field-key`) também identifica o valor salvo no navegador; não a renomeie sem necessidade.
 
 ## Atualização de dados
 
@@ -155,7 +179,7 @@ Ao atualizar um registro:
 
 - As HSP cadastradas são médias nacionais anuais modeladas, não medições locais nem o mês crítico usado no método do CRESESB.
 - As três opções são LiFePO₄ (perfis NPP), chumbo-ácido (Freedom DF4100, 220 Ah C20) e AGM (Rolls S12-230AGM-RE, 210 Ah C20). DoD inicial de Freedom/AGM é 20%/50%, editável e com bases distintas documentadas; não há eficiências genéricas nem ajuste automático por regime de descarga.
-- O guia não dimensiona recarga por alternador ou tomada, carregadores, cabos, fusíveis ou disjuntores. Painéis e controlador recebem apenas a estimativa de cobertura e a corrente mínima; tensão máxima de entrada, arranjo série/paralelo e correção térmica exigem as fichas do painel e do controlador escolhidos.
+- O guia não dimensiona recarga por alternador ou tomada nem carregadores. Cabos, fusíveis e disjuntores aparecem só no diagrama preliminar da etapa Instalação. Na etapa Solar, painéis e controlador recebem apenas a estimativa de cobertura e a corrente mínima; tensão máxima de entrada, arranjo série/paralelo e correção térmica exigem as fichas do painel e do controlador escolhidos.
 - Há exemplos genéricos de potência e uso diário em todas as categorias, além das referências de fabricante (Dometic, Resfri Ar); não representam especificações universais. Os exemplos DC genéricos valem em 12 e 24 V; referências de fabricante de outra tensão ficam visíveis porém desabilitadas, e em banco de 24 V podem ser incluídas pelo conversor 24→12 V, com a perda do conversor no consumo.
 - Os perfis prontos (fim de semana, tempo integral, trabalho remoto) apenas marcam itens do catálogo; não representam consumo médio de viajantes.
 - A referência Victron SUN é para saída nominal de 230 V; o cenário inicial de 220 V é uma hipótese de planejamento editável, não a indicação de um produto. A comparação de potência contínua não confirma picos de partida.

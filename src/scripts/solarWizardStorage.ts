@@ -11,9 +11,10 @@ export interface StoredSolarState<TCustom> {
   customLoads: TCustom[];
 }
 
-/** Chave estável do campo: nome do grupo de rádio ou primeiro atributo data-*, prefixado pelo equipamento do catálogo. */
+/** Chave estável do campo: nome do grupo de rádio, data-field-key ou primeiro atributo data-*, prefixado pelo equipamento do catálogo. */
 function fieldKey(field: FieldElement): string | undefined {
   if (field instanceof HTMLInputElement && field.type === 'radio') return field.name ? `radio:${field.name}` : undefined;
+  if (field.dataset.fieldKey) return `installation:${field.dataset.fieldKey}`;
   const dataAttribute = Array.from(field.attributes).find((attribute) => attribute.name.startsWith('data-'))?.name;
   const base = dataAttribute ?? (field.id ? `#${field.id}` : undefined);
   if (!base) return undefined;

@@ -1,0 +1,350 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1188 840" role="img" font-family="Manrope, Arial, sans-serif">
+<title>Tabela de circuitos — Exemplo 1: básico, 12 V</title>
+<desc>DOCUMENTO PRELIMINAR PARA ESTUDO Este diagrama possui caráter exclusivamente informativo e não constitui projeto executivo de instalação elétrica. Os dimensionamentos apresentados dependem da confirmação das características dos equipamentos, das condições reais de instalação e da verificação dos dispositivos de proteção. A execução da instalação deverá ser precedida de análise e aprovação por profissional legalmente habilitado, com a documentação de responsabilidade técnica aplicável. Não utilizar este documento diretamente para montagem, modificação ou energização da instalação elétrica.</desc>
+<rect width="1188" height="840" fill="#fff"/>
+<g fill="none" stroke="#111" stroke-linejoin="round">
+<path d="M80 40L1148 40L1148 800L80 800L80 40" stroke-width="3"/>
+<path d="M94 80L148.08 80L148.08 104L94 104L94 80" stroke-width="0.8"/>
+<path d="M148.08 80L250 80L250 104L148.08 104L148.08 80" stroke-width="0.8"/>
+<path d="M250 80L473.6 80L473.6 104L250 104L250 80" stroke-width="0.8"/>
+<path d="M473.6 80L525.6 80L525.6 104L473.6 104L473.6 80" stroke-width="0.8"/>
+<path d="M525.6 80L588 80L588 104L525.6 104L525.6 80" stroke-width="0.8"/>
+<path d="M588 80L738.8 80L738.8 104L588 104L588 80" stroke-width="0.8"/>
+<path d="M738.8 80L806.4 80L806.4 104L738.8 104L738.8 80" stroke-width="0.8"/>
+<path d="M806.4 80L874 80L874 104L806.4 104L806.4 80" stroke-width="0.8"/>
+<path d="M874 80L926 80L926 104L874 104L874 80" stroke-width="0.8"/>
+<path d="M926 80L983.2 80L983.2 104L926 104L926 80" stroke-width="0.8"/>
+<path d="M983.2 80L1134 80L1134 104L983.2 104L983.2 80" stroke-width="0.8"/>
+<path d="M94 104L148.08 104L148.08 128L94 128L94 104" stroke-width="0.8"/>
+<path d="M148.08 104L250 104L250 128L148.08 128L148.08 104" stroke-width="0.8"/>
+<path d="M250 104L473.6 104L473.6 128L250 128L250 104" stroke-width="0.8"/>
+<path d="M473.6 104L525.6 104L525.6 128L473.6 128L473.6 104" stroke-width="0.8"/>
+<path d="M525.6 104L588 104L588 128L525.6 128L525.6 104" stroke-width="0.8"/>
+<path d="M588 104L738.8 104L738.8 128L588 128L588 104" stroke-width="0.8"/>
+<path d="M738.8 104L806.4 104L806.4 128L738.8 128L738.8 104" stroke-width="0.8"/>
+<path d="M806.4 104L874 104L874 128L806.4 128L806.4 104" stroke-width="0.8"/>
+<path d="M874 104L926 104L926 128L874 128L874 104" stroke-width="0.8"/>
+<path d="M926 104L983.2 104L983.2 128L926 128L926 104" stroke-width="0.8"/>
+<path d="M983.2 104L1134 104L1134 128L983.2 128L983.2 104" stroke-width="0.8"/>
+<path d="M94 128L148.08 128L148.08 152L94 152L94 128" stroke-width="0.8"/>
+<path d="M148.08 128L250 128L250 152L148.08 152L148.08 128" stroke-width="0.8"/>
+<path d="M250 128L473.6 128L473.6 152L250 152L250 128" stroke-width="0.8"/>
+<path d="M473.6 128L525.6 128L525.6 152L473.6 152L473.6 128" stroke-width="0.8"/>
+<path d="M525.6 128L588 128L588 152L525.6 152L525.6 128" stroke-width="0.8"/>
+<path d="M588 128L738.8 128L738.8 152L588 152L588 128" stroke-width="0.8"/>
+<path d="M738.8 128L806.4 128L806.4 152L738.8 152L738.8 128" stroke-width="0.8"/>
+<path d="M806.4 128L874 128L874 152L806.4 152L806.4 128" stroke-width="0.8"/>
+<path d="M874 128L926 128L926 152L874 152L874 128" stroke-width="0.8"/>
+<path d="M926 128L983.2 128L983.2 152L926 152L926 128" stroke-width="0.8"/>
+<path d="M983.2 128L1134 128L1134 152L983.2 152L983.2 128" stroke-width="0.8"/>
+<path d="M94 152L148.08 152L148.08 176L94 176L94 152" stroke-width="0.8"/>
+<path d="M148.08 152L250 152L250 176L148.08 176L148.08 152" stroke-width="0.8"/>
+<path d="M250 152L473.6 152L473.6 176L250 176L250 152" stroke-width="0.8"/>
+<path d="M473.6 152L525.6 152L525.6 176L473.6 176L473.6 152" stroke-width="0.8"/>
+<path d="M525.6 152L588 152L588 176L525.6 176L525.6 152" stroke-width="0.8"/>
+<path d="M588 152L738.8 152L738.8 176L588 176L588 152" stroke-width="0.8"/>
+<path d="M738.8 152L806.4 152L806.4 176L738.8 176L738.8 152" stroke-width="0.8"/>
+<path d="M806.4 152L874 152L874 176L806.4 176L806.4 152" stroke-width="0.8"/>
+<path d="M874 152L926 152L926 176L874 176L874 152" stroke-width="0.8"/>
+<path d="M926 152L983.2 152L983.2 176L926 176L926 152" stroke-width="0.8"/>
+<path d="M983.2 152L1134 152L1134 176L983.2 176L983.2 152" stroke-width="0.8"/>
+<path d="M94 176L148.08 176L148.08 200L94 200L94 176" stroke-width="0.8"/>
+<path d="M148.08 176L250 176L250 200L148.08 200L148.08 176" stroke-width="0.8"/>
+<path d="M250 176L473.6 176L473.6 200L250 200L250 176" stroke-width="0.8"/>
+<path d="M473.6 176L525.6 176L525.6 200L473.6 200L473.6 176" stroke-width="0.8"/>
+<path d="M525.6 176L588 176L588 200L525.6 200L525.6 176" stroke-width="0.8"/>
+<path d="M588 176L738.8 176L738.8 200L588 200L588 176" stroke-width="0.8"/>
+<path d="M738.8 176L806.4 176L806.4 200L738.8 200L738.8 176" stroke-width="0.8"/>
+<path d="M806.4 176L874 176L874 200L806.4 200L806.4 176" stroke-width="0.8"/>
+<path d="M874 176L926 176L926 200L874 200L874 176" stroke-width="0.8"/>
+<path d="M926 176L983.2 176L983.2 200L926 200L926 176" stroke-width="0.8"/>
+<path d="M983.2 176L1134 176L1134 200L983.2 200L983.2 176" stroke-width="0.8"/>
+<path d="M94 200L148.08 200L148.08 224L94 224L94 200" stroke-width="0.8"/>
+<path d="M148.08 200L250 200L250 224L148.08 224L148.08 200" stroke-width="0.8"/>
+<path d="M250 200L473.6 200L473.6 224L250 224L250 200" stroke-width="0.8"/>
+<path d="M473.6 200L525.6 200L525.6 224L473.6 224L473.6 200" stroke-width="0.8"/>
+<path d="M525.6 200L588 200L588 224L525.6 224L525.6 200" stroke-width="0.8"/>
+<path d="M588 200L738.8 200L738.8 224L588 224L588 200" stroke-width="0.8"/>
+<path d="M738.8 200L806.4 200L806.4 224L738.8 224L738.8 200" stroke-width="0.8"/>
+<path d="M806.4 200L874 200L874 224L806.4 224L806.4 200" stroke-width="0.8"/>
+<path d="M874 200L926 200L926 224L874 224L874 200" stroke-width="0.8"/>
+<path d="M926 200L983.2 200L983.2 224L926 224L926 200" stroke-width="0.8"/>
+<path d="M983.2 200L1134 200L1134 224L983.2 224L983.2 200" stroke-width="0.8"/>
+<path d="M94 224L148.08 224L148.08 248L94 248L94 224" stroke-width="0.8"/>
+<path d="M148.08 224L250 224L250 248L148.08 248L148.08 224" stroke-width="0.8"/>
+<path d="M250 224L473.6 224L473.6 248L250 248L250 224" stroke-width="0.8"/>
+<path d="M473.6 224L525.6 224L525.6 248L473.6 248L473.6 224" stroke-width="0.8"/>
+<path d="M525.6 224L588 224L588 248L525.6 248L525.6 224" stroke-width="0.8"/>
+<path d="M588 224L738.8 224L738.8 248L588 248L588 224" stroke-width="0.8"/>
+<path d="M738.8 224L806.4 224L806.4 248L738.8 248L738.8 224" stroke-width="0.8"/>
+<path d="M806.4 224L874 224L874 248L806.4 248L806.4 224" stroke-width="0.8"/>
+<path d="M874 224L926 224L926 248L874 248L874 224" stroke-width="0.8"/>
+<path d="M926 224L983.2 224L983.2 248L926 248L926 224" stroke-width="0.8"/>
+<path d="M983.2 224L1134 224L1134 248L983.2 248L983.2 224" stroke-width="0.8"/>
+<path d="M94 248L148.08 248L148.08 272L94 272L94 248" stroke-width="0.8"/>
+<path d="M148.08 248L250 248L250 272L148.08 272L148.08 248" stroke-width="0.8"/>
+<path d="M250 248L473.6 248L473.6 272L250 272L250 248" stroke-width="0.8"/>
+<path d="M473.6 248L525.6 248L525.6 272L473.6 272L473.6 248" stroke-width="0.8"/>
+<path d="M525.6 248L588 248L588 272L525.6 272L525.6 248" stroke-width="0.8"/>
+<path d="M588 248L738.8 248L738.8 272L588 272L588 248" stroke-width="0.8"/>
+<path d="M738.8 248L806.4 248L806.4 272L738.8 272L738.8 248" stroke-width="0.8"/>
+<path d="M806.4 248L874 248L874 272L806.4 272L806.4 248" stroke-width="0.8"/>
+<path d="M874 248L926 248L926 272L874 272L874 248" stroke-width="0.8"/>
+<path d="M926 248L983.2 248L983.2 272L926 272L926 248" stroke-width="0.8"/>
+<path d="M983.2 248L1134 248L1134 272L983.2 272L983.2 248" stroke-width="0.8"/>
+<path d="M94 272L148.08 272L148.08 296L94 296L94 272" stroke-width="0.8"/>
+<path d="M148.08 272L250 272L250 296L148.08 296L148.08 272" stroke-width="0.8"/>
+<path d="M250 272L473.6 272L473.6 296L250 296L250 272" stroke-width="0.8"/>
+<path d="M473.6 272L525.6 272L525.6 296L473.6 296L473.6 272" stroke-width="0.8"/>
+<path d="M525.6 272L588 272L588 296L525.6 296L525.6 272" stroke-width="0.8"/>
+<path d="M588 272L738.8 272L738.8 296L588 296L588 272" stroke-width="0.8"/>
+<path d="M738.8 272L806.4 272L806.4 296L738.8 296L738.8 272" stroke-width="0.8"/>
+<path d="M806.4 272L874 272L874 296L806.4 296L806.4 272" stroke-width="0.8"/>
+<path d="M874 272L926 272L926 296L874 296L874 272" stroke-width="0.8"/>
+<path d="M926 272L983.2 272L983.2 296L926 296L926 272" stroke-width="0.8"/>
+<path d="M983.2 272L1134 272L1134 296L983.2 296L983.2 272" stroke-width="0.8"/>
+<path d="M94 296L148.08 296L148.08 320L94 320L94 296" stroke-width="0.8"/>
+<path d="M148.08 296L250 296L250 320L148.08 320L148.08 296" stroke-width="0.8"/>
+<path d="M250 296L473.6 296L473.6 320L250 320L250 296" stroke-width="0.8"/>
+<path d="M473.6 296L525.6 296L525.6 320L473.6 320L473.6 296" stroke-width="0.8"/>
+<path d="M525.6 296L588 296L588 320L525.6 320L525.6 296" stroke-width="0.8"/>
+<path d="M588 296L738.8 296L738.8 320L588 320L588 296" stroke-width="0.8"/>
+<path d="M738.8 296L806.4 296L806.4 320L738.8 320L738.8 296" stroke-width="0.8"/>
+<path d="M806.4 296L874 296L874 320L806.4 320L806.4 296" stroke-width="0.8"/>
+<path d="M874 296L926 296L926 320L874 320L874 296" stroke-width="0.8"/>
+<path d="M926 296L983.2 296L983.2 320L926 320L926 296" stroke-width="0.8"/>
+<path d="M983.2 296L1134 296L1134 320L983.2 320L983.2 296" stroke-width="0.8"/>
+<path d="M111 574L121 574L121 598L111 598L111 574" stroke-width="1.4"/>
+<path d="M116 572L116 600" stroke-width="1.4"/>
+<path d="M116 618L116 623" stroke-width="1.4"/>
+<path d="M112 619L120 627" stroke-width="1.4"/>
+<path d="M120 619L112 627" stroke-width="1.4"/>
+<path d="M116 646L116 640L107 623" stroke-width="1.4"/>
+<path d="M116 664L116 669" stroke-width="1.4"/>
+<path d="M112 665L120 673" stroke-width="1.4"/>
+<path d="M120 665L112 673" stroke-width="1.4"/>
+<path d="M116 692L116 686L107 669" stroke-width="1.4"/>
+<path d="M124 692L123.73 692.91L122.93 693.75L121.66 694.47L120 695.03L118.07 695.38L116 695.5L113.93 695.38L112 695.03L110.34 694.47L109.07 693.75L108.27 692.91L108 692L108.27 691.09L109.07 690.25L110.34 689.53L112 688.97L113.93 688.62L116 688.5L118.07 688.62L120 688.97L121.66 689.53L122.93 690.25L123.73 691.09L124 692" stroke-width="1.4"/>
+<path d="M108 692L100 692L100 678L111 678" stroke-width="0.8" stroke-dasharray="3 2"/>
+<path d="M230 577L258 577" stroke-width="1.4"/>
+<path d="M237 583L251 583" stroke-width="3"/>
+<path d="M230 591L258 591" stroke-width="1.4"/>
+<path d="M237 597L251 597" stroke-width="3"/>
+<path d="M244 583L244 591" stroke-width="0.8" stroke-dasharray="3 2"/>
+<path d="M244 597L244 604" stroke-width="1.4"/>
+<path d="M226 614L262 614L262 650L226 650L226 614" stroke-width="1.4"/>
+<path d="M242 636L258 636" stroke-width="1.4"/>
+<path d="M246 642L254 642" stroke-width="3"/>
+<path d="M232 619L243 632" stroke-width="0.8"/>
+<path d="M237.5 629.5L243 632L242 626" stroke-width="0.8"/>
+<path d="M240 619L251 632" stroke-width="0.8"/>
+<path d="M245.5 629.5L251 632L250 626" stroke-width="0.8"/>
+<path d="M226 660L262 660L262 696L226 696L226 660" stroke-width="1.4"/>
+<path d="M226 696L262 660" stroke-width="1.4"/>
+<path d="M230 667L242 667" stroke-width="1.4"/>
+<path d="M230 671L242 671" stroke-width="0.8" stroke-dasharray="3 2"/>
+<path d="M246 685L258 685" stroke-width="1.4"/>
+<path d="M246 689L258 689" stroke-width="0.8" stroke-dasharray="3 2"/>
+<path d="M354 568L390 568L390 604L354 604L354 568" stroke-width="1.4"/>
+<path d="M354 604L390 568" stroke-width="1.4"/>
+<path d="M358 575L370 575" stroke-width="1.4"/>
+<path d="M358 579L370 579" stroke-width="0.8" stroke-dasharray="3 2"/>
+<path d="M373 595L373.88 593.66L374.75 592.53L375.63 591.77L376.5 591.5L377.38 591.77L378.25 592.53L379.13 593.66L380 595L380.88 596.34L381.75 597.47L382.63 598.23L383.5 598.5L384.38 598.23L385.25 597.47L386.13 596.34L387 595" stroke-width="1.4"/>
+<path d="M354 614L390 614L390 650L354 650L354 614" stroke-width="1.4"/>
+<path d="M354 650L390 614" stroke-width="1.4"/>
+<path d="M357 623L357.88 621.66L358.75 620.53L359.63 619.77L360.5 619.5L361.38 619.77L362.25 620.53L363.13 621.66L364 623L364.88 624.34L365.75 625.47L366.63 626.23L367.5 626.5L368.38 626.23L369.25 625.47L370.13 624.34L371 623" stroke-width="1.4"/>
+<path d="M374 639L386 639" stroke-width="1.4"/>
+<path d="M374 643L386 643" stroke-width="0.8" stroke-dasharray="3 2"/>
+<path d="M372 660L372 668" stroke-width="1.4"/>
+<path d="M390 670L384 670" stroke-width="1.4"/>
+<path d="M374 670L373.93 670.52L373.73 671L373.41 671.41L373 671.73L372.52 671.93L372 672L371.48 671.93L371 671.73L370.59 671.41L370.27 671L370.07 670.52L370 670L370.07 669.48L370.27 669L370.59 668.59L371 668.27L371.48 668.07L372 668L372.52 668.07L373 668.27L373.41 668.59L373.73 669L373.93 669.48L374 670" stroke-width="1.4"/>
+<path d="M384 670L383.93 670.52L383.73 671L383.41 671.41L383 671.73L382.52 671.93L382 672L381.48 671.93L381 671.73L380.59 671.41L380.27 671L380.07 670.52L380 670L380.07 669.48L380.27 669L380.59 668.59L381 668.27L381.48 668.07L382 668L382.52 668.07L383 668.27L383.41 668.59L383.73 669L383.93 669.48L384 670" stroke-width="1.4"/>
+<path d="M372 696L372 688L371 672" stroke-width="1.4"/>
+<path d="M373.6 688L373.55 688.41L373.39 688.8L373.13 689.13L372.8 689.39L372.41 689.55L372 689.6L371.59 689.55L371.2 689.39L370.87 689.13L370.61 688.8L370.45 688.41L370.4 688L370.45 687.59L370.61 687.2L370.87 686.87L371.2 686.61L371.59 686.45L372 686.4L372.41 686.45L372.8 686.61L373.13 686.87L373.39 687.2L373.55 687.59L373.6 688" stroke-width="1.4" fill="#111"/>
+<path d="M500 572L500 577" stroke-width="1.4"/>
+<path d="M495 577L505 577" stroke-width="1.4"/>
+<path d="M500 600L500 594L491 578" stroke-width="1.4"/>
+<path d="M497 618L503 618L503 632L497 632L497 618" stroke-width="1.4" fill="#111"/>
+<path d="M489 638L489.37 635.15L490.47 632.5L492.22 630.22L494.5 628.47L497.15 627.37L500 627L502.85 627.37L505.5 628.47L507.78 630.22L509.53 632.5L510.63 635.15L511 638" stroke-width="1.4"/>
+<path d="M500 614L500 618" stroke-width="1.4"/>
+<path d="M500 638L500 650" stroke-width="1.4"/>
+<path d="M489 638L511 638" stroke-width="1.4"/>
+<path d="M500 669L500 687" stroke-width="1.4"/>
+<path d="M495 678L505 678L500 687L495 678" stroke-width="1.4" fill="#111"/>
+<path d="M628 572L628 600" stroke-width="1.4"/>
+<path d="M623 591L633 581" stroke-width="0.8"/>
+<path d="M428 716L698 716L698 758L428 758L428 716" stroke-width="0.8"/>
+<path d="M698 716L928 716L928 758L698 758L698 716" stroke-width="0.8"/>
+<path d="M928 716L1148 716L1148 758L928 758L928 716" stroke-width="0.8"/>
+<path d="M428 758L728 758L728 800L428 800L428 758" stroke-width="0.8"/>
+<path d="M728 758L948 758L948 800L728 800L728 758" stroke-width="0.8"/>
+<path d="M948 758L1038 758L1038 800L948 800L948 758" stroke-width="0.8"/>
+<path d="M1038 758L1088 758L1088 800L1038 800L1038 758" stroke-width="0.8"/>
+<path d="M1088 758L1148 758L1148 800L1088 800L1088 758" stroke-width="0.8"/>
+<path d="M428 716L1148 716L1148 800L428 800L428 716" stroke-width="1.4"/>
+</g>
+<g fill="#111">
+<text x="94" y="60" font-size="14" font-weight="700">Tabela de circuitos</text>
+<text x="1134" y="59" font-size="10" font-weight="700" text-anchor="end">DOCUMENTO PRELIMINAR PARA ESTUDO. Não utilizar para montagem ou energização.</text>
+<text x="98" y="95.5" font-size="9" font-weight="700">Código</text>
+<text x="152.08" y="95.5" font-size="9" font-weight="700">Identificação</text>
+<text x="254" y="95.5" font-size="9" font-weight="700">Trecho</text>
+<text x="477.6" y="95.5" font-size="9" font-weight="700">Tensão</text>
+<text x="529.6" y="95.5" font-size="9" font-weight="700">Corrente</text>
+<text x="592" y="95.5" font-size="9" font-weight="700">Proteção</text>
+<text x="742.8" y="95.5" font-size="9" font-weight="700">Cabo</text>
+<text x="810.4" y="95.5" font-size="9" font-weight="700">Distância</text>
+<text x="878" y="95.5" font-size="9" font-weight="700">Agrup.</text>
+<text x="930" y="95.5" font-size="9" font-weight="700">Queda</text>
+<text x="987.2" y="95.5" font-size="9" font-weight="700">Observação</text>
+<text x="98" y="119.5" font-size="9" font-weight="700">F4</text>
+<text x="152.08" y="119.5" font-size="9">-FC1 -WD1</text>
+<text x="254" y="119.5" font-size="9">Banco de baterias → Barramento 12 V</text>
+<text x="477.6" y="119.5" font-size="9">12 V</text>
+<text x="529.6" y="119.5" font-size="9">64 A</text>
+<text x="592" y="119.5" font-size="9">a definir, fusível CC</text>
+<text x="742.8" y="119.5" font-size="9">a definir</text>
+<text x="810.4" y="119.5" font-size="9">1 m</text>
+<text x="878" y="119.5" font-size="9">1</text>
+<text x="930" y="119.5" font-size="9">—</text>
+<text x="987.2" y="114.5" font-size="9">falta o curto-circuito do</text>
+<text x="987.2" y="124.5" font-size="9">banco ou o fusível</text>
+<text x="98" y="143.5" font-size="9" font-weight="700">S1</text>
+<text x="152.08" y="143.5" font-size="9">-QB1</text>
+<text x="254" y="143.5" font-size="9">Banco de baterias, depois de F4</text>
+<text x="477.6" y="143.5" font-size="9">12 V</text>
+<text x="529.6" y="143.5" font-size="9">64 A</text>
+<text x="592" y="143.5" font-size="9">a definir, chave CC</text>
+<text x="742.8" y="143.5" font-size="9">—</text>
+<text x="810.4" y="143.5" font-size="9">—</text>
+<text x="878" y="143.5" font-size="9">—</text>
+<text x="930" y="143.5" font-size="9">—</text>
+<text x="987.2" y="138.5" font-size="9">própria para CC; corrente</text>
+<text x="987.2" y="148.5" font-size="9">igual ou maior que F4</text>
+<text x="98" y="167.5" font-size="9" font-weight="700">D1</text>
+<text x="152.08" y="167.5" font-size="9">-FC2 -WD2</text>
+<text x="254" y="167.5" font-size="9">Painéis solares → Controlador</text>
+<text x="477.6" y="167.5" font-size="9">31 V</text>
+<text x="529.6" y="167.5" font-size="9">17,8 A</text>
+<text x="592" y="167.5" font-size="9">25 A, disjuntor CC</text>
+<text x="742.8" y="167.5" font-size="9">4 mm²</text>
+<text x="810.4" y="167.5" font-size="9">2 m</text>
+<text x="878" y="167.5" font-size="9">1</text>
+<text x="930" y="167.5" font-size="9">1,2%</text>
+<text x="987.2" y="167.5" font-size="9">2P; CC, 43 V ou mais</text>
+<text x="98" y="191.5" font-size="9" font-weight="700">F1</text>
+<text x="152.08" y="191.5" font-size="9">-FC3 -WD3</text>
+<text x="254" y="191.5" font-size="9">Controlador → Barramento 12 V</text>
+<text x="477.6" y="191.5" font-size="9">12 V</text>
+<text x="529.6" y="191.5" font-size="9">30 A</text>
+<text x="592" y="191.5" font-size="9">40 A, fusível CC</text>
+<text x="742.8" y="191.5" font-size="9">10 mm²</text>
+<text x="810.4" y="191.5" font-size="9">1 m</text>
+<text x="878" y="191.5" font-size="9">1</text>
+<text x="930" y="191.5" font-size="9">1%</text>
+<text x="98" y="215.5" font-size="9" font-weight="700">F5</text>
+<text x="152.08" y="215.5" font-size="9">-FC4 -WD4</text>
+<text x="254" y="215.5" font-size="9">Barramento 12 V → Quadro 12 V</text>
+<text x="477.6" y="215.5" font-size="9">12 V</text>
+<text x="529.6" y="215.5" font-size="9">15 A</text>
+<text x="592" y="215.5" font-size="9">20 A, fusível CC</text>
+<text x="742.8" y="215.5" font-size="9">2,5 mm²</text>
+<text x="810.4" y="215.5" font-size="9">1 m</text>
+<text x="878" y="215.5" font-size="9">1</text>
+<text x="930" y="215.5" font-size="9">2,1%</text>
+<text x="98" y="239.5" font-size="9" font-weight="700">F6.1</text>
+<text x="152.08" y="239.5" font-size="9">-FC5 -WD5</text>
+<text x="254" y="239.5" font-size="9">Quadro 12 V → Geladeira</text>
+<text x="477.6" y="239.5" font-size="9">12 V</text>
+<text x="529.6" y="239.5" font-size="9">7 A</text>
+<text x="592" y="239.5" font-size="9">10 A, fusível CC</text>
+<text x="742.8" y="239.5" font-size="9">6 mm²</text>
+<text x="810.4" y="239.5" font-size="9">5 m</text>
+<text x="878" y="239.5" font-size="9">1</text>
+<text x="930" y="239.5" font-size="9">2%</text>
+<text x="98" y="263.5" font-size="9" font-weight="700">F6.2</text>
+<text x="152.08" y="263.5" font-size="9">-FC6 -WD6</text>
+<text x="254" y="263.5" font-size="9">Quadro 12 V → Bomba</text>
+<text x="477.6" y="263.5" font-size="9">12 V</text>
+<text x="529.6" y="263.5" font-size="9">6,3 A</text>
+<text x="592" y="263.5" font-size="9">10 A, fusível CC</text>
+<text x="742.8" y="263.5" font-size="9">4 mm²</text>
+<text x="810.4" y="263.5" font-size="9">4 m</text>
+<text x="878" y="263.5" font-size="9">1</text>
+<text x="930" y="263.5" font-size="9">2,1%</text>
+<text x="98" y="287.5" font-size="9" font-weight="700">F6.3</text>
+<text x="152.08" y="287.5" font-size="9">-FC7 -WD7</text>
+<text x="254" y="287.5" font-size="9">Quadro 12 V → Spots de LED</text>
+<text x="477.6" y="287.5" font-size="9">12 V</text>
+<text x="529.6" y="287.5" font-size="9">1,8 A</text>
+<text x="592" y="287.5" font-size="9">5 A, fusível CC</text>
+<text x="742.8" y="287.5" font-size="9">2,5 mm²</text>
+<text x="810.4" y="287.5" font-size="9">6 m</text>
+<text x="878" y="287.5" font-size="9">1</text>
+<text x="930" y="287.5" font-size="9">1,4%</text>
+<text x="98" y="311.5" font-size="9" font-weight="700">F7</text>
+<text x="152.08" y="311.5" font-size="9">-FC8 -WD8</text>
+<text x="254" y="311.5" font-size="9">Barramento 12 V → Inversor</text>
+<text x="477.6" y="311.5" font-size="9">12 V</text>
+<text x="529.6" y="311.5" font-size="9">49 A</text>
+<text x="592" y="311.5" font-size="9">a definir, fusível CC</text>
+<text x="742.8" y="311.5" font-size="9">a definir</text>
+<text x="810.4" y="311.5" font-size="9">—</text>
+<text x="878" y="311.5" font-size="9">1</text>
+<text x="930" y="311.5" font-size="9">—</text>
+<text x="987.2" y="311.5" font-size="9">seguir o manual do inversor</text>
+<text x="94" y="558" font-size="12" font-weight="700">Legenda</text>
+<text x="142" y="590" font-size="10">Fusível</text>
+<text x="142" y="636" font-size="10">Disjuntor</text>
+<text x="142" y="676" font-size="10">Disjuntor com</text>
+<text x="142" y="688" font-size="10">DR</text>
+<text x="270" y="590" font-size="10">Bateria</text>
+<text x="270" y="630" font-size="10">Gerador</text>
+<text x="270" y="642" font-size="10">fotovoltaico</text>
+<text x="270" y="676" font-size="10">Conversor</text>
+<text x="270" y="688" font-size="10">CC/CC</text>
+<text x="398" y="584" font-size="10">Inversor</text>
+<text x="398" y="596" font-size="10">CC/CA</text>
+<text x="398" y="630" font-size="10">Carregador</text>
+<text x="398" y="642" font-size="10">CA/CC</text>
+<text x="398" y="676" font-size="10">Chave de</text>
+<text x="398" y="688" font-size="10">transferência</text>
+<text x="526" y="590" font-size="10">Chave geral</text>
+<text x="526" y="630" font-size="10">Tomada</text>
+<text x="526" y="642" font-size="10">externa</text>
+<text x="526" y="676" font-size="10">Saída para</text>
+<text x="526" y="688" font-size="10">cargas</text>
+<text x="621" y="589" font-size="9" text-anchor="end">2</text>
+<text x="654" y="584" font-size="10">Número de</text>
+<text x="654" y="596" font-size="10">condutores</text>
+<text x="742" y="558" font-size="12" font-weight="700">Códigos</text>
+<text x="742" y="575" font-size="9">D, F e S: códigos didáticos. F6.1 é o primeiro circuito.</text>
+<text x="742" y="588" font-size="9">-FC fusível ou disjuntor; -FB DR; -WD cabo; -WC barramento;</text>
+<text x="742" y="601" font-size="9">-CC bateria; -GC painéis; -TA conversor CC/CC; -TB inversor ou carregador;</text>
+<text x="742" y="614" font-size="9">-XD tomada; -QA transferência; -QB chave geral; -WE barramento de proteção.</text>
+<text x="742" y="627" font-size="9">Condutores: 2 = positivo e negativo; L fase; N neutro; PE proteção.</text>
+<text x="742" y="640" font-size="9">2P: os dois polos abrem juntos. DR: disparo por fuga de corrente.</text>
+<text x="742" y="653" font-size="9">Agrup.: circuitos no mesmo feixe ou conduto.</text>
+<text x="742" y="666" font-size="9">Símbolos simplificados, sem comprovação de correspondência com a IEC 60617.</text>
+<text x="434" y="729" font-size="9">Projeto</text>
+<text x="434" y="747" font-size="12" font-weight="700">Exemplo 1: básico, 12 V</text>
+<text x="704" y="729" font-size="9">Documento</text>
+<text x="704" y="747" font-size="12" font-weight="700">Tabela de circuitos</text>
+<text x="934" y="729" font-size="9">Situação</text>
+<text x="934" y="747" font-size="12" font-weight="700">PRELIMINAR · CA incompleta</text>
+<text x="434" y="771" font-size="9">Gerado por</text>
+<text x="434" y="789" font-size="12">Planejador Elétrico — odisseiamundana.com</text>
+<text x="734" y="771" font-size="9">Responsável técnico</text>
+<text x="734" y="789" font-size="12">não definido</text>
+<text x="954" y="771" font-size="9">Data</text>
+<text x="954" y="789" font-size="12">31/12/2026</text>
+<text x="1044" y="771" font-size="9">Rev.</text>
+<text x="1044" y="789" font-size="12">0</text>
+<text x="1094" y="771" font-size="9">Folha</text>
+<text x="1094" y="789" font-size="12">3/4</text>
+<text x="92" y="738" font-size="9">Cabos de cobre a 40 °C; dois condutores carregados.</text>
+<text x="92" y="753" font-size="9">Queda de até 2,5% por trecho; distância só de ida.</text>
+<text x="92" y="768" font-size="9">Símbolos simplificados: ver a legenda.</text>
+<text x="92" y="783" font-size="9">Aterramento: folha 2. Normas e pendências: folha 4.</text>
+</g>
+</svg>

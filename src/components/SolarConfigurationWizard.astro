@@ -3,6 +3,7 @@ import SolarStepVehicle from './solar/SolarStepVehicle.astro';
 import SolarStepSun from './solar/SolarStepSun.astro';
 import SolarStepLoads from './solar/SolarStepLoads.astro';
 import SolarStepBattery from './solar/SolarStepBattery.astro';
+import SolarStepInstallation from './solar/SolarStepInstallation.astro';
 import SolarStepReport from './solar/SolarStepReport.astro';
 import SolarSummary from './solar/SolarSummary.astro';
 import { getSolarText } from '../i18n/solar.ts';
@@ -25,7 +26,7 @@ const t = getSolarText(lang);
     <ol aria-label={t.stepsAria}>
       {t.stepNames.map((step, index) => <li data-progress-item aria-current={index === 0 ? 'step' : undefined}><span>{String(index + 1).padStart(2, '0')}</span> {step}</li>)}
     </ol>
-    <p data-progress-count>{t.stepCount(1, 5)}</p>
+    <p data-progress-count>{t.stepCount(1, t.stepNames.length)}</p>
   </div>
 
   <div class="solar-layout">
@@ -34,6 +35,7 @@ const t = getSolarText(lang);
       <SolarStepLoads lang={lang} />
       <SolarStepBattery lang={lang} />
       <SolarStepSun lang={lang} />
+      <SolarStepInstallation lang={lang} />
       <SolarStepReport lang={lang} />
 
       <nav class="solar-step-actions" aria-label={t.navigation}>

@@ -1,5 +1,7 @@
 import { jsPDF } from 'jspdf';
 import type { ReportEntry, SolarReportDocument } from './report-presentation.ts';
+import { UNITS_PER_MM } from './single-line-diagram.ts';
+import type { DiagramSheet } from './single-line-diagram.ts';
 import { plannerLinks, solarTerm } from '../../i18n/solar.ts';
 
 export interface SolarPdfFonts {
@@ -10,7 +12,33 @@ export interface SolarPdfFonts {
   logoPng?: string;
 }
 
-export function createSolarReportPdf(report: SolarReportDocument, fonts: SolarPdfFonts): jsPDF {
+const STROKE_MM = { thin: 0.2, normal: 0.35, thick: 0.75 } as const;
+
+/** Acrescenta a folha do diagrama como página própria, no formato dela. */
+function addDiagramSheet(pdf: jsPDF, sheet: DiagramSheet) {
+  const mm = (value: number) => value / UNITS_PER_MM;
+  pdf.addPage([mm(sheet.width), mm(sheet.height)], 'landscape');
+  pdf.setDrawColor('#111111');
+  pdf.setFillColor('#111111');
+  pdf.setTextColor('#111111');
+  pdf.setLineJoin('round');
+  for (const shape of sheet.shapes) {
+    if (shape.type === 'text') {
+      pdf.setFont('Manrope', shape.bold ? 'bold' : 'normal');
+      pdf.setFontSize(mm(shape.size) / 0.352778);
+      pdf.text(shape.text, mm(shape.x), mm(shape.y), { align: shape.align });
+      continue;
+    }
+    pdf.setLineWidth(STROKE_MM[shape.weight]);
+    pdf.setLineDashPattern(shape.dashed ? [0.75, 0.5] : [], 0);
+    shape.points.forEach(([x, y], index) => (index ? pdf.lineTo(mm(x), mm(y)) : pdf.moveTo(mm(x), mm(y))));
+    if (shape.filled) pdf.fillStroke();
+    else pdf.stroke();
+  }
+  pdf.setLineDashPattern([], 0);
+}
+
+export function createSolarReportPdf(report: SolarReportDocument, fonts: SolarPdfFonts, diagram: DiagramSheet[] = []): jsPDF {
   const pdf = new jsPDF({ unit: 'mm', format: 'a4', compress: true, putOnlyUsedFonts: true });
   const lang = report.lang;
   const tr = (pt: string, en: string) => solarTerm(lang, pt, en);
@@ -184,6 +212,9 @@ export function createSolarReportPdf(report: SolarReportDocument, fonts: SolarPd
   for (const note of report.notes) paragraph(`• ${note}`, 9, false, muted);
   y += 3;
   paragraph(report.disclaimer, 10, true);
+  if (diagram.length) {
+    paragraph(tr(`Diagrama elétrico preliminar: ver as ${diagram.length} folhas no fim deste arquivo.`, `Preliminary electrical diagram: see the ${diagram.length} sheets at the end of this file.`), 10, true, ocean);
+  }
   ensureSpace(22);
   y += 4;
   pdf.setDrawColor('#D18E59');
@@ -206,5 +237,6 @@ export function createSolarReportPdf(report: SolarReportDocument, fonts: SolarPd
     font(8, false, muted);
     pdf.text(tr(`não substitui projeto executivo · ${page} / ${pages}`, `not an executive design · ${page} / ${pages}`), margin + width, 285, { align: 'right' });
   }
+  for (const sheet of diagram) addDiagramSheet(pdf, sheet);
   return pdf;
 }
