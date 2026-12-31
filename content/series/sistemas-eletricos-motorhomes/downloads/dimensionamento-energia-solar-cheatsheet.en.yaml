@@ -1,0 +1,98 @@
+# Versão em inglês do guia rápido (M1). PDF gerado por scripts/build-series-pdfs.mjs.
+series_id: sistemas-eletricos-motorhomes
+material_id: guia-rapido
+language: en
+title: Motorhome energy quick guide
+summary: All the formulas, a worked example, and consumption and conversion tables to keep on the workbench.
+file_name: solar-sizing-quick-guide.pdf
+kind: guide
+pages: 2
+lesson_ids: [conceitos-basicos, dimensionamento-energia-solar]
+sort_order: 1
+revised: 2026-12-31
+sections:
+  - heading: The everyday formulas
+    blocks:
+      - type: columns
+        left:
+          - { type: formula, title: Power and current, formula: "W = V × A     A = W ÷ V", note: "60 W evaporative cooler at 12 V: 60 ÷ 12 = 5 A" }
+          - { type: formula, title: Energy per day, formula: "Wh = W × hours of use", note: "60 W for 4 h: 60 × 4 = 240 Wh" }
+        right:
+          - { type: formula, title: Battery capacity, formula: "Ah = Wh ÷ V     Wh = Ah × V", note: "100 Ah at 12 V stores 1,200 Wh" }
+          - { type: formula, title: Plug-in appliance, formula: "Wh from battery = Wh ÷ 0.85", note: "Makes up for the inverter loss: 200 ÷ 0.85 ≈ 235 Wh" }
+  - heading: Size it in three steps
+    blocks:
+      - type: table
+        columns: [Step, Formula, "Example: lights, laptop, evaporative cooler and fridge"]
+        widths: [20, 38, 42]
+        rows:
+          - ["**1. Consumption**", "Add up power × hours for every appliance", "105 + 305 + 240 + 672 = **1,322 Wh per day**"]
+          - ["**2. Battery**", "Wh × days of autonomy ÷ discharge ÷ voltage", "LiFePO4, 1 day: 1,322 ÷ 0.85 ÷ 12.8 ≈ **122 Ah**\nLead-acid, 1 day: 1,322 ÷ 0.30 ÷ 12 ≈ **367 Ah**"]
+          - ["**3. Panels**", "Wh ÷ (sun hours × 0.7)", "With 5 h of sun: 1,322 ÷ 3.5 ≈ **378 Wp**"]
+      - { type: callout, tone: tip, title: "Sun hours", text: "Use the peak sun hours of the weakest month of the trip. Look them up in PVGIS or in the Global Solar Atlas. The average in Brazil is close to 5 h." }
+  - heading: How much of the battery you can use
+    blocks:
+      - type: table
+        columns: [Battery, Everyday discharge, "Usable energy in 100 Ah", Published cycles]
+        widths: [28, 22, 24, 26]
+        rows:
+          - ["LiFePO4 (12.8 V)", "80% to 90%", "1,024 to 1,152 Wh", "2,500 at 80%"]
+          - ["AGM (12 V)", "up to 50%", "600 Wh", "see the model's datasheet"]
+          - ["Lead-acid (12 V)", "30%", "360 Wh", "900 at 30%; 450 at 50%"]
+  - heading: Typical consumption to start your list
+    page_break: true
+    blocks:
+      - type: columns
+        left:
+          - type: table
+            columns: [At 12 V, Use, Wh per day]
+            widths: [48, 28, 24]
+            rows:
+              - ["LED light, 3 W", "4 h", "12"]
+              - ["Water pump, 75 W", "20 min", "25"]
+              - ["Phone, 10 W", "3 h", "30"]
+              - ["Roof fan, 30 W", "6 h", "180"]
+              - ["Starlink Mini, 25 W", "8 h", "200"]
+              - ["Router, 10 W", "24 h", "240"]
+              - ["Fridge, 55 W", "12 h of compressor", "660"]
+        right:
+          - type: table
+            columns: [On an outlet, Use, Wh per day]
+            widths: [48, 28, 24]
+            rows:
+              - ["Hair dryer, 1,500 W", "6 min", "150"]
+              - ["32\" LED TV, 50 W", "3 h", "150"]
+              - ["Microwave, 1,200 W", "10 min", "200"]
+              - ["Coffee maker, 900 W", "15 min", "225"]
+              - ["Laptop, 60 W", "4 h", "240"]
+              - ["Induction, 1,800 W", "30 min at 70%", "630"]
+              - ["Air conditioner, 1,500 W", "8 h at 60%", "7,200"]
+      - { type: text, text: "The values are usage scenarios, not measurements of your appliance. In the outlet column, divide by 0.85 to include the inverter loss.", small: true }
+  - heading: Current drawn at each power
+    blocks:
+      - type: table
+        columns: [Power, "12 V", "24 V", "12 V through the inverter", "120 V outlet", "230 V outlet"]
+        widths: [16, 15, 15, 22, 16, 16]
+        rows:
+          - ["60 W", "5 A", "2.5 A", "5.9 A", "0.5 A", "0.3 A"]
+          - ["100 W", "8.3 A", "4.2 A", "9.8 A", "0.8 A", "0.4 A"]
+          - ["500 W", "42 A", "21 A", "49 A", "4.2 A", "2.2 A"]
+          - ["1,000 W", "83 A", "42 A", "98 A", "8.3 A", "4.3 A"]
+          - ["1,500 W", "125 A", "63 A", "147 A", "12.5 A", "6.5 A"]
+          - ["2,000 W", "167 A", "83 A", "196 A", "16.7 A", "8.7 A"]
+  - heading: Panels and inverter
+    blocks:
+      - type: columns
+        left:
+          - type: bullets
+            items:
+              - "**In series** voltage adds up. **In parallel** current adds up. Power is the same."
+              - "Panel voltage **rises in the cold**. Compare the cold Voc with the controller's limit."
+              - "275 Wp panel: about 1.6 m² (17.6 sq ft) of roof."
+        right:
+          - type: bullets
+            items:
+              - "Inverter: add up what runs **at the same time** and check the start-up surge."
+              - "**Pure sine wave** for motors, microwaves and sensitive electronics."
+              - "Switch the inverter off when idle. It uses energy even then."
+      - { type: callout, tone: tip, title: "9,000 BTU/h is not 2,600 W of consumption", text: "That is the cooling output. Electrical consumption is close to 800 W. Look for the power input on the label." }

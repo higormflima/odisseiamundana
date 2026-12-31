@@ -2,7 +2,16 @@
 
 # Curso de sistemas elétricos
 
-O curso fica em `/pt/motorhomes/curso-sistemas-eletricos/`: uma página inicial, cinco aulas e sete PDFs. O endereço antigo da introdução redireciona para a página inicial.
+O curso fica em `/pt/motorhomes/curso-sistemas-eletricos/`: uma página inicial, cinco aulas e sete PDFs. O endereço antigo da introdução redireciona para a página inicial. A versão em inglês fica em `/en/motorhomes/electrical-systems-course/`, com as mesmas páginas e os mesmos PDFs traduzidos.
+
+## Português e inglês
+
+- Cada texto em inglês fica ao lado do original: `hub.en.mdx`, `lessons/*.en.mdx` e `downloads/*.en.yaml`, com `language: en`.
+- `lesson_id` e `material_id` são iguais nos dois idiomas. O endereço em inglês da aula vem do campo `slug`. Com isso, o progresso do aluno vale nas duas versões.
+- Os textos dos componentes ficam em `src/i18n/course.ts`; os dos diagramas, em `src/lib/series/diagrams.en.ts`.
+- **Adaptações do inglês:** 120 V e 230 V no lugar de 127 V e 220 V; bitola em mm² com o AWG mais próximo que **não seja mais fino**; PVGIS e Global Solar Atlas para as horas de sol; normas dos Estados Unidos e da IEC citadas ao lado da NBR.
+- Os vídeos continuam em português, e as páginas em inglês avisam isso.
+- Ao mudar uma conta ou recomendação em um idioma, mude também no outro. Os testes comparam a estrutura das duas versões, não o texto.
 
 ## Onde fica cada parte
 
@@ -21,6 +30,8 @@ Os MDX não importam componentes: `SeriesPage.astro` já entrega `Callout`, `Cal
 ## Revisão técnica
 
 `technical_review: pending` marca o conteúdo que precisa do aval de um eletricista habilitado **antes de ir ao ar**. As aulas 3 e 5 e os PDFs de diagramas e de cabos e fusíveis foram aprovados em 31/12/2026, conforme informado pelo proprietário. Se as contas, os diagramas ou as recomendações deles mudarem, volte o campo para `pending`.
+
+Essa aprovação vale para o texto em português. As versões em inglês das aulas 3 e 5 e dos mesmos PDFs estão como `pending`, porque acrescentam bitolas AWG, tensões de 120 V e 230 V e normas de outros países.
 
 O campo não esconde a página: o build mostra um aviso para as aulas pendentes e continua. Os PDFs pendentes não geram aviso. Quem publica precisa conferir. Depois do aval, troque para `approved` e registre quem revisou e a data nos arquivos de `transcripts/series/sistemas-eletricos-motorhomes/`.
 

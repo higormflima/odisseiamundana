@@ -1,5 +1,7 @@
 ---
 import CourseIcon, { type CourseIconName } from './CourseIcon.astro';
+import { getCourseText } from '../../i18n/course.ts';
+import { langFromUrl } from '../../i18n/site.ts';
 
 interface Props {
   type?: 'formula' | 'tip' | 'danger' | 'iveco';
@@ -7,16 +9,11 @@ interface Props {
 }
 
 const { type = 'tip', title } = Astro.props;
-const presets: Record<NonNullable<Props['type']>, { label: string; icon: CourseIconName }> = {
-  formula: { label: 'Fórmula', icon: 'calculator' },
-  tip: { label: 'Dica', icon: 'tip' },
-  danger: { label: 'Atenção', icon: 'danger' },
-  iveco: { label: 'Na nossa Iveco', icon: 'van' },
-};
-const preset = presets[type];
+const icons: Record<NonNullable<Props['type']>, CourseIconName> = { formula: 'calculator', tip: 'tip', danger: 'danger', iveco: 'van' };
+const labels = getCourseText(langFromUrl(Astro.url)).callouts;
 ---
 
 <aside class={`course-callout callout-${type}`}>
-  <p class="callout-title"><CourseIcon name={preset.icon} size={22} /> {title ?? preset.label}</p>
+  <p class="callout-title"><CourseIcon name={icons[type]} size={22} /> {title ?? labels[type]}</p>
   <div class="callout-body"><slot /></div>
 </aside>

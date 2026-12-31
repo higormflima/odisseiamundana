@@ -101,6 +101,8 @@ const seriesPages = defineCollection({
   schema: z.object({
     series_id: reference('seriesMetadata'),
     lesson_id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
+    /** Endereço da aula quando difere de `lesson_id`, que é o mesmo em todos os idiomas. */
+    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
     youtube_video_id: z.string().regex(/^[A-Za-z0-9_-]{11}$/).optional(),
     title: z.string(),
     description: z.string().min(1),
@@ -125,6 +127,7 @@ const seriesMaterials = defineCollection({
   schema: z.object({
     series_id: reference('seriesMetadata'),
     material_id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    language: z.enum(['pt', 'en']).default('pt'),
     title: z.string().min(1),
     summary: z.string().min(1),
     file_name: z.string().regex(/^[a-z0-9-]+\.pdf$/),

@@ -52,9 +52,14 @@ async function frontmatter(file) {
 const lessonFiles = (await readdir(path.join(courseDir, 'lessons'))).filter((name) => name.endsWith('.mdx')).map((name) => path.join(courseDir, 'lessons', name));
 const logo = await sharp(logoPath).resize({ height: 92 }).toBuffer();
 
-for (const file of [path.join(courseDir, 'hub.mdx'), ...lessonFiles]) {
+const eyebrows = {
+  pt: (page) => (page.lesson_id ? `Aula ${page.sort_order} · Curso de elétrica para motorhome` : '5 aulas · Calculadoras · Materiais em PDF'),
+  en: (page) => (page.lesson_id ? `Lesson ${page.sort_order} · Motorhome electrical course` : '5 lessons · Calculators · PDF downloads'),
+};
+
+for (const file of [path.join(courseDir, 'hub.mdx'), path.join(courseDir, 'hub.en.mdx'), ...lessonFiles]) {
   const page = await frontmatter(file);
-  const eyebrow = await textLayer(page.lesson_id ? `Aula ${page.sort_order} · Curso de elétrica para motorhome` : '5 aulas · Calculadoras · Materiais em PDF', {
+  const eyebrow = await textLayer(eyebrows[page.language](page), {
     font: 'Manrope Bold', file: 'Manrope-Bold.ttf', size: 29, color: '#ffc91f', width: 900, left: 70, top: 74,
   });
   const title = await textLayer(page.title, {

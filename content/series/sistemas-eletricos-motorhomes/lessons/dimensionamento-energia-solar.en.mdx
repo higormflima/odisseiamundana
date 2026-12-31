@@ -1,0 +1,169 @@
+---
+series_id: sistemas-eletricos-motorhomes
+lesson_id: dimensionamento-energia-solar
+slug: solar-sizing
+youtube_video_id: oFDV3xsheTI
+title: How to size solar power for a motorhome
+short_title: Solar sizing
+description: "Work out your motorhome's daily consumption, battery and solar panels step by step, with fridge and air conditioner examples and a usage chart."
+lead: Add up how much your appliances use per day, in Wh. That number sets the battery, which has to store energy for days without sun, and the panels, which have to replace what you use each day. With lights, a laptop, an evaporative cooler and a fridge, our example reaches 1,322 Wh per day and about 315 Wp of panels.
+icon: calculator
+share_image: media/series/sistemas-eletricos-motorhomes/en/solar-sizing.jpg
+language: en
+status: published
+sort_order: 2
+faq:
+  - question: How many solar panels do I need on a motorhome?
+    answer: Divide your daily consumption in Wh by the local peak sun hours and by the system efficiency, about 0.7. For 1,322 Wh per day and 5 hours of sun, that is about 378 Wp, or two 200 Wp panels.
+  - question: Is a 100 Ah battery enough?
+    answer: It depends on the chemistry. With 100 Ah of LiFePO4 at 85% discharge, you have about 1,090 Wh per day. With 100 Ah of lead-acid at 30%, only 360 Wh.
+  - question: Can I run an air conditioner on solar power alone?
+    answer: Yes, in vehicles with a lot of roof space and a large lithium bank. A 9,000 BTU/h unit used for 3 hours can add up to 2,800 Wh per day, more than double everything else in our example. In vans, a campsite hook-up is usually the cheaper route.
+  - question: How many sun hours should I use?
+    answer: Use the peak sun hours of the weakest month among the places and seasons of your trip. PVGIS and the Global Solar Atlas show them for most of the world. The average in Brazil is close to 5 hours, and it drops a lot in winter at higher latitudes.
+  - question: Why does the Electrical Planner suggest a larger lead-acid bank?
+    answer: The course uses 30% discharge for lead-acid. The Planner starts at 20%, the condition in which the reference manufacturer projects more than 4 years of life. The shallower the discharge, the larger the bank and the longer it lasts. You can edit the value.
+---
+
+## In short
+
+1. **Consumption:** list your appliances and add up power × hours of use.
+2. **Inverter:** divide everything that plugs into an outlet by 0.85.
+3. **Battery:** multiply by the days without sun and divide by the share of charge you can use.
+4. **Panels:** divide consumption by the sun hours and by the losses.
+5. **Reality:** check that it fits the roof and the budget. If it does not, cut consumption before you cut safety.
+
+## Step 1: how much you use per day
+
+List everything that comes on board. The power is on the label or in the manual. The hours are an honest estimate of how you use it, not of how you would like to.
+
+<Callout type="formula" title="Consumption of each appliance">
+Wh per day = quantity × power (W) × hours of use
+
+For plug-in appliances, divide the result by 0.85. That is the energy the battery has to deliver to make up for the inverter loss.
+</Callout>
+
+The example we follow through the lesson is a small home:
+
+| Appliance | Math | Use per day |
+|---|---|---|
+| 7 LED spotlights of 3 W, 5 h | 7 × 3 × 5 | 105 Wh |
+| 65 W laptop on an outlet, 4 h | 65 × 4 ÷ 0.85 | 305 Wh |
+| **Basic total** | | **410 Wh** |
+| 60 W evaporative cooler at 12 V, 4 h | 60 × 4 | 240 Wh |
+| **Total with cooler** | | **650 Wh** |
+| 84 W 12 V fridge, 8 h of compressor | 84 × 8 | 672 Wh |
+| **Total with fridge** | | **1,322 Wh** |
+
+The fridge alone uses more than everything else together. Its compressor switches on and off through the day, so we count 8 hours of running time, not 24.
+
+<BarChart
+  title="Typical consumption per day of use"
+  note="Usage scenarios from the RVing Toolbox Power Budget table. Plug-in appliances are shown before the inverter loss. Your consumption changes with the model, the weather and your habits."
+  items={[
+    { label: 'Water pump, 20 min', value: 25, display: '25 Wh' },
+    { label: 'Phone, 3 h of charging', value: 30, display: '30 Wh' },
+    { label: 'Roof fan, 6 h', value: 180, display: '180 Wh' },
+    { label: 'Microwave, 10 min', value: 200, display: '200 Wh', tone: 'ac' },
+    { label: 'Starlink Mini, 8 h', value: 200, display: '200 Wh' },
+    { label: 'Coffee maker, 15 min', value: 225, display: '225 Wh', tone: 'ac' },
+    { label: 'Laptop, 4 h', value: 240, display: '240 Wh', tone: 'ac' },
+    { label: 'Induction cooktop, 30 min at 70%', value: 630, display: '630 Wh', tone: 'ac' },
+    { label: '12 V fridge, 12 h of compressor', value: 660, display: '660 Wh' },
+    { label: '13,500 BTU/h air conditioner, 8 h at 60%', value: 7200, display: '7,200 Wh', tone: 'alert' },
+  ]}
+/>
+
+Notice that high power does not always mean high consumption. A microwave looks scary in watts but runs for minutes. What weighs on the system is what stays on for hours.
+
+## Step 2: what size of battery
+
+Two choices change everything here. **Autonomy** is how many days you want to go without sun and without a hook-up. **Depth of discharge** is the share of the battery you can use without shortening its life too much. In the course we use 30% for lead-acid and 80% to 90% for LiFePO4.
+
+<Callout type="formula" title="Battery capacity">
+Ah = daily consumption × days of autonomy ÷ discharge ÷ voltage
+
+With 410 Wh, 2 days, lead-acid at 30% and 12 V: 410 × 2 ÷ 0.30 ÷ 12 ≈ 228 Ah.
+With LiFePO4 at 85% and 12.8 V: 410 × 2 ÷ 0.85 ÷ 12.8 ≈ 75 Ah.
+</Callout>
+
+The same home needs a third of the nominal capacity when the battery is lithium. The full comparison is in [lesson 4](/en/motorhomes/electrical-systems-course/lithium-or-lead-acid-battery/).
+
+## Step 3: how many panels
+
+A panel only delivers the power on its label with strong sun and cool cells. That is why the math uses **peak sun hours (PSH)**, which sum up the whole day, and takes off about 30% for heat, dirt, shade, cables and controller.
+
+<Callout type="formula" title="Panel power">
+Wp = daily consumption ÷ (PSH × 0.7)
+
+With 1,322 Wh per day and 6 hours of sun: 1,322 ÷ (6 × 0.7) ≈ 315 Wp.
+</Callout>
+
+Six hours is a sunny place in a good season. The average in Brazil is close to 5 hours, and winter far from the equator has much less. See what happens with the same consumption:
+
+| Peak sun hours | Panels for 1,322 Wh per day |
+|---|---|
+| 6 h | 315 Wp |
+| 5 h | 378 Wp |
+| 4 h | 472 Wp |
+| 3 h | 630 Wp |
+
+Look up your region in [PVGIS](https://re.jrc.ec.europa.eu/pvg_tools/en/) or in the [Global Solar Atlas](https://globalsolaratlas.info/map), or in [SunData](https://cresesb.cepel.br/index.php?section=sundata) for Brazil, and use the weakest month of the trip. A monthly total in kWh/m² divided by the days in the month gives the peak sun hours per day.
+
+## Can I have a fridge? And air conditioning?
+
+Adding one appliance at a time shows where the system changes size. Every case uses 2 days of autonomy and 6 hours of sun:
+
+| Home | Use per day | Lead-acid (30%) | LiFePO4 (85%) | Panels |
+|---|---|---|---|---|
+| Lights and laptop | 410 Wh | 228 Ah | 75 Ah | 98 Wp |
+| + evaporative cooler | 650 Wh | 361 Ah | 119 Ah | 155 Wp |
+| + 12 V fridge | 1,322 Wh | 734 Ah | 243 Ah | 315 Wp |
+| + 9,000 BTU/h air conditioner, 3 h | 4,146 Wh | 2,303 Ah | 762 Ah | 987 Wp |
+
+**Fridge:** yes, and it should be in the math from day one. If you are choosing between a 12 V model and an ordinary mini-fridge with an inverter, consumption can be similar. The 12 V one has the advantage that your food does not depend on the inverter.
+
+**Air conditioning:** only with a much larger system. A 9,000 BTU/h unit draws close to 800 W. Over 3 hours, including the inverter loss, that is up to 2,824 Wh. With 1 day of autonomy instead of 2, the lithium bank drops to 381 Ah, but the panels stay close to 1,000 Wp.
+
+<Callout type="tip" title="Do not confuse BTU with consumption">
+9,000 BTU/h equals about 2,600 W of **cooling output**. Electrical consumption is a different number, close to 800 W, because the unit moves heat instead of making it. Using 2,600 W in the math triples the air conditioner's consumption and inflates the battery for no reason. Look for "power input" or "rated power" on the label.
+</Callout>
+
+## The three questions that settle the numbers
+
+**1. How many panels fit on the roof?** A 275 Wp panel measures about 1.65 × 0.99 m (65 × 39 in), or 1.6 m² (17.6 sq ft). Measure the roof after taking out the roof vent, the cooler and the antenna. Even a small shadow cuts a good part of a panel's output.
+
+<CoursePhoto name="iveco-teto-visto-de-cima" height={765} alt="Roof of our Iveco seen from above, with two solar panels, a roof vent and the evaporative cooler" caption="The roof of our Iveco: two 275 Wp panels at the front, roof vent and evaporative cooler at the back. Everything on the roof competes with the panels for space." />
+
+**2. How much can you spend?** If the system went over budget, go back to step 1. Replacing the hungriest appliance pays off more than buying another battery.
+
+**3. Will you stay at campsites?** If you have a hook-up almost every night, you can work with fewer panels and less autonomy, as long as you install a charger. We show how in [lesson 5](/en/motorhomes/electrical-systems-course/complete-lithium-system/).
+
+<Callout type="iveco">
+We fitted two 275 Wp panels in parallel, 550 Wp in total, and a lead-acid battery rated 220 Ah at C20. By the math above, the battery was small for our consumption. In practice, the panels had headroom and we carried few appliances, so we never ran out of energy on the trip.
+</Callout>
+
+## Do the math with your appliances
+
+The [Electrical Planner](/en/electrical-planner/) follows the same logic in more detail. It includes the inverter's idle consumption, the battery efficiency and the sun hours of the country you are travelling to, and produces a report to take to your installer.
+
+<Callout type="tip" title="30% in the course, 20% in the Planner">
+For lead-acid, the Planner starts at 20% discharge, the condition in which the reference manufacturer projects more than 4 years of life. At 20%, the 410 Wh example needs 342 Ah instead of 228 Ah. You can change the value there: a shallower discharge means a longer-lasting, heavier battery.
+</Callout>
+
+## Common mistakes
+
+- **Counting 24 hours of compressor for the fridge**, or forgetting that in hot weather it runs longer than the 8 hours in the example.
+- **Using the yearly sun average.** Size for the weakest month of the trip.
+- **Forgetting the inverter loss.** Dividing by 0.85 adds almost 18% to everything that plugs into an outlet.
+- **Comparing batteries by the Ah on the label.** What counts is the energy you can use.
+- **Buying before making the list.** Consumption defines the rest of the system, never the other way around.
+
+## Sources
+
+- [CRESESB/CEPEL, Photovoltaic Systems Engineering Manual](https://cresesb.cepel.br/index.php/publicacoes/download/Manual_de_Engenharia_FV_2014.pdf?section=publicacoes&cid=481) (2014, in Portuguese), section 6.2: critical month method and losses.
+- [PVGIS](https://re.jrc.ec.europa.eu/pvg_tools/en/), [Global Solar Atlas](https://globalsolaratlas.info/map) and [CRESESB SunData](https://cresesb.cepel.br/index.php?section=sundata): solar irradiation by location.
+- [Solar Analytica](https://solaranalytica.com/solar-resource-by-nation): average solar resource in Brazil, 1991 to 2020.
+- [RVing Toolbox, Power Budget](https://rvingtoolbox.com/calculators/power-budget): typical consumption.
+- [Elgin Eco Inverter III catalog](https://www.leverosintegra.com.br/download/manuais/elgin/catalogo-comercial-hw-eco-inverter-III-elgin.pdf) (in Portuguese): capacity and consumption of a 9,000 BTU/h air conditioner.
+- [Canadian Solar CS6K-275P datasheet](https://natec.com/wp-content/uploads/2016/10/Datasheet_Canadian_Solar_CS6K-P.pdf): dimensions.

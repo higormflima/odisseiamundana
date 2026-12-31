@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Gera os materiais em PDF do curso de elétrica a partir dos YAML editoriais.
 // Entrada: content/series/<série>/downloads/*.yaml. Saída: public/downloads/series/<série>/.
+// Os arquivos `*.en.yaml` (com `language: en`) geram as versões em inglês.
 // Uso: node --experimental-strip-types scripts/build-series-pdfs.mjs
 
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';

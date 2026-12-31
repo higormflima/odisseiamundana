@@ -1,30 +1,27 @@
 ---
 import CourseIcon, { type CourseIconName } from './CourseIcon.astro';
+import { getCourseText } from '../../i18n/course.ts';
+import { langFromUrl } from '../../i18n/site.ts';
 import type { CourseMaterial } from '../../lib/series/course.ts';
 
 interface Props { materials: CourseMaterial[] }
 
-const kinds: Record<CourseMaterial['kind'], { label: string; icon: CourseIconName }> = {
-  guide: { label: 'Guia rápido', icon: 'calculator' },
-  checklist: { label: 'Checklist preenchível', icon: 'list' },
-  diagram: { label: 'Diagramas', icon: 'system' },
-  table: { label: 'Tabelas', icon: 'cable' },
-  troubleshooting: { label: 'Diagnóstico', icon: 'search' },
-  labels: { label: 'Etiquetas', icon: 'tag' },
-  worksheet: { label: 'Planilha para preencher', icon: 'battery' },
+const icons: Record<CourseMaterial['kind'], CourseIconName> = {
+  guide: 'calculator', checklist: 'list', diagram: 'system', table: 'cable', troubleshooting: 'search', labels: 'tag', worksheet: 'battery',
 };
+const t = getCourseText(langFromUrl(Astro.url));
 ---
 
 <ul class="material-cards">
   {Astro.props.materials.map(({ title, summary, kind, pages, href }) => (
     <li>
       <a href={href} target="_blank" rel="noopener" type="application/pdf">
-        <span class="material-icon"><CourseIcon name={kinds[kind].icon} size={28} /></span>
+        <span class="material-icon"><CourseIcon name={icons[kind]} size={28} /></span>
         <span class="material-text">
-          <span class="material-kind">{kinds[kind].label}</span>
+          <span class="material-kind">{t.materialKinds[kind]}</span>
           <strong>{title}</strong>
           <span>{summary}</span>
-          <span class="material-download"><CourseIcon name="download" size={18} /> Baixar PDF, {pages} {pages === 1 ? 'página' : 'páginas'}</span>
+          <span class="material-download"><CourseIcon name="download" size={18} /> {t.download(pages)}</span>
         </span>
       </a>
     </li>

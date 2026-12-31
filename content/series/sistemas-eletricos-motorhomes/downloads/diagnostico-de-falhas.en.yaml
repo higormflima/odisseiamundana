@@ -1,0 +1,73 @@
+# Versão em inglês do guia de diagnóstico (M5). PDF gerado por scripts/build-series-pdfs.mjs.
+series_id: sistemas-eletricos-motorhomes
+material_id: diagnostico
+language: en
+title: No power? Find out why
+summary: From the symptom to the likely cause, with the test to do using a simple multimeter. Made to take on the road.
+file_name: electrical-troubleshooting.pdf
+kind: troubleshooting
+pages: 2
+lesson_ids: [instalacao-fios-protecao, bateria-litio-ou-chumbo, sistemas-modernos]
+sort_order: 5
+revised: 2026-12-31
+sections:
+  - heading: Start here
+    blocks:
+      - type: steps
+        items:
+          - "**Burning smell, smoke or a swollen battery?** Switch everything off, get out of the vehicle and call for help."
+          - "Measure the voltage **at the battery terminals**. It tells you whether the problem is a lack of charge or a broken path."
+          - "Follow the path of the energy, from the battery to the appliance, measuring before and after each fuse."
+          - "Where the voltage disappears, there is the fault."
+      - { type: callout, tone: danger, title: "Only measure the 12 V side", text: "Outlets, an open inverter, the shore power inlet and the generator are jobs for a qualified electrician." }
+  - heading: Nothing works at 12 V
+    blocks:
+      - type: table
+        columns: [What you see, Test, Likely cause]
+        widths: [28, 38, 34]
+        rows:
+          - ["Everything off, battery below 11 V", "Measure at the terminals", "Battery discharged or at the end of its life"]
+          - ["Everything off, 0 V or close to it on a lithium battery", "Measure at the terminals and check the BMS app", "The BMS shut down: low charge, cold, short circuit or high current"]
+          - ["Battery fine, no voltage at the fuse panel", "Measure before and after the main fuse", "Blown fuse or loose terminal"]
+          - ["Only one circuit off", "Measure before and after its fuse", "Fuse, splice or switch"]
+          - ["Fuse blows again right away", "Disconnect the appliance and test again", "Short circuit in the appliance or the cable. **Do not fit a larger fuse**"]
+  - heading: The battery does not charge
+    blocks:
+      - type: table
+        columns: [What you see, Test, Likely cause]
+        widths: [28, 38, 34]
+        rows:
+          - ["Strong sun and the controller shows 0 A", "Measure the panel voltage at the controller input", "Breaker off, loose connector or faulty panel"]
+          - ["Low charge on a sunny day", "Look for shade and dirt at midday", "Shade from an antenna or roof vent, dust, panel too hot"]
+          - ["Charges in the morning and stops before midday", "Check the battery voltage on the display", "Battery full. This is normal"]
+          - ["Lithium does not charge in the cold", "Check the temperature in the app", "Low-temperature protection of the BMS"]
+          - ["Does not charge with the engine running", "Measure the input and output of the DC-DC", "Fuse, ignition signal or voltage setting of the DC-DC"]
+          - ["Fills quickly and empties quickly", "Compare the Ah used with the label", "The battery has lost capacity"]
+  - heading: It works badly
+    page_break: true
+    blocks:
+      - type: table
+        columns: [What you see, Test, Likely cause]
+        widths: [28, 38, 34]
+        rows:
+          - ["Fridge shuts down at night", "Measure at the battery and at the fridge while it runs", "Difference above 0.5 V: thin cable or bad connection"]
+          - ["Lights dim when the pump starts", "Measure at the fuse panel with the pump on", "Weak battery or thin cable to the fuse panel"]
+          - ["Inverter beeps and shuts down", "Measure at the inverter input under load", "Low voltage from a thin cable, weak battery or appliance too large"]
+          - ["Microwave or motor hums and gets hot", "Check the waveform on the inverter label", "Modified sine wave inverter"]
+          - ["Hot or darkened terminal", "Switch everything off before touching it", "Loose bolt or bad crimp"]
+  - heading: Battery voltage at rest
+    blocks:
+      - type: table
+        columns: [Charge, "100%", "80%", "50%", "20%"]
+        widths: [32, 17, 17, 17, 17]
+        rows:
+          - ["Lead-acid", "12.7 V", "12.5 V", "12.1 V", "11.7 V"]
+          - ["LiFePO4", "13.6 V", "13.3 V", "13.0 V", "12.8 V"]
+      - { type: text, small: true, text: "Approximate values, with no charging or loads for a few hours. For lithium, trust a monitor with a shunt more than a voltmeter." }
+  - heading: My measurements
+    blocks:
+      - { type: text, text: "Write down the values while everything works. They are the best reference on the day something fails." }
+      - type: form_table
+        columns: [Where to measure, All normal (V), On the day of the fault (V), Date and notes]
+        widths: [34, 18, 20, 28]
+        first_column: [Battery terminals, Fuse panel input, Fridge running, Inverter input, Panels at midday, Engine battery]

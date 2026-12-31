@@ -1,0 +1,193 @@
+---
+series_id: sistemas-eletricos-motorhomes
+lesson_id: instalacao-fios-protecao
+slug: wiring-and-fuses
+youtube_video_id: mYXe20BrcvQ
+title: "Motorhome wiring: cables, fuses and solar panels"
+short_title: Wiring and fuses
+description: "Panels in series or parallel, MPPT controller, cable sizes in mm² and AWG, fuses and connection order for motorhome wiring, with calculators."
+lead: "A safe installation depends on three choices: panels connected within the controller's limit, cables thick enough for the current and the distance, and a fuse on every circuit to protect the cable. Start by planning the outlets and lights before you close the walls."
+icon: cable
+share_image: media/series/sistemas-eletricos-motorhomes/en/wiring-and-fuses.jpg
+language: en
+status: published
+technical_review: pending
+sort_order: 3
+faq:
+  - question: Is it better to connect panels in series or in parallel?
+    answer: If one of the panels may be shaded or the controller has a low voltage limit, choose parallel. If the cable to the controller is long and the controller accepts the cold voltage, series reduces the current and allows thinner cable. Total power is the same.
+  - question: Can I use a household breaker on a 12 V circuit?
+    answer: No. A household breaker is made for alternating current and may fail to interrupt an arc in direct current. Use a breaker rated for direct current, at a suitable voltage, or a fuse.
+  - question: What cable should I use for a 12 V fridge?
+    answer: For 7 A at a distance of 5 meters (16 ft), the math gives 6 mm² (8 AWG). With 1.5 mm² (14 AWG) the cable can carry the current, but the fridge would lose about 1 V and could shut down early.
+  - question: Does the fuse protect the appliance or the cable?
+    answer: The cable. If there is a short circuit, the fuse opens before the wire gets hot enough to catch fire. That is why it sits close to the battery and must never be larger than the cable can handle.
+  - question: Where do I connect the inverter?
+    answer: Straight to the battery or the main busbar, with its own fuse and a short cable. The load output of the charge controller was not made for the inverter's current.
+---
+
+## In short
+
+1. **Plan before you close the walls:** lights and outlets, cable routes and equipment location.
+2. **Series adds voltage, parallel adds current.** The power is the same.
+3. **Cold raises panel voltage.** Check the cold Voc against the controller's limit.
+4. **At 12 V, distance rules the cable size.** Calculate the voltage drop, not just the current.
+5. **One fuse per circuit**, close to the battery and never larger than the cable can handle.
+
+<Callout type="danger" title="How far to go on your own">
+This lesson explains the logic so you can plan, buy and check. If you have no experience, leave the assembly to a qualified professional. That is doubly true for 120 V or 230 V outlets.
+</Callout>
+
+## Before the first hole: plan the layout
+
+The wiring goes in after the structure and before the wall panels. Once the walls are closed, every forgotten cable becomes a hole.
+
+- Draw the floor plan and mark lights, outlets, switches, pump, fridge and evaporative cooler.
+- Keep the battery, controller, inverter and fuse panel in the same place, with short cables and good ventilation. Our controller's manual asks for 15 cm (6 in) of free space above and below.
+- Keep the controller or monitor display in sight. You will look at it every day.
+- Run the cables in conduit or use sheathed cable. Never leave a wire resting on a metal edge.
+- Leave spare length at each end and insulate the loose ends.
+- Red for positive, black for negative, and a **label on every cable**. There is a ready-made template in this lesson's downloads.
+
+<Callout type="iveco">
+We ran the cables for 7 spotlights, 2 LED strips and 3 outlets before closing the walls. From the panels to the controller we brought down two 6 mm² cables. The battery and connections stayed together in the storage compartment under the bed.
+</Callout>
+
+<CoursePhoto name="iveco-bateria-no-bagageiro" height={1020} alt="Red battery held by metal straps in the storage compartment, with cables running down the wall" caption="Our house battery in the storage compartment under the bed: held by metal straps, with the cables arriving along the wall." />
+
+## Panels in series or in parallel?
+
+<SeriesParallelDiagram />
+
+| | In series | In parallel |
+|---|---|---|
+| What adds up | voltage | current |
+| Cable to the controller | thinner | thicker |
+| Shade on one panel | hurts the whole string | hurts the others less |
+| Main concern | staying under the voltage limit in the cold | staying under the current limit |
+
+Two conditions must be met in both cases:
+
+- **Minimum voltage:** above the battery's charging voltage, close to 14.4 V in a 12 V bank and 28.8 V in a 24 V one. MPPT controllers also need a few extra volts.
+- **Maximum voltage:** the open-circuit voltage (**Voc**), corrected for the coldest day, must stay below the controller's limit.
+
+The second condition is the one that destroys the most equipment. A cold panel makes more voltage. Two 38.0 V panels in series add up to 76.0 V on the label, but reach 81.9 V at 0 °C (32 °F) and 84.2 V at −10 °C (14 °F). With three in series, they would exceed the 100 V our controller accepts.
+
+<Calculator type="panels" />
+
+<Callout type="tip" title="A simple recipe that works">
+Use identical panels from the same manufacturer, connected in parallel, with an MPPT rated above their combined power. With three or more panels in parallel, each one needs its own fuse, at the maximum value shown on the label.
+</Callout>
+
+<CoursePhoto name="iveco-paineis-instalados" height={906} alt="Two solar panels side by side, fixed to a rack on the white roof of our Iveco" caption="Our two identical panels, connected in parallel and fixed to the rack we built for the roof." />
+
+## How to choose a charge controller
+
+**MPPT or PWM?** A PWM controller is cheap and pulls the panel voltage down close to the battery voltage, wasting part of the power. An MPPT turns the extra voltage into current. When roof space is limited, it pays off.
+
+Check three numbers in the controller's datasheet:
+
+1. **Maximum input voltage**, compared with the cold Voc.
+2. **Charging current or power.** A 30 A controller delivers about 390 W at 12 V and 780 W at 24 V.
+3. **Maximum panel power**, which some manufacturers allow to be higher than the charging power.
+
+<Callout type="iveco">
+We connected 550 Wp to a controller that uses up to 390 W at 12 V. The manual allows it, but in strong sun the difference was lost. The headroom helped on cloudy days and with low sun. With a larger budget, we would have chosen a larger controller.
+</Callout>
+
+## 12 V or 24 V?
+
+Two identical batteries can be connected in parallel, to add capacity at 12 V, or in series, to make 24 V. At 24 V the current is halved. The cables get thinner and the same controller handles twice the power.
+
+The problem is finding lights, a pump and a fridge in 24 V. For vans and small motorhomes, 12 V is more practical. In buses and trucks, which are already 24 V, the option is worth considering.
+
+## Which cable size to use
+
+The cable must pass **two tests**, and the right size is the larger of the two:
+
+1. **Current:** the wire must not get hotter than its insulation can take.
+2. **Voltage drop:** the appliance must receive enough voltage. The goal is to lose no more than 2.5%, or 0.3 V at 12 V.
+
+<Callout type="formula" title="Voltage drop in copper cable">
+Drop (V) = 0.0206 × 2 × distance (m) × current (A) ÷ size (mm²)
+
+7 A fridge at 5 m: with 1.5 mm², the drop is 0.96 V, or 8%. With 6 mm² (8 AWG), it falls to 0.24 V, or 2%.
+</Callout>
+
+In the fridge example, current alone would accept a 1.5 mm² (14 AWG) cable. Distance is what calls for 6 mm² (8 AWG). At 24 V, the same fridge would be fine with 1.5 mm².
+
+<Calculator type="cable" />
+
+| Metric | AWG that is not thinner | Metric | AWG that is not thinner |
+|---|---|---|---|
+| 1.5 mm² | 14 AWG | 16 mm² | 4 AWG |
+| 2.5 mm² | 12 AWG | 25 mm² | 2 AWG |
+| 4 mm² | 10 AWG | 35 mm² | 1 AWG |
+| 6 mm² | 8 AWG | 50 mm² | 1/0 AWG |
+| 10 mm² | 6 AWG | 70 mm² | 3/0 AWG |
+
+Do not forget the battery side: with an MPPT, the current **after** the controller is higher than the panels' current, because the voltage drops and the power stays the same. Size that run for the controller's maximum current.
+
+## Fuses and breakers: one for each run
+
+<SystemDiagram id="basic" />
+
+The fuse rating sits between two limits: **above** the normal current, with about 25% of headroom so it does not blow for nothing, and **below** the current the cable can carry. If no rating fits between them, use thicker cable.
+
+| Run in the example | Current | Distance | Cable | Protection |
+|---|---|---|---|---|
+| Panels → controller (2 × 275 Wp in parallel) | 17.8 A | 2 m | 6 mm² (8 AWG) | 25 A, rated for DC |
+| 30 A controller → battery | 30 A | 1 m | 10 mm² (6 AWG) | 40 A |
+| Battery → 500 W inverter | 49 A | 1 m | 16 mm² (4 AWG) | 60 A |
+| Fuse panel → 7 A fridge | 7 A | 5 m | 6 mm² (8 AWG) | 10 A |
+| Fuse panel → 75 W pump | 6.3 A | 4 m | 4 mm² (10 AWG) | 10 A |
+| Fuse panel → 7 LED spotlights | 1.8 A | 6 m | 1.5 mm² (14 AWG) | 5 A |
+
+The values are an example calculated for 12 V, copper cable in surroundings of up to 40 °C (104 °F) and a 2.5% drop. The inverter current already includes the 15% loss. When the appliance manual specifies a cable or a fuse, **follow the manual**.
+
+- **Fuse:** cheap and reliable. If it blows, you replace it. It is the best protection for the battery positive, installed as close as possible to the terminal.
+- **DC-rated breaker:** can be reset and doubles as a maintenance switch. Check the maximum voltage and whether it has a correct side to connect.
+
+<Callout type="danger" title="Do not repeat what we did">
+In our Iveco we used household alternating-current breakers on part of the 12 V circuit. We chose them for the price and to have a switch, knowing they would not protect properly. In direct current the arc does not go out by itself, and an unsuitable breaker can catch fire instead of switching off.
+</Callout>
+
+## Terminals, torque and vibration
+
+A motorhome is a house that goes through an earthquake on every dirt road. Many problems show up in the connections, not in the equipment.
+
+- Crimp terminals with the right tool and pull to test them.
+- Tighten bolts to the torque in the manual and retighten after the first few kilometers.
+- Secure the cables about every 20 cm (8 in) and leave a little slack near the equipment.
+- Use a rubber grommet in every hole through sheet metal.
+- Protect the battery terminals with insulating covers.
+
+## Order for connecting and disconnecting
+
+The controller recognizes the system voltage from the battery. That is why the battery comes first:
+
+1. Leave **all fuses and breakers open** and check the polarity with a multimeter.
+2. Connect the **battery** to the controller.
+3. Connect the **12 V loads**.
+4. Connect the **panels**.
+5. Close the battery protection, see that the controller turns on, and only then close the loads and panels.
+6. Connect the **inverter** last, with nothing plugged into the outlets.
+
+To disconnect, go the other way: panels, loads and battery. Cover the panels or work without sun, because **a panel in the light is always live**.
+
+## Common mistakes
+
+- **Choosing cable only by current** and losing voltage along the way.
+- **Ignoring the cold** when connecting panels in series.
+- **Fitting a larger fuse because the old one kept blowing.** The cable becomes the fuse.
+- **Mixing different panels** in the same string.
+- **Connecting the inverter to the controller's load output.**
+- **Closing the wall without photographing the cables.** One photo saves hours years later.
+
+## Sources
+
+- [Epever TRIRON controller manual](https://www.epever.com/upload/cert/file/1811/TRIRON-SMS-EL-V1.2.pdf): limits, connection order, fuse and ventilation.
+- [Canadian Solar CS6K-275P datasheet](https://natec.com/wp-content/uploads/2016/10/Datasheet_Canadian_Solar_CS6K-P.pdf): voltages, currents and temperature coefficient.
+- Victron Energy, Wiring Unlimited: [theory](https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/theory.html) and [DC wiring](https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/dc-wiring.html).
+- ABNT NBR 5410:2004 (Brazilian standard), tables 36 and 40: cable current and temperature correction.
+- ABNT NBR 16690:2019 (Brazilian standard): direct-current protection of photovoltaic arrays.

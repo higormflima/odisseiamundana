@@ -1,9 +1,13 @@
 ---
 import CourseIcon from './CourseIcon.astro';
 import type { CourseLesson } from '../../lib/series/course.ts';
+import { getCourseText } from '../../i18n/course.ts';
+import { langFromUrl } from '../../i18n/site.ts';
 import { formatDuration } from '../../lib/series/format.ts';
 
 interface Props { lessons: CourseLesson[] }
+
+const t = getCourseText(langFromUrl(Astro.url));
 ---
 
 <ol class="lesson-cards">
@@ -11,10 +15,10 @@ interface Props { lessons: CourseLesson[] }
     <li data-lesson-card={id}>
       <a href={href}>
         <span class="lesson-icon"><CourseIcon name={entry.data.icon} size={30} /></span>
-        <span class="lesson-meta">Aula {number}{video && ` · ${formatDuration(video.duration_seconds)}`}</span>
+        <span class="lesson-meta">{t.lesson} {number}{video && ` · ${formatDuration(video.duration_seconds)}`}</span>
         <strong>{entry.data.short_title}</strong>
         <span class="lesson-description">{entry.data.description}</span>
-        <span class="lesson-done" data-lesson-done hidden><CourseIcon name="check" size={16} /> Concluída</span>
+        <span class="lesson-done" data-lesson-done hidden><CourseIcon name="check" size={16} /> {t.lessonDone}</span>
       </a>
     </li>
   ))}

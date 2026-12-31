@@ -1,5 +1,7 @@
 ---
 import CourseIcon from './CourseIcon.astro';
+import { getCourseText } from '../../i18n/course.ts';
+import { langFromUrl } from '../../i18n/site.ts';
 
 // Progresso guardado só no navegador do visitante. Sem JavaScript, o bloco não aparece.
 interface Props {
@@ -9,17 +11,18 @@ interface Props {
 }
 
 const { lessonIds, lessonId } = Astro.props;
+const t = getCourseText(langFromUrl(Astro.url)).progress;
 ---
 
 <div class="course-progress" data-course-progress data-lessons={lessonIds.join(' ')} data-lesson={lessonId} hidden data-pagefind-ignore>
   {lessonId && (
     <button class="course-button" type="button" aria-pressed="false" data-progress-toggle>
-      <CourseIcon name="check" size={18} /> <span data-progress-label>Marcar aula como concluída</span>
+      <CourseIcon name="check" size={18} /> <span data-progress-label>{t.mark}</span>
     </button>
   )}
   <div>
     <p data-progress-text role="status"></p>
-    <progress max={lessonIds.length} value="0" aria-label="Aulas concluídas" data-progress-bar></progress>
+    <progress max={lessonIds.length} value="0" aria-label={t.bar} data-progress-bar></progress>
   </div>
 </div>
 

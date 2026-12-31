@@ -1,0 +1,147 @@
+---
+series_id: sistemas-eletricos-motorhomes
+lesson_id: sistemas-modernos
+slug: complete-lithium-system
+youtube_video_id: ttNVBz6k2bc
+title: Complete motorhome electrical system with lithium
+short_title: Complete lithium system
+description: See a complete motorhome system with a 280 Ah lithium battery, a 595 W panel, DC-DC charger, shore power and generator, with the diagram explained.
+lead: A modern system charges the battery in three ways. The sun works every day, the engine helps on the road through a DC-DC, and the campsite hook-up covers the rest. With three sources, the battery can be smaller and a cloudy day stops being a problem.
+icon: system
+share_image: media/series/sistemas-eletricos-motorhomes/en/complete-lithium-system.jpg
+language: en
+status: published
+technical_review: pending
+sort_order: 5
+faq:
+  - question: What is a DC-DC charger and what is it for?
+    answer: It takes power from the alternator and charges the house battery at the right voltage and current, only while the engine runs. It also keeps a lithium battery from overloading the alternator and the living area from draining the starter battery.
+  - question: Can I connect the alternator straight to a lithium battery?
+    answer: It is not recommended. Lithium accepts so much current that the alternator can run at its limit for a long time and overheat. Use a DC-DC with a current that suits the alternator.
+  - question: Do I need a DC-DC if I already have solar panels?
+    answer: It is not mandatory. It makes a difference if you drive often, travel in winter or park in the shade. If you stay parked in the sun for weeks, you gain little.
+  - question: How do I use campsite power safely?
+    answer: The shore power inlet needs a main breaker, an RCD of 30 mA or less and grounding, and the transfer switch must keep the grid and the inverter from feeding the outlets at the same time. This part is a job for a qualified electrician.
+  - question: What size of generator should I buy?
+    answer: Add up the power of what will run together, include the battery charger and a margin, and choose the next commercial size up. In our example, the math gave 2,361 VA and the recommended generator is 3 kVA.
+---
+
+## In short
+
+1. **Three charging sources:** panels, engine with a DC-DC, and shore power.
+2. **A DC-DC** protects the alternator and charges the battery the right way.
+3. **A mains charger** fills the battery in a few hours at the campsite.
+4. **A transfer switch** chooses between outside power and the inverter, never both.
+5. **Everything you can in 12 V.** Only what has no 12 V version goes through the inverter.
+
+## A complete system, from the list to the diagram
+
+This is the kind of system we design today. The home has charging for 2 phones, a roof vent, LED lights, a fridge converted to 12 V, an evaporative cooler, a pump, a microwave, a range hood and a 24" TV. The microwave draws 1,300 W, but runs for about 20 minutes a day.
+
+| Step | Math | Result |
+|---|---|---|
+| Use per day, including the inverter loss | sum of the list | 2,743 Wh |
+| LiFePO4 battery, 1 day, 85% discharge | 2,743 ÷ 0.85 ÷ 12 | 269 Ah |
+| Panels, 6 h of sun and 30% losses | 2,743 ÷ (6 × 0.7) | 653 Wp |
+| Optional generator | sum of loads and charging | 2,361 VA |
+
+**What was chosen:** a **280 Ah** battery, a **595 W** panel and, if there is a generator, a **3 kVA** one.
+
+The panel ended up slightly below the calculated value because it was what was on sale and fit the roof. With a DC-DC and shore power, the difference is acceptable: 595 W make close to 2,500 Wh on a day with 6 hours of sun, and the road or the campsite covers the rest. Without those two sources, the right move would be more panels or less consumption. It is also worth redoing the math with 5 hours of sun, the average in Brazil: the same system then needs 784 Wp.
+
+## The diagram, block by block
+
+<SystemDiagram id="complete" />
+
+- **12 V busbar:** the meeting point. Everything that charges and everything that consumes connects to it, and so does the battery.
+- **Monitor with a shunt:** on the battery negative, it measures every amp going in and out.
+- **12 V fuse panel:** lights, roof vent, evaporative cooler, fridge, pump and waste tank valve, each circuit with its own fuse. Leave a slot for a diesel heater, which needs 12 V to start.
+- **Outlet circuit:** microwave, range hood, TV and cooktop igniter.
+
+Do not need all of this? The next system leaves out shore power and suits those who drive a lot and rarely use campsites:
+
+<SystemDiagram id="lithium" />
+
+## DC-DC: charging while you drive
+
+An alternator is made to replace the small amount of charge used to start the engine. An empty lithium battery asks for much more current for much longer, and the alternator can overheat.
+
+The **DC-DC** sits in between and solves four things:
+
+1. It limits the current to what the alternator can take.
+2. It delivers the right charging voltage for lithium.
+3. It only works with the engine running and protects the starter battery.
+4. It works with smart alternators, common in recent vehicles, which vary their voltage.
+
+<Callout type="formula" title="How much a DC-DC charges on the road">
+Wh = DC-DC current × voltage × hours driving
+
+A 30 A model over 3 hours of driving delivers close to 30 × 13 × 3 ≈ 1,170 Wh, more than 40% of this system's daily use.
+</Callout>
+
+It needs a fuse **on both sides**, because there is a battery at each end. Use the cable size and the fuse in the model's manual.
+
+<Callout type="danger" title="Do not repeat what we did">
+In our Iveco we connected the alternator straight to the house battery. We used it only a few times and do not recommend it. The voltage and current arrive uncontrolled, which shortens battery life and can damage the alternator.
+</Callout>
+
+## Shore power: charging at the campsite
+
+With the hook-up cable connected, outside power does two jobs: it feeds the interior outlets and recharges the battery.
+
+The charger in this system is a **70 A** model. To replace 85% of the 280 Ah battery, it takes about three and a half hours. It draws roughly 9 A from a 120 V outlet, or 5 A at 230 V, so add that to the microwave before running both on an old campsite outlet.
+
+Check the maximum charging current in the battery's datasheet before you choose the charger.
+
+### The transfer switch
+
+It senses that outside power is available, disconnects the inverter and moves the outlets to the grid. When you unplug the cable, the inverter comes back. What matters is never leaving the two sources connected together: that destroys the inverter instantly and can energize the plug in your hand.
+
+### Protection against electric shock
+
+- **RCD of 30 mA or less** and a breaker on the shore power inlet and on the interior outlets. In North America, outlets use GFCI protection.
+- **Grounding** connected to the vehicle chassis, following the electrician's design.
+- An outdoor-rated rubber cable, sized for the current and fully unrolled.
+- A press of the RCD test button every month.
+
+The rules change from country to country. In Brazil, NBR 5410 covers trailers and campsites. In the United States, RVs have their own chapter in the National Electrical Code (Article 551), and many other countries follow IEC 60364-7-721, for caravans and motor caravans. Ask your electrician to follow the one that applies to you.
+
+<Callout type="iveco">
+Our solution was manual: we pulled the outlets' plug from the inverter and connected it to the outside extension cable. It was cheap and kept the two sources from ever meeting, but it relied on us remembering. An automatic transfer switch does it by itself.
+</Callout>
+
+## Do you need a generator?
+
+For most vans, no. A generator makes sense in buses and trucks with air conditioning and many days parked in the shade. To choose one, add up everything that will run together, include the battery charger and a margin, and buy the next commercial size up.
+
+<Callout type="danger" title="Carbon monoxide kills without a smell">
+Never run a generator inside the vehicle, in an open storage compartment or under a window. Keep it more than 6 meters (20 ft) from doors, windows and air intakes, with the exhaust pointing away, including away from your neighbor. Install a carbon monoxide detector near the bed.
+</Callout>
+
+## Where to start on a tight budget
+
+You can build in stages, as long as the foundation is right:
+
+1. **First:** battery, controller, panels, 12 V fuse panel, and cables and protection already in their final size.
+2. **Next:** inverter and monitor with a shunt.
+3. **When you drive often:** DC-DC.
+4. **When you use campsites:** shore power inlet, charger and transfer switch.
+
+Leave room on the busbar and empty conduit for what is still to come.
+
+## Common mistakes
+
+- **Connecting the alternator straight to lithium**, without a DC-DC.
+- **Choosing a DC-DC that is too large** for the vehicle's alternator.
+- **Plugging outside power into an interior outlet while the inverter is running.**
+- **Leaving the outlets without an RCD** because "it is just a motorhome".
+- **Charging the battery through its own inverter.** If the charger is plugged into an interior outlet, the battery tries to charge itself and only loses energy. Connect the charger straight to the shore power inlet.
+
+## Sources
+
+- [Victron Energy, Orion-Tr Smart](https://www.victronenergy.com/upload/documents/Orion-Tr_Smart_DC-DC_Charger_-_Non-Isolated/34439-Orion-Tr_Smart_DC-DC_Charger-pdf-en.pdf): function, protection and wiring of a DC-DC.
+- [Victron Energy: lithium and alternators](https://www.victronenergy.com/knowledge-articles/2019/10/7/careful-alternator-charging-lithium).
+- [CDC: carbon monoxide poisoning](https://www.cdc.gov/carbon-monoxide/about/).
+- ABNT NBR 5410:2004 (Brazilian standard): low-voltage installations, including trailers and campsites, and use of RCDs.
+- NFPA 70, National Electrical Code, Article 551 (United States) and IEC 60364-7-721: electrical installations in recreational vehicles, caravans and motor caravans.
+- [Sizing spreadsheet](https://docs.google.com/spreadsheets/d/1robGTMh1sA6KaCtQjbNN25rCvLMZ3gQG/edit) and [system diagram](https://drive.google.com/file/d/1-3-fXafwRTvU86GlRhvCLEQKKXazuEH2/view): original files for this lesson, in Portuguese.

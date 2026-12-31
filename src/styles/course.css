@@ -75,6 +75,7 @@
 .course-section { margin-top: 72px; }
 .course-hub-content { max-width: 1240px; margin: 0 auto; padding: 0 24px 96px; }
 .section-intro { margin: 0 0 28px; color: var(--text-soft); }
+.course-video-note { margin: -24px 0 40px; color: var(--text-soft); font-size: 15px; line-height: 1.6; }
 .course-narrow, .course-hub .course-body { max-width: 860px; }
 .course-hub .course-body { margin-top: 72px; }
 
@@ -257,5 +258,5 @@
 }
 @media print {
   .course { background: #fff; color: #000; }
-  .course-sidebar, .course-toc-mobile, .course-progress, .course-pager, .course .video-frame { display: none; }
+  .course-sidebar, .course-toc-mobile, .course-progress, .course-pager, .course .video-frame, .course-video-note { display: none; }
 }

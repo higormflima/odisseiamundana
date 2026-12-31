@@ -25,6 +25,15 @@ export const CABLE_AMPACITY = [
   { section: 95, amps: 232 },
 ] as const;
 
+/** Menor bitola AWG que não é mais fina que a métrica (ex.: 6 mm² → 8 AWG, com 8,37 mm²). */
+const AWG_SIZES: Readonly<Record<number, string>> = {
+  1.5: '14', 2.5: '12', 4: '10', 6: '8', 10: '6', 16: '4', 25: '2', 35: '1', 50: '1/0', 70: '3/0', 95: '4/0',
+};
+
+export function awgFor(section: number): string | undefined {
+  return AWG_SIZES[section];
+}
+
 /** Fator de correção por temperatura ambiente para PVC (NBR 5410:2004, Tabela 40). */
 export const AMBIENT_FACTORS: Readonly<Record<number, number>> = { 30: 1, 40: 0.87, 50: 0.71 };
 

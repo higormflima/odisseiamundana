@@ -1,0 +1,64 @@
+# Versão em inglês das etiquetas (M6). PDF gerado por scripts/build-series-pdfs.mjs.
+series_id: sistemas-eletricos-motorhomes
+material_id: etiquetas
+language: en
+title: Cable and fuse panel labels
+summary: Flags to fold around cables, labels for the fuse panel and safety notices, ready to cut out.
+file_name: cable-and-fuse-panel-labels.pdf
+kind: labels
+pages: 2
+lesson_ids: [instalacao-fios-protecao]
+sort_order: 6
+revised: 2026-12-31
+sections:
+  - heading: Cable flags
+    blocks:
+      - { type: text, text: "Print on adhesive paper or cover with clear tape. Cut along the dashed line, wrap the middle around the cable and stick one half to the other. Use one at **each end**." }
+      - type: flags
+        items:
+          - { text: "SOLAR PANELS +", kind: pv }
+          - { text: "SOLAR PANELS −", kind: pv }
+          - { text: "CONTROLLER → BATTERY +", kind: dc }
+          - { text: "CONTROLLER → BATTERY −", kind: dc }
+          - { text: "BATTERY → FUSES +", kind: dc }
+          - { text: "BATTERY → FUSES −", kind: dc }
+          - { text: "BATTERY → INVERTER +", kind: dc }
+          - { text: "BATTERY → INVERTER −", kind: dc }
+          - { text: "DC-DC INPUT (ENGINE)", kind: dc }
+          - { text: "DC-DC OUTPUT (HOUSE)", kind: dc }
+          - { text: "FRIDGE", kind: dc }
+          - { text: "WATER PUMP", kind: dc }
+          - { text: "COOLER", kind: dc }
+          - { text: "ROOF VENT", kind: dc }
+          - { text: "LIVING AREA LIGHT", kind: dc }
+          - { text: "KITCHEN LIGHT", kind: dc }
+          - { text: "BEDROOM LIGHT", kind: dc }
+          - { text: "BATHROOM LIGHT", kind: dc }
+          - { text: "USB / 12 V SOCKET", kind: dc }
+          - { text: "HEATER", kind: dc }
+          - { text: "120 V OUTLETS", kind: ac }
+          - { text: "230 V OUTLETS", kind: ac }
+          - { text: "SHORE POWER INLET", kind: ac }
+          - { text: "CHARGER", kind: ac }
+          - { text: "", kind: dc }
+          - { text: "", kind: dc }
+          - { text: "", kind: ac }
+          - { text: "", kind: ac }
+  - heading: Fuse panel labels
+    page_break: true
+    blocks:
+      - { type: text, text: "Write in the fuse rating of each circuit. The blank ones can be filled in on the computer before printing." }
+      - type: panel_labels
+        items: [Lights, Fridge, Water pump, Cooler, Roof vent, USB and 12 V, Heater, Waste tank, "", "", "", ""]
+  - heading: Notices
+    blocks:
+      - type: warnings
+        items:
+          - { title: "DO NOT FIT A LARGER FUSE", text: "If it blew, look for the cause.", kind: dc }
+          - { title: "PANELS ARE LIVE IN SUNLIGHT", text: "Switch off here before touching the controller.", kind: pv }
+          - { title: "TO SWITCH EVERYTHING OFF", text: "1. Panels   2. Loads   3. Battery", kind: dc }
+          - { title: "TO SWITCH EVERYTHING ON", text: "1. Battery   2. Loads   3. Panels", kind: dc }
+          - { title: "OUTLET VOLTAGE: 120 V", text: "Check the appliance label.", kind: ac }
+          - { title: "OUTLET VOLTAGE: 230 V", text: "Check the appliance label.", kind: ac }
+          - { title: "SWITCH OFF THE INVERTER", text: "When leaving and at bedtime.", kind: ac }
+          - { title: "TEST THE RCD EVERY MONTH", text: "Press the T button: it must trip.", kind: ac }

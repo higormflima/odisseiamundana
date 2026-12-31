@@ -1,0 +1,117 @@
+# Versão em inglês do checklist (M2). PDF gerado por scripts/build-series-pdfs.mjs.
+series_id: sistemas-eletricos-motorhomes
+material_id: checklist
+language: en
+title: Motorhome electrical checklist
+summary: From the first list to maintenance, with boxes to tick and fields to fill in on the computer or by hand.
+file_name: motorhome-electrical-checklist.pdf
+kind: checklist
+pages: 4
+lesson_ids: [dimensionamento-energia-solar, instalacao-fios-protecao, sistemas-modernos]
+sort_order: 2
+revised: 2026-12-31
+sections:
+  - heading: 1. My project
+    blocks:
+      - type: fields
+        columns: 3
+        items: [Vehicle, System voltage (V), Outlet voltage (V), People on board, Days without sun or hook-up, Peak sun hours, Free roof area, Budget, Date]
+  - heading: 2. Appliance list
+    blocks:
+      - type: form_table
+        columns: [Appliance, "12 V or outlet", Power (W), Quantity, Hours per day, Wh per day]
+        widths: [32, 16, 14, 12, 13, 13]
+        rows: 14
+      - type: fields
+        columns: 3
+        items: ["Total per day (Wh)", "Battery needed (Ah)", "Panels needed (Wp)"]
+      - { type: text, small: true, text: "Plug-in appliances: divide the Wh by 0.85. Battery: total × days ÷ discharge ÷ voltage. Panels: total ÷ (sun hours × 0.7)." }
+  - heading: 3. Before you buy
+    page_break: true
+    blocks:
+      - type: checklist
+        items:
+          - "I measured the roof and drew the panels, away from the shade of the roof vent, antenna and cooler."
+          - "The panel voltage **in the cold** (corrected Voc) stays below the controller's limit."
+          - "The controller's charging current matches the panel power at my battery voltage."
+          - "The controller and chargers have a profile for my type of battery."
+          - "The continuous current of the battery (or BMS) is higher than the inverter's maximum current."
+          - "The inverter handles the start-up surge and has the right waveform for my appliances."
+          - "Inverter, outlets and appliances use the **same voltage**: 120 V or 230 V."
+          - "I calculated the size of each cable by current **and** by distance."
+          - "The 12 V fuses and breakers are rated for direct current."
+          - "I added the weight of batteries, panels and cables to the vehicle's load."
+          - "I kept the manuals and datasheets for everything."
+      - type: form_table
+        columns: [Item, Brand and model, Main spec, Price, Store and date]
+        widths: [18, 28, 20, 14, 20]
+        first_column: [Battery, Panels, Controller, Inverter, DC-DC, Charger, Fuse panel and fuses, Monitor with shunt, Cables and terminals, Mounts and sealant, Labor]
+      - { type: notes, title: Questions for the seller or installer, height: 48 }
+  - heading: 4. During installation
+    page_break: true
+    blocks:
+      - type: columns
+        left:
+          - type: checklist
+            title: Before closing the walls
+            items:
+              - "Floor plan with every light and outlet marked on the wall."
+              - "Cables in conduit or sheathed, away from metal edges."
+              - "Rubber grommet in every hole through sheet metal."
+              - "Spare cable at each end, with the ends insulated."
+              - "A **label** at both ends of every cable."
+              - "Photos of every open wall."
+          - type: checklist
+            title: Panels
+            items:
+              - "Mount fixed to the vehicle structure."
+              - "Air gap under the panels."
+              - "Roof holes sealed and tested with water."
+        right:
+          - type: checklist
+            title: Battery and fuse panel
+            items:
+              - "Battery secured, with no play, and ventilated as in the manual."
+              - "Main fuse as close as possible to the positive terminal."
+              - "One fuse for each circuit."
+              - "Terminals crimped with the right tool and tested with a pull."
+              - "Bolts at the torque in the manual."
+              - "Terminals covered with insulating caps."
+          - type: checklist
+            title: 120 V or 230 V side
+            items:
+              - "Work done or inspected by a qualified electrician."
+              - "RCD of 30 mA or less (GFCI in North America) on the shore power inlet and outlets."
+              - "Grounding checked."
+              - "Transfer switch that prevents grid and inverter from being connected together."
+      - { type: callout, tone: danger, title: "A panel in the sun is always live", text: "Cover the panels or work without sun. Take off rings and watches and use insulated tools near the battery." }
+  - heading: 5. First power-up
+    blocks:
+      - type: checklist
+        items:
+          - "All fuses and breakers **open**. Polarity checked with a multimeter at every point."
+          - "Battery connected to the controller. Protection closed. Correct voltage and battery type on the display."
+          - "12 V loads connected, one circuit at a time."
+          - "Panels connected. The controller shows charging."
+          - "Inverter connected last, at first with nothing plugged in."
+          - "The RCD test button works."
+          - "After 30 minutes of use, no cable, terminal or fuse is hot to the touch."
+      - type: fields
+        columns: 4
+        items: ["Battery at rest (V)", "Panel Voc (V)", "Voltage at the fridge (V)", "Date"]
+  - heading: 6. Maintenance
+    page_break: true
+    blocks:
+      - type: table
+        columns: [When, What to do]
+        widths: [24, 76]
+        rows:
+          - ["After the 1st trip", "Retighten terminals and check that the battery and panels are secure."]
+          - ["Every month", "Clean the panels with water and a soft cloth. Press the RCD test button. Look at the monitor history."]
+          - ["Every 6 months", "Look for corrosion, dried-out cable and heat marks. Check the electrolyte level in batteries that allow it."]
+          - ["Before storage", "Switch off the inverter. Leave the charge at the level given by the battery manufacturer and disconnect the loads."]
+      - type: form_table
+        columns: [Date, Mileage, What was done, Battery (V)]
+        widths: [16, 18, 52, 14]
+        rows: 10
+      - { type: notes, title: Notes, height: 58 }

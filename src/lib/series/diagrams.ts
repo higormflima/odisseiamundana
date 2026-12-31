@@ -1,5 +1,8 @@
 // Diagramas unifilares do curso. Os mesmos dados geram o SVG das aulas e o desenho vetorial dos PDFs.
 
+import type { Lang } from '../../i18n/config.ts';
+import { DIAGRAM_TEXT_EN, PROTECTIONS_EN } from './diagrams.en.ts';
+
 export type CircuitKind = 'pv' | 'dc' | 'ac';
 
 interface DiagramNode {
@@ -183,6 +186,24 @@ export const systemDiagrams: Record<'basic' | 'lithium' | 'complete', SystemDiag
 
 export type SystemDiagramId = keyof typeof systemDiagrams;
 
+/** Diagrama com os textos no idioma pedido; posições e ligações não mudam. */
+export function localizedDiagram(id: SystemDiagramId, lang: Lang): SystemDiagram {
+  const diagram = systemDiagrams[id];
+  if (lang === 'pt') return diagram;
+  const translate = (text: string) => {
+    const translated = DIAGRAM_TEXT_EN[text];
+    if (translated === undefined) throw new Error(`Diagrama ${id}: falta traduzir "${text}".`);
+    return translated;
+  };
+  return {
+    ...diagram,
+    title: translate(diagram.title),
+    description: translate(diagram.description),
+    nodes: diagram.nodes.map((node) => ({ ...node, title: translate(node.title), lines: node.lines.map(translate) })),
+    ...(diagram.bus ? { bus: { ...diagram.bus, label: translate(diagram.bus.label) } } : {}),
+  };
+}
+
 export type Primitive =
   | { type: 'path'; points: Array<[number, number]>; role: CircuitKind }
   | { type: 'rect'; x: number; y: number; w: number; h: number; r: number; role: 'node' | 'protection' | 'bus'; kind: CircuitKind }
@@ -216,9 +237,10 @@ export function diagramPrimitives(diagram: SystemDiagram): Primitive[] {
 }
 
 /** Códigos usados no diagrama, na ordem da lista `PROTECTIONS`. */
-export function diagramProtections(diagram: SystemDiagram): Array<{ code: ProtectionCode; text: string }> {
+export function diagramProtections(diagram: SystemDiagram, lang: Lang = 'pt'): Array<{ code: ProtectionCode; text: string }> {
+  const texts = lang === 'pt' ? PROTECTIONS : PROTECTIONS_EN;
   const used = new Set(diagram.protections.map(({ code }) => code));
   return (Object.keys(PROTECTIONS) as ProtectionCode[])
     .filter((code) => used.has(code))
-    .map((code) => ({ code, text: PROTECTIONS[code] }));
+    .map((code) => ({ code, text: texts[code] }));
 }

@@ -1,9 +1,13 @@
 ---
 // Ilustração de abertura: a energia sai do sol, passa pelo sistema e chega aos aparelhos do motorhome.
+import { getCourseText } from '../../i18n/course.ts';
+import { langFromUrl } from '../../i18n/site.ts';
+
+const t = getCourseText(langFromUrl(Astro.url));
 ---
 
 <svg class="van-scene" viewBox="0 0 760 470" role="img" aria-labelledby="van-scene-title">
-  <title id="van-scene-title">Ilustração de um motorhome em corte: a energia do sol chega aos painéis, passa pelo controlador, pela bateria e pelo inversor e alimenta luz, geladeira e tomada.</title>
+  <title id="van-scene-title">{t.scene}</title>
   <defs>
     <radialGradient id="van-sun-glow"><stop offset="0" stop-color="#ffc91f" stop-opacity=".5" /><stop offset="1" stop-color="#ffc91f" stop-opacity="0" /></radialGradient>
     <linearGradient id="van-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4249" /><stop offset="1" stop-color="#272c31" /></linearGradient>

@@ -1,7 +1,11 @@
 ---
 // Substitui a tabela Markdown das aulas: mantém a tabela legível e com rolagem própria em telas estreitas.
+import { getCourseText } from '../../i18n/course.ts';
+import { langFromUrl } from '../../i18n/site.ts';
+
+const t = getCourseText(langFromUrl(Astro.url));
 ---
 
-<div class="course-scroll course-table" tabindex="0" role="region" aria-label="Tabela com rolagem horizontal">
+<div class="course-scroll course-table" tabindex="0" role="region" aria-label={t.tableLabel}>
   <table><slot /></table>
 </div>

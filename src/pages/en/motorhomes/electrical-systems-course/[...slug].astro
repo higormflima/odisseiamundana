@@ -1,0 +1,8 @@
+---
+import SeriesPage from '../../../../views/SeriesPage.astro';
+import { coursePaths } from '../../../../lib/series/course.ts';
+
+export const getStaticPaths = () => coursePaths('en');
+---
+
+<SeriesPage lang="en" entry={Astro.props.entry} />

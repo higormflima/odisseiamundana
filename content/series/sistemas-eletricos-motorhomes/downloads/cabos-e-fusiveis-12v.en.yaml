@@ -1,0 +1,55 @@
+# Versão em inglês das tabelas de cabos e fusíveis (M4). As tabelas são calculadas por src/lib/series/calculators.ts.
+series_id: sistemas-eletricos-motorhomes
+material_id: cabos-e-fusiveis
+language: en
+title: 12 V cables and fuses
+summary: Cable size by current and distance in mm² and AWG, maximum current of each cable and fuse examples for each run.
+file_name: 12v-cables-and-fuses.pdf
+kind: table
+pages: 2
+lesson_ids: [instalacao-fios-protecao]
+sort_order: 4
+technical_review: pending
+revised: 2026-12-31
+sections:
+  - heading: How far each cable can go
+    blocks:
+      - { type: text, text: "Find the circuit current in the rows and move right until you reach a distance **equal to or longer** than yours. The top of the column is the cable size. The distance is one way: the return path is already included." }
+      - { type: length_table, voltage: 12, currents: [2, 5, 7, 10, 15, 20, 30, 40, 50, 60, 80, 100], sections: [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50] }
+      - { type: text, small: true, text: "One-way meters at 12 V with a drop of up to 2.5% (0.3 V), copper at 70 °C. 1 m = 3.3 ft. Dash: the current exceeds the cable limit at 30 °C. At 24 V, distances double for the same current. Calculated for the mm² size; the AWG shown is the nearest one that is not thinner." }
+      - { type: formula, title: For other values, formula: "Size (mm²) = 0.0206 × 2 × meters × amps ÷ drop in volts", note: "7 A fridge at 5 m, with a 0.3 V drop: 0.0206 × 2 × 5 × 7 ÷ 0.3 = 4.8. Use the next commercial size up: 6 mm² (8 AWG)." }
+  - heading: Maximum current of each cable
+    blocks:
+      - { type: ampacity_table, sections: [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95] }
+      - { type: text, small: true, text: "Brazilian standard NBR 5410:2004, tables 36 and 40: copper, PVC insulation, two conductors in conduit. Several circuits in the same conduit need further derating. Your local code may set other limits." }
+  - heading: How to choose the fuse
+    page_break: true
+    blocks:
+      - type: steps
+        items:
+          - "Work out the circuit current: power ÷ voltage. For an inverter, also divide by 0.85."
+          - "Multiply by 1.25 and go up to the next commercial rating."
+          - "Check that the rating is **lower** than the cable's maximum current at the local temperature. If it is not, use thicker cable."
+          - "If the appliance manual gives another value, follow the manual."
+      - type: table
+        columns: [Run, Current, Distance, Cable, Protection]
+        widths: [38, 13, 13, 20, 16]
+        rows:
+          - ["Panels → controller (2 × 275 Wp in parallel)", "17.8 A", "2 m", "6 mm² (8 AWG)", "25 A, for DC"]
+          - ["30 A controller → battery", "30 A", "1 m", "10 mm² (6 AWG)", "40 A"]
+          - ["Battery → 500 W inverter", "49 A", "1 m", "16 mm² (4 AWG)", "60 A"]
+          - ["Fuse panel → 7 A fridge", "7 A", "5 m", "6 mm² (8 AWG)", "10 A"]
+          - ["Fuse panel → 75 W pump", "6.3 A", "4 m", "4 mm² (10 AWG)", "10 A"]
+          - ["Fuse panel → 7 LED spotlights", "1.8 A", "6 m", "1.5 mm² (14 AWG)", "5 A"]
+      - { type: text, small: true, text: "Example for 12 V, in surroundings of up to 40 °C (104 °F) and a 2.5% drop. It is not a ready-made design: redo it with your own data." }
+  - heading: My circuits
+    blocks:
+      - type: form_table
+        columns: [Circuit, Current (A), Distance (m), Cable (mm² or AWG), Fuse (A)]
+        widths: [38, 14, 15, 19, 14]
+        rows: 8
+      - type: columns
+        left:
+          - { type: callout, tone: danger, title: "Never fit a larger fuse", text: "If it blows, there is an overload or a short circuit. A larger fuse lets the cable heat up in its place." }
+        right:
+          - { type: callout, tone: danger, title: "Household breakers do not work at 12 V", text: "They are made for alternating current and may not put out the arc in direct current." }

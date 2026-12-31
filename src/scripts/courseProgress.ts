@@ -1,3 +1,6 @@
+import { pageLang } from '../i18n/config.ts';
+import { getCourseText } from '../i18n/course.ts';
+
 const STORAGE_KEY = 'odisseia-course-electrical-progress';
 
 /** Lê a lista salva e descarta valores que não sejam aulas do curso. */
@@ -19,6 +22,7 @@ export function initCourseProgress() {
     return; // Navegador sem armazenamento: o bloco continua oculto.
   }
 
+  const t = getCourseText(pageLang()).progress;
   for (const root of document.querySelectorAll<HTMLElement>('[data-course-progress]')) {
     if (root.dataset.ready) continue;
     root.dataset.ready = 'true';
@@ -33,13 +37,13 @@ export function initCourseProgress() {
       const done = parseProgress(storage.getItem(STORAGE_KEY), lessonIds);
       if (text) {
         text.textContent = done.size === lessonIds.length
-          ? `Curso completo: ${lessonIds.length} aulas concluídas`
-          : `${done.size} de ${lessonIds.length} aulas concluídas`;
+          ? t.complete(lessonIds.length)
+          : t.count(done.size, lessonIds.length);
       }
       if (bar) bar.value = done.size;
       if (toggle && lessonId) {
         toggle.setAttribute('aria-pressed', String(done.has(lessonId)));
-        if (label) label.textContent = done.has(lessonId) ? 'Aula concluída' : 'Marcar aula como concluída';
+        if (label) label.textContent = done.has(lessonId) ? t.done : t.mark;
       }
       for (const card of document.querySelectorAll<HTMLElement>('[data-lesson-card]')) {
         const finished = done.has(card.dataset.lessonCard ?? '');

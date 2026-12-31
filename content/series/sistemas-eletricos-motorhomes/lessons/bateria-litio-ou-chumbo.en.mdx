@@ -1,0 +1,153 @@
+---
+series_id: sistemas-eletricos-motorhomes
+lesson_id: bateria-litio-ou-chumbo
+slug: lithium-or-lead-acid-battery
+youtube_video_id: xXvKpd7_SNY
+title: Lithium or lead-acid battery for a motorhome?
+short_title: Lithium or lead-acid
+description: Compare LiFePO4, AGM and lead-acid motorhome batteries by weight, cycles and cost per kWh, and see what changes when you switch to lithium.
+lead: For full-time living or frequent travel, a LiFePO4 lithium battery usually wins. It weighs less, lets you use almost all of its charge and lasts many more cycles. Lead-acid still makes sense when the budget is tight, consumption is low and trips are few.
+icon: battery
+share_image: media/series/sistemas-eletricos-motorhomes/en/lithium-or-lead-acid-battery.jpg
+language: en
+status: published
+sort_order: 4
+faq:
+  - question: 100 Ah of lithium equals how many Ah of lead-acid?
+    answer: By the energy you can use day to day, close to 300 Ah. That is about 1,090 Wh in lithium at 85%, against 360 Wh in every 100 Ah of lead-acid at 30%.
+  - question: Can I just take out the lead-acid battery and drop in a lithium one?
+    answer: Not always. First check that the controller and charger have a LiFePO4 profile, that there is a DC-DC between the engine and the battery, and that the fuses have enough interrupting capacity for a lithium bank.
+  - question: Does a lithium battery work in the cold?
+    answer: It delivers energy below freezing, but it must not be charged when frozen. The charging range in the datasheet we use as a reference starts at 5 °C (41 °F), and other manufacturers state 0 °C (32 °F). For winter travel, look for models with heating or low-temperature charge protection.
+  - question: How many years does a LiFePO4 battery last?
+    answer: A datasheet with 2,500 cycles at 80% discharge equals almost 7 years at one full cycle per day. If you discharge less, you get more cycles. Age and heat count too.
+  - question: Can I connect a lithium battery in parallel with a lead-acid one?
+    answer: Do not connect them directly. Their charging and resting voltages differ, and one battery ends up working against the other. If you need to keep both, separate them with a DC-DC.
+---
+
+## In short
+
+1. The number on the label is misleading: compare the **energy you can use**, not the total Ah.
+2. **LiFePO4:** use 80% to 90% of the charge. **AGM:** up to 50%. **Deep-cycle lead-acid:** 30%.
+3. For the same usable energy, lithium weighs about **six times less**.
+4. The price that matters is the price of each **kWh delivered** over the battery's life.
+5. Lithium needs a **charger with its own profile**, a DC-DC and care in the cold.
+
+## The three options side by side
+
+| | LiFePO4 | AGM | Deep-cycle lead-acid |
+|---|---|---|---|
+| Everyday discharge | 80% to 90% | up to 50% | 30% |
+| Published cycles | 2,500 at 80%; 5,000 at 50% | see the model's datasheet | 900 at 30%; 450 at 50% |
+| Reference weight | 11 kg / 24 lb (100 Ah) | high, it is lead too | 27 kg / 60 lb (115 Ah) |
+| 12 V charging voltage | 14.2 V | 14.7 V | 14.4 to 15.5 V |
+| Maintenance | none; the BMS protects it | none | depends on the model |
+| Where to install | away from extreme cold | ventilated | ventilated: releases hydrogen while charging |
+| Weak point | purchase price | dislikes deep discharge | weight and few cycles |
+
+The numbers come from the manufacturer datasheets listed at the end of the page and are a reference. Always check the datasheet of the model you intend to buy, because the variation is large. Some LiFePO4 batteries are advertised with more than 3,000 cycles at 100% discharge, under laboratory conditions.
+
+## What depth of discharge does to a battery
+
+Using 50% a day is not "half the wear" of using 100%. The relationship changes from one chemistry to another:
+
+<BarChart
+  title="Cycles by depth of discharge"
+  note="LiFePO4: Victron Lithium Battery Smart datasheet. Lead-acid: approximate values from the chart in the Freedom manual (2008), at 25 °C. These are manufacturer tests, not a lifetime guarantee."
+  items={[
+    { label: 'LiFePO4 at 50%', value: 5000, display: '5,000', tone: 'ac' },
+    { label: 'LiFePO4 at 70%', value: 3000, display: '3,000', tone: 'ac' },
+    { label: 'LiFePO4 at 80%', value: 2500, display: '2,500', tone: 'ac' },
+    { label: 'Lead-acid at 20%', value: 1500, display: '1,500' },
+    { label: 'Lead-acid at 30%', value: 900, display: '900' },
+    { label: 'Lead-acid at 50%', value: 450, display: '450', tone: 'alert' },
+  ]}
+/>
+
+That is why we recommend staying between 80% and 90% with lithium. You can go to 100% now and then, but making it a habit trades durability for a few Ah.
+
+## What each kWh from the battery costs
+
+Lithium looks scary at the checkout and pays off in use. To see it, add up all the energy the battery delivers until its cycles run out:
+
+<Callout type="formula" title="Lifetime energy">
+kWh = Ah × V × discharge × cycles ÷ 1,000
+
+Cost per kWh = battery price ÷ lifetime kWh.
+</Callout>
+
+<BarChart
+  title="Energy delivered until the cycles run out"
+  note="Calculated with the cycles in the previous chart: 100 Ah at 12.8 V and 80%, and 220 Ah at 12 V and 30%."
+  items={[
+    { label: '100 Ah LiFePO4', value: 2560, display: '2,560 kWh', tone: 'ac' },
+    { label: '220 Ah lead-acid', value: 713, display: '713 kWh' },
+  ]}
+/>
+
+A lithium battery with less than half the Ah delivers 3.6 times more energy. If it costs up to 3.6 times the price of the other one, it already breaks even, not counting the weight and the replacements you avoid. Enter your own quotes:
+
+<Calculator type="battery" />
+
+## Weight: the calculation nobody does
+
+Every extra kilo burns fuel and eats into the vehicle's payload. Dividing usable energy by weight:
+
+- **100 Ah LiFePO4:** 1,088 Wh in 11 kg, close to **99 Wh per kg**.
+- **115 Ah lead-acid:** 414 Wh in 27 kg, close to **15 Wh per kg**.
+
+To store the 820 Wh of the basic example in [lesson 2](/en/motorhomes/electrical-systems-course/solar-sizing/), you would need 11 kg (24 lb) of lithium or about 54 kg (119 lb) of lead.
+
+## Which one to choose
+
+**Go for LiFePO4** if you live in the vehicle, travel often, have a fridge and work on board, or are close to the weight limit.
+
+**Lead-acid does the job** if the budget is tight, you only power lights and small devices, or it is a single short trip. Size it with headroom so you do not go past 30%.
+
+**AGM** sits in the middle: it does not spill, handles vibration better and accepts a slightly deeper discharge, but it is still heavy.
+
+<Callout type="iveco">
+We travelled with a deep-cycle lead-acid battery and few appliances. It was the choice that fit our budget, and it was enough for the trip. Today, in the systems we size, we almost always use LiFePO4.
+</Callout>
+
+## Switching from lead-acid to lithium? Check these first
+
+1. **Solar controller:** needs a LiFePO4 profile or manual voltage settings, with no equalization and no temperature compensation.
+2. **Mains charger:** same rule. "Recovery" modes for lead-acid may use too much voltage.
+3. **Alternator:** lithium accepts a lot of current and can overload the alternator. Use a DC-DC, the subject of [lesson 5](/en/motorhomes/electrical-systems-course/complete-lithium-system/).
+4. **Main fuse:** a lithium bank delivers a very high short-circuit current. The fuse needs a matching interrupting capacity.
+5. **BMS:** check the maximum continuous current. The inverter has to fit within it.
+6. **Temperature:** install it inside the living area if you will travel to cold places.
+
+<Callout type="danger" title="Never charge a frozen lithium battery">
+Charging LiFePO4 below the minimum temperature in the datasheet damages the cells permanently. Check that the BMS blocks charging in the cold or that the battery has heating.
+</Callout>
+
+## How to know how much charge is left
+
+With a lead-acid battery that has rested for a few hours, a voltmeter gives a good idea. With lithium, the voltage changes by only half a volt between 80% and 20%, and a voltmeter misleads you.
+
+| Charge | Lead-acid at rest | LiFePO4 at rest |
+|---|---|---|
+| 100% | 12.7 V | 13.6 V |
+| 80% | 12.5 V | 13.3 V |
+| 50% | 12.1 V | 13.0 V |
+| 20% | 11.7 V | 12.8 V |
+
+For lithium, install a **monitor with a shunt**. It sits on the battery negative and counts everything that goes in and out.
+
+## Common mistakes
+
+- **Comparing only the purchase price.** Compare the cost per kWh.
+- **Combining batteries of different ages, brands or types.** The worst one limits the others.
+- **Leaving the charger on the lead-acid profile** after switching to lithium.
+- **Sealing lead-acid in an unventilated box.** The hydrogen released while charging can explode.
+- **Trusting a voltmeter with lithium.** When the voltage really falls, the charge is already gone.
+
+## Sources
+
+- [Victron Energy, Lithium Battery Smart](https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/technical-data.html): cycles, voltages and temperatures.
+- [Freedom technical manual](https://www.neosolar.com.br/media/pdf/manuais/Freedom_Baterias_Estacionarias_manual_tecnico_pt.pdf) (in Portuguese): cycles, charging voltages and ventilation of lead-acid batteries.
+- [Rolls S12-230AGM-RE](https://rollsbattery.com/battery/s12-230agm-re/): AGM charging voltage and use.
+- [Solar Gen Advisor](https://www.solargenadvisor.com/battery-voltage-chart/): resting voltages, with data from Trojan, Lifeline and Renogy.
+- [Victron Energy: care when charging lithium from the alternator](https://www.victronenergy.com/knowledge-articles/2019/10/7/careful-alternator-charging-lithium).
