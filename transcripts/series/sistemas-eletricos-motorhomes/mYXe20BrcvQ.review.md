@@ -65,3 +65,4 @@
 - A potência de 1170 W não foi publicada; a aula usa os 550 Wp do registro do projeto.
 - Tensões, correntes e limites foram conferidos na ficha do painel e no manual do controlador citados na aula.
 - **Revisão técnica concluída:** o proprietário informou em 2026-12-31 que um eletricista revisou a aula 3 e o PDF “Cabos e fusíveis em 12 V” (`technical_review: approved`). O nome do profissional não foi informado.
+- **Versão em inglês:** o proprietário informou em 2026-12-31 que o eletricista também aprovou a aula 3 e o PDF de cabos e fusíveis em inglês, que acrescentam AWG, 120 V e 230 V e normas de outros países.

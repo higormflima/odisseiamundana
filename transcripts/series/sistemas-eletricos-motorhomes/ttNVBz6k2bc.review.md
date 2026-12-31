@@ -77,3 +77,4 @@
 - A aula explica por que o painel de 595 W ficou abaixo dos 653 Wp calculados, com a decisão de compra registrada acima.
 - Marca da bateria não publicada, porque a grafia “JH Power” não foi confirmada.
 - **Revisão técnica concluída:** o proprietário informou em 2026-12-31 que um eletricista revisou a aula 5 e o PDF “Três diagramas elétricos de motorhome” (`technical_review: approved`). O nome do profissional não foi informado.
+- **Versão em inglês:** o proprietário informou em 2026-12-31 que o eletricista também aprovou a aula 5 e o PDF de diagramas em inglês, que acrescentam AWG, 120 V e 230 V e normas de outros países.

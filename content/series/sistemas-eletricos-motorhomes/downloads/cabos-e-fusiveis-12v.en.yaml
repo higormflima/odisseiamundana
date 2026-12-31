@@ -9,7 +9,7 @@ kind: table
 pages: 2
 lesson_ids: [instalacao-fios-protecao]
 sort_order: 4
-technical_review: pending
+technical_review: approved
 revised: 2026-12-31
 sections:
   - heading: How far each cable can go

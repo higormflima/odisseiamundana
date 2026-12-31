@@ -31,7 +31,7 @@ Os MDX não importam componentes: `SeriesPage.astro` já entrega `Callout`, `Cal
 
 `technical_review: pending` marca o conteúdo que precisa do aval de um eletricista habilitado **antes de ir ao ar**. As aulas 3 e 5 e os PDFs de diagramas e de cabos e fusíveis foram aprovados em 31/12/2026, conforme informado pelo proprietário. Se as contas, os diagramas ou as recomendações deles mudarem, volte o campo para `pending`.
 
-Essa aprovação vale para o texto em português. As versões em inglês das aulas 3 e 5 e dos mesmos PDFs estão como `pending`, porque acrescentam bitolas AWG, tensões de 120 V e 230 V e normas de outros países.
+As versões em inglês das aulas 3 e 5 e dos mesmos PDFs acrescentam bitolas AWG, tensões de 120 V e 230 V e normas de outros países, por isso precisam de aprovação própria. O proprietário também a informou em 31/12/2026.
 
 O campo não esconde a página: o build mostra um aviso para as aulas pendentes e continua. Os PDFs pendentes não geram aviso. Quem publica precisa conferir. Depois do aval, troque para `approved` e registre quem revisou e a data nos arquivos de `transcripts/series/sistemas-eletricos-motorhomes/`.
 

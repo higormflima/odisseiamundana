@@ -31,7 +31,7 @@ The MDX files import no components: `SeriesPage.astro` already provides `Callout
 
 `technical_review: pending` marks content that needs approval from a qualified electrician **before going live**. Lessons 3 and 5 and the diagram and cable-and-fuse PDFs were approved on 2026-12-31, as reported by the owner. If their calculations, diagrams or recommendations change, set the field back to `pending`.
 
-That approval covers the Portuguese text. The English versions of lessons 3 and 5 and of the same PDFs are `pending`, because they add AWG sizes, 120 V and 230 V outlets, and standards from other countries.
+The English versions of lessons 3 and 5 and of the same PDFs add AWG sizes, 120 V and 230 V outlets, and standards from other countries, so they need their own approval. The owner reported it on 2026-12-31 as well.
 
 The field does not hide the page: the build prints a warning for pending lessons and continues. Pending PDFs print no warning. Whoever publishes must check. After approval, change it to `approved` and record the reviewer and date in the files under `transcripts/series/sistemas-eletricos-motorhomes/`.
 

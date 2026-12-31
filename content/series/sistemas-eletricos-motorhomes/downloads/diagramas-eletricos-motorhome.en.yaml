@@ -10,7 +10,7 @@ orientation: landscape
 pages: 3
 lesson_ids: [instalacao-fios-protecao, sistemas-modernos]
 sort_order: 3
-technical_review: pending
+technical_review: approved
 revised: 2026-12-31
 sections:
   - heading: 1. Basic system
