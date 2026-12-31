@@ -1,10 +1,13 @@
-import { batteryLife, panelArray, suggestCable, voltageDrop, wattsToAmps } from '../lib/series/calculators.ts';
+import { localeSettings, pageLang } from '../i18n/config.ts';
+import { getCourseText } from '../i18n/course.ts';
+import { awgFor, batteryLife, panelArray, suggestCable, voltageDrop, wattsToAmps } from '../lib/series/calculators.ts';
 
 type Values = Record<string, number>;
 interface Result { items: Array<[label: string, value: string]>; message?: string; alert?: boolean }
 
-const format = (value: number, digits = 1) => value.toLocaleString('pt-BR', { maximumFractionDigits: digits });
-const money = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const lang = pageLang();
+const t = getCourseText(lang).calculator;
+const format = (value: number, digits = 1) => value.toLocaleString(localeSettings[lang].intl, { maximumFractionDigits: digits });
 const allPositive = (...values: number[]) => values.every((value) => Number.isFinite(value) && value > 0);
 
 const calculators: Record<string, (values: Values) => Result | undefined> = {
@@ -13,9 +16,9 @@ const calculators: Record<string, (values: Values) => Result | undefined> = {
     const wattHours = (watts * hours) / efficiency;
     return {
       items: [
-        ['Corrente na bateria', `${format(wattsToAmps(watts, voltage, efficiency))} A`],
-        ['Energia por dia', `${format(wattHours, 0)} Wh`],
-        ['Capacidade gasta por dia', `${format(wattHours / voltage)} Ah`],
+        [t.units.results.current, `${format(wattsToAmps(watts, voltage, efficiency))} A`],
+        [t.units.results.energy, `${format(wattHours, 0)} Wh`],
+        [t.units.results.capacity, `${format(wattHours / voltage)} Ah`],
       ],
     };
   },
@@ -28,15 +31,15 @@ const calculators: Record<string, (values: Values) => Result | undefined> = {
     const over = array.vocCold >= limit;
     return {
       items: [
-        ['Potência', `${format(array.watts, 0)} W`],
-        ['Tensão de trabalho', `${format(array.vmp)} V`],
-        ['Corrente de trabalho', `${format(array.imp, 2)} A`],
-        ['Voc no frio', `${format(array.vocCold)} V`],
-        ['Corrente de curto', `${format(array.isc, 2)} A`],
+        [t.panels.results.power, `${format(array.watts, 0)} W`],
+        [t.panels.results.voltage, `${format(array.vmp)} V`],
+        [t.panels.results.current, `${format(array.imp, 2)} A`],
+        [t.panels.results.cold, `${format(array.vocCold)} V`],
+        [t.panels.results.short, `${format(array.isc, 2)} A`],
       ],
       message: over
-        ? `A tensão no frio alcança o limite de ${format(limit)} V e pode queimar o controlador. Reduza os painéis em série.`
-        : `A tensão no frio fica ${format(limit - array.vocCold)} V abaixo do limite. Confira também a corrente e a potência máximas no manual.`,
+        ? t.panels.over(format(limit))
+        : t.panels.under(format(limit - array.vocCold)),
       alert: over,
     };
   },
@@ -44,18 +47,18 @@ const calculators: Record<string, (values: Values) => Result | undefined> = {
     if (!allPositive(current, length, voltage, maxDropPercent)) return undefined;
     const cable = suggestCable({ current, length, voltage, ambient, maxDropPercent });
     if (!cable) {
-      return { items: [], message: 'Nenhuma bitola da tabela atende a este trecho. Encurte a distância ou aumente a tensão do sistema.', alert: true };
+      return { items: [], message: t.cable.none, alert: true };
     }
     const thin = voltageDrop({ current, length, voltage, section: 1.5 });
     return {
       items: [
-        ['Bitola mínima', `${format(cable.section)} mm²`],
-        ['Queda de tensão', `${format(cable.volts, 2)} V (${format(cable.percent)}%)`],
-        ['Corrente que o cabo suporta', `${format(cable.ampacity)} A`],
+        [t.cable.results.section, t.cable.size(format(cable.section), awgFor(cable.section))],
+        [t.cable.results.drop, `${format(cable.volts, 2)} V (${format(cable.percent)}%)`],
+        [t.cable.results.ampacity, `${format(cable.ampacity)} A`],
       ],
       message: cable.limitedBy === 'drop'
-        ? `Quem define a bitola aqui é a distância. Com 1,5 mm², a queda seria de ${format(thin.percent)}%.`
-        : 'Quem define a bitola aqui é a corrente. O fusível não pode passar da corrente que o cabo suporta.',
+        ? t.cable.byDrop(format(thin.percent))
+        : t.cable.byCurrent,
     };
   },
   battery({ capacity, voltage, depth, cycles, price }) {
@@ -63,15 +66,15 @@ const calculators: Record<string, (values: Values) => Result | undefined> = {
     const life = batteryLife({ capacity, voltage, depth, cycles, price });
     return {
       items: [
-        ['Energia útil por ciclo', `${format(life.usableWattHours, 0)} Wh`],
-        ['Energia na vida toda', `${format(life.lifetimeKilowattHours, 0)} kWh`],
-        ['Duração com um ciclo por dia', `${format(life.years)} anos`],
+        [t.battery.results.usable, `${format(life.usableWattHours, 0)} Wh`],
+        [t.battery.results.lifetime, `${format(life.lifetimeKilowattHours, 0)} kWh`],
+        [t.battery.results.years, t.battery.yearsValue(format(life.years))],
         ...(life.costPerKilowattHour !== undefined && life.costPerCycle !== undefined ? [
-          ['Custo por ciclo', money(life.costPerCycle)],
-          ['Custo por kWh entregue', money(life.costPerKilowattHour)],
+          [t.battery.results.perCycle, t.battery.money(life.costPerCycle)],
+          [t.battery.results.perKilowattHour, t.battery.money(life.costPerKilowattHour)],
         ] as Array<[string, string]> : []),
       ],
-      message: 'A idade também limita a bateria: ela pode acabar antes de completar os ciclos.',
+      message: t.battery.message,
     };
   },
 };
@@ -80,7 +83,7 @@ function render(output: HTMLElement, result: Result | undefined) {
   output.replaceChildren();
   output.classList.toggle('is-alert', result?.alert ?? false);
   if (!result) {
-    output.textContent = 'Preencha os campos com valores válidos para ver o resultado.';
+    output.textContent = t.invalid;
     return;
   }
   if (result.items.length > 0) {

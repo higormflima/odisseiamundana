@@ -1,0 +1,26 @@
+# Versão em inglês dos diagramas (M3). O desenho vem de src/lib/series/diagrams.ts; os textos, de diagrams.en.ts.
+series_id: sistemas-eletricos-motorhomes
+material_id: diagramas
+language: en
+title: Three motorhome wiring diagrams
+summary: Basic system, lithium with DC-DC and complete system with shore power, with the list of protective devices for each.
+file_name: motorhome-wiring-diagrams.pdf
+kind: diagram
+orientation: landscape
+pages: 3
+lesson_ids: [instalacao-fios-protecao, sistemas-modernos]
+sort_order: 3
+technical_review: approved
+revised: 2026-12-31
+sections:
+  - heading: 1. Basic system
+    blocks:
+      - { type: diagram, id: basic }
+  - heading: 2. Lithium with DC-DC
+    page_break: true
+    blocks:
+      - { type: diagram, id: lithium }
+  - heading: 3. Complete, with shore power
+    page_break: true
+    blocks:
+      - { type: diagram, id: complete }

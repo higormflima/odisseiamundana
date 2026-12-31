@@ -2,7 +2,16 @@
 
 # Electrical systems course
 
-The course lives at `/pt/motorhomes/curso-sistemas-eletricos/`: a home page, five lessons and seven PDFs. The old introduction address redirects to the home page.
+The course lives at `/pt/motorhomes/curso-sistemas-eletricos/`: a home page, five lessons and seven PDFs. The old introduction address redirects to the home page. The English version lives at `/en/motorhomes/electrical-systems-course/`, with the same pages and the same PDFs, translated.
+
+## Portuguese and English
+
+- Each English text sits next to the original: `hub.en.mdx`, `lessons/*.en.mdx` and `downloads/*.en.yaml`, with `language: en`.
+- `lesson_id` and `material_id` are the same in both languages. The English lesson address comes from the `slug` field, so learner progress carries over between versions.
+- Component text lives in `src/i18n/course.ts`; diagram text, in `src/lib/series/diagrams.en.ts`.
+- **English adaptations:** 120 V and 230 V instead of 127 V and 220 V; cable sizes in mm² with the nearest AWG that is **not thinner**; PVGIS and Global Solar Atlas for sun hours; United States and IEC standards mentioned next to the Brazilian NBR.
+- The videos remain in Portuguese, and the English pages say so.
+- When a calculation or recommendation changes in one language, change it in the other. The tests compare the structure of both versions, not the text.
 
 ## Where each part lives
 
@@ -21,6 +30,8 @@ The MDX files import no components: `SeriesPage.astro` already provides `Callout
 ## Technical review
 
 `technical_review: pending` marks content that needs approval from a qualified electrician **before going live**. Lessons 3 and 5 and the diagram and cable-and-fuse PDFs were approved on 2026-12-31, as reported by the owner. If their calculations, diagrams or recommendations change, set the field back to `pending`.
+
+The English versions of lessons 3 and 5 and of the same PDFs add AWG sizes, 120 V and 230 V outlets, and standards from other countries, so they need their own approval. The owner reported it on 2026-12-31 as well.
 
 The field does not hide the page: the build prints a warning for pending lessons and continues. Pending PDFs print no warning. Whoever publishes must check. After approval, change it to `approved` and record the reviewer and date in the files under `transcripts/series/sistemas-eletricos-motorhomes/`.
 

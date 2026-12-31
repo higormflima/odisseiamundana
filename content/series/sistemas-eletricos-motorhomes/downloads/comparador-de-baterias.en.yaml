@@ -1,0 +1,54 @@
+# Versão em inglês do comparador (M7). PDF gerado por scripts/build-series-pdfs.mjs.
+series_id: sistemas-eletricos-motorhomes
+material_id: comparador-de-baterias
+language: en
+title: Battery comparison worksheet
+summary: Fill it in with three quotes and find out which one delivers the cheapest energy, with a worked example.
+file_name: battery-comparison.pdf
+kind: worksheet
+pages: 1
+lesson_ids: [bateria-litio-ou-chumbo]
+sort_order: 7
+revised: 2026-12-31
+sections:
+  - heading: Fill in your quotes
+    blocks:
+      - type: form_table
+        columns: [Data, "Example: LiFePO4", "Example: lead-acid", Option A, Option B, Option C]
+        widths: [27, 14, 14, 15, 15, 15]
+        example_columns: 2
+        first_column:
+          - "Brand and model"
+          - "A. Capacity (Ah)"
+          - "B. Voltage (V)"
+          - "C. Discharge per cycle"
+          - "D. Cycles at that discharge"
+          - "E. Weight (kg)"
+          - "F. Price"
+          - "Usable per cycle (Wh) = A × B × C"
+          - "Lifetime (kWh) = usable × D ÷ 1,000"
+          - "Price per kWh = F ÷ lifetime"
+          - "Wh per kg = usable ÷ E"
+        examples:
+          - ["reference", "100", "12.8", "0.80", "2,500", "11", "get a quote", "1,024", "2,560", "F ÷ 2,560", "93"]
+          - ["reference", "220", "12", "0.30", "900", "weigh it", "get a quote", "792", "713", "F ÷ 713", "792 ÷ E"]
+  - heading: Before you decide
+    blocks:
+      - type: columns
+        left:
+          - type: checklist
+            title: Compare like with like
+            items:
+              - "The cycles apply to the **same discharge** I used in C."
+              - "Capacity is given at the same rate (C20 for lead-acid)."
+              - "I included shipping, terminals and a new charger, if needed."
+              - "How many replacements will I make in 10 years?"
+        right:
+          - type: checklist
+            title: Ask the seller
+            items:
+              - "Maximum continuous current of the BMS."
+              - "Minimum **charging** temperature."
+              - "Warranty in years and in cycles, and who handles it in my country."
+              - "Does it accept parallel or series connection?"
+      - { type: callout, tone: tip, title: "How to read the result", text: "The winner is the option with the lowest price per kWh that also fits the weight, the space and today's budget. For occasional use, the battery may age before it runs through its cycles: in that case, the purchase price matters more." }

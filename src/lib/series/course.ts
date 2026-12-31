@@ -1,10 +1,15 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../../i18n/config.ts';
+import { courseSlugs } from '../../i18n/course.ts';
+import { languages } from '../../i18n/config.ts';
+import type { LanguageAlternates } from '../../i18n/routes.ts';
 import { siteName } from '../../i18n/seo.ts';
 import { assetPath, isVisible, pathTo } from '../../i18n/site.ts';
 import { isoDuration } from './format.ts';
 
-export const COURSE_SLUG = 'curso-sistemas-eletricos';
+export const COURSE_SERIES_ID = 'sistemas-eletricos-motorhomes';
+
+type CoursePage = CollectionEntry<'seriesPages'>;
 
 interface SeriesVideo {
   video_id: string;
@@ -31,8 +36,28 @@ export interface CourseMaterial {
   href: string;
 }
 
-export const coursePath = (lang: Lang, lessonId?: string) =>
-  pathTo(lang, 'motorhomes', COURSE_SLUG, ...(lessonId ? [lessonId] : []));
+/** Endereço da aula no idioma da página: `slug`, quando houver, ou `lesson_id`. */
+const pageSlug = (page: CoursePage) => page.data.slug ?? page.data.lesson_id;
+
+export const coursePath = (lang: Lang, slug?: string) =>
+  pathTo(lang, 'motorhomes', courseSlugs[lang], ...(slug ? [slug] : []));
+
+/** Rotas do curso em um idioma: a página inicial (slug vazio) e as aulas. Em produção só entram páginas `published`. */
+export async function coursePaths(lang: Lang) {
+  const pages = await getCollection('seriesPages', ({ data }) =>
+    data.series_id.id === COURSE_SERIES_ID && data.language === lang && isVisible(data.status));
+  return pages.map((entry) => ({ params: { slug: pageSlug(entry) }, props: { entry } }));
+}
+
+/** Endereços da mesma página do curso em cada idioma publicado. */
+export async function courseAlternates({ data }: CoursePage): Promise<LanguageAlternates> {
+  const versions = await getCollection('seriesPages', (page) =>
+    page.data.series_id.id === data.series_id.id && page.data.lesson_id === data.lesson_id && isVisible(page.data.status));
+  return Object.fromEntries(languages.flatMap((lang) => {
+    const version = versions.find((page) => page.data.language === lang);
+    return version ? [[lang, coursePath(lang, pageSlug(version))]] : [];
+  }));
+}
 
 export async function getSeriesVideo(seriesId: string, videoId?: string): Promise<SeriesVideo | undefined> {
   const series = await getEntry('seriesMetadata', seriesId);
@@ -42,20 +67,20 @@ export async function getSeriesVideo(seriesId: string, videoId?: string): Promis
 
 export async function getCourseLessons(seriesId: string, lang: Lang): Promise<CourseLesson[]> {
   const pages = await getCollection('seriesPages', (page) =>
-    page.data.series_id.id === seriesId && page.data.lesson_id !== undefined && isVisible(page.data.status));
+    page.data.series_id.id === seriesId && page.data.language === lang && page.data.lesson_id !== undefined && isVisible(page.data.status));
   pages.sort((a, b) => (a.data.sort_order ?? 0) - (b.data.sort_order ?? 0));
   return Promise.all(pages.map(async (entry) => ({
     id: entry.data.lesson_id!,
     number: entry.data.sort_order ?? 0,
     entry,
-    href: coursePath(lang, entry.data.lesson_id),
+    href: coursePath(lang, pageSlug(entry)),
     video: await getSeriesVideo(seriesId, entry.data.youtube_video_id),
   })));
 }
 
-export async function getCourseMaterials(seriesId: string, lessonId?: string): Promise<CourseMaterial[]> {
+export async function getCourseMaterials(seriesId: string, lang: Lang, lessonId?: string): Promise<CourseMaterial[]> {
   const materials = await getCollection('seriesMaterials', ({ data }) =>
-    data.series_id.id === seriesId && (lessonId === undefined || data.lesson_ids.includes(lessonId)));
+    data.series_id.id === seriesId && data.language === lang && (lessonId === undefined || data.lesson_ids.includes(lessonId)));
   return materials
     .sort((a, b) => a.data.sort_order - b.data.sort_order)
     .map(({ data }) => ({

@@ -7,6 +7,7 @@ import SearchModal from '../components/SearchModal.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import { getCollection } from 'astro:content';
 import { localeSettings, type Lang } from '../i18n/config.ts';
+import { courseSlugs } from '../i18n/course.ts';
 import { pickVersionsByLanguage } from '../i18n/content.ts';
 import type { LanguageAlternates } from '../i18n/routes.ts';
 import { buildPageTitle, siteName } from '../i18n/seo.ts';
@@ -94,8 +95,7 @@ const motorhomeChildren: NavigationLink[] = [
     ],
   }] : []),
   { label: t.layout.nav.electricalPlanner, href: pathTo(lang, 'electricalPlanner') },
-  // Curso publicado apenas em português; em outros idiomas o item não aparece.
-  ...(lang === 'pt' ? [{ label: t.layout.nav.courseElectricalSystems, href: pathTo(lang, 'motorhomes', 'curso-sistemas-eletricos') }] : []),
+  { label: t.layout.nav.courseElectricalSystems, href: pathTo(lang, 'motorhomes', courseSlugs[lang]) },
 ];
 const navigationLinks: NavigationLink[] = [
   { label: t.layout.nav.home, href: pathTo(lang, 'home') },

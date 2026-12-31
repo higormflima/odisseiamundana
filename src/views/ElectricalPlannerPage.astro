@@ -2,14 +2,16 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SolarConfigurationWizard from '../components/SolarConfigurationWizard.astro';
 import { localeSettings, type Lang } from '../i18n/config.ts';
+import { courseSlugs, getCourseText } from '../i18n/course.ts';
 import { siteName } from '../i18n/seo.ts';
-import { alternatesFor } from '../i18n/site.ts';
+import { alternatesFor, pathTo } from '../i18n/site.ts';
 import { getDictionary } from '../i18n/ui.ts';
 
 interface Props { lang: Lang }
 
 const { lang } = Astro.props;
 const t = getDictionary(lang).electricalPlanner;
+const course = getCourseText(lang).plannerAside;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
@@ -28,13 +30,11 @@ const structuredData = {
 <SiteLayout lang={lang} title={t.title} description={t.description} alternates={alternatesFor('electricalPlanner')}>
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
   <SolarConfigurationWizard lang={lang} />
-  {lang === 'pt' && (
-    <aside class="planner-course" aria-labelledby="planner-course-title">
-      <h2 id="planner-course-title">Quer entender as contas por trás do planejador?</h2>
-      <p>No nosso curso gratuito de elétrica para motorhome, explicamos o consumo, a bateria, os painéis, os cabos e as proteções em cinco aulas, com calculadoras e materiais em PDF.</p>
-      <a class="text-link" href="/pt/motorhomes/curso-sistemas-eletricos/">Ver o curso de elétrica</a>
-    </aside>
-  )}
+  <aside class="planner-course" aria-labelledby="planner-course-title">
+    <h2 id="planner-course-title">{course.title}</h2>
+    <p>{course.text}</p>
+    <a class="text-link" href={pathTo(lang, 'motorhomes', courseSlugs[lang])}>{course.link}</a>
+  </aside>
 </SiteLayout>
 <style>
   .planner-course { width: min(100% - 2 * var(--page-gutter), var(--content-reading)); margin: 0 auto var(--space-section); padding-top: 32px; border-top: var(--border-width) solid var(--line); }

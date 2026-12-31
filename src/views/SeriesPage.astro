@@ -19,11 +19,12 @@ import WaterAnalogy from '../components/course/WaterAnalogy.astro';
 import WaveformDiagram from '../components/course/WaveformDiagram.astro';
 import SolarSupport from '../components/solar/SolarSupport.astro';
 import type { Lang } from '../i18n/config.ts';
+import { getCourseText } from '../i18n/course.ts';
 import { assetPath, pathTo } from '../i18n/site.ts';
 import { getDictionary } from '../i18n/ui.ts';
 import { lastModified } from '../lib/lastModified.ts';
 import {
-  coursePath, courseStructuredData, getCourseLessons, getCourseMaterials, getSeriesVideo,
+  courseAlternates, coursePath, courseStructuredData, getCourseLessons, getCourseMaterials, getSeriesVideo,
 } from '../lib/series/course.ts';
 import { formatDuration } from '../lib/series/format.ts';
 import '../styles/course.css';
@@ -35,6 +36,7 @@ interface Props {
 
 const { lang, entry } = Astro.props;
 const t = getDictionary(lang);
+const c = getCourseText(lang);
 const { data } = entry;
 const { Content, headings } = await render(entry);
 const isDraft = data.status !== 'published';
@@ -44,8 +46,9 @@ const hubPath = coursePath(lang);
 
 const lessons = await getCourseLessons(seriesId, lang);
 const lessonIds = lessons.map(({ id }) => id);
-const materials = await getCourseMaterials(seriesId, lessonId);
+const materials = await getCourseMaterials(seriesId, lang, lessonId);
 const video = await getSeriesVideo(seriesId, data.youtube_video_id);
+const alternates = await courseAlternates(entry);
 const position = lessons.findIndex(({ id }) => id === lessonId);
 const previous = position > 0 ? lessons[position - 1] : undefined;
 const next = position >= 0 ? lessons[position + 1] : undefined;
@@ -53,20 +56,20 @@ const totalSeconds = lessons.reduce((sum, lesson) => sum + (lesson.video?.durati
 
 const toc = [
   ...headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => ({ slug, text })),
-  ...(data.faq.length ? [{ slug: 'perguntas-frequentes', text: 'Perguntas frequentes' }] : []),
-  ...(materials.length ? [{ slug: 'materiais', text: 'Materiais para baixar' }] : []),
+  ...(data.faq.length ? [{ slug: c.ids.faq, text: c.faq }] : []),
+  ...(materials.length ? [{ slug: c.ids.materials, text: c.materials }] : []),
 ];
 const crumbs = [
   { name: t.layout.nav.home, href: pathTo(lang, 'home') },
-  { name: 'Curso de elétrica', href: hubPath },
-  ...(lessonId ? [{ name: data.short_title, href: coursePath(lang, lessonId) }] : []),
+  { name: c.courseName, href: hubPath },
+  ...(lessonId ? [{ name: data.short_title, href: coursePath(lang, data.slug ?? lessonId) }] : []),
 ];
 const structuredData = courseStructuredData({
   site: Astro.site ?? Astro.url, crumbs, video, title: data.title, description: data.description,
 });
 
 if (data.technical_review === 'pending' && import.meta.env.PROD) {
-  console.warn(`[curso] ${lessonId ?? 'hub'}: revisão técnica pendente. Não publicar antes do aval do eletricista.`);
+  console.warn(`[curso] ${lessonId ?? 'hub'} (${lang}): revisão técnica pendente. Não publicar antes do aval do eletricista.`);
 }
 
 const components = {
@@ -79,7 +82,8 @@ const components = {
   title={data.title}
   description={data.description}
   image={assetPath(data.share_image)}
-  imageAlt={`${data.title}. Curso gratuito da Odisseia Mundana.`}
+  imageAlt={c.shareAlt(data.title)}
+  alternates={alternates}
   ogType={lessonId ? 'article' : 'website'}
   noindex={isDraft}
   modifiedTime={lastModified([entry.filePath])}
@@ -89,7 +93,7 @@ const components = {
     <header class="course-hero">
       <div class="course-hero-text">
         {lessonId && (
-          <nav class="course-breadcrumb" aria-label="Você está em">
+          <nav class="course-breadcrumb" aria-label={c.breadcrumbLabel}>
             <ol>
               {crumbs.map(({ name, href }, index) => (
                 <li>{index < crumbs.length - 1 ? <a href={href}>{name}</a> : <span aria-current="page">{name}</span>}</li>
@@ -100,17 +104,17 @@ const components = {
         <p class="course-eyebrow">
           <CourseIcon name={data.icon} size={20} />
           {lessonId
-            ? `Aula ${data.sort_order} de ${lessons.length}${video ? ` · vídeo de ${formatDuration(video.duration_seconds)}` : ''}`
-            : `Curso gratuito · ${lessons.length} aulas · ${formatDuration(totalSeconds)} de vídeo`}
+            ? c.lessonEyebrow(position + 1, lessons.length, video && formatDuration(video.duration_seconds))
+            : c.hubEyebrow(lessons.length, formatDuration(totalSeconds))}
         </p>
         {isDraft && <p class="course-draft">{t.common.draftPreview}</p>}
-        {import.meta.env.DEV && data.technical_review === 'pending' && <p class="course-draft">Revisão do eletricista pendente (aviso visível só no desenvolvimento)</p>}
+        {import.meta.env.DEV && data.technical_review === 'pending' && <p class="course-draft">{c.reviewPending}</p>}
         <h1>{data.title}</h1>
         <p class="course-lead">{data.lead}</p>
         {!lessonId && lessons[0] && (
           <div class="course-actions">
-            <a class="course-button" href={lessons[0].href}><CourseIcon name="bolt" size={18} /> Começar pela aula 1</a>
-            <a class="course-button is-secondary" href="#materiais">Ver materiais em PDF</a>
+            <a class="course-button" href={lessons[0].href}><CourseIcon name="bolt" size={18} /> {c.startLesson}</a>
+            <a class="course-button is-secondary" href={`#${c.ids.materials}`}>{c.seeMaterials}</a>
           </div>
         )}
       </div>
@@ -120,77 +124,78 @@ const components = {
     {lessonId ? (
       <div class="course-layout">
         <aside class="course-sidebar" data-pagefind-ignore>
-          <nav aria-label="Nesta aula">
-            <p class="course-sidebar-title">Nesta aula</p>
+          <nav aria-label={c.inThisLesson}>
+            <p class="course-sidebar-title">{c.inThisLesson}</p>
             <ol>{toc.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ol>
           </nav>
         </aside>
         <div class="course-main">
-          {data.youtube_video_id && <YouTubeVideo videoId={data.youtube_video_id} title={`Aula ${data.sort_order}: ${data.title}`} lang={lang} />}
+          {data.youtube_video_id && <YouTubeVideo videoId={data.youtube_video_id} title={c.videoTitle(data.sort_order, data.title)} lang={lang} />}
+          {data.youtube_video_id && c.videoNote && <p class="course-video-note">{c.videoNote}</p>}
           <details class="course-toc-mobile" data-pagefind-ignore>
-            <summary>Nesta aula</summary>
+            <summary>{c.inThisLesson}</summary>
             <ol>{toc.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ol>
           </details>
           <div class="course-body"><Content components={components} /></div>
           {data.faq.length > 0 && (
             <section class="course-section">
-              <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+              <h2 id={c.ids.faq}>{c.faq}</h2>
               <FaqList items={data.faq} />
             </section>
           )}
           {materials.length > 0 && (
             <section class="course-section">
-              <h2 id="materiais">Materiais para baixar</h2>
+              <h2 id={c.ids.materials}>{c.materials}</h2>
               <MaterialCards materials={materials} />
             </section>
           )}
           <CourseProgress lessonIds={lessonIds} lessonId={lessonId} />
-          <nav class="course-pager" aria-label="Outras aulas" data-pagefind-ignore>
+          <nav class="course-pager" aria-label={c.otherLessons} data-pagefind-ignore>
             {previous
-              ? <a href={previous.href} rel="prev"><span>← Aula {previous.number}</span><strong>{previous.entry.data.short_title}</strong></a>
-              : <a href={hubPath}><span>← Início do curso</span><strong>Trilha e materiais</strong></a>}
+              ? <a href={previous.href} rel="prev"><span>{c.previousLesson(previous.number)}</span><strong>{previous.entry.data.short_title}</strong></a>
+              : <a href={hubPath}><span>{c.courseHome}</span><strong>{c.courseHomeDetail}</strong></a>}
             {next
-              ? <a class="is-next" href={next.href} rel="next"><span>Aula {next.number} →</span><strong>{next.entry.data.short_title}</strong></a>
-              : <a class="is-next" href={pathTo(lang, 'electricalPlanner')}><span>Coloque em prática →</span><strong>Planejador Elétrico</strong></a>}
+              ? <a class="is-next" href={next.href} rel="next"><span>{c.nextLesson(next.number)}</span><strong>{next.entry.data.short_title}</strong></a>
+              : <a class="is-next" href={pathTo(lang, 'electricalPlanner')}><span>{c.practice}</span><strong>{c.planner}</strong></a>}
           </nav>
         </div>
       </div>
     ) : (
       <div class="course-hub-content">
-        <section class="course-section" aria-labelledby="trilha">
-          <h2 id="trilha">Trilha de estudo</h2>
-          <p class="section-intro">Siga a ordem: cada aula usa o que a anterior explicou.</p>
+        <section class="course-section" aria-labelledby={c.ids.path}>
+          <h2 id={c.ids.path}>{c.path}</h2>
+          <p class="section-intro">{c.pathIntro}</p>
           <CourseProgress lessonIds={lessonIds} />
           <LessonCards lessons={lessons} />
         </section>
         {data.youtube_video_id && (
-          <section class="course-section course-intro-video" aria-labelledby="apresentacao">
+          <section class="course-section course-intro-video" aria-labelledby={c.ids.intro}>
             <div>
-              <h2 id="apresentacao">Veja a apresentação</h2>
-              <p>Em menos de um minuto, contamos o que esperar do curso e como acompanhar as aulas.</p>
+              <h2 id={c.ids.intro}>{c.introVideo}</h2>
+              <p>{c.introVideoText}</p>
             </div>
-            <YouTubeVideo videoId={data.youtube_video_id} title="Apresentação do curso de elétrica para motorhome" lang={lang} />
+            <YouTubeVideo videoId={data.youtube_video_id} title={c.introVideoTitle} lang={lang} />
           </section>
         )}
-        <section class="course-section" aria-labelledby="materiais">
-          <h2 id="materiais">Materiais para baixar</h2>
-          <p class="section-intro">Imprima, preencha e leve para a bancada ou para a conversa com o instalador.</p>
+        <section class="course-section" aria-labelledby={c.ids.materials}>
+          <h2 id={c.ids.materials}>{c.materials}</h2>
+          <p class="section-intro">{c.materialsIntro}</p>
           <MaterialCards materials={materials} />
         </section>
         <div class="course-body"><Content components={components} /></div>
         {data.faq.length > 0 && (
           <section class="course-section course-narrow">
-            <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+            <h2 id={c.ids.faq}>{c.faq}</h2>
             <FaqList items={data.faq} />
           </section>
         )}
-        <div class="course-section course-support" id="contribuir" data-pagefind-ignore>
+        <div class="course-section course-support" id={c.ids.support} data-pagefind-ignore>
           <SolarSupport
             lang={lang}
             level={2}
-            title="O curso ajudou? Contribua com um Pix"
-            intro="As aulas, as calculadoras e os PDFs são gratuitos, sem anúncios e sem cadastro. Se eles ajudaram no seu projeto, você pode contribuir com qualquer valor. É voluntário, e tudo continua aberto para quem não puder."
-            qrAlt="QR Code Pix para contribuir com o curso de elétrica"
+            title={c.supportTitle}
+            intro={c.supportIntro}
+            qrAlt={c.supportQrAlt}
           />
         </div>
       </div>

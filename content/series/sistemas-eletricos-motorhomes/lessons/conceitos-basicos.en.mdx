@@ -1,0 +1,126 @@
+---
+series_id: sistemas-eletricos-motorhomes
+lesson_id: conceitos-basicos
+slug: basic-concepts
+youtube_video_id: lJr_5bIjEPs
+title: "Motorhome electrical basics: volts, amps and watts"
+short_title: Basic concepts
+description: Understand volts, amps, watts and Ah, the difference between 12 V and mains power, and what the panel, controller, battery and inverter do.
+lead: A motorhome electrical system makes energy with its panels, stores it in a battery and delivers it to appliances at 12 V or, through an inverter, at mains voltage. Once you understand that path and four units of measurement, you can do every calculation in the course.
+icon: bolt
+share_image: media/series/sistemas-eletricos-motorhomes/en/basic-concepts.jpg
+language: en
+status: published
+sort_order: 1
+faq:
+  - question: What is the difference between Ah and Wh?
+    answer: Ah is battery capacity, and it only tells you how much energy there is when you know the voltage. Wh is already energy. To convert, multiply Ah by volts. A 100 Ah battery stores 1,200 Wh at 12 V and 2,400 Wh at 24 V.
+  - question: Can I use a car battery in a motorhome?
+    answer: It is not a good idea for powering the living area. A car battery is made to deliver a burst of energy at start-up and recharge right away. Discharged every day, it is ruined in a short time.
+  - question: Do I really need an inverter?
+    answer: Only if you have appliances that plug into an outlet. Lights, pumps, fridges, fans and USB chargers all exist in 12 V. If only a few small devices are left, a small inverter is enough.
+  - question: What size inverter do I need?
+    answer: Add up the power drawn by the plug-in appliances that will run at the same time, add some headroom, and check that the start-up surge of the largest one fits within the inverter's peak power.
+  - question: Does a modified sine wave inverter damage appliances?
+    answer: It can overheat motors and microwaves and upset clocks, controls and some chargers. Laptops with simple power supplies usually tolerate it. When in doubt, choose a pure sine wave.
+---
+
+## In short
+
+1. **Voltage (V)** is the pressure, **current (A)** is the flow, **power (W)** is the work done at each instant, and **energy (Wh)** is power over time.
+2. A motorhome is **off-grid**: it makes its own energy and stores it in a battery.
+3. The house battery must be **deep-cycle**, made to be discharged and recharged many times.
+4. The deeper you discharge it, the **fewer cycles** the battery lasts.
+5. **12 V** appliances use less energy, because they avoid the inverter loss.
+
+## Volts, amps, watts and watt-hours without the mystery
+
+Picture a water tank at the top of a house. The higher the tank, the more pressure in the pipe: that is the **voltage**. The water passing through the pipe every second is the **current**. The strength with which it turns a wheel is the **power**. And the water stored in the tank is the **energy**.
+
+<WaterAnalogy />
+
+The comparison also explains why motorhome cables are thick. At 12 V the "pressure" is low, so delivering the same power takes far more flow. A 600 W appliance draws 5 A from a 120 V outlet, about 2.6 A at 230 V, and 50 A from a 12 V battery.
+
+<Callout type="formula" title="The three formulas you will always use">
+W = V × A &nbsp;·&nbsp; Wh = W × hours &nbsp;·&nbsp; Ah = Wh ÷ V
+
+Example: a 60 W evaporative cooler at 12 V draws 60 ÷ 12 = 5 A. Running for 4 hours, it uses 60 × 4 = 240 Wh, or 240 ÷ 12 = 20 Ah from the battery.
+</Callout>
+
+<Calculator type="units" />
+
+## Off-grid: your home away from the grid
+
+In a **grid-tied** system, the panels work alongside the utility grid. Any surplus goes to the grid, and any shortfall comes from it. No battery is needed.
+
+In an **off-grid** system, there is no utility. The day's energy has to be stored for the night and for cloudy days. That is the case for remote houses and for your motorhome, and it is why the battery matters so much in the design.
+
+## The parts of the system, from sun to outlet
+
+<SystemDiagram id="basic" />
+
+- **Solar panel (photovoltaic module):** turns light into direct current. Its voltage and current change with sun, clouds and heat.
+- **Charge controller:** sits between the panel and the battery. It adjusts the incoming energy and stops charging at the right moment.
+- **Battery:** stores the energy. It is separate from the battery that starts the engine.
+- **Inverter:** turns the battery's 12 V into 120 V or 230 V for plug-in appliances.
+- **Cables, fuses and breakers:** carry the energy and cut the circuit when something goes wrong.
+
+## Car battery or deep-cycle battery?
+
+A **car** battery delivers a lot of current for a few seconds, starts the engine and is then recharged by it. It barely discharges. A **deep-cycle** battery, also sold as a stationary or leisure battery, is made to power appliances for hours.
+
+Even a deep-cycle battery does not like being drained. The chart shows how many cycles a deep-cycle lead-acid battery delivers depending on the share of charge you use each day:
+
+<BarChart
+  title="Cycles from a deep-cycle lead-acid battery"
+  note="Approximate values from the chart in the Freedom technical manual (2008), at 25 °C. The time assumes one cycle per day. Age and heat also shorten battery life: the same manual projects about 4 years at 25 °C with 20% discharge."
+  items={[
+    { label: 'Using 10%', value: 2500, display: '2,500 (6.8 years)' },
+    { label: 'Using 20%', value: 1500, display: '1,500 (4.1 years)' },
+    { label: 'Using 30%', value: 900, display: '900 (2.5 years)' },
+    { label: 'Using 50%', value: 450, display: '450 (1.2 years)', tone: 'alert' },
+    { label: 'Using 80%', value: 150, display: '150 (5 months)', tone: 'alert' },
+  ]}
+/>
+
+Lithium batteries handle much deeper discharges. We compare the two in [lesson 4](/en/motorhomes/electrical-systems-course/lithium-or-lead-acid-battery/).
+
+## Direct current and alternating current
+
+**Direct current (DC)** always flows the same way and has a positive and a negative. It is what panels, batteries and 12 V appliances use. Swapping the wires can destroy an appliance, which is why we use red for positive and black for negative.
+
+**Alternating current (AC)** changes direction all the time. It is what comes out of household outlets: 120 V at 60 Hz in North America, 230 V at 50 Hz in Europe, and 127 V or 220 V at 60 Hz in Brazil, where we built our motorhome.
+
+<Callout type="tip" title="Pick one outlet voltage">
+Choose the voltage and frequency of your outlets before buying the inverter and the appliances, and keep everything the same. Mixing voltages is the quickest way to burn out an appliance. If you plan to ship the vehicle to another continent, remember that campsite power changes too.
+</Callout>
+
+## How to choose an inverter
+
+**1. Add up what runs together.** A 65 W laptop plus a 40 W TV need 105 W. You do not have to add appliances you never use at the same time.
+
+**2. Check the start-up surge.** For an instant, fridges, pumps and other motor-driven appliances draw far more than their normal power. Microwaves need headroom too: the advertised power is usually the cooking power, and the power they draw, shown on the label, is higher.
+
+**3. Choose the waveform.**
+
+<WaveformDiagram />
+
+**4. Remember that it uses energy too.** An inverter loses about 15% in the conversion and draws power even with nothing plugged in. Switch it off when you are not using it.
+
+<Callout type="iveco">
+Almost everything in our Iveco runs on 12 V: LED lighting, converted fridge, evaporative cooler and water pump. The 500 W inverter was left just for laptops, the cordless drill battery and the stove igniter. With nothing plugged in, it still drew 0.5 A. Over a full day that would be 12 Ah, or 144 Wh: a third of what the lights and laptop use in the lesson 2 example.
+</Callout>
+
+## Common mistakes
+
+- **Buying a car battery for the living area.** It loses capacity quickly with daily discharge.
+- **Looking only at Ah.** Always compare Wh: 100 Ah at 24 V stores twice as much as 100 Ah at 12 V.
+- **Choosing an inverter only by its continuous power.** The start-up surge has to fit too.
+- **Leaving the inverter on all day.** Even idle, it drains the battery.
+- **Plugging everything into an outlet out of habit.** If a 12 V version exists, it is almost always worth it.
+
+## Sources
+
+- [Freedom deep-cycle battery technical manual](https://www.neosolar.com.br/media/pdf/manuais/Freedom_Baterias_Estacionarias_manual_tecnico_pt.pdf) (in Portuguese): cycles by depth of discharge.
+- [Samlex America: pure and modified sine wave](https://samlexamerica.com/resources-support/faq/pure-sine-wave-versus-modified-sine-wave-inverters/).
+- [Hayama: inverter FAQ](https://hayama.com.br/perguntas-frequentes/inversores-de-tensao) (in Portuguese).

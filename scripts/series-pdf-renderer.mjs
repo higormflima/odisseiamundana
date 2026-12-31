@@ -3,10 +3,30 @@
 
 import { createHash } from 'node:crypto';
 import { jsPDF, AcroForm } from 'jspdf';
-import { AMBIENT_FACTORS, CABLE_AMPACITY, maxCableLength } from '../src/lib/series/calculators.ts';
-import { diagramPrimitives, diagramProtections, systemDiagrams } from '../src/lib/series/diagrams.ts';
+import { localeSettings } from '../src/i18n/config.ts';
+import { courseSlugs } from '../src/i18n/course.ts';
+import { AMBIENT_FACTORS, CABLE_AMPACITY, awgFor, maxCableLength } from '../src/lib/series/calculators.ts';
+import { diagramPrimitives, diagramProtections, localizedDiagram } from '../src/lib/series/diagrams.ts';
 
-const COURSE_URL = 'https://odisseiamundana.com/pt/motorhomes/curso-sistemas-eletricos/';
+// Textos fixos dos PDFs; o conteúdo de cada material vem do YAML.
+const TEXT = {
+  pt: {
+    course: 'Curso de elétrica para motorhome',
+    footer: 'Material de estudo. Não substitui o projeto de um profissional habilitado.',
+    current: 'Corrente', ambient: 'Ambiente', upTo: 'até', protections: 'Proteções',
+    legend: { pv: 'Painéis', dc: '12 V, corrente contínua', ac: '127 V ou 220 V, corrente alternada' },
+    diagramNote: 'Diagrama simplificado: cada linha é o par positivo e negativo. Bitolas e valores dependem do seu projeto. A parte de 127 V ou 220 V exige eletricista habilitado.',
+    blankLabel: 'Etiqueta em branco', circuit: 'Circuito', fuse: 'Fusível (A)', circuitFuse: 'Fusível do circuito', row: 'Linha',
+  },
+  en: {
+    course: 'Motorhome electrical course',
+    footer: 'Study material. It does not replace a design by a qualified professional.',
+    current: 'Current', ambient: 'Ambient', upTo: 'up to', protections: 'Protection',
+    legend: { pv: 'Panels', dc: '12 V, direct current', ac: '120 V or 230 V, alternating current' },
+    diagramNote: 'Simplified diagram: each line is the positive and negative pair. Cable sizes and ratings depend on your design. The 120 V or 230 V side requires a qualified electrician.',
+    blankLabel: 'Blank label', circuit: 'Circuit', fuse: 'Fuse (A)', circuitFuse: 'Fuse for circuit', row: 'Row',
+  },
+};
 const MARGIN = 14;
 const HEADER_HEIGHT = 40;
 const FOOTER_HEIGHT = 14;
@@ -208,7 +228,9 @@ function drawTable(ctx, x, y, width, { columns, widths, rows, cell, rowHeight = 
   return cursor - y;
 }
 
-const formatNumber = (value) => value.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+const formatNumber = (ctx, value) => value.toLocaleString(localeSettings[ctx.lang].intl, { maximumFractionDigits: 1 });
+/** Bitola no topo da coluna; em inglês, com o AWG embaixo. */
+const cableSize = (ctx, section) => `${formatNumber(ctx, section)} mm²${ctx.lang === 'en' ? `\n${awgFor(section)} AWG` : ''}`;
 
 const blocks = {
   text: (ctx, block, x, y, w) => richText(ctx, block.text, x, y, w, block.small ? { size: 8, color: COLORS.soft } : {}),
@@ -285,7 +307,7 @@ const blocks = {
         if (value) return false;
         if (!ctx.dry) {
           box(ctx, left, top, width, height, { fill: COLORS.field, stroke: COLORS.line, line: 0.15 });
-          textField(ctx, `${labels?.[row] ?? `Linha ${row + 1}`}: ${block.columns[column]}`, left + 0.6, top + 1, width - 1.2, height - 2);
+          textField(ctx, `${labels?.[row] ?? `${ctx.t.row} ${row + 1}`}: ${block.columns[column]}`, left + 0.6, top + 1, width - 1.2, height - 2);
         }
         return true;
       },
@@ -340,11 +362,11 @@ const blocks = {
 
   length_table(ctx, block, x, y, w) {
     return drawTable(ctx, x, y, w, {
-      columns: ['Corrente', ...block.sections.map((section) => `${formatNumber(section)} mm²`)],
+      columns: [ctx.t.current, ...block.sections.map((section) => cableSize(ctx, section))],
       widths: [14, ...block.sections.map(() => 10)],
       rows: block.currents.map((current) => [`**${current} A**`, ...block.sections.map((section) => {
         const length = maxCableLength({ current, section, voltage: block.voltage });
-        return length === undefined ? '–' : `${formatNumber(Math.floor(length * 10) / 10)} m`;
+        return length === undefined ? '–' : `${formatNumber(ctx, Math.floor(length * 10) / 10)} m`;
       })]),
       center: true,
       size: 9,
@@ -354,10 +376,10 @@ const blocks = {
   ampacity_table(ctx, block, x, y, w) {
     const cables = CABLE_AMPACITY.filter(({ section }) => block.sections.includes(section));
     return drawTable(ctx, x, y, w, {
-      columns: ['Ambiente', ...cables.map(({ section }) => `${formatNumber(section)} mm²`)],
+      columns: [ctx.t.ambient, ...cables.map(({ section }) => cableSize(ctx, section))],
       widths: [17, ...cables.map(() => 10)],
       rows: Object.entries(AMBIENT_FACTORS).map(([ambient, factor]) => [
-        `**até ${ambient} °C**`, ...cables.map(({ amps }) => `${Math.floor(amps * factor)} A`),
+        `**${ctx.t.upTo} ${ambient} °C**`, ...cables.map(({ amps }) => `${Math.floor(amps * factor)} A`),
       ]),
       center: true,
       size: 7.8,
@@ -365,9 +387,9 @@ const blocks = {
   },
 
   diagram(ctx, block, x, y, w) {
-    const diagram = systemDiagrams[block.id];
+    const diagram = localizedDiagram(block.id, ctx.lang);
     const height = ctx.bottom - y;
-    const list = diagramProtections(diagram);
+    const list = diagramProtections(diagram, ctx.lang);
     const listWidth = 68;
     const area = w - listWidth - 8;
     const scale = Math.min(area / diagram.width, (height - 24) / diagram.height);
@@ -397,18 +419,18 @@ const blocks = {
       }
     }
     const left = x + w - listWidth;
-    let cursor = y + richText(ctx, 'Proteções', left, y, listWidth, { size: 11, bold: true }) + 1;
+    let cursor = y + richText(ctx, ctx.t.protections, left, y, listWidth, { size: 11, bold: true }) + 1;
     for (const { code, text } of list) {
       richText(ctx, code, left, cursor, 10, { size: 9, bold: true, color: '#8f4300' });
       cursor += richText(ctx, text, left + 9, cursor, listWidth - 9, { size: 8.6 }) + 1.6;
     }
     cursor += 2;
-    for (const [kind, label] of [['pv', 'Painéis'], ['dc', '12 V, corrente contínua'], ['ac', '127 V ou 220 V, corrente alternada']]) {
+    for (const [kind, label] of Object.entries(ctx.t.legend)) {
       box(ctx, left, cursor + 1.3, 7, 1.2, { fill: KIND[kind].stroke });
       cursor += richText(ctx, label, left + 9, cursor, listWidth - 9, { size: 8.6 }) + 0.6;
     }
     cursor += 2;
-    richText(ctx, 'Diagrama simplificado: cada linha é o par positivo e negativo. Bitolas e valores dependem do seu projeto. A parte de 127 V ou 220 V exige eletricista habilitado.', left, cursor, listWidth, { size: 8, color: COLORS.soft });
+    richText(ctx, ctx.t.diagramNote, left, cursor, listWidth, { size: 8, color: COLORS.soft });
     return height - 1;
   },
 
@@ -431,7 +453,7 @@ const blocks = {
           const size = richText({ ...ctx, dry: true }, text, 0, 0, textWidth, { size: 9.5, bold: true }) > lineHeight(9.5) * 2 ? 7.5 : 9.5;
           const textHeight = richText({ ...ctx, dry: true }, text, 0, 0, textWidth, { size, bold: true });
           richText(ctx, text, start, top + (height - textHeight) / 2, textWidth, { size, bold: true, align: 'center' });
-        } else textField(ctx, `Etiqueta em branco ${index + 1}`, start, top + 3, textWidth, height - 6);
+        } else textField(ctx, `${ctx.t.blankLabel} ${index + 1}`, start, top + 3, textWidth, height - 6);
       }
     });
     return Math.ceil(block.items.length / 2) * (height + 2.2);
@@ -452,10 +474,10 @@ const blocks = {
         ctx.doc.text(String(index + 1), left + 5.25, top + height / 2 + 1.7, { align: 'center' });
       }
       if (name) richText(ctx, name, left + 11.5, top + 3, width - 13, { size: 9.5, bold: true });
-      else textField(ctx, `Circuito ${index + 1}`, left + 11.5, top + 2.4, width - 13.5, 6.5);
-      richText(ctx, 'Fusível (A)', left + 11.5, top + 13, 17, { size: 7.5, color: COLORS.soft });
+      else textField(ctx, `${ctx.t.circuit} ${index + 1}`, left + 11.5, top + 2.4, width - 13.5, 6.5);
+      richText(ctx, ctx.t.fuse, left + 11.5, top + 13, 17, { size: 7.5, color: COLORS.soft });
       box(ctx, left + width - 15, top + 12, 13, 7, { fill: COLORS.field, stroke: COLORS.line, line: 0.2 });
-      textField(ctx, `Fusível do circuito ${index + 1}`, left + width - 14.5, top + 12.4, 12, 6.2);
+      textField(ctx, `${ctx.t.circuitFuse} ${index + 1}`, left + width - 14.5, top + 12.4, 12, 6.2);
     });
     return Math.ceil(block.items.length / count) * (height + gap);
   },
@@ -485,7 +507,7 @@ function stack(ctx, list, x, y, width) {
   return cursor - y - BLOCK_GAP;
 }
 
-function drawHeader({ doc, fonts }, spec, width, logo) {
+function drawHeader({ doc, fonts, t }, spec, width, logo) {
   doc.setFillColor(COLORS.night);
   doc.rect(0, 0, width, HEADER_HEIGHT - 7, 'F');
   doc.setFillColor(COLORS.energy);
@@ -497,7 +519,7 @@ function drawHeader({ doc, fonts }, spec, width, logo) {
   doc.setFont('Manrope', 'bold');
   doc.setFontSize(8.5);
   doc.setTextColor(COLORS.energy);
-  doc.text('Curso de elétrica para motorhome', MARGIN, 10.5);
+  doc.text(t.course, MARGIN, 10.5);
   doc.setFont('DMSerif', 'normal');
   doc.setTextColor(COLORS.white);
   const available = width - MARGIN * 2 - 42;
@@ -519,13 +541,16 @@ export function renderPdf(spec, { fonts, logo }) {
   doc.setCreationDate(new Date(`${spec.revised}T12:00:00Z`));
   doc.setFileId(createHash('md5').update(JSON.stringify(spec)).digest('hex').toUpperCase());
   doc.setProperties({ title: spec.title, subject: spec.summary, author: 'Odisseia Mundana', creator: 'odisseiamundana.com' });
-  doc.setLanguage('pt-BR');
+  const lang = spec.language ?? 'pt';
+  const t = TEXT[lang];
+  const courseUrl = `https://odisseiamundana.com/${lang}/motorhomes/${courseSlugs[lang]}/`;
+  doc.setLanguage(lang === 'pt' ? 'pt-BR' : 'en-US');
 
   const width = doc.internal.pageSize.getWidth();
   const height = doc.internal.pageSize.getHeight();
   const content = width - MARGIN * 2;
   const bottom = height - FOOTER_HEIGHT;
-  const ctx = { doc, bottom, dry: false, fields: { count: 0 } };
+  const ctx = { doc, lang, t, bottom, dry: false, fields: { count: 0 } };
   const newPage = () => {
     doc.addPage();
     doc.setFillColor(COLORS.night);
@@ -563,8 +588,8 @@ export function renderPdf(spec, { fonts, logo }) {
   for (let page = 1; page <= pages; page += 1) {
     doc.setPage(page);
     setFont(ctx, false, 7.8, COLORS.soft);
-    doc.textWithLink('odisseiamundana.com', MARGIN, height - 6.5, { url: COURSE_URL });
-    doc.text('Material de estudo. Não substitui o projeto de um profissional habilitado.', width / 2, height - 6.5, { align: 'center' });
+    doc.textWithLink('odisseiamundana.com', MARGIN, height - 6.5, { url: courseUrl });
+    doc.text(t.footer, width / 2, height - 6.5, { align: 'center' });
     doc.text(`${page}/${pages}`, width - MARGIN, height - 6.5, { align: 'right' });
   }
   return { buffer: Buffer.from(doc.output('arraybuffer')), pages };
